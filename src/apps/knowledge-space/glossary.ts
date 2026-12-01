@@ -218,3 +218,45 @@ export function glossaryAIPrompt(space: KsSpace, terms: { term: string; example:
     ...terms.map((t) => `- ${t.term}: "${t.example}"`),
   ].join("\n");
 }
+
+
+/**
+ * Prompt asking an AI model to build (or extend) the whole glossary from the map's text.
+ * Its reply (a JSON array) pastes into Bulk add.
+ */
+export function glossaryBuildPrompt(space: KsSpace): string {
+  const byId = new Map(space.items.map((i) => [i.id, i]));
+  const flat = (t?: string) => (t ?? "").trim();
+  const text: string[] = [];
+  if (flat(space.description)) text.push(`Description: ${flat(space.description)}`, "");
+  space.sequence.forEach((id, n) => {
+    const it = byId.get(id);
+    if (!it) return;
+    text.push(`${n + 1}. ${it.label}`);
+    for (const line of it.notes.split("\n")) if (line.trim()) text.push(`   ${line.trim()}`);
+    text.push("");
+  });
+  const existing = (space.glossary ?? []).filter((g) => g.term.trim());
+  return [
+    `Build a glossary for a lesson titled "${space.title}". The lesson text is below: each concept's name and slide notes, in teaching order.`,
+    "",
+    "Find every term a learner might not already know: technical and scientific terms, abbreviations and acronyms, named tests, drugs, structures, processes, laws or people-named concepts. Skip everyday words and the concept names that are explained by their own slide unless they're jargon a learner would look up.",
+    "",
+    "Rules:",
+    '- "term" must appear in the lesson text exactly as written (whole words). Matching ignores case, except for abbreviations with two or more capitals, which must match exactly.',
+    '- Put other forms that also appear in the text in "aliases": an abbreviation for a spelled-out term (or the reverse), or a plural. One entry per idea: don\'t make separate entries for "aPTT" and "activated partial thromboplastin time".',
+    "- Definitions: one or two plain sentences for the intended learners, accurate and consistent with current mainstream references. Start an abbreviation's definition with its expansion. If something varies by guideline or institution, say so briefly instead of inventing specifics.",
+    existing.length
+      ? `- These terms are already in the glossary. Don't repeat them unless the definition is wrong or missing; if you correct one, use exactly the same term: ${existing.map((g) => g.term).join(", ")}.`
+      : "- The glossary is empty, so build it from scratch.",
+    "",
+    "Return ONLY a JSON array in a single ```json code block, sorted alphabetically, like:",
+    '[{ "term": "International normalized ratio", "definition": "A standardized way of reporting the prothrombin time so results compare across labs.", "aliases": ["INR"] }]',
+    "",
+    "Before you answer, check that every term or one of its aliases appears word-for-word in the text below.",
+    "",
+    "--- Lesson text ---",
+    "",
+    ...text,
+  ].join("\n");
+}

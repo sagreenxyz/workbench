@@ -74,6 +74,9 @@ export class Presenter {
   private digToggle!: HTMLButtonElement;
   private includeRationale = true;
   private whyToggle!: HTMLButtonElement;
+  /** "design": the map exactly as laid out and folded in Design mode. "focus": zoomed, dimmed and folded per slide. */
+  private mapView: "design" | "focus" = "design";
+  private mapToggle!: HTMLButtonElement;
   private matcher: GlossaryMatcher;
   private termPop: HTMLDivElement;
   private termAnchor: HTMLElement | null = null;
@@ -121,7 +124,10 @@ export class Presenter {
     this.whyToggle.title = "Show or hide the pedagogical rationale (W)";
     this.whyToggle.addEventListener("click", (e) => { e.stopPropagation(); this.toggleRationale(); });
     this.whyToggle.hidden = !hasRationale(space);
-    footer.append(prev, this.counter, next, this.digToggle, this.whyToggle, h("span", "ks-present-title", space.title), exit);
+    this.mapToggle = h("button", "ks-present-toggle");
+    this.mapToggle.title = "Switch the slide map between the Design view and a focused view (M)";
+    this.mapToggle.addEventListener("click", (e) => { e.stopPropagation(); this.toggleMapView(); });
+    footer.append(prev, this.counter, next, this.mapToggle, this.digToggle, this.whyToggle, h("span", "ks-present-title", space.title), exit);
     this.termPop = h("div", "ks-term-pop");
     this.termPop.setAttribute("role", "tooltip");
     this.termPop.id = `ks-term-pop-${space.id}`;
@@ -147,6 +153,7 @@ export class Presenter {
       }
       else if (k === "d" || k === "D") this.toggleDigressions();
       else if (k === "w" || k === "W") this.toggleRationale();
+      else if (k === "m" || k === "M") this.toggleMapView();
       else return;
       e.preventDefault();
       e.stopPropagation();
@@ -260,6 +267,11 @@ export class Presenter {
     this.slides = [{ kind: "title" }, { kind: "overview" }, ...items, { kind: "summary" }, ...glossarySlide];
   }
 
+  private toggleMapView(): void {
+    this.mapView = this.mapView === "design" ? "focus" : "design";
+    this.render();
+  }
+
   private toggleRationale(): void {
     if (!hasRationale(this.space)) return;
     this.includeRationale = !this.includeRationale;
@@ -334,6 +346,7 @@ export class Presenter {
     this.counter.textContent = `${this.index + 1} / ${this.slides.length}`;
     this.digToggle.textContent = this.includeDigressions ? "Digressions: shown" : "Digressions: skipped";
     this.digToggle.classList.toggle("off", !this.includeDigressions);
+    this.mapToggle.textContent = this.mapView === "design" ? "Map: Design view" : "Map: focused";
     this.whyToggle.textContent = this.includeRationale ? "Rationale: shown" : "Rationale: hidden";
     this.whyToggle.classList.toggle("off", !this.includeRationale);
     this.progress.style.width = `${((this.index + 1) / this.slides.length) * 100}%`;
@@ -342,12 +355,14 @@ export class Presenter {
     const total = s.sequence.length - nDig;
     const el = h("div", `ks-slide ks-slide-${slide.kind}`);
 
+    const design = this.mapView === "design";
     if (slide.kind !== "item") this.canvas.setFocus(null);
     // Folding: overview and summary show every group folded; a concept or section slide
     // unfolds only its own group, so large maps stay readable.
     const allGroups = (s.groups ?? []).map((g) => g.id);
     const ownGroup = slide.kind === "item" ? s.items.find((i) => i.id === slide.id)?.group : slide.kind === "section" ? slide.groupId : undefined;
-    this.canvas.setFold(allGroups.length ? allGroups.filter((g) => g !== ownGroup) : null);
+    // Design view keeps the folding chosen in Design mode.
+    this.canvas.setFold(!design && allGroups.length ? allGroups.filter((g) => g !== ownGroup) : null);
     if (slide.kind === "title") {
       el.append(h("p", "ks-kicker", "Knowledge map"), h("h1", "", s.title || "Untitled"));
       if (s.description) {
@@ -393,7 +408,7 @@ export class Presenter {
       text.append(ol);
       const map = h("div", "ks-slide-map");
       this.canvas.setFocus(s.items.length > 14 ? members : null);
-      this.canvas.setData(s, { highlight: { mastered: before, ready: new Set(members), dimOthers: true } });
+      this.canvas.setData(s, { highlight: design ? { ready: new Set(members) } : { mastered: before, ready: new Set(members), dimOthers: true } });
       map.append(this.canvas.el);
       el.classList.add("ks-slide-item");
       el.append(text, map);
@@ -429,8 +444,11 @@ export class Presenter {
       const map = h("div", "ks-slide-map");
       // Large maps: frame the concept and its direct neighbours so labels stay readable.
       const neighbours = [slide.id, ...prereqs, ...(rel.dependents.get(slide.id) ?? []).filter((d) => shown.has(d))];
-      this.canvas.setFocus(s.items.length > 14 ? neighbours : null);
-      this.canvas.setData(s, { highlight: { mastered: before, current: slide.id, dimOthers: true } });
+      // Design view frames the concept's whole section (or its neighbours if ungrouped), with the rest of the map around it.
+      const own = s.items.find((i) => i.id === slide.id)?.group;
+      const section = own ? s.items.filter((i) => i.group === own).map((i) => i.id) : neighbours;
+      this.canvas.setFocus(s.items.length > 14 ? (design ? section : neighbours) : null);
+      this.canvas.setData(s, { highlight: design ? { current: slide.id } : { mastered: before, current: slide.id, dimOthers: true } });
       map.append(this.canvas.el);
       el.append(text, map);
     } else if (slide.kind === "glossary") {
@@ -451,7 +469,7 @@ export class Presenter {
       if (nDig) head.append(h("p", "ks-lede", this.includeDigressions ? `Plus ${nDig} optional digression${nDig === 1 ? "" : "s"} for enrichment.` : `${nDig} optional digression${nDig === 1 ? " was" : "s were"} skipped.`));
       const map = h("div", "ks-slide-map");
       const shownIds = this.slides.flatMap((x) => (x.kind === "item" ? [x.id] : []));
-      this.canvas.setData(s, { highlight: { mastered: new Set(shownIds) } });
+      this.canvas.setData(s, { highlight: design ? {} : { mastered: new Set(shownIds) } });
       map.append(this.canvas.el);
       el.append(head, map);
     }

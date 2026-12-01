@@ -31,7 +31,7 @@ import { Presenter } from "./presenter";
 import { MatrixView, type MatrixLevel } from "./matrix-view";
 import { GlossaryView } from "./glossary-view";
 import { nodeSize } from "./measure";
-import { entryIssues, glossaryAIPrompt, glossaryUsage, GlossaryMatcher, mergeGlossary, parseGlossaryText, suggestTerms } from "./glossary";
+import { entryIssues, glossaryAIPrompt, glossaryBuildPrompt, glossaryUsage, GlossaryMatcher, mergeGlossary, parseGlossaryText, suggestTerms } from "./glossary";
 import { GOALS, optimizeSequence, planSessions, sectionMatrix, sequenceMetrics, type Goal, type SequenceMetrics } from "./dsm";
 
 /** Real box sizes (wrapped labels) for layout. */
@@ -649,6 +649,20 @@ export class Designer {
       <li>Longer terms win: "prothrombin time" is matched before "prothrombin".</li>`;
     sum.append(rules);
 
+    // Build the whole glossary with AI.
+    const gen = this.section(list.length ? "Find more terms with AI" : "Generate the glossary with AI");
+    gen.append(h("p", "ks-help", list.length
+      ? "Copies a prompt with all of this map's concept names and notes. Any AI model finds the technical terms and abbreviations not yet defined and returns them as JSON. Paste the reply into Bulk add below."
+      : "Copies a prompt with all of this map's concept names and notes. Any AI model finds the technical terms and abbreviations and defines them. Paste the reply into Bulk add below."));
+    const genBtn = h("button", "wb-button" + (list.length ? "" : " primary"), list.length ? "Copy prompt to find more terms…" : "Copy prompt to generate the glossary…");
+    genBtn.addEventListener("click", () => void this.ctx.shell.shareText({
+      title: "Copy AI prompt to build the glossary",
+      message: "Paste it into any AI chat, then paste the JSON it returns into Bulk add (Glossary mode, side panel).",
+      text: glossaryBuildPrompt(s),
+      filename: `${s.title || "glossary"} - glossary build prompt.txt`,
+    }));
+    gen.append(genBtn);
+
     // Suggestions.
     const suggestions = suggestTerms(s);
     const sug = this.section(`Suggested terms (${suggestions.length})`);
@@ -700,8 +714,13 @@ export class Designer {
       this.snapshot();
       const { added, updated } = mergeGlossary(s, entries);
       this.commit({ structural: false });
+      // Terms that don't appear anywhere won't be underlined; say so (they're also flagged in the table).
+      const used = glossaryUsage(s);
+      const unused = entries.map((e) => s.glossary?.find((g) => g.term.toLowerCase() === e.term.toLowerCase())).filter((g) => g && !(used.get(g.id) ?? []).length);
+      for (const g of unused) this.ctx.shell.log(`Glossary: "${g!.term}" doesn't appear word-for-word in any concept, so it won't be underlined. Fix the wording or add an alias.`);
       for (const line of skipped) this.ctx.shell.log(`Glossary bulk add skipped: ${line}`);
-      this.ctx.shell.notify(`Glossary: ${added} added, ${updated} updated${skipped.length ? `, ${skipped.length} line${skipped.length === 1 ? "" : "s"} skipped (see Output)` : ""}.`);
+      this.ctx.shell.notify(`Glossary: ${added} added, ${updated} updated${skipped.length ? `, ${skipped.length} line${skipped.length === 1 ? "" : "s"} skipped` : ""}${unused.length ? `, ${unused.length} not found in the text` : ""}${skipped.length || unused.length ? " (see Output)" : ""}.`);
+      ta.value = "";
     });
     bulk.append(ta, bulkBtn);
 

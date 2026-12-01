@@ -20,7 +20,7 @@ You are an expert instructional designer who uses Knowledge Space Theory (KST, D
 - Digressions (optional enrichment): [e.g. 2–4 interesting asides, or "none"]
 - Sections (groups): [e.g. "4–7 sections", specific section names, or "none"]
 - Map direction: [left-to-right, or top-to-bottom]
-- Glossary: [yes, define the key technical terms and abbreviations used in the notes; or "none"]
+- Glossary: [yes (recommended): define the technical terms and abbreviations used in the notes; or "none"]
 - Things to include or avoid: [optional]
 - Source material: [optional; paste outlines, objectives or notes here]
 

@@ -2,6 +2,11 @@
 
 Newest first. Each entry records what we chose, the alternatives, and why.
 
+## 2026-11-30 · Present shows the Design view of the map; AI builds the glossary
+**Map on slides:** Present mode now shows the map as it looks in Design mode by default. Nothing is dimmed, and groups are folded only as they're folded in Design. The current concept is highlighted, and a section slide outlines its concepts. On large maps, the view frames the current concept's section so labels stay readable, with the rest of the map around it; wheel-zoom and drag still work. **M**, or the footer toggle, switches to the earlier focused view: other groups folded, unrelated concepts dimmed, mastered concepts colored, zoomed to the concept and its neighbors.
+**Glossary with AI:** Glossary mode has a **Copy prompt to generate the glossary…** button (**…to find more terms** once a glossary exists). The prompt contains every concept's name and notes in teaching order, plus the terms already defined, and asks any AI model to return a JSON list of new terms using the text's exact wording, with aliases for abbreviations and plurals. The reply pastes into Bulk add. After merging, any term that doesn't appear word-for-word in the notes is reported in Output, because it would never be underlined. The rationale text is left out of the prompt: glossary usage, underlining checks and the glossary slides count concept names and notes only.
+**Why:** the designer wanted slides to match the map they built. A whole-map fit on a large map is unreadable, so framing the section keeps the Design look without shrinking labels to nothing. For the glossary, the per-term "define these" prompt needed terms to be listed first. Generating from the full text covers maps imported without a glossary.
+
 ## 2026-11-30 · Pedagogical rationale is part of the map
 **Chose:** optional text fields for the designer's reasoning, at three levels:
 - `space.rationale`: the organizing principle behind the sections and their order.
