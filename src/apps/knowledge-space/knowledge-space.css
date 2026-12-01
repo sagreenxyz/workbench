@@ -676,3 +676,11 @@ button.ks-dsm-rowh { cursor: pointer; }
 
 .ks-ch-placement { flex-wrap: wrap; }
 .ks-ch-placement .ks-tool { flex: 1 1 auto; }
+
+/* Read aloud and auto-play controls */
+.ks-present-select {
+  margin-left: 4px; max-width: 180px; font: inherit; font-size: 12px; color: var(--fg-muted);
+  background: var(--bg); border: 1px solid var(--border-strong); border-radius: 12px; padding: 2px 6px;
+}
+.ks-present-select[hidden] { display: none; }
+.ks-present-toggle[aria-pressed="true"] { color: var(--fg-strong); border-color: var(--accent); }

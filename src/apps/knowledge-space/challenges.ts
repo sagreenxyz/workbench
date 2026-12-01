@@ -155,7 +155,14 @@ const LETTERS = "ABCDEFGHIJ";
  */
 export function renderChallenge(
   c: KsChallenge,
-  opts: { matcher?: GlossaryMatcher; seen?: Set<string>; onResult?: (r: ChallengeResult) => void; idPrefix?: string } = {},
+  opts: {
+    matcher?: GlossaryMatcher;
+    seen?: Set<string>;
+    onResult?: (r: ChallengeResult) => void;
+    /** Called when feedback (verdict, answer, explanation) appears, with the feedback element. */
+    onFeedback?: (feedback: HTMLElement) => void;
+    idPrefix?: string;
+  } = {},
 ): HTMLElement {
   const seen = opts.seen ?? new Set<string>();
   const rich = (tag: "p" | "div" | "span", cls: string, t: string) => {
@@ -239,6 +246,7 @@ export function renderChallenge(
           ? `Not quite. There ${right === 1 ? "is 1 correct option" : `are ${right} correct options`}, marked in green (dashed if you missed it).`
           : "Not quite. The correct answer is marked in green."));
       explain();
+      opts.onFeedback?.(feedback);
       // Keep keyboard focus inside the card (the button is going away).
       card.tabIndex = -1;
       if (card.contains(document.activeElement)) card.focus({ preventScroll: true });
@@ -278,6 +286,7 @@ export function renderChallenge(
       }
       rate.append(got, not);
       feedback.append(rate);
+      opts.onFeedback?.(feedback);
       got.focus({ preventScroll: true });
     });
     actions.append(reveal);

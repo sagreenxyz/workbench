@@ -3,6 +3,13 @@ import { GraphCanvas } from "./canvas";
 import { isDigression, orderedGroups, Relations, type KsSpace } from "./model";
 import { GlossaryMatcher } from "./glossary";
 import { renderChallenge } from "./challenges";
+import { Narrator, readingTimeMs, speechAvailable } from "./narration";
+
+/** Per-browser presentation preferences (read-aloud, speed, voice). */
+export interface PresentPrefs {
+  get<T>(key: string, fallback: T): T;
+  set(key: string, value: unknown): void;
+}
 
 type Slide =
   | { kind: "title" }
@@ -85,6 +92,14 @@ export class Presenter {
   /** Answered challenge cards, kept so going back shows the learner's answer. */
   private cards = new Map<string, HTMLElement>();
   private results = new Map<string, boolean>();
+  private narrator = new Narrator();
+  private readAloud = false;
+  private autoPlay = false;
+  private advanceTimer: number | undefined;
+  private speakToggle!: HTMLButtonElement;
+  private playToggle!: HTMLButtonElement;
+  private rateSelect!: HTMLSelectElement;
+  private voiceSelect!: HTMLSelectElement;
   private matcher: GlossaryMatcher;
   private termPop: HTMLDivElement;
   private termAnchor: HTMLElement | null = null;
@@ -98,7 +113,11 @@ export class Presenter {
     private host: HTMLElement,
     private space: KsSpace,
     private onStop: () => void,
+    private prefs?: PresentPrefs,
   ) {
+    this.readAloud = speechAvailable && !!prefs?.get("presentReadAloud", false);
+    this.narrator.rate = prefs?.get("presentRate", 1) ?? 1;
+    this.narrator.voiceURI = prefs?.get("presentVoice", "") ?? "";
     this.matcher = new GlossaryMatcher(space.glossary);
     this.buildSlides();
     this.overlay = h("div", "ks-present");
@@ -139,7 +158,42 @@ export class Presenter {
     this.chToggle.title = "Show or skip the challenge slides after each concept (C)";
     this.chToggle.addEventListener("click", (e) => { e.stopPropagation(); this.toggleChallenges(); });
     this.chToggle.hidden = !space.items.some((i) => i.challenges?.length);
-    footer.append(prev, this.counter, next, this.mapToggle, this.digToggle, this.whyToggle, this.chToggle, h("span", "ks-present-title", space.title), exit);
+    // Read aloud and auto-play.
+    this.speakToggle = h("button", "ks-present-toggle ks-speak-toggle");
+    this.speakToggle.title = "Read each slide aloud (S)";
+    this.speakToggle.hidden = !speechAvailable;
+    this.speakToggle.addEventListener("click", (e) => { e.stopPropagation(); this.toggleReadAloud(); });
+    this.playToggle = h("button", "ks-present-toggle ks-play-toggle");
+    this.playToggle.title = "Advance automatically when each slide has been read; waits for you to answer challenges (P)";
+    this.playToggle.addEventListener("click", (e) => { e.stopPropagation(); this.toggleAutoPlay(); });
+    this.rateSelect = h("select", "ks-present-select");
+    this.rateSelect.title = "Reading speed";
+    this.rateSelect.setAttribute("aria-label", "Reading speed");
+    for (const r of [0.75, 0.9, 1, 1.15, 1.3, 1.5]) this.rateSelect.append(new Option(`${r}×`, String(r)));
+    this.rateSelect.value = String(this.narrator.rate);
+    if (!this.rateSelect.value) this.rateSelect.value = "1";
+    this.rateSelect.addEventListener("change", () => {
+      this.narrator.rate = Number(this.rateSelect.value);
+      this.prefs?.set("presentRate", this.narrator.rate);
+      if (this.readAloud) this.narrate();
+    });
+    this.voiceSelect = h("select", "ks-present-select ks-voice-select");
+    this.voiceSelect.title = "Voice";
+    this.voiceSelect.setAttribute("aria-label", "Voice");
+    this.voiceSelect.addEventListener("change", () => {
+      this.narrator.voiceURI = this.voiceSelect.value;
+      this.prefs?.set("presentVoice", this.voiceSelect.value);
+      if (this.readAloud) this.narrate();
+    });
+    for (const el of [this.rateSelect, this.voiceSelect]) {
+      el.addEventListener("click", (e) => e.stopPropagation());
+      el.addEventListener("keydown", (e) => e.stopPropagation());
+    }
+    if (speechAvailable) {
+      this.fillVoices();
+      speechSynthesis.addEventListener?.("voiceschanged", this.fillVoices);
+    }
+    footer.append(prev, this.counter, next, this.speakToggle, this.rateSelect, this.voiceSelect, this.playToggle, this.mapToggle, this.digToggle, this.whyToggle, this.chToggle, h("span", "ks-present-title", space.title), exit);
     this.termPop = h("div", "ks-term-pop");
     this.termPop.setAttribute("role", "tooltip");
     this.termPop.id = `ks-term-pop-${space.id}`;
@@ -173,6 +227,8 @@ export class Presenter {
       else if (k === "w" || k === "W") this.toggleRationale();
       else if (k === "m" || k === "M") this.toggleMapView();
       else if (k === "c" || k === "C") this.toggleChallenges();
+      else if (k === "s" || k === "S") this.toggleReadAloud();
+      else if (k === "p" || k === "P") this.toggleAutoPlay();
       else return;
       e.preventDefault();
       e.stopPropagation();
@@ -377,6 +433,9 @@ export class Presenter {
   }
 
   stop(): void {
+    clearTimeout(this.advanceTimer);
+    this.narrator.stop();
+    if (speechAvailable) speechSynthesis.removeEventListener?.("voiceschanged", this.fillVoices);
     document.removeEventListener("fullscreenchange", this.onFsChange);
     if (document.fullscreenElement === this.overlay) void document.exitFullscreen().catch(() => {});
     this.overlay.remove();
@@ -388,6 +447,146 @@ export class Presenter {
     if (n === this.index) return;
     this.index = n;
     this.render();
+  }
+
+  // ------------------------------------------------------------ read aloud and auto-play
+
+  private fillVoices = (): void => {
+    const voices = this.narrator.voices();
+    this.voiceSelect.replaceChildren(new Option("Default voice", ""), ...voices.map((v) => new Option(`${v.name} (${v.lang})`, v.voiceURI)));
+    this.voiceSelect.value = voices.some((v) => v.voiceURI === this.narrator.voiceURI) ? this.narrator.voiceURI : "";
+    this.updateAudioControls();
+  };
+
+  private updateAudioControls(): void {
+    this.speakToggle.textContent = this.readAloud ? "Read aloud: on" : "Read aloud: off";
+    this.speakToggle.classList.toggle("off", !this.readAloud);
+    this.speakToggle.setAttribute("aria-pressed", String(this.readAloud));
+    this.playToggle.textContent = this.autoPlay ? "❚❚ Auto-play" : "▶ Auto-play";
+    this.playToggle.classList.toggle("off", !this.autoPlay);
+    this.playToggle.setAttribute("aria-pressed", String(this.autoPlay));
+    this.rateSelect.hidden = !this.readAloud;
+    this.voiceSelect.hidden = !this.readAloud || this.voiceSelect.options.length < 2;
+  }
+
+  private toggleReadAloud(): void {
+    if (!speechAvailable) return;
+    this.readAloud = !this.readAloud;
+    this.prefs?.set("presentReadAloud", this.readAloud);
+    this.updateAudioControls();
+    this.narrate();
+  }
+
+  private toggleAutoPlay(): void {
+    this.autoPlay = !this.autoPlay;
+    this.updateAudioControls();
+    if (!this.autoPlay) clearTimeout(this.advanceTimer);
+    // Starting auto-play reads (or times) the current slide from the beginning.
+    else this.narrate();
+  }
+
+  /** Read the current slide (if read-aloud is on) and, with auto-play, move on when done. */
+  private narrate(): void {
+    clearTimeout(this.advanceTimer);
+    this.narrator.stop();
+    const slide = this.slides[this.index];
+    const texts = this.speechFor(slide);
+    const waiting = slide.kind === "challenge" && !this.results.has(slide.challengeId);
+    if (this.readAloud) this.narrator.speak(texts, () => !waiting && this.scheduleAdvance(900));
+    else if (this.autoPlay && !waiting) this.scheduleAdvance(readingTimeMs(texts));
+  }
+
+  private scheduleAdvance(ms: number): void {
+    clearTimeout(this.advanceTimer);
+    if (!this.autoPlay) return;
+    const at = this.index;
+    this.advanceTimer = window.setTimeout(() => {
+      if (!this.autoPlay || this.index !== at) return;
+      if (this.index >= this.slides.length - 1) {
+        this.autoPlay = false;
+        this.updateAudioControls();
+        return;
+      }
+      this.go(this.index + 1);
+    }, ms);
+  }
+
+  private isCurrentChallenge(id: string): boolean {
+    const slide = this.slides[this.index];
+    return slide?.kind === "challenge" && slide.challengeId === id;
+  }
+
+  /** Feedback appeared on a challenge: read it, then continue if it's been answered. */
+  private challengeFeedback(id: string, feedback: HTMLElement): void {
+    if (!this.isCurrentChallenge(id)) return;
+    const texts = [...feedback.children]
+      .filter((el) => !el.classList.contains("ks-challenge-rate"))
+      .map((el) => el.textContent?.trim() ?? "")
+      .filter(Boolean)
+      .map((t) => t.replace(/^(Why|Model answer|Answer)(?=\S)/, "$1. "));
+    clearTimeout(this.advanceTimer);
+    if (this.readAloud) this.narrator.speak(texts, () => this.results.has(id) && this.scheduleAdvance(1200));
+    else if (this.results.has(id)) this.scheduleAdvance(readingTimeMs(texts));
+  }
+
+  /** A challenge was answered (or self-rated). With auto-play, continue once any reading is done. */
+  private challengeAnswered(id: string): void {
+    if (!this.isCurrentChallenge(id) || !this.autoPlay) return;
+    // Choice questions are answered and explained together; challengeFeedback schedules the advance.
+    // Case and flashcard questions are rated after the answer was shown (and possibly read).
+    if (!this.narrator.speaking) this.scheduleAdvance(1500);
+  }
+
+  /** What to read for a slide. */
+  private speechFor(slide: Slide): string[] {
+    const s = this.space;
+    const why = (label: string, t?: string) => (this.includeRationale && t?.trim() ? [`${label}: ${t}`] : []);
+    const nDig = s.items.filter(isDigression).length;
+    const total = s.sequence.length - nDig;
+    switch (slide.kind) {
+      case "title":
+        return [s.title || "Untitled", s.description];
+      case "overview":
+        return ["The big picture: how the concepts connect.", ...why("How it's organized", s.rationale)];
+      case "section": {
+        const g = s.groups?.find((x) => x.id === slide.groupId);
+        const shown = new Set(this.slides.flatMap((x) => (x.kind === "item" ? [x.id] : [])));
+        const members = s.sequence.filter((id) => shown.has(id) && s.items.find((i) => i.id === id)?.group === slide.groupId);
+        return [
+          `${slide.revisit ? "Continuing section" : `Section ${slide.number}`}: ${g?.label ?? ""}.`,
+          ...why("Why these belong together", g?.rationale),
+          ...why(slide.revisit ? "Why we return to it here" : "Why it comes here", g?.placement),
+          `This section covers ${members.map((id) => this.label(id)).join(", ")}.`,
+        ];
+      }
+      case "item": {
+        const it = s.items.find((i) => i.id === slide.id);
+        return [
+          slide.digression ? `Optional digression: ${this.label(slide.id)}.` : `Step ${slide.step}: ${this.label(slide.id)}.`,
+          it?.notes ?? "",
+          ...why("Why now", it?.placement),
+        ];
+      }
+      case "challenge": {
+        const c = s.items.find((i) => i.id === slide.id)?.challenges?.find((x) => x.id === slide.challengeId);
+        if (!c) return [];
+        const out = [`Check your understanding: ${this.label(slide.id)}.`];
+        if (c.scenario) out.push(c.scenario);
+        out.push(c.prompt);
+        if (c.type === "sata" && !/select all/i.test(c.prompt)) out.push("Select all that apply.");
+        (c.options ?? []).forEach((o, i) => out.push(`${"ABCDEFGHIJ"[i] ?? i + 1}: ${o.text}.`));
+        if (c.type === "case" || c.type === "recall") out.push("Think of your answer, then show it.");
+        return out;
+      }
+      case "review":
+        return [`${slide.title}.`, `${slide.count} question${slide.count === 1 ? "" : "s"} on ${slide.concepts} concept${slide.concepts === 1 ? "" : "s"}.`];
+      case "glossary":
+        return [slide.page === 1 ? "Key terms." : "More key terms.", ...slide.termIds.map((id) => s.glossary?.find((g) => g.id === id)).filter((g) => !!g).map((g) => `${g!.term}: ${g!.definition}`)];
+      case "summary": {
+        const right = [...this.results.values()].filter(Boolean).length;
+        return [`Summary: ${total} concept${total === 1 ? "" : "s"} covered.`, this.results.size ? `You answered ${right} of ${this.results.size} challenges correctly.` : ""];
+      }
+    }
   }
 
   private challengeCount(): number {
@@ -409,6 +608,7 @@ export class Presenter {
     this.whyToggle.textContent = this.includeRationale ? "Rationale: shown" : "Rationale: hidden";
     this.whyToggle.classList.toggle("off", !this.includeRationale);
     this.chToggle.textContent = this.includeChallenges ? "Challenges: shown" : "Challenges: skipped";
+    this.updateAudioControls();
     this.chToggle.classList.toggle("off", !this.includeChallenges);
     this.progress.style.width = `${((this.index + 1) / this.slides.length) * 100}%`;
     const s = this.space;
@@ -531,7 +731,14 @@ export class Presenter {
       if (c) {
         let card = this.cards.get(c.id);
         if (!card) {
-          card = renderChallenge(c, { matcher: this.matcher, onResult: (r) => this.results.set(c.id, r.correct) });
+          card = renderChallenge(c, {
+            matcher: this.matcher,
+            onResult: (r) => {
+              this.results.set(c.id, r.correct);
+              this.challengeAnswered(c.id);
+            },
+            onFeedback: (fb) => this.challengeFeedback(c.id, fb),
+          });
           this.cards.set(c.id, card);
         }
         wrap.append(card);
@@ -569,5 +776,6 @@ export class Presenter {
     if (hadFocus && !this.overlay.contains(document.activeElement)) this.overlay.focus({ preventScroll: true });
     else if (document.activeElement === document.body) this.overlay.focus({ preventScroll: true });
     if (slide.kind !== "glossary" && slide.kind !== "title" && slide.kind !== "challenge" && slide.kind !== "review") requestAnimationFrame(() => this.canvas.fit(1.4));
+    this.narrate();
   }
 }

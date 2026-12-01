@@ -937,7 +937,10 @@ export class Designer {
       return;
     }
     this.store.flush();
-    this.presenter = new Presenter(this.host, this.space, () => (this.presenter = null));
+    this.presenter = new Presenter(this.host, this.space, () => (this.presenter = null), {
+      get: (key, fallback) => this.ctx.storage.get(key, fallback),
+      set: (key, value) => this.ctx.storage.set(key, value),
+    });
     this.presenter.start();
   }
 
