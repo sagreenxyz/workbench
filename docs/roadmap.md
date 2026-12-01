@@ -10,6 +10,7 @@
   - **Explore mode:** click concepts to build a knowledge state; see the outer fringe (ready to learn) and inner fringe (most recently learned).
   - **Present mode:** full-screen slides walking the sequence.
   - **Import and export:** JSON files, plus a sample domain.
+  - **AI generation:** a copy-paste prompt (`docs/ai-prompt-knowledge-space.md`, also available from the sparkle icon in the sidebar) makes any AI model produce an importable map. The importer tolerates code fences, missing coordinates and bad links.
 
 ## Next
 - **Knowledge Spaces:**

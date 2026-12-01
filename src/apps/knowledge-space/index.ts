@@ -4,6 +4,11 @@ import { uid, type KsSpace } from "./model";
 import { SpaceStore, parseSpace } from "./store";
 import { Designer } from "./designer";
 import "./knowledge-space.css";
+// Single source of truth: the prompt lives in the docs and is bundled at build time.
+import promptDoc from "../../../docs/ai-prompt-knowledge-space.md?raw";
+
+/** The copy-paste prompt: the text inside the ````text fence of the doc. */
+const AI_PROMPT = /````text\n([\s\S]*?)\n````/.exec(promptDoc)?.[1] ?? promptDoc;
 
 const APP_ID = "knowledge-space";
 
@@ -37,6 +42,7 @@ class KnowledgeSpaceApp {
       actions: [
         { icon: icons.newFile, title: "New Knowledge Space", commandId: `${APP_ID}.newSpace` },
         { icon: icons.upload, title: "Import from JSON…", commandId: `${APP_ID}.import` },
+        { icon: icons.sparkle, title: "Copy AI Prompt for Generating a Space", commandId: `${APP_ID}.copyPrompt` },
       ],
       render: (el) => {
         this.listEl = document.createElement("div");
@@ -243,19 +249,39 @@ class KnowledgeSpaceApp {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
+  private async copyPrompt(): Promise<void> {
+    try {
+      await navigator.clipboard.writeText(AI_PROMPT);
+      this.ctx.shell.notify("AI prompt copied. Fill in the Brief, paste it into any AI model, save the reply as .json, then import it.");
+    } catch {
+      // Clipboard can be blocked (permissions, insecure context): offer a download instead.
+      const url = URL.createObjectURL(new Blob([AI_PROMPT], { type: "text/plain;charset=utf-8" }));
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "knowledge-space-ai-prompt.txt";
+      document.body.append(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      this.ctx.shell.notify("Couldn't access the clipboard, so the prompt was downloaded as a text file.");
+    }
+  }
+
   private importSpace(): void {
     const input = document.createElement("input");
     input.type = "file";
-    input.accept = ".json,application/json";
+    input.accept = ".json,.txt,application/json,text/plain";
     input.addEventListener("change", async () => {
       const file = input.files?.[0];
       if (!file) return;
       try {
-        const space = parseSpace(await file.text(), uid("s"));
+        const { space, warnings } = parseSpace(await file.text(), uid("s"));
         this.store.add(space);
         this.ctx.shell.revealApp();
         this.open(space.id);
-        this.ctx.shell.notify(`Imported "${space.title}".`);
+        this.ctx.shell.notify(`Imported "${space.title}" (${space.items.length} concepts, ${space.edges.length} links).`);
+        for (const w of warnings) this.ctx.shell.log(`Import: ${w}`);
+        if (warnings.length) this.ctx.shell.notify(`${warnings.length} import note${warnings.length === 1 ? "" : "s"}; see the Output panel (Ctrl+J).`);
       } catch (err) {
         this.ctx.shell.notify(`Couldn't import ${file.name}: ${(err as Error).message}`, "error");
       }
@@ -277,6 +303,7 @@ class KnowledgeSpaceApp {
 
     shell.registerCommand({ id: `${APP_ID}.newSpace`, title: "New Knowledge Space…", category: cat, run: () => this.newSpace() });
     shell.registerCommand({ id: `${APP_ID}.import`, title: "Import from JSON…", category: cat, run: () => this.importSpace() });
+    shell.registerCommand({ id: `${APP_ID}.copyPrompt`, title: "Copy AI Prompt for Generating a Space", category: cat, run: () => this.copyPrompt() });
     shell.registerCommand({ id: `${APP_ID}.export`, title: "Export to JSON", category: cat, run: withActive((d) => this.exportSpace(d.space)) });
     shell.registerCommand({ id: `${APP_ID}.addConcept`, title: "Add Concept", category: cat, keybinding: "Alt+A", whenAppActive: true, run: withActive((d) => d.addItem()) });
     shell.registerCommand({

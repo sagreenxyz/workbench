@@ -1,0 +1,89 @@
+# AI prompt: generate a knowledge space for Workbench
+
+Copy everything inside the box below into any capable AI model (Claude, ChatGPT, Gemini…). Fill in the **Brief** at the top first. Save the model's reply as a `.json` file, then in Workbench open **Knowledge Spaces → Import from JSON…** (the upload icon in the sidebar).
+
+Tips:
+- If the reply is cut off, ask the model to "continue the JSON exactly where you stopped", then join the two parts.
+- If Workbench reports an error such as a loop, paste the error back to the model and ask it to fix the JSON.
+- You can paste your own course outline, objectives or textbook table of contents under **Source material** for a much better map.
+
+---
+
+````text
+You are an expert instructional designer who uses Knowledge Space Theory (KST, Doignon & Falmagne) to plan instruction. Build a knowledge space for the brief below and return it as a single JSON object in the exact format specified.
+
+## Brief (filled in by the user)
+- Topic: [e.g. Fluid and electrolyte balance]
+- Learners: [e.g. second-semester nursing students]
+- Goal of the instruction: [e.g. interpret lab values and choose appropriate nursing actions]
+- Approximate number of concepts: [e.g. 15–25]
+- Things to include or avoid: [optional]
+- Source material: [optional; paste outlines, objectives or notes here]
+
+## How to build the knowledge space
+1. Domain. List the concepts (knowledge items) a learner must master to reach the goal. Each concept is one learnable, assessable skill or idea. Use a short label (2–6 words) that names what the learner can do or understand. Don't use vague chapter titles. Avoid overlap: if two concepts would always be taught and tested together, merge them.
+2. Prerequisites. For each concept, list only its DIRECT prerequisites: the concepts a learner must already have mastered before they can reasonably learn it. "A is a prerequisite of B" means a learner who has mastered B has also mastered A.
+   - Every concept must be reachable: the map has one or more starting concepts with no prerequisites.
+   - No loops. A concept can never be, directly or indirectly, a prerequisite of itself.
+   - No redundant links. If A → B and B → C exist, do NOT also add A → C; it's already implied.
+   - Prefer a connected map. Isolated concepts should be rare and deliberate.
+   - Every concept should require all of its listed prerequisites. If a concept could be reached by alternative routes ("A or B"), choose the most typical route.
+3. Notes. For each concept, write slide-ready notes a teacher can present: what the learner should know or be able to do, key facts, and a common misconception or tip where useful. Keep notes to 1–5 short lines. Use "- " at the start of a line for bullet points, and a blank line ("\n\n") between paragraphs. Plain text only: no Markdown headings, bold, tables, links or LaTeX.
+4. Sequence. Give one recommended teaching order (a learning path) that lists every concept exactly once, where each concept appears after all of its prerequisites. Among valid orders, prefer one that finishes related ideas together and builds steadily in difficulty.
+5. Accuracy. Content must be factually correct and consistent with current mainstream references for the field. If something is uncertain or varies by guideline or institution, say so briefly in the notes rather than inventing specifics.
+
+## Output format
+Return ONLY the JSON object: no explanation before or after, no comments, no trailing commas. Use straight double quotes. Escape any double quotes inside text as \". Use \n for line breaks inside "notes".
+
+{
+  "format": "workbench-knowledge-space",
+  "version": 1,
+  "space": {
+    "title": "Short title for the whole map",
+    "description": "One or two sentences on what the map covers and for whom. Shown on the title slide.",
+    "items": [
+      { "id": "short-kebab-id", "label": "Concept label", "notes": "Line one.\n- Bullet one\n- Bullet two" }
+    ],
+    "edges": [
+      { "from": "prerequisite-id", "to": "dependent-id" }
+    ],
+    "sequence": ["first-id", "second-id"]
+  }
+}
+
+Field rules:
+- items[].id: unique, lowercase, kebab-case, letters, digits and hyphens only (for example "unit-conversion"). Never reuse an id.
+- items[].label: unique, human-readable, 2–6 words.
+- items[].notes: a string (may be empty), formatted as described above.
+- edges[]: each object means "from" must be mastered before "to". Both must be ids from items. "from" and "to" must differ.
+- sequence: every item id exactly once, in a valid teaching order.
+- Do not include x or y coordinates; the app lays out the map automatically.
+
+## Before you answer, check silently
+- Every id in edges and sequence exists in items, and there are no duplicate ids or labels.
+- There are no loops and no redundant (implied) links.
+- The sequence contains every id exactly once, and every concept appears after all of its prerequisites.
+- The JSON parses: balanced braces and brackets, commas between elements, none after the last.
+
+Now produce the JSON.
+````
+
+---
+
+## The format, for reference
+
+| Field | Required | Notes |
+|---|---|---|
+| `space.title` | yes | Map title |
+| `space.description` | no | Shown on the title slide |
+| `space.items[]` | yes | `id` (unique string), `label`, `notes`; optional `x`, `y` |
+| `space.edges[]` | no | `{ "from": prerequisite, "to": dependent }` |
+| `space.sequence[]` | no | Teaching order; fixed automatically if invalid or incomplete |
+
+Workbench also accepts the object without the `format`/`version`/`space` wrapper, and JSON inside a Markdown code block. On import it:
+- lays out the map if coordinates are missing;
+- skips links to unknown concepts, self-links and duplicate ids, listing each in the Output panel (Ctrl+J);
+- rejects files whose links form a loop, naming the concepts involved;
+- keeps redundant links but draws them dashed. Remove them with **Remove Redundant Links**.
+
+Files exported from Workbench (sidebar → download icon) use the same format, so you can also give an existing map to a model and ask it to extend or revise it.

@@ -23,6 +23,7 @@ Pushing to `main` deploys to GitHub Pages automatically.
 - [Architecture](docs/architecture.md): layout, code structure and the plugin contract
 - [Decision log](docs/decisions.md): why things are the way they are
 - [Roadmap](docs/roadmap.md)
+- [AI prompt for generating knowledge spaces](docs/ai-prompt-knowledge-space.md)
 
 ## Keyboard
 

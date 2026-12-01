@@ -1,5 +1,5 @@
 import type { ScopedStorage } from "../../shell/types";
-import { emptySpace, normalizeSequence, type KsSpace } from "./model";
+import { autoLayout, emptySpace, normalizeSequence, redundantEdges, type KsSpace } from "./model";
 import { sampleSpace } from "./sample";
 
 /** All knowledge spaces, persisted as one list in the app's storage. */
@@ -83,41 +83,103 @@ export function isSpace(x: unknown): x is KsSpace {
   return !!s && typeof s.id === "string" && Array.isArray(s.items) && Array.isArray(s.edges);
 }
 
+export interface ParseResult {
+  space: KsSpace;
+  /** Non-fatal problems that were fixed or skipped during import. */
+  warnings: string[];
+}
+
+/**
+ * Pull the JSON object out of text that may include a Markdown code fence or
+ * chat text around it (common when the file was produced by an AI model).
+ */
+export function extractJson(text: string): unknown {
+  const trimmed = text.trim().replace(/^\uFEFF/, "");
+  try {
+    return JSON.parse(trimmed);
+  } catch {
+    const fence = /```(?:json)?\s*([\s\S]*?)```/i.exec(trimmed);
+    const candidate = fence ? fence[1] : trimmed.slice(trimmed.indexOf("{"), trimmed.lastIndexOf("}") + 1);
+    try {
+      return JSON.parse(candidate);
+    } catch (err) {
+      throw new Error(`The file isn't valid JSON (${(err as Error).message}).`);
+    }
+  }
+}
+
 /** Validate and tidy a space read from a JSON file. Throws on unusable input. */
-export function parseSpace(json: string, newId: string): KsSpace {
-  const raw = JSON.parse(json);
-  const data = raw?.space ?? raw;
-  if (!isSpace({ ...data, id: "x" })) throw new Error("This file doesn't contain a knowledge space.");
+export function parseSpace(text: string, newId: string): ParseResult {
+  const raw = extractJson(text) as Record<string, unknown> | null;
+  const data = ((raw && typeof raw === "object" && "space" in raw ? raw.space : raw) ?? {}) as Record<string, unknown>;
+  if (!Array.isArray(data.items)) throw new Error('The file needs an "items" array of concepts.');
+  if (data.edges !== undefined && !Array.isArray(data.edges)) throw new Error('"edges" must be an array.');
+  const warnings: string[] = [];
+
   const ids = new Set<string>();
-  const items = (data.items as unknown[]).flatMap((it) => {
-    const i = it as Record<string, unknown>;
-    if (typeof i.id !== "string" || ids.has(i.id)) return [];
-    ids.add(i.id);
+  let missingPos = false;
+  const items = (data.items as unknown[]).flatMap((it, n) => {
+    const i = (it ?? {}) as Record<string, unknown>;
+    const id = typeof i.id === "string" || typeof i.id === "number" ? String(i.id).trim() : "";
+    if (!id) {
+      warnings.push(`Concept #${n + 1} has no id and was skipped.`);
+      return [];
+    }
+    if (ids.has(id)) {
+      warnings.push(`Duplicate concept id "${id}" was skipped.`);
+      return [];
+    }
+    ids.add(id);
+    const x = Number(i.x), y = Number(i.y);
+    if (!Number.isFinite(x) || !Number.isFinite(y)) missingPos = true;
     return [{
-      id: i.id,
-      label: String(i.label ?? "Untitled"),
-      notes: String(i.notes ?? ""),
-      x: Number(i.x) || 0,
-      y: Number(i.y) || 0,
+      id,
+      label: String(i.label ?? i.name ?? i.title ?? "Untitled").trim() || "Untitled",
+      notes: String(i.notes ?? i.description ?? ""),
+      x: Number.isFinite(x) ? x : 0,
+      y: Number.isFinite(y) ? y : 0,
     }];
   });
-  const edges = (data.edges as unknown[]).flatMap((e) => {
-    const x = e as Record<string, unknown>;
-    return typeof x.from === "string" && typeof x.to === "string" && ids.has(x.from) && ids.has(x.to) && x.from !== x.to
-      ? [{ from: x.from, to: x.to }]
-      : [];
+  if (items.length === 0) throw new Error("The file doesn't contain any concepts.");
+
+  const seen = new Set<string>();
+  const edges = ((data.edges as unknown[] | undefined) ?? []).flatMap((e) => {
+    const x = (e ?? {}) as Record<string, unknown>;
+    const from = x.from == null ? "" : String(x.from), to = x.to == null ? "" : String(x.to);
+    if (!ids.has(from) || !ids.has(to)) {
+      warnings.push(`Link ${from || "?"} → ${to || "?"} refers to a concept that doesn't exist and was skipped.`);
+      return [];
+    }
+    if (from === to) {
+      warnings.push(`Concept "${from}" can't be its own prerequisite; that link was skipped.`);
+      return [];
+    }
+    const key = from + ">" + to;
+    if (seen.has(key)) return [];
+    seen.add(key);
+    return [{ from, to }];
   });
+
   const space: KsSpace = {
     id: newId,
-    title: String(data.title ?? "Imported space"),
+    title: String(data.title ?? "Imported space").trim() || "Imported space",
     description: String(data.description ?? ""),
     items,
     edges,
-    sequence: Array.isArray(data.sequence) ? data.sequence.filter((id: unknown) => typeof id === "string" && ids.has(id)) : [],
+    sequence: Array.isArray(data.sequence) ? data.sequence.map(String).filter((id) => ids.has(id)) : [],
     updated: Date.now(),
   };
   const seq = normalizeSequence(space);
-  if (seq.length !== items.length) throw new Error("The prerequisite links in this file contain a loop.");
+  if (seq.length !== items.length) {
+    const inLoop = items.filter((i) => !seq.includes(i.id)).map((i) => `"${i.label}" (${i.id})`);
+    throw new Error(`The prerequisite links form a loop. Check the links between: ${inLoop.join(", ")}.`);
+  }
+  if (space.sequence.length && space.sequence.length !== items.length) {
+    warnings.push("The sequence didn't list every concept; missing ones were placed after their prerequisites.");
+  }
   space.sequence = seq;
-  return space;
+  const redundant = redundantEdges(space).length;
+  if (redundant) warnings.push(`${redundant} link${redundant === 1 ? " is" : "s are"} implied by other paths (shown dashed).`);
+  if (missingPos) autoLayout(space);
+  return { space, warnings };
 }

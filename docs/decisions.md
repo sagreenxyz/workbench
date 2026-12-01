@@ -2,6 +2,11 @@
 
 Newest first. Each entry records what we chose, the alternatives, and why.
 
+## 2026-11-30 · AI-generated maps come in through the JSON importer
+**Chose:** a written prompt (`docs/ai-prompt-knowledge-space.md`) tells any model to output the same JSON format as Workbench's export. The app bundles the prompt from that file for its Copy AI Prompt command. The importer is forgiving: it strips code fences and chat text, lays out maps without coordinates, skips bad links with notes in Output, and names the concepts in any loop.
+**Alternatives:** calling an AI API from the app.
+**Why:** no API keys or server, it works with whichever model the designer prefers, and the file is a reviewable artifact before import.
+
 ## 2026-11-30 · Knowledge Spaces v1 models quasi-ordinal spaces only
 **Chose:** a knowledge space is defined by a prerequisite (surmise) relation that is a partial order. An edge means "A must be learned before B". Knowledge states are the prerequisite-closed sets of concepts.
 **Alternatives:** general knowledge spaces with alternative prerequisites ("A *or* B before C"), via surmise systems or by listing states directly.
