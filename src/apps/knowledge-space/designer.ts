@@ -28,8 +28,12 @@ import type { SpaceStore } from "./store";
 import { Presenter } from "./presenter";
 import { MatrixView, type MatrixLevel } from "./matrix-view";
 import { GlossaryView } from "./glossary-view";
+import { nodeSize } from "./measure";
 import { entryIssues, glossaryAIPrompt, glossaryUsage, GlossaryMatcher, mergeGlossary, parseGlossaryText, suggestTerms } from "./glossary";
 import { GOALS, optimizeSequence, planSessions, sectionMatrix, sequenceMetrics, type Goal, type SequenceMetrics } from "./dsm";
+
+/** Real box sizes (wrapped labels) for layout. */
+const boxSize = (it: { label: string }) => nodeSize(it.label);
 
 export type Mode = "design" | "explore" | "matrix" | "glossary";
 
@@ -429,7 +433,7 @@ export class Designer {
     this.proposal = null;
     // Make Design and Explore reflect the new order: section lanes and the stacking
     // inside each column follow the teaching sequence.
-    if (rearrange) autoLayout(this.space, { followSequence: true });
+    if (rearrange) autoLayout(this.space, { followSequence: true, size: boxSize });
     this.commit({ structural: false });
     requestAnimationFrame(() => this.canvas.fit());
     this.ctx.shell.notify(`Instruction sequence updated${rearrange ? " and the map rearranged to follow it" : ""}. Press Ctrl+Z to undo.`);
@@ -797,7 +801,7 @@ export class Designer {
 
   autoLayout(): void {
     this.snapshot();
-    autoLayout(this.space);
+    autoLayout(this.space, { size: boxSize });
     this.commit({ structural: false });
     requestAnimationFrame(() => this.canvas.fit());
   }

@@ -49,6 +49,7 @@ src/
       model.ts            KST model: prerequisites, states, fringes, learning paths, layout
       store.ts            persistence of all spaces
       designer.ts         one open space: toolbar, canvas, inspector, explore mode, undo
+      measure.ts          label measuring and wrapping; box sizes for the canvas and auto layout
       canvas.ts           SVG map (pan, zoom, drag, connect); also used read-only in slides
       presenter.ts        Present mode (full-screen slides)
       ai-export.ts        AI packages (outline + JSON) and the bundled prompts from docs/

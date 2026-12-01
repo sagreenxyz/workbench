@@ -1,3 +1,4 @@
+import { nodeSize } from "./measure";
 import { autoLayout, normalizeSequence, uid, type KsSpace } from "./model";
 
 /** A small sample domain used the first time the app opens. Conceptual only. */
@@ -55,7 +56,7 @@ export function sampleSpace(): KsSpace {
     sequence: [],
     updated: Date.now(),
   };
-  autoLayout(space);
+  autoLayout(space, { size: (it) => nodeSize(it.label) });
   space.sequence = normalizeSequence(space);
   return space;
 }

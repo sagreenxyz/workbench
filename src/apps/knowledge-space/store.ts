@@ -1,4 +1,5 @@
 import type { ScopedStorage } from "../../shell/types";
+import { nodeSize } from "./measure";
 import { autoLayout, emptySpace, normalizeSequence, redundantEdges, tidyGroups, uid, type KsGlossaryEntry, type KsGroup, type KsSpace } from "./model";
 import { sampleSpace } from "./sample";
 
@@ -247,7 +248,7 @@ export function parseSpace(text: string, newId: string): ParseResult {
   const redundant = redundantEdges(space).length;
   if (redundant) warnings.push(`${redundant} link${redundant === 1 ? " is" : "s are"} implied by other paths (shown dashed).`);
   tidyGroups(space);
-  if (missingPos) autoLayout(space);
+  if (missingPos) autoLayout(space, { size: (it) => nodeSize(it.label) });
   const sourceId = typeof data.id === "string" && data.id.trim() ? data.id.trim() : null;
   return { space, warnings, sourceId };
 }

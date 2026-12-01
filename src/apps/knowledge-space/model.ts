@@ -376,63 +376,202 @@ export function canSwap(space: KsSpace, seq: string[], i: number): boolean {
   return !hasEdge(space, seq[i], seq[i + 1]);
 }
 
+export interface LayoutOptions {
+  /** Stack each column in teaching order (used after applying an optimized sequence). */
+  followSequence?: boolean;
+  /** Box size for an item; defaults to a typical single-line box. */
+  size?: (item: KsItem) => { w: number; h: number };
+}
+
 /**
- * Longest-path layering along the prerequisite direction. Without groups, each layer is
- * ordered by the average position of its prerequisites. With groups, each group gets its
- * own lane (a band across the layers) so sections never overlap; lanes follow the order
- * groups first appear in the sequence, with ungrouped concepts in a lane of their own.
+ * Compact layered layout along the prerequisite direction ("layer" axis) with boxes
+ * stacked across it ("slot" axis).
+ *
+ * 1. Layers: longest path from the starting concepts; starting concepts that feed only
+ *    later concepts are pulled forward to sit just before their first use.
+ * 2. Each layer is as deep as its largest box, so there's no fixed column width.
+ * 3. Each section (group) is a lane. Lanes whose layer ranges don't overlap share a band,
+ *    so sections covering early and late parts of the map sit side by side.
+ * 4. Within a lane, boxes are ordered to reduce crossings (barycentre sweeps, or teaching
+ *    order with followSequence), stacked with small gaps, and placed next to their
+ *    prerequisites within the lane's band.
  */
-export function autoLayout(space: KsSpace, opts: { followSequence?: boolean } = {}): void {
+export function autoLayout(space: KsSpace, opts: LayoutOptions = {}): void {
+  if (!space.items.length) return;
   const rel = new Relations(space);
   const seq = normalizeSequence(space);
+  const seqPos = new Map(seq.map((id, i) => [id, i]));
+  const byId = new Map(space.items.map((it) => [it.id, it]));
+  const tb = orientationOf(space) === "tb";
+  const grouped = (space.groups ?? []).length > 0;
+  const size = opts.size ?? (() => ({ w: 150, h: 44 }));
+  // Extent along the layer axis (L) and across it (S).
+  const ext = (id: string) => {
+    const s = size(byId.get(id)!);
+    return tb ? { L: s.h, S: s.w } : { L: s.w, S: s.h };
+  };
+  const gap = tb
+    // Section boxes add 14px padding around their concepts and a 36px header above them.
+    ? { layer: grouped ? 64 : 48, slot: 14, lane: 36, head: 0, lead: grouped ? 36 : 0 }
+    : { layer: 52, slot: 12, lane: 24, head: 36, lead: 0 };
+
+  // 1. Layers.
   const layer = new Map<string, number>();
   for (const id of seq) {
     const ps = rel.prereqs.get(id)!;
     layer.set(id, ps.length ? 1 + Math.max(...ps.map((p) => layer.get(p)!)) : 0);
   }
-  const byId = new Map(space.items.map((it) => [it.id, it]));
-  const tb = orientationOf(space) === "tb";
-  const sp = tb ? TB : LR;
+  for (const id of [...seq].reverse()) {
+    const deps = rel.dependents.get(id)!;
+    if (rel.prereqs.get(id)!.length === 0 && deps.length) {
+      layer.set(id, Math.max(layer.get(id)!, Math.min(...deps.map((d) => layer.get(d)!)) - 1));
+    }
+  }
+  // Section cohesion: a concept with slack between its prerequisites and its dependents
+  // moves toward the middle of its own section's layers, so sections span fewer layers
+  // and pack together more tightly. Concepts with no dependents (incl. digressions) stay
+  // right after their prerequisites.
+  const groupIdsForLayer = new Set((space.groups ?? []).map((g) => g.id));
+  if (groupIdsForLayer.size) {
+    const laneKey = (id: string) => {
+      const g = byId.get(id)!.group;
+      return g && groupIdsForLayer.has(g) ? g : "";
+    };
+    for (let iter = 0; iter < 4; iter++) {
+      for (const id of seq) {
+        const deps = rel.dependents.get(id)!;
+        if (!deps.length || !laneKey(id)) continue;
+        const ps = rel.prereqs.get(id)!;
+        const lo = ps.length ? 1 + Math.max(...ps.map((p) => layer.get(p)!)) : 0;
+        const hi = Math.min(...deps.map((d) => layer.get(d)!)) - 1;
+        if (hi <= lo) continue;
+        const mates = seq.filter((x) => x !== id && laneKey(x) === laneKey(id)).map((x) => layer.get(x)!).sort((a, b) => a - b);
+        if (!mates.length) continue;
+        const median = mates[Math.floor(mates.length / 2)];
+        layer.set(id, Math.max(lo, Math.min(hi, median)));
+      }
+    }
+  }
+  const nLayers = Math.max(...layer.values()) + 1;
+
+  // 2. Layer positions from the deepest box in each layer.
+  const depth = Array<number>(nLayers).fill(0);
+  for (const id of seq) depth[layer.get(id)!] = Math.max(depth[layer.get(id)!], ext(id).L);
+  const layerPos: number[] = [];
+  let acc = 40 + gap.lead;
+  for (let l = 0; l < nLayers; l++) {
+    layerPos.push(acc);
+    acc += depth[l] + gap.layer;
+  }
+
+  // 3. Lanes (sections) and their cells (lane × layer), ordered to reduce crossings.
   const groupIds = new Set((space.groups ?? []).map((g) => g.id));
   const laneOf = (id: string) => {
     const g = byId.get(id)!.group;
     return g && groupIds.has(g) ? g : "";
   };
-  // Lane order: by first appearance in the sequence.
   const lanes: string[] = [];
   for (const id of seq) if (!lanes.includes(laneOf(id))) lanes.push(laneOf(id));
-
-  const slotOf = new Map<string, number>(); // absolute slot position (in slot units, plus lane gaps)
-  let base = 0;
-  const maxLayer = Math.max(0, ...layer.values());
-  for (const lane of lanes) {
-    const members = seq.filter((id) => laneOf(id) === lane);
-    let laneSlots = 1;
-    for (let l = 0; l <= maxLayer; l++) {
-      const ids = members.filter((id) => layer.get(id) === l);
-      if (!ids.length) continue;
-      const bary = (id: string) => {
-        const ps = rel.prereqs.get(id)!.filter((p) => slotOf.has(p));
-        return ps.length ? ps.reduce((s, p) => s + slotOf.get(p)!, 0) / ps.length : Infinity;
-      };
-      // followSequence: stack each column in teaching order, so the map reads like the plan.
-      if (opts.followSequence) ids.sort((a, b) => seq.indexOf(a) - seq.indexOf(b));
-      else ids.sort((a, b) => bary(a) - bary(b) || seq.indexOf(a) - seq.indexOf(b));
-      ids.forEach((id, i) => slotOf.set(id, base + i));
-      laneSlots = Math.max(laneSlots, ids.length);
-    }
-    base += laneSlots + (lanes.length > 1 ? sp.laneGap / sp.slot : 0);
-  }
+  const cells = new Map<string, string[]>(); // `${lane}|${layer}` -> ids
   for (const id of seq) {
-    const it = byId.get(id)!;
-    const L = 40 + layer.get(id)! * sp.layer;
-    const S = 40 + slotOf.get(id)! * sp.slot + (lanes.length > 1 ? 24 : 0);
-    if (tb) {
-      it.x = Math.round(S);
-      it.y = Math.round(L);
-    } else {
-      it.x = Math.round(L);
-      it.y = Math.round(S);
+    const k = `${laneOf(id)}|${layer.get(id)}`;
+    if (!cells.has(k)) cells.set(k, []);
+    cells.get(k)!.push(id);
+  }
+  const rank = new Map<string, number>();
+  const assignRanks = () => {
+    lanes.forEach((lane, li) => {
+      for (let l = 0; l < nLayers; l++) (cells.get(`${lane}|${l}`) ?? []).forEach((id, i) => rank.set(id, li * 1000 + i));
+    });
+  };
+  assignRanks();
+  if (!opts.followSequence) {
+    const bary = (id: string, nbrs: string[]) =>
+      nbrs.length ? nbrs.reduce((s, n) => s + rank.get(n)!, 0) / nbrs.length : rank.get(id)!;
+    for (let pass = 0; pass < 6; pass++) {
+      const down = pass % 2 === 0;
+      for (let k = 0; k < nLayers; k++) {
+        const l = down ? k : nLayers - 1 - k;
+        for (const lane of lanes) {
+          const ids = cells.get(`${lane}|${l}`);
+          if (!ids || ids.length < 2) continue;
+          const score = new Map(ids.map((id) => [id, bary(id, down ? rel.prereqs.get(id)! : rel.dependents.get(id)!)]));
+          ids.sort((a, b) => score.get(a)! - score.get(b)! || seqPos.get(a)! - seqPos.get(b)!);
+        }
+        assignRanks();
+      }
+    }
+  }
+
+  // Lane sizes (across the layers) and layer ranges.
+  const laneInfo = lanes.map((lane) => {
+    let size = 0, lo = Infinity, hi = -Infinity;
+    for (let l = 0; l < nLayers; l++) {
+      const ids = cells.get(`${lane}|${l}`);
+      if (!ids) continue;
+      lo = Math.min(lo, l);
+      hi = Math.max(hi, l);
+      size = Math.max(size, ids.reduce((s, id) => s + ext(id).S, 0) + gap.slot * (ids.length - 1));
+    }
+    return { lane, size, lo, hi };
+  });
+
+  // 4. Skyline packing: each lane drops to the lowest free position over just the layers
+  //    it spans, so sections covering different parts of the map nest into each other's
+  //    empty space instead of each taking a full-width band.
+  const pack = (order: typeof laneInfo) => {
+    const floor = Array<number>(nLayers).fill(40 + gap.head);
+    const start = new Map<string, number>();
+    for (const info of order) {
+      let top = 40 + gap.head;
+      for (let l = info.lo; l <= info.hi; l++) top = Math.max(top, floor[l]);
+      start.set(info.lane, top);
+      const next = top + info.size + gap.lane + gap.head;
+      for (let l = info.lo; l <= info.hi; l++) floor[l] = next;
+    }
+    return { start, extent: Math.max(...floor) };
+  };
+  // Try a few packing orders and keep the most compact (ties keep teaching order).
+  const orders = [
+    laneInfo,
+    [...laneInfo].sort((a, b) => a.lo - b.lo || b.hi - a.hi),
+    [...laneInfo].sort((a, b) => b.size - a.size || a.lo - b.lo),
+    [...laneInfo].sort((a, b) => b.hi - b.lo - (a.hi - a.lo) || a.lo - b.lo),
+    [...laneInfo].sort((a, b) => b.size * (b.hi - b.lo + 1) - a.size * (a.hi - a.lo + 1)),
+  ];
+  let best = pack(orders[0]);
+  for (const o of orders.slice(1)) {
+    const r = pack(o);
+    if (r.extent < best.extent - 1) best = r;
+  }
+  const laneStart = best.start;
+
+  // Place boxes within each lane.
+  const centreS = new Map<string, number>();
+  for (const info of laneInfo) {
+    const laneTop = laneStart.get(info.lane)!;
+    for (let l = 0; l < nLayers; l++) {
+      const ids = cells.get(`${info.lane}|${l}`);
+      if (!ids) continue;
+      const total = ids.reduce((s, id) => s + ext(id).S, 0) + gap.slot * (ids.length - 1);
+      // Centre the stack on its prerequisites (when placed), inside the lane.
+      const anchors = ids.flatMap((id) => rel.prereqs.get(id)!.filter((p) => centreS.has(p)).map((p) => centreS.get(p)!));
+      const want = anchors.length ? anchors.reduce((a, b) => a + b, 0) / anchors.length - total / 2 : laneTop;
+      let s = Math.max(laneTop, Math.min(laneTop + info.size - total, want));
+      for (const id of ids) {
+        const e = ext(id);
+        const it = byId.get(id)!;
+        const L = layerPos[l] + (depth[l] - e.L) / 2;
+        if (tb) {
+          it.x = Math.round(s);
+          it.y = Math.round(L);
+        } else {
+          it.x = Math.round(L);
+          it.y = Math.round(s);
+        }
+        centreS.set(id, s + e.S / 2);
+        s += e.S + gap.slot;
+      }
     }
   }
 }

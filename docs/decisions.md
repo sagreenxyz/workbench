@@ -2,6 +2,19 @@
 
 Newest first. Each entry records what we chose, the alternatives, and why.
 
+## 2026-11-30 · Concept boxes fit their full label; auto layout packs tightly
+**Chose:** a concept box is sized from its measured label: text wraps at about 176px, words that are too long are hyphenated, and the box grows in height to fit every line. Labels are never truncated. `measure.ts` does the measuring (canvas text metrics, cached), and the map and auto layout both use it. Auto layout is now size-aware and compact:
+- Layers come from the longest prerequisite path, and each layer is only as deep as its largest box.
+- Sources are pulled forward to just before their first dependent.
+- Grouped concepts move within their slack toward their section's median layer, so each section is shorter.
+- Barycenter sweeps reduce crossings (or teaching order is used, with `followSequence`).
+- Section lanes are packed skyline-style: a lane slides into free space left by earlier lanes in the layers it spans. Five lane orders are tried and the smallest result is kept.
+- Gaps are tighter.
+
+On the coagulation map this cut the area by about 35% left-to-right and 41% top-to-bottom, and the number of truncated labels went from 24 to 0.
+**Existing maps** keep their saved positions until **Auto layout** is clicked. The box sizes update right away, so a hand-placed map may need a nudge.
+**Alternatives:** fixed-size boxes with truncation and tooltips (the old behavior, which hid text); a general-purpose graph layout library (dagre or ELK), rejected because of bundle size and because neither knows about section lanes.
+
 ## 2026-11-30 · Glossary with hover definitions in Present mode
 **Chose:** `space.glossary` is a list of `{ id, term, definition, aliases? }`, stored in the space JSON (export, import and the AI round trip). In Present mode the first mention of each defined term on a slide (in notes and the title-slide description) is underlined. Hovering, focusing (Tab) or tapping it shows a popup with the definition; Escape closes the popup before it would exit the presentation. Closing **Glossary** slides list the defined terms used in the deck, 12 per slide.
 **Matching:** whole words, case-insensitive. The exception is single-word forms with two or more capitals (INR, vWF, GPIIb/IIIa), which match exactly so "PT" doesn't match ordinary words. Aliases cover abbreviations, expansions and plurals, and the longest form wins.

@@ -4,7 +4,7 @@
 - Shell: activity bar, sidebar, tabs, Output panel, status bar, command palette, light/dark theme, resizable sidebar and panel, saved layout.
 - Text Editor: included in the workspace AI export (all files, including unsaved edits). Explorer (create, rename, delete, folders), CodeMirror tabs with syntax highlighting, save, unsaved-changes prompt, drafts that survive reload, Go to File, Go to Line, word wrap, import from computer (picker or drag-and-drop), download.
 - Knowledge Spaces:
-  - **Design mode:** draw concepts and prerequisite links; loops are blocked; redundant links are flagged; auto layout; undo and redo.
+  - **Design mode:** draw concepts and prerequisite links; loops are blocked; redundant links are flagged; undo and redo. Boxes size to their full, wrapped label, and **Auto layout** packs the map compactly (size-aware layers, tighter section lanes, fewer crossings).
   - **Live structure stats:** knowledge states and learning paths.
   - **Editable instruction sequence:** reorder steps, constrained by prerequisites.
   - **Explore mode:** click concepts to build a knowledge state; see the outer fringe (ready to learn) and inner fringe (most recently learned).

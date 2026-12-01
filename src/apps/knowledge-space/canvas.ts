@@ -1,7 +1,9 @@
-import { NODE_HEIGHT, isDigression, orderedGroups, orientationOf, type KsGroup, type KsItem, type KsSpace } from "./model";
+import { isDigression, orderedGroups, orientationOf, type KsGroup, type KsItem, type KsSpace } from "./model";
+import { LINE_HEIGHT, nodeSize, textWidth } from "./measure";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
-const H = NODE_HEIGHT;
+/** Height of a folded-group node. */
+const H = 44;
 
 export type CanvasSelection =
   | { kind: "none" }
@@ -43,19 +45,9 @@ export interface CanvasOptions {
   callbacks?: CanvasCallbacks;
 }
 
-let measureCtx: CanvasRenderingContext2D | null = null;
-function textWidth(text: string, font = "500 13px system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"): number {
-  measureCtx ??= document.createElement("canvas").getContext("2d");
-  if (!measureCtx) return text.length * 7;
-  measureCtx.font = font;
-  return measureCtx.measureText(text).width;
-}
-
-const MIN_W = 96;
-const MAX_W = 210;
-
+/** Width of a concept box (boxes size to their full, wrapped label). */
 export function nodeWidth(label: string): number {
-  return Math.round(Math.max(MIN_W, Math.min(MAX_W, textWidth(label || " ") + 34)));
+  return nodeSize(label).w;
 }
 
 function truncate(label: string, width: number, pad = 34): string {
@@ -80,6 +72,7 @@ interface ViewNode {
   x: number;
   y: number;
   w: number;
+  h: number;
   item?: KsItem;
   group?: KsGroup;
   members?: KsItem[];
@@ -205,7 +198,8 @@ export class GraphCanvas {
         if (!foldedMembers.has(gid)) foldedMembers.set(gid, []);
         foldedMembers.get(gid)!.push(it);
       } else {
-        this.nodes.set(it.id, { key: it.id, x: it.x, y: it.y, w: nodeWidth(it.label), item: it });
+        const sz = nodeSize(it.label);
+        this.nodes.set(it.id, { key: it.id, x: it.x, y: it.y, w: sz.w, h: sz.h, item: it });
       }
     }
     for (const [gid, members] of foldedMembers) {
@@ -214,7 +208,7 @@ export class GraphCanvas {
       const avg = (f: (i: KsItem) => number) => members.reduce((s, m) => s + f(m), 0) / members.length;
       const x = tb ? avg((m) => m.x + nodeWidth(m.label) / 2) - w / 2 : Math.min(...members.map((m) => m.x));
       const y = tb ? Math.min(...members.map((m) => m.y)) : avg((m) => m.y);
-      this.nodes.set(GROUP_KEY + gid, { key: GROUP_KEY + gid, x: Math.round(x), y: Math.round(y), w: Math.round(w), group: g, members });
+      this.nodes.set(GROUP_KEY + gid, { key: GROUP_KEY + gid, x: Math.round(x), y: Math.round(y), w: Math.round(w), h: H, group: g, members });
     }
     // Everything folded: lay the section nodes out compactly instead of at their members' spread.
     if (foldedMembers.size > 1 && [...this.nodes.values()].every((n) => n.group)) this.compactFoldedLayout(space, tb);
@@ -285,7 +279,7 @@ export class GraphCanvas {
       const x0 = Math.min(...members.map((m) => m.x)) - 14;
       const y0 = Math.min(...members.map((m) => m.y)) - 36;
       const x1 = Math.max(...members.map((m) => m.x + nodeWidth(m.label))) + 14;
-      const y1 = Math.max(...members.map((m) => m.y + H)) + 14;
+      const y1 = Math.max(...members.map((m) => m.y + nodeSize(m.label).h)) + 14;
       this.groupBoxes.push({ x0, y0, x1, y1 });
       const box = el("g", { class: "ks-group" });
       box.dataset.group = g.id;
@@ -355,9 +349,16 @@ export class GraphCanvas {
         title.textContent = it.label;
         if (selectedItems.has(it.id)) g.classList.add("selected");
         if (isDigression(it)) g.classList.add("digression");
-        g.append(el("rect", { class: "ks-node-box", width: n.w, height: H, rx: 8 }));
-        const text = el("text", { class: "ks-node-label", x: n.w / 2, y: H / 2 + 4.5, "text-anchor": "middle" });
-        text.textContent = truncate(it.label || "Untitled", n.w);
+        g.append(el("rect", { class: "ks-node-box", width: n.w, height: n.h, rx: 8 }));
+        // Full label, wrapped onto as many lines as it needs, centred in the box.
+        const lines = nodeSize(it.label).lines;
+        const text = el("text", { class: "ks-node-label", x: n.w / 2, "text-anchor": "middle" });
+        const top = n.h / 2 - ((lines.length - 1) * LINE_HEIGHT) / 2 + 4.5;
+        lines.forEach((line, i) => {
+          const ts = el("tspan", { x: n.w / 2, y: top + i * LINE_HEIGHT });
+          ts.textContent = line;
+          text.append(ts);
+        });
         g.append(text);
         if (this.opts.showSequence && seqIndex.has(it.id)) {
           const badge = el("g", { class: "ks-seq" });
@@ -368,7 +369,7 @@ export class GraphCanvas {
           g.append(badge);
         }
         if (this.opts.editable) {
-          const port = el("circle", { class: "ks-port", cx: tb ? n.w / 2 : n.w, cy: tb ? H : H / 2, r: 6 });
+          const port = el("circle", { class: "ks-port", cx: tb ? n.w / 2 : n.w, cy: tb ? n.h : n.h / 2, r: 6 });
           const portTitle = el("title");
           portTitle.textContent = "Drag to an item that requires this one";
           port.append(portTitle);
@@ -418,7 +419,7 @@ export class GraphCanvas {
 
   private edgeGeometry(a: ViewNode, b: ViewNode, tb: boolean): { d: string; arrow: string } {
     if (tb) {
-      const x1 = a.x + a.w / 2, y1 = a.y + H;
+      const x1 = a.x + a.w / 2, y1 = a.y + a.h;
       const x2 = b.x + b.w / 2, y2 = b.y;
       const dy = Math.max(30, Math.abs(y2 - y1) / 2);
       return {
@@ -426,8 +427,8 @@ export class GraphCanvas {
         arrow: `M${x2 - 5},${y2 - 9} L${x2},${y2} L${x2 + 5},${y2 - 9} z`,
       };
     }
-    const x1 = a.x + a.w, y1 = a.y + H / 2;
-    const x2 = b.x, y2 = b.y + H / 2;
+    const x1 = a.x + a.w, y1 = a.y + a.h / 2;
+    const x2 = b.x, y2 = b.y + b.h / 2;
     const dx = Math.max(40, Math.abs(x2 - x1) / 2);
     return {
       d: `M${x1},${y1} C${x1 + dx},${y1} ${x2 - dx},${y2} ${x2 - 2},${y2}`,
@@ -466,10 +467,10 @@ export class GraphCanvas {
       : null;
     for (const n of this.nodes.values()) {
       if (focusKeys && !focusKeys.has(n.key)) continue;
-      add(n.x - 14, n.y - 14, n.x + n.w + 12, n.y + H + 10);
+      add(n.x - 14, n.y - 14, n.x + n.w + 12, n.y + n.h + 10);
     }
     if (!focusKeys) for (const b of this.groupBoxes) add(b.x0, b.y0, b.x1, b.y1);
-    if (!Number.isFinite(minX)) for (const n of this.nodes.values()) add(n.x - 14, n.y - 14, n.x + n.w + 12, n.y + H + 10);
+    if (!Number.isFinite(minX)) for (const n of this.nodes.values()) add(n.x - 14, n.y - 14, n.x + n.w + 12, n.y + n.h + 10);
     const pad = 32;
     const k = Math.min(maxScale, (W - pad * 2) / (maxX - minX), (Hc - pad * 2) / (maxY - minY));
     this.view = {
@@ -553,7 +554,7 @@ export class GraphCanvas {
         const from = nodeEl.dataset.id;
         const n = this.nodes.get(from)!;
         const tb = orientationOf(space) === "tb";
-        const x1 = tb ? n.x + n.w / 2 : n.x + n.w, y1 = tb ? n.y + H : n.y + H / 2;
+        const x1 = tb ? n.x + n.w / 2 : n.x + n.w, y1 = tb ? n.y + n.h : n.y + n.h / 2;
         this.temp.style.display = "";
         track(
           (ev) => {
