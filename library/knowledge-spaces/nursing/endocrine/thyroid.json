@@ -57,6 +57,39 @@
         "group": "foundations",
         "notes": "A butterfly-shaped gland in the front of the neck, below the larynx and wrapped around the trachea.\n- It makes thyroxine (T4) and triiodothyronine (T3); most T4 is converted to the more active T3 in the tissues\n- It also makes calcitonin\n- The parathyroid glands sit behind it and control calcium, which matters in thyroid surgery",
         "placement": "Opens the map as an advance organizer: the gland, its hormones and its neighbors, the parathyroids, which matter later in surgery.",
+        "challenges": [
+          {
+            "id": "thyroid-purpose-q1",
+            "type": "mcq",
+            "prompt": "Why does the position of the parathyroid glands matter in thyroid surgery?",
+            "options": [
+              {
+                "text": "They sit behind the thyroid and control calcium, so injury can cause hypocalcemia",
+                "correct": true,
+                "why": "Watch calcium closely after thyroidectomy."
+              },
+              {
+                "text": "They make calcitonin",
+                "why": "The thyroid makes calcitonin."
+              },
+              {
+                "text": "They control TSH",
+                "why": "The pituitary releases TSH."
+              },
+              {
+                "text": "They make T3",
+                "why": "The thyroid makes T3 and T4."
+              }
+            ],
+            "explanation": "Anatomy explains one of the key post-op complications."
+          },
+          {
+            "id": "thyroid-purpose-q2",
+            "type": "recall",
+            "prompt": "Which hormone is more active, T4 or T3, and where does most T3 come from?",
+            "answer": "T3 is more active; most of it is converted from T4 in the tissues."
+          }
+        ],
         "x": 40,
         "y": 76
       },
@@ -67,6 +100,14 @@
         "group": "foundations",
         "notes": "In 1656 the English anatomist Thomas Wharton named it from the Greek for shield-shaped, after the cartilage it sits beneath.",
         "placement": "Optional history right after the gland is introduced.",
+        "challenges": [
+          {
+            "id": "shield-name-q1",
+            "type": "recall",
+            "prompt": "What does \"thyroid\" mean, and who named it?",
+            "answer": "Shield-shaped (from Greek, after the cartilage it sits beneath); named by Thomas Wharton in 1656."
+          }
+        ],
         "x": 235,
         "y": 76
       },
@@ -76,6 +117,40 @@
         "group": "foundations",
         "notes": "The hypothalamus releases TRH, which tells the pituitary to release TSH, which tells the thyroid to make T4 and T3.\n- Rising thyroid hormone switches TRH and TSH off (negative feedback)\n- So when the thyroid fails, TSH rises; when the thyroid overproduces, TSH falls",
         "placement": "Comes early because the feedback loop explains every TSH result later in the map.",
+        "challenges": [
+          {
+            "id": "hpt-axis-q1",
+            "type": "mcq",
+            "prompt": "A patient's thyroid gland is failing. What happens to TSH?",
+            "options": [
+              {
+                "text": "It disappears completely",
+                "why": "It rises."
+              },
+              {
+                "text": "It stays the same",
+                "why": "Feedback changes TSH."
+              },
+              {
+                "text": "It rises",
+                "correct": true,
+                "why": "Less thyroid hormone removes negative feedback, so the pituitary releases more TSH."
+              },
+              {
+                "text": "It falls",
+                "why": "TSH falls when the thyroid overproduces."
+              }
+            ],
+            "explanation": "TSH moves opposite to thyroid hormone in primary thyroid disease."
+          },
+          {
+            "id": "hpt-axis-q2",
+            "type": "recall",
+            "prompt": "List the three hormones of the hypothalamic-pituitary-thyroid axis in order.",
+            "answer": "TRH (hypothalamus) → TSH (pituitary) → T4 and T3 (thyroid).",
+            "explanation": "Thyroid hormone switches TRH and TSH off (negative feedback)."
+          }
+        ],
         "x": 229,
         "y": 199
       },
@@ -85,6 +160,49 @@
         "group": "foundations",
         "notes": "The thyroid needs iodine from the diet to make T4 and T3.\n- Worldwide, iodine deficiency is a leading cause of goiter and hypothyroidism\n- Large iodine loads (amiodarone, IV contrast) can push the thyroid toward either too little or too much hormone",
         "placement": "Explains what the gland needs to make hormone; it sets up goiter, uptake scans, radioactive iodine and amiodarone.",
+        "challenges": [
+          {
+            "id": "iodine-q1",
+            "type": "sata",
+            "prompt": "Which can disturb thyroid function through iodine? Select all that apply.",
+            "options": [
+              {
+                "text": "Acetaminophen",
+                "why": "Not iodine-related."
+              },
+              {
+                "text": "Amiodarone",
+                "correct": true,
+                "why": "Rich in iodine."
+              },
+              {
+                "text": "Dietary iodine deficiency",
+                "correct": true,
+                "why": "A leading worldwide cause of goiter and hypothyroidism."
+              },
+              {
+                "text": "Vitamin D supplements",
+                "why": "Not iodine-related."
+              },
+              {
+                "text": "Low-sodium diets alone",
+                "why": "Not an iodine load, though iodized salt is a common source."
+              },
+              {
+                "text": "IV iodine contrast",
+                "correct": true,
+                "why": "A large iodine load."
+              }
+            ],
+            "explanation": "Large iodine loads can push the thyroid toward too little or too much hormone."
+          },
+          {
+            "id": "iodine-q2",
+            "type": "recall",
+            "prompt": "Why does the thyroid need iodine?",
+            "answer": "To make T4 and T3; iodine is part of the hormone molecules."
+          }
+        ],
         "x": 254,
         "y": 129
       },
@@ -95,6 +213,14 @@
         "group": "foundations",
         "notes": "Goiter was common around the Great Lakes, an iodine-poor region. In 1924 iodized salt went on sale across the United States, and goiter rates fell sharply.",
         "placement": "Optional history right after iodine, showing a public-health fix for iodine deficiency.",
+        "challenges": [
+          {
+            "id": "iodized-salt-q1",
+            "type": "recall",
+            "prompt": "What happened to goiter rates in the United States after 1924?",
+            "answer": "They fell sharply once iodized salt went on sale."
+          }
+        ],
         "x": 483,
         "y": 138
       },
@@ -104,6 +230,49 @@
         "group": "foundations",
         "notes": "Thyroid hormone sets the body's metabolic rate.\n- Heat production, heart rate and contractility, bowel motility, energy, mood and thinking\n- Growth and brain development in children\nToo little slows everything down; too much speeds everything up.",
         "placement": "Closes the foundations with what the hormone does, which turns into the signs of too little and too much.",
+        "challenges": [
+          {
+            "id": "hormone-effects-q1",
+            "type": "sata",
+            "prompt": "Which does thyroid hormone increase? Select all that apply.",
+            "options": [
+              {
+                "text": "Cold tolerance only",
+                "why": "It increases heat production, not cold tolerance."
+              },
+              {
+                "text": "Heat production",
+                "correct": true,
+                "why": "Metabolic rate rises."
+              },
+              {
+                "text": "Bone density",
+                "why": "Excess hormone causes bone loss."
+              },
+              {
+                "text": "Heart rate and contractility",
+                "correct": true,
+                "why": "The heart speeds up."
+              },
+              {
+                "text": "Constipation",
+                "why": "Too little hormone causes constipation."
+              },
+              {
+                "text": "Bowel motility",
+                "correct": true,
+                "why": "The gut speeds up."
+              }
+            ],
+            "explanation": "Too little slows everything down; too much speeds everything up."
+          },
+          {
+            "id": "hormone-effects-q2",
+            "type": "recall",
+            "prompt": "Why is thyroid hormone especially important in babies and children?",
+            "answer": "It's needed for normal growth and brain development."
+          }
+        ],
         "x": 230,
         "y": 286
       },
@@ -113,6 +282,39 @@
         "group": "testing",
         "notes": "TSH is the best first screening test; free T4 confirms the picture.\n- Typical adult TSH: about 0.4–4.0 mIU/L; free T4 about 0.8–1.8 ng/dL; ranges vary by lab\n- After a levothyroxine dose change, TSH is usually rechecked in about 6–8 weeks",
         "placement": "Opens testing with the screening test, which needs the feedback loop to interpret.",
+        "challenges": [
+          {
+            "id": "tsh-ft4-q1",
+            "type": "mcq",
+            "prompt": "A patient's levothyroxine dose was changed 2 weeks ago. When should the TSH usually be rechecked?",
+            "options": [
+              {
+                "text": "Only if symptoms appear",
+                "why": "Routine recheck is standard."
+              },
+              {
+                "text": "In about 6-8 weeks",
+                "correct": true,
+                "why": "TSH takes weeks to reach a new steady state."
+              },
+              {
+                "text": "Tomorrow",
+                "why": "Too soon."
+              },
+              {
+                "text": "Now, 2 weeks after the change",
+                "why": "Still too soon."
+              }
+            ],
+            "explanation": "Checking too soon leads to unnecessary dose changes."
+          },
+          {
+            "id": "tsh-ft4-q2",
+            "type": "recall",
+            "prompt": "Which is the best first screening test for thyroid disease, and what confirms the picture?",
+            "answer": "TSH; free T4 confirms it."
+          }
+        ],
         "x": 507,
         "y": 387
       },
@@ -122,6 +324,41 @@
         "group": "testing",
         "notes": "- High TSH, low free T4: primary hypothyroidism\n- Low TSH, high free T4 (or T3): primary hyperthyroidism\n- Abnormal TSH with normal free T4: subclinical disease\n- Low or normal TSH with low free T4: a pituitary or hypothalamic (central) cause",
         "placement": "Combines TSH and free T4 into patterns that name each disorder, so it needs both values.",
+        "challenges": [
+          {
+            "id": "lab-patterns-q1",
+            "type": "mcq",
+            "prompt": "TSH 12 mIU/L, free T4 low. What is the pattern?",
+            "options": [
+              {
+                "text": "Central hypothyroidism",
+                "why": "TSH would be low or normal."
+              },
+              {
+                "text": "Subclinical hypothyroidism",
+                "why": "Free T4 would be normal."
+              },
+              {
+                "text": "Primary hyperthyroidism",
+                "why": "That's low TSH with high free T4."
+              },
+              {
+                "text": "Primary hypothyroidism",
+                "correct": true,
+                "why": "The failing gland makes little T4, so TSH rises."
+              }
+            ],
+            "explanation": "Read TSH and free T4 together."
+          },
+          {
+            "id": "lab-patterns-q2",
+            "type": "case",
+            "scenario": "A patient after pituitary surgery has fatigue and cold intolerance. TSH is 0.6 mIU/L (normal) and free T4 is low.",
+            "prompt": "What does this pattern suggest, and why is TSH alone misleading here?",
+            "answer": "Central (pituitary or hypothalamic) hypothyroidism: the pituitary can't raise TSH, so TSH looks normal while free T4 is low. Free T4 is needed to see the problem.",
+            "explanation": "TSH screening assumes a working pituitary."
+          }
+        ],
         "x": 713,
         "y": 387
       },
@@ -131,6 +368,39 @@
         "group": "testing",
         "notes": "Autoimmune disease explains most thyroid dysfunction.\n- TPO antibodies: positive in most people with Hashimoto's thyroiditis\n- TSH receptor antibodies (TRAb or TSI): stimulate the gland in Graves' disease",
         "placement": "Adds the cause behind the pattern: the autoimmune markers for Hashimoto's and Graves'.",
+        "challenges": [
+          {
+            "id": "antibodies-q1",
+            "type": "mcq",
+            "prompt": "Which antibodies stimulate the thyroid in Graves' disease?",
+            "options": [
+              {
+                "text": "Anti-insulin antibodies",
+                "why": "Not thyroid-related."
+              },
+              {
+                "text": "TPO antibodies",
+                "why": "Typical of Hashimoto's thyroiditis."
+              },
+              {
+                "text": "Antinuclear antibodies",
+                "why": "Not specific to thyroid disease."
+              },
+              {
+                "text": "TSH receptor antibodies (TRAb or TSI)",
+                "correct": true,
+                "why": "They mimic TSH and drive overproduction."
+              }
+            ],
+            "explanation": "Most thyroid dysfunction is autoimmune."
+          },
+          {
+            "id": "antibodies-q2",
+            "type": "recall",
+            "prompt": "Which antibody is positive in most people with Hashimoto's thyroiditis?",
+            "answer": "TPO (thyroid peroxidase) antibodies."
+          }
+        ],
         "x": 743,
         "y": 510
       },
@@ -140,6 +410,39 @@
         "group": "testing",
         "notes": "- Ultrasound shows size, nodules and their features; it guides biopsy\n- A radioactive iodine uptake scan shows how actively the gland takes up iodine: high and even in Graves' disease, patchy with toxic nodules, low in thyroiditis\n- Uptake scans aren't done in pregnancy or breastfeeding",
         "placement": "Needs iodine uptake and the lab patterns; it separates causes of hyperthyroidism and evaluates nodules.",
+        "challenges": [
+          {
+            "id": "imaging-q1",
+            "type": "mcq",
+            "prompt": "A radioactive iodine uptake scan shows low uptake in a patient with hyperthyroid symptoms. Which cause fits?",
+            "options": [
+              {
+                "text": "Graves' disease",
+                "why": "Uptake is high and even."
+              },
+              {
+                "text": "Toxic nodular goiter",
+                "why": "Uptake is patchy."
+              },
+              {
+                "text": "Thyroiditis",
+                "correct": true,
+                "why": "The inflamed gland leaks stored hormone but isn't making new hormone."
+              },
+              {
+                "text": "Iodine deficiency",
+                "why": "Not a cause of hyperthyroid symptoms."
+              }
+            ],
+            "explanation": "Uptake scans tell causes of hyperthyroidism apart."
+          },
+          {
+            "id": "imaging-q2",
+            "type": "recall",
+            "prompt": "When are radioactive iodine uptake scans not done?",
+            "answer": "In pregnancy or breastfeeding."
+          }
+        ],
         "x": 968,
         "y": 387
       },
@@ -149,6 +452,52 @@
         "group": "testing",
         "notes": "- Inspect and gently palpate the neck for enlargement (goiter) or nodules; note hoarseness or trouble swallowing\n- Heart rate and rhythm, temperature, weight change, skin, bowel habits, reflexes, mood and energy\n- Ask about medications, recent iodine contrast, pregnancy and family history",
         "placement": "Closes testing with the nurse's own assessment, built on what the hormone does.",
+        "challenges": [
+          {
+            "id": "thyroid-assessment-q1",
+            "type": "sata",
+            "prompt": "Which should the nurse ask about when assessing a patient with suspected thyroid disease? Select all that apply.",
+            "options": [
+              {
+                "text": "Blood type",
+                "why": "Not relevant."
+              },
+              {
+                "text": "Recent iodine contrast",
+                "correct": true,
+                "why": "Can trigger thyroid dysfunction."
+              },
+              {
+                "text": "Medications such as amiodarone or lithium",
+                "correct": true,
+                "why": "Affect the thyroid."
+              },
+              {
+                "text": "Recent dental cleaning",
+                "why": "Not relevant."
+              },
+              {
+                "text": "Family history",
+                "correct": true,
+                "why": "Autoimmune thyroid disease runs in families."
+              },
+              {
+                "text": "Pregnancy",
+                "correct": true,
+                "why": "Changes testing and treatment."
+              }
+            ],
+            "explanation": "History often explains abnormal results."
+          },
+          {
+            "id": "thyroid-assessment-q2",
+            "type": "case",
+            "scenario": "While assessing a patient's neck, you notice a visible goiter. The patient reports new hoarseness and trouble swallowing.",
+            "prompt": "Why do these symptoms matter, and what should you do?",
+            "answer": "An enlarging gland may be compressing the larynx, recurrent laryngeal nerve or esophagus, and could affect the airway. Assess breathing and swallowing, report the findings to the provider, and expect imaging.",
+            "explanation": "Compression symptoms raise the priority of a goiter."
+          }
+        ],
         "x": 714,
         "y": 440
       },
@@ -158,6 +507,50 @@
         "group": "hypo",
         "notes": "Too little thyroid hormone slows the body down.\n- Causes: Hashimoto's thyroiditis (most common where diets have enough iodine), thyroid surgery or radioactive iodine, lithium, amiodarone, iodine deficiency\n- Signs: fatigue, cold intolerance, weight gain, constipation, dry skin and hair, bradycardia, depression, slowed reflexes, heavy periods\n- Onset is gradual, so symptoms are easily missed",
         "placement": "Opens the hypothyroid section with recognition: it needs the lab pattern and the bedside signs.",
+        "challenges": [
+          {
+            "id": "hypothyroidism-q1",
+            "type": "sata",
+            "prompt": "Which findings suggest hypothyroidism? Select all that apply.",
+            "options": [
+              {
+                "text": "Bradycardia",
+                "correct": true,
+                "why": "Slower heart rate."
+              },
+              {
+                "text": "Constipation",
+                "correct": true,
+                "why": "Slower bowel motility."
+              },
+              {
+                "text": "Cold intolerance",
+                "correct": true,
+                "why": "Less heat production."
+              },
+              {
+                "text": "Weight gain",
+                "correct": true,
+                "why": "Lower metabolic rate."
+              },
+              {
+                "text": "Tremor",
+                "why": "Hyperthyroidism."
+              },
+              {
+                "text": "Heat intolerance",
+                "why": "Hyperthyroidism."
+              }
+            ],
+            "explanation": "Onset is gradual, so symptoms are easily missed."
+          },
+          {
+            "id": "hypothyroidism-q2",
+            "type": "recall",
+            "prompt": "Name three common causes of hypothyroidism where diets have enough iodine.",
+            "answer": "Examples: Hashimoto's thyroiditis (most common), thyroid surgery or radioactive iodine, and drugs such as lithium or amiodarone."
+          }
+        ],
         "x": 991,
         "y": 953
       },
@@ -167,6 +560,39 @@
         "group": "hypo",
         "notes": "An autoimmune disease in which lymphocytes slowly destroy the thyroid.\n- Much more common in women; often runs in families with other autoimmune diseases\n- May cause a painless goiter and positive TPO antibodies\n- Early on it can briefly cause hyperthyroid symptoms before the gland fails",
         "placement": "Follows with the most common cause, which needs the antibodies from the testing section.",
+        "challenges": [
+          {
+            "id": "hashimoto-q1",
+            "type": "mcq",
+            "prompt": "A woman with a painless goiter has positive TPO antibodies and a high TSH. What is the most likely diagnosis?",
+            "options": [
+              {
+                "text": "Thyroid cancer",
+                "why": "Antibodies and high TSH point to Hashimoto's."
+              },
+              {
+                "text": "Hashimoto's thyroiditis",
+                "correct": true,
+                "why": "Autoimmune destruction of the gland."
+              },
+              {
+                "text": "Graves' disease",
+                "why": "That causes hyperthyroidism with TRAb."
+              },
+              {
+                "text": "Toxic nodular goiter",
+                "why": "That causes hyperthyroidism."
+              }
+            ],
+            "explanation": "Hashimoto's is much more common in women and often runs in families."
+          },
+          {
+            "id": "hashimoto-q2",
+            "type": "recall",
+            "prompt": "Why might someone early in Hashimoto's thyroiditis have hyperthyroid symptoms?",
+            "answer": "Damaged cells can briefly leak stored hormone before the gland fails."
+          }
+        ],
         "x": 1193,
         "y": 953
       },
@@ -177,6 +603,14 @@
         "group": "hypo",
         "notes": "Hakaru Hashimoto, a Japanese surgeon, described the disease in 1912 while studying in Germany, calling it struma lymphomatosa. It took decades for the condition to be recognized as autoimmune.",
         "placement": "Optional history right after the disease named for him.",
+        "challenges": [
+          {
+            "id": "hashimoto-history-q1",
+            "type": "recall",
+            "prompt": "Who described Hashimoto's thyroiditis, and when?",
+            "answer": "Hakaru Hashimoto, a Japanese surgeon, in 1912."
+          }
+        ],
         "x": 1432,
         "y": 953
       },
@@ -186,6 +620,41 @@
         "group": "hypo",
         "notes": "Synthetic T4, usually taken for life.\n- Take on an empty stomach with water, 30–60 minutes before breakfast, at the same time each day\n- Separate from calcium, iron and antacids by about 4 hours\n- Older adults and people with heart disease start at a lower dose; watch for chest pain and palpitations\n- Too much causes hyperthyroid symptoms and bone loss",
         "placement": "Treatment follows recognition; it's needed again for radioactive iodine, thyroidectomy and special populations.",
+        "challenges": [
+          {
+            "id": "levothyroxine-q1",
+            "type": "case",
+            "scenario": "A patient takes levothyroxine with breakfast along with a calcium supplement and an iron tablet. Their TSH remains high despite dose increases.",
+            "prompt": "What is the likely problem, and what should you teach?",
+            "answer": "Poor absorption: food, calcium and iron reduce levothyroxine absorption. Teach to take it on an empty stomach with water, 30-60 minutes before breakfast at the same time daily, and separate calcium, iron and antacids by about 4 hours.",
+            "explanation": "Check how a drug is taken before assuming the dose is wrong."
+          },
+          {
+            "id": "levothyroxine-q2",
+            "type": "mcq",
+            "prompt": "Why is levothyroxine started at a low dose in older adults with heart disease?",
+            "options": [
+              {
+                "text": "Raising metabolism quickly can cause angina or dysrhythmias",
+                "correct": true,
+                "why": "Start low and go slow."
+              },
+              {
+                "text": "It isn't needed in older adults",
+                "why": "They need it if hypothyroid."
+              },
+              {
+                "text": "It causes kidney failure at higher doses",
+                "why": "Not the main concern."
+              },
+              {
+                "text": "Older adults don't absorb it",
+                "why": "Absorption isn't the reason."
+              }
+            ],
+            "explanation": "Watch for chest pain and palpitations as the dose rises."
+          }
+        ],
         "x": 1195,
         "y": 1006
       },
@@ -195,6 +664,41 @@
         "group": "hypo",
         "notes": "A life-threatening extreme of untreated hypothyroidism, often triggered by infection, cold, surgery, sedatives or opioids, or stopped medication.\n- Signs: hypothermia, decreased consciousness, slow shallow breathing, bradycardia, hypotension, low sodium and glucose\n- ICU care as ordered: airway support, IV levothyroxine with hydrocortisone, passive rewarming with blankets (active warming can cause vascular collapse), cautious fluids\n- Avoid sedatives and opioids",
         "placement": "Closes the section with its emergency; IV levothyroxine is part of the treatment, so it comes after the drug.",
+        "challenges": [
+          {
+            "id": "myxedema-coma-q1",
+            "type": "case",
+            "scenario": "An older woman with untreated hypothyroidism is found drowsy after a fall. Temperature 34.2 °C, heart rate 48, respiratory rate 8, sodium 126 mEq/L.",
+            "prompt": "What do you suspect, and what care do you anticipate?",
+            "answer": "Myxedema coma. Anticipate ICU care: airway and breathing support, IV levothyroxine with hydrocortisone, passive rewarming with blankets, cautious fluids, and correction of low sodium and glucose. Avoid sedatives and opioids.",
+            "explanation": "Active rewarming can cause vascular collapse."
+          },
+          {
+            "id": "myxedema-coma-q2",
+            "type": "mcq",
+            "prompt": "How should a patient in myxedema coma be rewarmed?",
+            "options": [
+              {
+                "text": "Not at all",
+                "why": "Passive rewarming is needed."
+              },
+              {
+                "text": "With a heating blanket at high setting",
+                "why": "Active warming risks collapse."
+              },
+              {
+                "text": "With warm IV fluids given rapidly",
+                "why": "Fluids are given cautiously."
+              },
+              {
+                "text": "Passively, with blankets",
+                "correct": true,
+                "why": "Active warming can cause vascular collapse."
+              }
+            ],
+            "explanation": "Hypothermia is a key sign of myxedema coma."
+          }
+        ],
         "x": 1446,
         "y": 1006
       },
@@ -204,6 +708,50 @@
         "group": "hyper",
         "notes": "Too much thyroid hormone speeds the body up.\n- Signs: heat intolerance, sweating, weight loss despite a big appetite, tachycardia or atrial fibrillation, tremor, anxiety, insomnia, frequent stools, light periods\n- Long-term risks: heart failure and bone loss\n- Older adults may show only weight loss, fatigue or atrial fibrillation",
         "placement": "Opens the hyperthyroid section, mirroring hypothyroidism so each sign can be contrasted with its opposite.",
+        "challenges": [
+          {
+            "id": "hyperthyroidism-q1",
+            "type": "sata",
+            "prompt": "Which findings suggest hyperthyroidism? Select all that apply.",
+            "options": [
+              {
+                "text": "Bradycardia",
+                "why": "Hypothyroidism."
+              },
+              {
+                "text": "Tachycardia or atrial fibrillation",
+                "correct": true,
+                "why": "Faster heart."
+              },
+              {
+                "text": "Weight loss despite a large appetite",
+                "correct": true,
+                "why": "Higher metabolic rate."
+              },
+              {
+                "text": "Constipation",
+                "why": "Hypothyroidism."
+              },
+              {
+                "text": "Heat intolerance and sweating",
+                "correct": true,
+                "why": "Increased heat production."
+              },
+              {
+                "text": "Tremor and anxiety",
+                "correct": true,
+                "why": "Nervous system effects."
+              }
+            ],
+            "explanation": "Older adults may show only weight loss, fatigue or atrial fibrillation."
+          },
+          {
+            "id": "hyperthyroidism-q2",
+            "type": "recall",
+            "prompt": "What are two long-term risks of untreated hyperthyroidism?",
+            "answer": "Heart failure (and atrial fibrillation) and bone loss."
+          }
+        ],
         "x": 989,
         "y": 611
       },
@@ -213,6 +761,39 @@
         "group": "hyper",
         "notes": "The most common cause of hyperthyroidism: antibodies stimulate the TSH receptor, so the gland overproduces.\n- Diffuse, painless goiter, sometimes with a bruit over the gland\n- Unique features: eye disease and, rarely, thickened skin on the shins (pretibial myxedema)\n- More common in women and in smokers",
         "placement": "Follows with the most common cause, which needs the receptor antibodies.",
+        "challenges": [
+          {
+            "id": "graves-q1",
+            "type": "mcq",
+            "prompt": "Which feature is unique to Graves' disease among causes of hyperthyroidism?",
+            "options": [
+              {
+                "text": "Low TSH",
+                "why": "Any primary cause."
+              },
+              {
+                "text": "Eye disease such as exophthalmos",
+                "correct": true,
+                "why": "Also, rarely, pretibial myxedema."
+              },
+              {
+                "text": "Weight loss",
+                "why": "Any cause of hyperthyroidism."
+              },
+              {
+                "text": "Tachycardia",
+                "why": "Any cause of hyperthyroidism."
+              }
+            ],
+            "explanation": "Graves' is the most common cause of hyperthyroidism."
+          },
+          {
+            "id": "graves-q2",
+            "type": "recall",
+            "prompt": "What causes the overproduction in Graves' disease?",
+            "answer": "Antibodies that stimulate the TSH receptor (TRAb or TSI)."
+          }
+        ],
         "x": 1215,
         "y": 681
       },
@@ -222,6 +803,52 @@
         "group": "hyper",
         "notes": "Swelling behind the eyes pushes them forward (exophthalmos).\n- Signs: staring look, lid lag, gritty or dry eyes, light sensitivity, double vision\n- Nursing: artificial tears, sunglasses, raise the head of the bed, tape lids closed at night if they don't close fully\n- Smoking makes it worse; report vision changes promptly",
         "placement": "Right after Graves' disease, because the eye disease is unique to it and needs its own nursing care.",
+        "challenges": [
+          {
+            "id": "graves-eyes-q1",
+            "type": "sata",
+            "prompt": "Which nursing measures help a patient with Graves' eye disease? Select all that apply.",
+            "options": [
+              {
+                "text": "Raise the head of the bed",
+                "correct": true,
+                "why": "Reduces swelling behind the eyes."
+              },
+              {
+                "text": "Sunglasses",
+                "correct": true,
+                "why": "Reduce light sensitivity."
+              },
+              {
+                "text": "Tape the lids closed at night if they don't close fully",
+                "correct": true,
+                "why": "Protects the cornea."
+              },
+              {
+                "text": "Artificial tears",
+                "correct": true,
+                "why": "Relieve dryness."
+              },
+              {
+                "text": "Keep the head flat at night",
+                "why": "Increases swelling."
+              },
+              {
+                "text": "Encourage smoking cessation only after surgery",
+                "why": "Smoking worsens eye disease now; encourage quitting right away."
+              }
+            ],
+            "explanation": "Report vision changes promptly."
+          },
+          {
+            "id": "graves-eyes-q2",
+            "type": "case",
+            "scenario": "A patient with Graves' disease reports new double vision and blurred vision.",
+            "prompt": "Why is this important, and what should you do?",
+            "answer": "Worsening eye disease can compress the optic nerve and threaten vision. Report it promptly to the provider for urgent evaluation, and continue eye protection measures.",
+            "explanation": "Smoking makes Graves' eye disease worse."
+          }
+        ],
         "x": 1437,
         "y": 681
       },
@@ -231,6 +858,39 @@
         "group": "hyper",
         "notes": "- Toxic nodular goiter: one or more nodules make hormone on their own; more common in older adults\n- Thyroiditis (after pregnancy, after a viral illness, or painless): the inflamed gland leaks stored hormone, causing temporary hyperthyroidism, often followed by a hypothyroid phase\nThe uptake scan tells them apart from Graves' disease.",
         "placement": "Closes recognition with the other causes, told apart by the uptake scan.",
+        "challenges": [
+          {
+            "id": "nodules-thyroiditis-q1",
+            "type": "mcq",
+            "prompt": "A patient has hyperthyroidism a few months after giving birth. Later they become hypothyroid. What is the most likely cause?",
+            "options": [
+              {
+                "text": "Iodine deficiency",
+                "why": "Doesn't cause a hyperthyroid phase."
+              },
+              {
+                "text": "Toxic nodular goiter",
+                "why": "More common in older adults, without a hypothyroid phase."
+              },
+              {
+                "text": "Postpartum thyroiditis",
+                "correct": true,
+                "why": "The inflamed gland leaks hormone, then may fail temporarily."
+              },
+              {
+                "text": "Graves' disease",
+                "why": "Graves' doesn't usually swing to hypothyroidism on its own."
+              }
+            ],
+            "explanation": "Thyroiditis causes temporary hyperthyroidism, often followed by a hypothyroid phase."
+          },
+          {
+            "id": "nodules-thyroiditis-q2",
+            "type": "recall",
+            "prompt": "Which test helps distinguish thyroiditis and toxic nodules from Graves' disease?",
+            "answer": "The radioactive iodine uptake scan (low in thyroiditis, patchy with toxic nodules, high and even in Graves')."
+          }
+        ],
         "x": 1208,
         "y": 611
       },
@@ -240,6 +900,41 @@
         "group": "hyper-tx",
         "notes": "- Methimazole is the usual first choice; propylthiouracil (PTU) is used in the first trimester of pregnancy and in thyroid storm\n- Rare but serious: agranulocytosis (stop the drug and report fever or sore throat right away) and liver injury, especially with PTU\n- Beta-blockers such as propranolol control tremor and tachycardia while hormone levels fall",
         "placement": "Opens treatment with the usual first step for Graves' disease.",
+        "challenges": [
+          {
+            "id": "antithyroid-drugs-q1",
+            "type": "case",
+            "scenario": "A patient on methimazole for 6 weeks calls with a sore throat and a temperature of 38.6 °C.",
+            "prompt": "What should the nurse advise, and why?",
+            "answer": "Stop the methimazole and get seen right away for a CBC (with neutrophil count): these can be signs of agranulocytosis, a rare but serious side effect.",
+            "explanation": "Teach all patients on antithyroid drugs to report fever or sore throat at once."
+          },
+          {
+            "id": "antithyroid-drugs-q2",
+            "type": "mcq",
+            "prompt": "Which drug is preferred for hyperthyroidism in the first trimester of pregnancy?",
+            "options": [
+              {
+                "text": "Propylthiouracil (PTU)",
+                "correct": true,
+                "why": "Methimazole is usually used after the first trimester."
+              },
+              {
+                "text": "Radioactive iodine",
+                "why": "Contraindicated in pregnancy."
+              },
+              {
+                "text": "Levothyroxine",
+                "why": "Treats hypothyroidism."
+              },
+              {
+                "text": "Methimazole",
+                "why": "Avoided in the first trimester."
+              }
+            ],
+            "explanation": "PTU carries a higher risk of liver injury, so it's limited to specific situations."
+          }
+        ],
         "x": 1426,
         "y": 1107
       },
@@ -249,6 +944,50 @@
         "group": "hyper-tx",
         "notes": "An oral dose of radioactive iodine destroys overactive thyroid tissue over weeks to months.\n- Most patients become hypothyroid and need lifelong levothyroxine\n- Not given in pregnancy or breastfeeding\n- For several days afterward, follow the radiation-safety instructions: keep distance from others, especially children and pregnant people, sleep alone, flush twice",
         "placement": "The second option, which needs Graves' disease and levothyroxine because most patients become hypothyroid afterward.",
+        "challenges": [
+          {
+            "id": "rai-q1",
+            "type": "sata",
+            "prompt": "What should a patient be taught after radioactive iodine therapy? Select all that apply.",
+            "options": [
+              {
+                "text": "Expect to need lifelong levothyroxine",
+                "correct": true,
+                "why": "Most patients become hypothyroid."
+              },
+              {
+                "text": "Results are immediate",
+                "why": "It works over weeks to months."
+              },
+              {
+                "text": "Pregnancy can begin right away",
+                "why": "It should be delayed as advised."
+              },
+              {
+                "text": "Flush twice after using the toilet",
+                "correct": true,
+                "why": "Reduces contamination."
+              },
+              {
+                "text": "Keep distance from others, especially children and pregnant people, for the time advised",
+                "correct": true,
+                "why": "Radiation safety."
+              },
+              {
+                "text": "Sleep alone for the time advised",
+                "correct": true,
+                "why": "Radiation safety."
+              }
+            ],
+            "explanation": "Follow the specific radiation-safety instructions given."
+          },
+          {
+            "id": "rai-q2",
+            "type": "recall",
+            "prompt": "What happens to thyroid function in most patients after radioactive iodine therapy?",
+            "answer": "They become hypothyroid and need lifelong levothyroxine."
+          }
+        ],
         "x": 1417,
         "y": 1160
       },
@@ -258,6 +997,41 @@
         "group": "hyper-tx",
         "notes": "- Airway first: neck swelling, bleeding or stridor; keep suction, oxygen and a tracheostomy tray at the bedside\n- Hoarseness can mean laryngeal nerve injury\n- Low calcium from parathyroid injury, usually in 1–3 days: tingling, Chvostek's sign and Trousseau's sign; keep IV calcium available\n- Before surgery, make the patient euthyroid; after, semi-Fowler's position and lifelong levothyroxine if total",
         "placement": "The third option: patients are prepared with antithyroid drugs, and most need levothyroxine afterward.",
+        "challenges": [
+          {
+            "id": "thyroidectomy-q1",
+            "type": "mcq",
+            "prompt": "What is the priority assessment immediately after thyroidectomy?",
+            "options": [
+              {
+                "text": "Calcium level",
+                "why": "Important, usually in 1-3 days."
+              },
+              {
+                "text": "Voice quality",
+                "why": "Important, but the airway comes first."
+              },
+              {
+                "text": "Pain",
+                "why": "Important, but the airway comes first."
+              },
+              {
+                "text": "Airway: neck swelling, bleeding and stridor",
+                "correct": true,
+                "why": "Swelling or a hematoma can compress the airway."
+              }
+            ],
+            "explanation": "Keep suction, oxygen and a tracheostomy tray at the bedside."
+          },
+          {
+            "id": "thyroidectomy-q2",
+            "type": "case",
+            "scenario": "A patient 2 days after total thyroidectomy reports tingling around the mouth. Tapping in front of the ear makes the facial muscles twitch.",
+            "prompt": "What is happening, and what will you do?",
+            "answer": "Hypocalcemia from parathyroid injury (positive Chvostek's sign). Notify the provider, check calcium, keep IV calcium available as ordered, monitor for tetany, laryngospasm and ECG changes, and use seizure precautions.",
+            "explanation": "Trousseau's sign is another bedside check."
+          }
+        ],
         "x": 1663,
         "y": 1107
       },
@@ -268,6 +1042,14 @@
         "group": "hyper-tx",
         "notes": "Swiss surgeon Theodor Kocher made thyroid surgery safe, cutting death rates dramatically, and received the 1909 Nobel Prize in Physiology or Medicine.",
         "placement": "Optional history right after thyroidectomy.",
+        "challenges": [
+          {
+            "id": "kocher-q1",
+            "type": "recall",
+            "prompt": "Why did Theodor Kocher receive the 1909 Nobel Prize?",
+            "answer": "For his work on the thyroid, which made thyroid surgery safe and cut death rates dramatically."
+          }
+        ],
         "x": 1931,
         "y": 1107
       },
@@ -277,6 +1059,41 @@
         "group": "hyper-tx",
         "notes": "A life-threatening surge of thyroid hormone, triggered by infection, surgery, stopping antithyroid drugs, radioactive iodine, iodine contrast or childbirth.\n- Signs: high fever, heart rate often over 140, atrial fibrillation, agitation or delirium, vomiting and diarrhea, heart failure\n- ICU care as ordered: beta-blocker, PTU or methimazole, iodine given at least an hour after the antithyroid drug, corticosteroids, fluids\n- Cool with acetaminophen and cooling measures; avoid aspirin, which raises free hormone",
         "placement": "Closes the section with its emergency, whose treatment uses the antithyroid drugs just learned.",
+        "challenges": [
+          {
+            "id": "thyroid-storm-q1",
+            "type": "case",
+            "scenario": "Two days after surgery, a patient with poorly controlled Graves' disease has a temperature of 40.1 °C, heart rate 152 in atrial fibrillation, vomiting and agitation.",
+            "prompt": "What do you suspect, and what care do you anticipate?",
+            "answer": "Thyroid storm. Call for help (rapid response or ICU); anticipate a beta-blocker, PTU or methimazole, iodine given at least an hour after the antithyroid drug, corticosteroids and IV fluids; and cool with acetaminophen and cooling measures, not aspirin.",
+            "explanation": "Thyroid storm is life-threatening; early recognition matters."
+          },
+          {
+            "id": "thyroid-storm-q2",
+            "type": "mcq",
+            "prompt": "Why is aspirin avoided for fever in thyroid storm?",
+            "options": [
+              {
+                "text": "It raises free thyroid hormone",
+                "correct": true,
+                "why": "It displaces hormone from binding proteins."
+              },
+              {
+                "text": "It causes hypothermia",
+                "why": "It doesn't."
+              },
+              {
+                "text": "It slows the heart rate",
+                "why": "It doesn't."
+              },
+              {
+                "text": "It interacts with acetaminophen",
+                "why": "That's not the reason."
+              }
+            ],
+            "explanation": "Use acetaminophen and cooling measures instead."
+          }
+        ],
         "x": 1707,
         "y": 1160
       },
@@ -286,6 +1103,39 @@
         "group": "special",
         "notes": "- Hypothyroidism: levothyroxine needs usually rise early in pregnancy; TSH is checked often\n- Hyperthyroidism: PTU in the first trimester, then methimazole; radioactive iodine is contraindicated\n- Untreated disease raises the risk of miscarriage, preterm birth and problems with fetal brain development\n- Watch for postpartum thyroiditis in the year after delivery",
         "placement": "Needs both the antithyroid drugs (which one is safe when) and radioactive iodine (which is contraindicated).",
+        "challenges": [
+          {
+            "id": "pregnancy-q1",
+            "type": "mcq",
+            "prompt": "A patient on levothyroxine becomes pregnant. What usually happens to her dose requirements?",
+            "options": [
+              {
+                "text": "She should stop the drug",
+                "why": "Stopping risks fetal brain development."
+              },
+              {
+                "text": "They fall",
+                "why": "Needs usually rise."
+              },
+              {
+                "text": "They rise early in pregnancy",
+                "correct": true,
+                "why": "TSH is checked often."
+              },
+              {
+                "text": "They stay the same",
+                "why": "Needs usually change."
+              }
+            ],
+            "explanation": "Untreated disease raises the risk of miscarriage, preterm birth and fetal brain problems."
+          },
+          {
+            "id": "pregnancy-q2",
+            "type": "recall",
+            "prompt": "Which thyroid treatment is contraindicated in pregnancy?",
+            "answer": "Radioactive iodine."
+          }
+        ],
         "x": 1694,
         "y": 835
       },
@@ -295,6 +1145,41 @@
         "group": "special",
         "notes": "Babies born without enough thyroid hormone look normal at first, so every newborn is screened with a heel-stick blood test.\n- Starting levothyroxine within the first weeks of life prevents intellectual disability\n- Teach parents to crush the tablet into a little breast milk, formula or water, not a full bottle",
         "placement": "Applies levothyroxine to newborns, where early treatment prevents lasting harm.",
+        "challenges": [
+          {
+            "id": "congenital-q1",
+            "type": "case",
+            "scenario": "A parent of a newborn on levothyroxine asks how to give the tablet.",
+            "prompt": "What should you teach?",
+            "answer": "Crush the tablet and mix it with a small amount of breast milk, formula or water, given by spoon or syringe, not in a full bottle (the baby might not finish it). Give it daily and keep follow-up tests.",
+            "explanation": "Starting levothyroxine in the first weeks of life prevents intellectual disability."
+          },
+          {
+            "id": "congenital-q2",
+            "type": "mcq",
+            "prompt": "Why is every newborn screened for congenital hypothyroidism?",
+            "options": [
+              {
+                "text": "It's always obvious at birth",
+                "why": "It usually isn't."
+              },
+              {
+                "text": "Affected babies look normal at first, and early treatment prevents intellectual disability",
+                "correct": true,
+                "why": "Screening finds it before signs appear."
+              },
+              {
+                "text": "It can't be treated, so families need warning",
+                "why": "It's very treatable."
+              },
+              {
+                "text": "It only affects premature babies",
+                "why": "Any newborn can be affected."
+              }
+            ],
+            "explanation": "Screening uses a heel-stick blood test."
+          }
+        ],
         "x": 1416,
         "y": 782
       },
@@ -304,6 +1189,49 @@
         "group": "special",
         "notes": "- Hypothyroidism can be mistaken for normal aging, depression or dementia\n- Hyperthyroidism may be apathetic: weight loss, fatigue and atrial fibrillation without the usual nervousness\n- Start levothyroxine low and go slow, watching for angina",
         "placement": "Needs both levothyroxine dosing and hyperthyroidism, because both look different in older adults.",
+        "challenges": [
+          {
+            "id": "older-adults-q1",
+            "type": "sata",
+            "prompt": "Which statements about thyroid disease in older adults are true? Select all that apply.",
+            "options": [
+              {
+                "text": "Thyroid disease is rare after age 65",
+                "why": "It's common."
+              },
+              {
+                "text": "Hypothyroidism can be mistaken for normal aging or dementia",
+                "correct": true,
+                "why": "Symptoms overlap."
+              },
+              {
+                "text": "Older adults always have classic symptoms",
+                "why": "Symptoms are often atypical."
+              },
+              {
+                "text": "Hyperthyroidism may cause weight loss and atrial fibrillation without nervousness",
+                "correct": true,
+                "why": "Apathetic hyperthyroidism."
+              },
+              {
+                "text": "TSH testing is unreliable in older adults",
+                "why": "TSH is still the screening test."
+              },
+              {
+                "text": "Levothyroxine is started low and increased slowly",
+                "correct": true,
+                "why": "To avoid angina."
+              }
+            ],
+            "explanation": "Think of the thyroid when an older adult has new fatigue, confusion or atrial fibrillation."
+          },
+          {
+            "id": "older-adults-q2",
+            "type": "recall",
+            "prompt": "What is apathetic hyperthyroidism?",
+            "answer": "Hyperthyroidism in older adults that causes weight loss, fatigue and atrial fibrillation without the usual nervousness or tremor."
+          }
+        ],
         "x": 1425,
         "y": 835
       },
@@ -313,6 +1241,39 @@
         "group": "special",
         "notes": "Most nodules are benign.\n- Ultrasound and fine-needle aspiration biopsy decide which need treatment\n- Papillary cancer is the most common type and usually very treatable\n- Treatment is thyroidectomy, sometimes followed by radioactive iodine, then lifelong levothyroxine",
         "placement": "Needs imaging and thyroidectomy, since those decide and deliver treatment.",
+        "challenges": [
+          {
+            "id": "nodules-cancer-q1",
+            "type": "mcq",
+            "prompt": "A patient is anxious about a newly found thyroid nodule. Which statement is accurate?",
+            "options": [
+              {
+                "text": "Thyroid cancer is rarely treatable",
+                "why": "Papillary cancer is usually very treatable."
+              },
+              {
+                "text": "Nodules always need surgery",
+                "why": "Many need only monitoring."
+              },
+              {
+                "text": "Most nodules are cancerous",
+                "why": "Most are benign."
+              },
+              {
+                "text": "Most nodules are benign; ultrasound and biopsy decide which need treatment",
+                "correct": true,
+                "why": "Reassuring and accurate."
+              }
+            ],
+            "explanation": "Fine-needle aspiration biopsy evaluates suspicious nodules."
+          },
+          {
+            "id": "nodules-cancer-q2",
+            "type": "recall",
+            "prompt": "What is the most common type of thyroid cancer, and what is the usual treatment?",
+            "answer": "Papillary cancer; thyroidectomy, sometimes followed by radioactive iodine, then lifelong levothyroxine."
+          }
+        ],
         "x": 1918,
         "y": 782
       },
@@ -322,6 +1283,52 @@
         "group": "integration",
         "notes": "- Slow versus fast: bradycardia and tachycardia, constipation and diarrhea, weight gain and loss\n- Cold versus heat intolerance; dry skin versus warm, moist skin\n- Lethargy and depression versus anxiety and insomnia\n- High TSH versus low TSH; myxedema coma versus thyroid storm",
         "placement": "Opens the final section by contrasting the two disorders now that both are known.",
+        "challenges": [
+          {
+            "id": "hypo-vs-hyper-q1",
+            "type": "sata",
+            "prompt": "Which pairs of findings correctly contrast hypothyroidism with hyperthyroidism? Select all that apply.",
+            "options": [
+              {
+                "text": "Myxedema coma versus thyroid storm",
+                "correct": true,
+                "why": "The two emergencies."
+              },
+              {
+                "text": "Heat intolerance versus cold intolerance",
+                "why": "Reversed: hypothyroidism causes cold intolerance."
+              },
+              {
+                "text": "Weight loss versus weight gain",
+                "why": "Reversed: hypothyroidism causes weight gain."
+              },
+              {
+                "text": "Constipation versus diarrhea",
+                "correct": true,
+                "why": "Slow versus fast gut."
+              },
+              {
+                "text": "Bradycardia versus tachycardia",
+                "correct": true,
+                "why": "Slow versus fast."
+              },
+              {
+                "text": "High TSH versus low TSH",
+                "correct": true,
+                "why": "Primary disease."
+              }
+            ],
+            "explanation": "Slow versus fast covers most of the differences."
+          },
+          {
+            "id": "hypo-vs-hyper-q2",
+            "type": "case",
+            "scenario": "Two patients: one is cold, constipated and tired with a heart rate of 54; the other is sweating, anxious and has diarrhea with a heart rate of 118.",
+            "prompt": "Which TSH pattern do you expect in each, assuming primary thyroid disease?",
+            "answer": "The first (hypothyroid) has a high TSH; the second (hyperthyroid) has a low TSH.",
+            "explanation": "TSH moves opposite to thyroid hormone in primary disease."
+          }
+        ],
         "x": 1665,
         "y": 76
       },
@@ -331,6 +1338,39 @@
         "group": "integration",
         "notes": "- Amiodarone (rich in iodine) can cause either hypothyroidism or hyperthyroidism\n- Lithium can cause hypothyroidism and goiter\n- Iodine contrast can trigger hyperthyroidism in people with nodules\n- High-dose biotin supplements can falsely change thyroid test results; they're often stopped for a few days before testing\n- Calcium, iron and antacids block levothyroxine absorption",
         "placement": "Draws on levothyroxine and antithyroid drugs to cover the other medications that affect thyroid function or tests.",
+        "challenges": [
+          {
+            "id": "meds-thyroid-q1",
+            "type": "mcq",
+            "prompt": "Which drug can cause either hypothyroidism or hyperthyroidism?",
+            "options": [
+              {
+                "text": "Amiodarone",
+                "correct": true,
+                "why": "It's rich in iodine."
+              },
+              {
+                "text": "Metformin",
+                "why": "Not a common cause."
+              },
+              {
+                "text": "Lithium",
+                "why": "Usually causes hypothyroidism and goiter."
+              },
+              {
+                "text": "Calcium carbonate",
+                "why": "Blocks levothyroxine absorption but doesn't cause thyroid disease."
+              }
+            ],
+            "explanation": "Check thyroid function in patients on amiodarone."
+          },
+          {
+            "id": "meds-thyroid-q2",
+            "type": "recall",
+            "prompt": "Why might a patient be asked to stop high-dose biotin before thyroid tests?",
+            "answer": "Biotin can interfere with the lab assays and falsely change thyroid results."
+          }
+        ],
         "x": 1667,
         "y": 146
       },
@@ -340,6 +1380,49 @@
         "group": "integration",
         "notes": "- Take thyroid medicine every day, the same way each day; don't stop it without the prescriber\n- Report signs of too much (palpitations, tremor, weight loss) or too little (fatigue, cold, weight gain)\n- On methimazole or PTU: report fever, sore throat or yellowing skin right away\n- Keep lab appointments; plan pregnancy with the prescriber",
         "placement": "Gathers teaching from medications, radioactive iodine and eye care into one conversation with the patient.",
+        "challenges": [
+          {
+            "id": "patient-education-q1",
+            "type": "sata",
+            "prompt": "What should a patient on methimazole be taught to report right away? Select all that apply.",
+            "options": [
+              {
+                "text": "Fever",
+                "correct": true,
+                "why": "Possible agranulocytosis."
+              },
+              {
+                "text": "Mild weight gain as hormone levels normalize",
+                "why": "Expected."
+              },
+              {
+                "text": "Sore throat",
+                "correct": true,
+                "why": "Possible agranulocytosis."
+              },
+              {
+                "text": "Better sleep",
+                "why": "Expected improvement."
+              },
+              {
+                "text": "Yellowing skin or eyes",
+                "correct": true,
+                "why": "Possible liver injury."
+              },
+              {
+                "text": "Feeling calmer",
+                "why": "Expected improvement."
+              }
+            ],
+            "explanation": "Also teach signs of too much or too little hormone."
+          },
+          {
+            "id": "patient-education-q2",
+            "type": "recall",
+            "prompt": "What should patients be taught about stopping thyroid medicine?",
+            "answer": "Take it every day, the same way each day, and don't stop it without talking to the prescriber."
+          }
+        ],
         "x": 1935,
         "y": 146
       },
@@ -349,6 +1432,68 @@
         "group": "integration",
         "notes": "- First: the airway after thyroidectomy (swelling, stridor) and the two endocrine emergencies, thyroid storm and myxedema coma\n- Next: low calcium after surgery, rapid atrial fibrillation, signs of agranulocytosis\n- Then: chronic symptoms, teaching and medication timing",
         "placement": "The capstone: ranking thyroid emergencies needs both crises, post-thyroidectomy care and the hypo-versus-hyper contrast.",
+        "challenges": [
+          {
+            "id": "prioritizing-q1",
+            "type": "mcq",
+            "prompt": "Which patient should the nurse see first?",
+            "options": [
+              {
+                "text": "Graves' disease, requesting sunglasses",
+                "why": "Supportive care."
+              },
+              {
+                "text": "4 hours after thyroidectomy, new stridor and neck swelling",
+                "correct": true,
+                "why": "An airway emergency."
+              },
+              {
+                "text": "Day 2 after thyroidectomy, mild tingling of the fingers",
+                "why": "Important, but the airway comes first."
+              },
+              {
+                "text": "Hypothyroid, fatigue, asking about diet",
+                "why": "Chronic; teaching can wait."
+              }
+            ],
+            "explanation": "Airway after thyroidectomy, thyroid storm and myxedema coma come first."
+          },
+          {
+            "id": "prioritizing-q2",
+            "type": "sata",
+            "prompt": "Which findings are top priorities? Select all that apply.",
+            "options": [
+              {
+                "text": "Stridor after thyroidectomy",
+                "correct": true,
+                "why": "Airway compromise."
+              },
+              {
+                "text": "Temperature 40 °C and heart rate 150 in a patient with Graves' disease",
+                "correct": true,
+                "why": "Possible thyroid storm."
+              },
+              {
+                "text": "A question about when to take levothyroxine",
+                "why": "Teaching."
+              },
+              {
+                "text": "Mild dry skin in hypothyroidism",
+                "why": "Chronic symptom."
+              },
+              {
+                "text": "Hypothermia, bradycardia and drowsiness in untreated hypothyroidism",
+                "correct": true,
+                "why": "Possible myxedema coma."
+              },
+              {
+                "text": "A TSH slightly above range in a well patient",
+                "why": "Trend and report."
+              }
+            ],
+            "explanation": "Then: low calcium after surgery, rapid atrial fibrillation and signs of agranulocytosis."
+          }
+        ],
         "x": 1948,
         "y": 76
       }

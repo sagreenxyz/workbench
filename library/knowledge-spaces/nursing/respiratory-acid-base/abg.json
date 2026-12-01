@@ -51,6 +51,50 @@
         "group": "foundations",
         "notes": "An arterial blood gas (ABG) measures how well the lungs move oxygen in and carbon dioxide out, and the blood's acid–base balance.\n- Results: pH, PaCO2, bicarbonate (HCO3), PaO2, SaO2 and base excess\n- Nurses use it to judge breathing, oxygen therapy, ventilator settings and response to treatment",
         "placement": "Opens the map as an advance organizer: the two questions an ABG answers and the values on the report.",
+        "challenges": [
+          {
+            "id": "abg-purpose-q1",
+            "type": "sata",
+            "prompt": "Which values does an ABG report? Select all that apply.",
+            "options": [
+              {
+                "text": "Creatinine",
+                "why": "Kidney function, on the BMP."
+              },
+              {
+                "text": "PaO2 and SaO2",
+                "correct": true,
+                "why": "Oxygenation."
+              },
+              {
+                "text": "Hemoglobin A1C",
+                "why": "A diabetes test."
+              },
+              {
+                "text": "PaCO2",
+                "correct": true,
+                "why": "Ventilation."
+              },
+              {
+                "text": "HCO3",
+                "correct": true,
+                "why": "The metabolic component."
+              },
+              {
+                "text": "pH",
+                "correct": true,
+                "why": "Acid-base balance."
+              }
+            ],
+            "explanation": "An ABG answers two questions: how well the lungs exchange gases, and what the acid-base balance is."
+          },
+          {
+            "id": "abg-purpose-q2",
+            "type": "recall",
+            "prompt": "Name three nursing decisions an ABG can guide.",
+            "answer": "Examples: judging the effectiveness of breathing, adjusting oxygen therapy, changing ventilator settings with the team, and checking the response to treatment (such as for DKA or COPD)."
+          }
+        ],
         "x": 40,
         "y": 524
       },
@@ -60,6 +104,39 @@
         "group": "foundations",
         "notes": "pH reflects hydrogen ion concentration; normal blood pH is 7.35–7.45. Lower is acidemia, higher is alkalemia.\n- Buffers act within seconds\n- The lungs adjust CO2 (an acid) within minutes\n- The kidneys adjust bicarbonate (a base) over hours to days",
         "placement": "Comes before any value, because pH and the roles of the lungs and kidneys are needed to understand every acid–base result.",
+        "challenges": [
+          {
+            "id": "acid-base-basics-q1",
+            "type": "mcq",
+            "prompt": "Which system corrects an acid-base problem most slowly?",
+            "options": [
+              {
+                "text": "All three act at the same speed",
+                "why": "Their speeds differ."
+              },
+              {
+                "text": "The kidneys, over hours to days",
+                "correct": true,
+                "why": "They adjust bicarbonate."
+              },
+              {
+                "text": "The lungs, within minutes",
+                "why": "They adjust CO2."
+              },
+              {
+                "text": "Buffers, within seconds",
+                "why": "Fastest."
+              }
+            ],
+            "explanation": "Buffers, then lungs, then kidneys."
+          },
+          {
+            "id": "acid-base-basics-q2",
+            "type": "recall",
+            "prompt": "What is the normal blood pH range, and what are values below and above it called?",
+            "answer": "7.35-7.45; below is acidemia and above is alkalemia."
+          }
+        ],
         "x": 243,
         "y": 577
       },
@@ -69,6 +146,52 @@
         "group": "foundations",
         "notes": "Usually drawn from the radial artery into a heparinized syringe, often by a respiratory therapist or provider.\n- Wait about 20–30 minutes after an oxygen or ventilator change, and record the oxygen device or FiO2\n- Remove air bubbles, cap the syringe and send it right away; bubbles and delays change the results\n- Hold firm pressure at least 5 minutes (longer with anticoagulants), then check the site and the hand's circulation",
         "placement": "Before reading results, because bubbles, delays and wrong timing after an oxygen change make results misleading, and post-puncture care is a nursing task.",
+        "challenges": [
+          {
+            "id": "abg-collection-q1",
+            "type": "sata",
+            "prompt": "Which actions help ensure an accurate ABG? Select all that apply.",
+            "options": [
+              {
+                "text": "Wait about 20-30 minutes after an oxygen change",
+                "correct": true,
+                "why": "Lets the blood gases settle."
+              },
+              {
+                "text": "Remove air bubbles and cap the syringe",
+                "correct": true,
+                "why": "Bubbles alter the gas values."
+              },
+              {
+                "text": "Record the oxygen device or FiO2",
+                "correct": true,
+                "why": "Needed to interpret the PaO2."
+              },
+              {
+                "text": "Send the sample right away",
+                "correct": true,
+                "why": "Delays change the results."
+              },
+              {
+                "text": "Draw it immediately after increasing the oxygen",
+                "why": "Results won't reflect the new setting."
+              },
+              {
+                "text": "Leave the syringe uncapped",
+                "why": "Room air contaminates the sample."
+              }
+            ],
+            "explanation": "Pre-analysis errors are a common cause of misleading ABGs."
+          },
+          {
+            "id": "abg-collection-q2",
+            "type": "case",
+            "scenario": "A patient on apixaban had a radial ABG drawn. Ten minutes later, the wrist is swollen and the fingers feel cool.",
+            "prompt": "What should the nurse do?",
+            "answer": "Apply firm pressure to the site, assess the hand's circulation (color, temperature, capillary refill, pulses, sensation), and notify the provider promptly about a possible hematoma with impaired circulation.",
+            "explanation": "Hold pressure for at least 5 minutes, longer with anticoagulants."
+          }
+        ],
         "x": 268,
         "y": 524
       },
@@ -79,6 +202,14 @@
         "group": "foundations",
         "notes": "Edgar Allen described the test in 1929 to check blood flow to the hand. The modified version, pressing both wrist arteries and releasing the ulnar one, is still used before radial punctures, though studies question how well it predicts problems. Follow your facility's policy.",
         "placement": "Optional history right after collection, where the test is used.",
+        "challenges": [
+          {
+            "id": "allen-test-q1",
+            "type": "recall",
+            "prompt": "What does the modified Allen test check before a radial puncture?",
+            "answer": "Whether the ulnar artery can supply the hand if the radial artery is damaged; follow facility policy, because its predictive value is debated."
+          }
+        ],
         "x": 513,
         "y": 524
       },
@@ -88,6 +219,39 @@
         "group": "foundations",
         "notes": "Typical adult values:\n- pH 7.35–7.45; PaCO2 35–45 mmHg; HCO3 22–26 mEq/L\n- PaO2 80–100 mmHg on room air; SaO2 95–100%; base excess −2 to +2\nAlways read results with the oxygen the patient was on, the patient's baseline and how they look.",
         "placement": "Closes the foundations with the normal values every later concept refers to.",
+        "challenges": [
+          {
+            "id": "reading-report-q1",
+            "type": "mcq",
+            "prompt": "Which value is outside the typical adult range?",
+            "options": [
+              {
+                "text": "HCO3 30 mEq/L",
+                "correct": true,
+                "why": "Normal is 22-26 mEq/L."
+              },
+              {
+                "text": "pH 7.40",
+                "why": "Within 7.35-7.45."
+              },
+              {
+                "text": "PaCO2 42 mmHg",
+                "why": "Within 35-45 mmHg."
+              },
+              {
+                "text": "SaO2 97%",
+                "why": "Within 95-100%."
+              }
+            ],
+            "explanation": "Know the ranges well enough to spot the abnormal value quickly."
+          },
+          {
+            "id": "reading-report-q2",
+            "type": "recall",
+            "prompt": "Besides reference ranges, what three things should you consider when reading an ABG?",
+            "answer": "The oxygen the patient was on, their baseline (such as chronic CO2 retention), and how they look."
+          }
+        ],
         "x": 485,
         "y": 577
       },
@@ -98,6 +262,14 @@
         "group": "foundations",
         "notes": "In the 1950s Leland Clark developed the oxygen electrode and John Severinghaus the carbon dioxide electrode, making bedside-era blood gas analysis possible.",
         "placement": "Optional history right after the report, answering how the values are measured.",
+        "challenges": [
+          {
+            "id": "electrodes-q1",
+            "type": "recall",
+            "prompt": "Who developed the oxygen and carbon dioxide electrodes for blood gas analysis?",
+            "answer": "Leland Clark (oxygen electrode) and John Severinghaus (carbon dioxide electrode), in the 1950s."
+          }
+        ],
         "x": 707,
         "y": 524
       },
@@ -108,6 +280,14 @@
         "group": "foundations",
         "notes": "A venous blood gas (VBG) avoids an arterial stick. Its pH and bicarbonate track arterial values fairly well, but its PO2 doesn't reflect oxygenation; use SpO2 or an ABG for that.",
         "placement": "Optional aside after the report, contrasting the ABG with a test learners will also see.",
+        "challenges": [
+          {
+            "id": "vbg-q1",
+            "type": "recall",
+            "prompt": "What can a venous blood gas reliably tell you, and what can't it?",
+            "answer": "Its pH and bicarbonate track arterial values fairly well, but its PO2 doesn't reflect oxygenation."
+          }
+        ],
         "x": 731,
         "y": 594
       },
@@ -117,6 +297,41 @@
         "group": "oxygenation",
         "notes": "PaO2 is the pressure of oxygen dissolved in arterial blood; SaO2 is the percentage of hemoglobin carrying oxygen.\n- Most oxygen travels on hemoglobin, so SaO2 and hemoglobin determine oxygen content\n- PaO2 normally falls with age",
         "placement": "Opens oxygenation with the two oxygen values on the report and how they differ.",
+        "challenges": [
+          {
+            "id": "pao2-sao2-q1",
+            "type": "mcq",
+            "prompt": "What is the difference between PaO2 and SaO2?",
+            "options": [
+              {
+                "text": "PaO2 is venous; SaO2 is arterial",
+                "why": "Both are arterial."
+              },
+              {
+                "text": "They're the same value in different units",
+                "why": "They measure different things."
+              },
+              {
+                "text": "SaO2 measures carbon dioxide",
+                "why": "It measures oxygen on hemoglobin."
+              },
+              {
+                "text": "PaO2 is dissolved oxygen pressure; SaO2 is the percentage of hemoglobin carrying oxygen",
+                "correct": true,
+                "why": "They're related but measure different things."
+              }
+            ],
+            "explanation": "Most oxygen travels on hemoglobin, so SaO2 and hemoglobin determine oxygen content."
+          },
+          {
+            "id": "pao2-sao2-q2",
+            "type": "case",
+            "scenario": "A patient has an SaO2 of 98% and a hemoglobin of 6.2 g/dL. They're short of breath and tachycardic.",
+            "prompt": "How can they be short of oxygen with a normal saturation?",
+            "answer": "Saturation only shows the percentage of hemoglobin carrying oxygen. With so little hemoglobin, total oxygen content is low, so tissues get too little oxygen despite a normal SaO2.",
+            "explanation": "Oxygen delivery depends on hemoglobin as well as saturation."
+          }
+        ],
         "x": 745,
         "y": 695
       },
@@ -126,6 +341,68 @@
         "group": "oxygenation",
         "notes": "The curve links PaO2 to SaO2. It's flat at the top and steep below a PaO2 of about 60 mmHg (SaO2 about 90%).\n- Below that point, a small drop in PaO2 means a large drop in saturation\n- Acidosis, fever and high CO2 shift the curve right (oxygen released more easily); alkalosis, hypothermia and carbon monoxide shift it left",
         "placement": "Follows the two values because it explains how they're linked and why a PaO2 under 60 is dangerous.",
+        "challenges": [
+          {
+            "id": "oxyhgb-curve-q1",
+            "type": "mcq",
+            "prompt": "Why is a PaO2 below about 60 mmHg dangerous?",
+            "options": [
+              {
+                "text": "CO2 always rises below 60 mmHg",
+                "why": "PaO2 and PaCO2 don't move together this way."
+              },
+              {
+                "text": "The curve is flat there",
+                "why": "It's flat at the top, above about 60 mmHg."
+              },
+              {
+                "text": "The curve is steep there, so small falls in PaO2 cause large falls in saturation",
+                "correct": true,
+                "why": "Below this point saturation drops fast."
+              },
+              {
+                "text": "Hemoglobin can't carry oxygen below 60 mmHg",
+                "why": "It still carries oxygen, but less."
+              }
+            ],
+            "explanation": "A PaO2 of 60 mmHg corresponds to an SaO2 of about 90%."
+          },
+          {
+            "id": "oxyhgb-curve-q2",
+            "type": "sata",
+            "prompt": "Which shift the oxyhemoglobin curve to the right (oxygen released more easily to tissues)? Select all that apply.",
+            "options": [
+              {
+                "text": "Carbon monoxide",
+                "why": "Shifts it left and blocks oxygen binding."
+              },
+              {
+                "text": "Hypothermia",
+                "why": "Shifts it left."
+              },
+              {
+                "text": "High CO2",
+                "correct": true,
+                "why": "More CO2."
+              },
+              {
+                "text": "Fever",
+                "correct": true,
+                "why": "Higher temperature."
+              },
+              {
+                "text": "Alkalosis",
+                "why": "Shifts it left."
+              },
+              {
+                "text": "Acidosis",
+                "correct": true,
+                "why": "Lower pH."
+              }
+            ],
+            "explanation": "Right shifts help working tissues get oxygen."
+          }
+        ],
         "x": 961,
         "y": 695
       },
@@ -135,6 +412,52 @@
         "group": "oxygenation",
         "notes": "Pulse oximetry (SpO2) estimates SaO2 without a needle, but it can mislead:\n- Poor perfusion, cold hands, motion, nail polish\n- Carbon monoxide poisoning gives a falsely normal reading\n- It can overestimate saturation in people with darker skin\nWhen SpO2 doesn't fit the patient, assess and get an ABG.",
         "placement": "Comes after the curve so learners can see what pulse oximetry estimates, and when it misleads.",
+        "challenges": [
+          {
+            "id": "spo2-vs-sao2-q1",
+            "type": "case",
+            "scenario": "A patient rescued from a house fire has an SpO2 of 99% but is confused and has a headache.",
+            "prompt": "Why might the SpO2 be misleading, and what should you do?",
+            "answer": "Carbon monoxide poisoning: standard pulse oximeters read carboxyhemoglobin as oxygenated hemoglobin, giving a falsely normal SpO2. Give high-flow oxygen as ordered, notify the provider, and expect an ABG with co-oximetry (carboxyhemoglobin level).",
+            "explanation": "When SpO2 doesn't fit the patient, assess and get an ABG."
+          },
+          {
+            "id": "spo2-vs-sao2-q2",
+            "type": "sata",
+            "prompt": "Which can make SpO2 readings unreliable? Select all that apply.",
+            "options": [
+              {
+                "text": "Darker skin pigmentation",
+                "correct": true,
+                "why": "Can overestimate saturation."
+              },
+              {
+                "text": "Nail polish",
+                "correct": true,
+                "why": "Interferes with light."
+              },
+              {
+                "text": "Motion",
+                "correct": true,
+                "why": "Artifact."
+              },
+              {
+                "text": "Poor perfusion or cold hands",
+                "correct": true,
+                "why": "Weak signal."
+              },
+              {
+                "text": "A normal hemoglobin",
+                "why": "Doesn't affect the reading."
+              },
+              {
+                "text": "A regular heart rhythm",
+                "why": "Doesn't affect the reading."
+              }
+            ],
+            "explanation": "Overestimation in darker skin can hide hypoxemia; confirm with an ABG when in doubt."
+          }
+        ],
         "x": 1231,
         "y": 695
       },
@@ -144,6 +467,39 @@
         "group": "oxygenation",
         "notes": "FiO2 is the fraction of inspired oxygen: room air is 21%. A PaO2 of 90 means much less on 80% oxygen than on room air.\n- P/F ratio = PaO2 ÷ FiO2 (as a decimal); normal is about 400–500\n- Under 300 suggests significant lung injury; it's used to grade ARDS",
         "placement": "Adds the oxygen the patient is breathing, because a PaO2 means little without it.",
+        "challenges": [
+          {
+            "id": "fio2-pf-q1",
+            "type": "mcq",
+            "prompt": "PaO2 90 mmHg on FiO2 0.60. What is the P/F ratio, and what does it suggest?",
+            "options": [
+              {
+                "text": "540: normal",
+                "why": "That multiplies instead of dividing."
+              },
+              {
+                "text": "150: normal",
+                "why": "Normal is about 400-500."
+              },
+              {
+                "text": "150: significant lung injury",
+                "correct": true,
+                "why": "90 ÷ 0.60 = 150; under 300 is significant."
+              },
+              {
+                "text": "90: normal, because PaO2 is normal",
+                "why": "The PaO2 must be read with the FiO2."
+              }
+            ],
+            "explanation": "A normal PaO2 on high oxygen can hide severe lung injury."
+          },
+          {
+            "id": "fio2-pf-q2",
+            "type": "recall",
+            "prompt": "What is the FiO2 of room air?",
+            "answer": "21% (0.21)."
+          }
+        ],
         "x": 975,
         "y": 748
       },
@@ -153,6 +509,52 @@
         "group": "oxygenation",
         "notes": "A low PaO2: under 80 mmHg is low, and under 60 mmHg (SpO2 about 90%) signals hypoxemic respiratory failure.\n- Early signs: restlessness, anxiety, tachycardia, tachypnea; late signs: confusion, cyanosis, bradycardia\n- Nursing: raise the head of the bed, give oxygen as ordered, assess the airway and breath sounds, and escalate early",
         "placement": "Closes the section by combining the curve and FiO2 into recognizing and responding to low oxygen.",
+        "challenges": [
+          {
+            "id": "hypoxemia-q1",
+            "type": "sata",
+            "prompt": "Which are early signs of hypoxemia? Select all that apply.",
+            "options": [
+              {
+                "text": "Restlessness",
+                "correct": true,
+                "why": "Early brain effect."
+              },
+              {
+                "text": "Bradycardia",
+                "why": "A late, ominous sign."
+              },
+              {
+                "text": "Cyanosis",
+                "why": "A late sign."
+              },
+              {
+                "text": "Anxiety",
+                "correct": true,
+                "why": "Early brain effect."
+              },
+              {
+                "text": "Tachycardia",
+                "correct": true,
+                "why": "Compensation."
+              },
+              {
+                "text": "Tachypnea",
+                "correct": true,
+                "why": "Compensation."
+              }
+            ],
+            "explanation": "Don't wait for cyanosis; escalate early."
+          },
+          {
+            "id": "hypoxemia-q2",
+            "type": "case",
+            "scenario": "A post-op patient becomes restless and anxious. SpO2 is 87% on room air, respiratory rate 28.",
+            "prompt": "What are your immediate actions?",
+            "answer": "Raise the head of the bed, give oxygen as ordered (or per protocol), assess the airway and breath sounds, and escalate promptly to the provider or rapid response; reassess SpO2 and mental status after each change.",
+            "explanation": "Restlessness can be hypoxemia, not anxiety; don't sedate before checking oxygenation."
+          }
+        ],
         "x": 1254,
         "y": 748
       },
@@ -162,6 +564,39 @@
         "group": "interpretation",
         "notes": "Start every interpretation with pH.\n- Under 7.35: acidemia\n- Over 7.45: alkalemia\n- 7.35–7.45: normal, or a fully compensated or mixed disorder; look at PaCO2 and HCO3 before calling it normal",
         "placement": "Opens interpretation with the first step of every ABG.",
+        "challenges": [
+          {
+            "id": "ph-q1",
+            "type": "mcq",
+            "prompt": "A patient's pH is 7.39 with PaCO2 60 and HCO3 36. What does the normal pH mean?",
+            "options": [
+              {
+                "text": "Uncompensated respiratory acidosis",
+                "why": "The pH would be low."
+              },
+              {
+                "text": "A fully compensated (or mixed) disorder, because both values are abnormal",
+                "correct": true,
+                "why": "Check PaCO2 and HCO3 before calling it normal."
+              },
+              {
+                "text": "The ABG is normal",
+                "why": "Both PaCO2 and HCO3 are abnormal."
+              },
+              {
+                "text": "Lab error",
+                "why": "This is a recognized pattern."
+              }
+            ],
+            "explanation": "Start with pH, but don't stop there."
+          },
+          {
+            "id": "ph-q2",
+            "type": "recall",
+            "prompt": "What is the first step in interpreting every ABG?",
+            "answer": "Look at the pH: under 7.35 is acidemia, over 7.45 is alkalemia, 7.35-7.45 is normal or compensated or mixed."
+          }
+        ],
         "x": 714,
         "y": 423
       },
@@ -171,6 +606,41 @@
         "group": "interpretation",
         "notes": "PaCO2 (normal 35–45 mmHg) reflects ventilation. CO2 acts as an acid.\n- Over 45: hypoventilation, so CO2 builds up (respiratory acidosis)\n- Under 35: hyperventilation, so CO2 is blown off (respiratory alkalosis)",
         "placement": "Follows pH with the respiratory component, the one that changes fastest.",
+        "challenges": [
+          {
+            "id": "paco2-q1",
+            "type": "mcq",
+            "prompt": "A patient's PaCO2 is 58 mmHg. What does it indicate?",
+            "options": [
+              {
+                "text": "Hypoventilation, with CO2 building up",
+                "correct": true,
+                "why": "PaCO2 over 45 means respiratory acidosis."
+              },
+              {
+                "text": "Hyperventilation",
+                "why": "That lowers PaCO2."
+              },
+              {
+                "text": "Normal ventilation",
+                "why": "Normal is 35-45 mmHg."
+              },
+              {
+                "text": "Metabolic alkalosis",
+                "why": "That's an HCO3 problem."
+              }
+            ],
+            "explanation": "PaCO2 is the respiratory component."
+          },
+          {
+            "id": "paco2-q2",
+            "type": "case",
+            "scenario": "A patient after surgery received several doses of IV morphine. Their respiratory rate is 8 and they're hard to rouse.",
+            "prompt": "Which ABG change do you expect, and why?",
+            "answer": "A rising PaCO2 (respiratory acidosis): slow, shallow breathing doesn't remove CO2.",
+            "explanation": "Stimulate, support breathing, hold opioids and give naloxone as ordered."
+          }
+        ],
         "x": 971,
         "y": 336
       },
@@ -180,6 +650,39 @@
         "group": "interpretation",
         "notes": "Bicarbonate (normal 22–26 mEq/L) is the main base, regulated by the kidneys.\n- Under 22: metabolic acidosis (acid gained or bicarbonate lost)\n- Over 26: metabolic alkalosis (acid lost or bicarbonate gained)\n- Base excess points the same way: negative in metabolic acidosis, positive in alkalosis",
         "placement": "Paired with PaCO2 as the metabolic component; learners need both before they can find the primary problem.",
+        "challenges": [
+          {
+            "id": "hco3-q1",
+            "type": "mcq",
+            "prompt": "A patient's HCO3 is 18 mEq/L and base excess is -7. What do these suggest?",
+            "options": [
+              {
+                "text": "Metabolic alkalosis",
+                "why": "That raises HCO3."
+              },
+              {
+                "text": "Respiratory acidosis",
+                "why": "That's a PaCO2 problem."
+              },
+              {
+                "text": "A normal metabolic state",
+                "why": "Both values are abnormal."
+              },
+              {
+                "text": "Metabolic acidosis",
+                "correct": true,
+                "why": "Low bicarbonate and negative base excess point the same way."
+              }
+            ],
+            "explanation": "HCO3 is the metabolic component, regulated by the kidneys."
+          },
+          {
+            "id": "hco3-q2",
+            "type": "recall",
+            "prompt": "Which organ regulates bicarbonate, and what is the normal range?",
+            "answer": "The kidneys; 22-26 mEq/L."
+          }
+        ],
         "x": 977,
         "y": 406
       },
@@ -189,6 +692,41 @@
         "group": "interpretation",
         "notes": "- 1. pH: acidemia or alkalemia?\n- 2. PaCO2: does it explain the pH? Respiratory: pH and PaCO2 move in opposite directions\n- 3. HCO3: does it explain the pH? Metabolic: pH and HCO3 move in the same direction\n- 4. The value that matches the pH is the primary problem (the ROME memory aid: Respiratory Opposite, Metabolic Equal)\n- 5. Then check compensation and oxygenation",
         "placement": "Combines pH, PaCO2 and HCO3 into one method, so it needs all three.",
+        "challenges": [
+          {
+            "id": "step-by-step-q1",
+            "type": "mcq",
+            "prompt": "pH 7.30, PaCO2 52, HCO3 24. What is the interpretation?",
+            "options": [
+              {
+                "text": "Metabolic acidosis",
+                "why": "HCO3 is normal."
+              },
+              {
+                "text": "Respiratory alkalosis",
+                "why": "The pH is low."
+              },
+              {
+                "text": "Uncompensated respiratory acidosis",
+                "correct": true,
+                "why": "Low pH with high PaCO2 (opposite directions) and normal HCO3."
+              },
+              {
+                "text": "Compensated respiratory acidosis",
+                "why": "HCO3 hasn't risen."
+              }
+            ],
+            "explanation": "ROME: Respiratory Opposite, Metabolic Equal."
+          },
+          {
+            "id": "step-by-step-q2",
+            "type": "case",
+            "scenario": "pH 7.49, PaCO2 40, HCO3 32.",
+            "prompt": "Work through the steps. What is the disorder?",
+            "answer": "pH high (alkalemia); PaCO2 normal, so it doesn't explain it; HCO3 high, moving in the same direction as pH, so it's metabolic. Uncompensated metabolic alkalosis.",
+            "explanation": "The value that matches the pH is the primary problem."
+          }
+        ],
         "x": 1203,
         "y": 371
       },
@@ -198,6 +736,40 @@
         "group": "interpretation",
         "notes": "The system not causing the problem pushes pH back toward normal: the lungs within minutes, the kidneys over 2–3 days.\n- Uncompensated: pH abnormal, the other value normal\n- Partly compensated: pH abnormal, both values abnormal in compensating directions\n- Fully compensated: pH normal, both values abnormal\nThe body doesn't overcompensate: the pH stays on the side of the primary problem.",
         "placement": "Builds on the method: once the primary problem is found, learners judge how the other system responded.",
+        "challenges": [
+          {
+            "id": "compensation-q1",
+            "type": "mcq",
+            "prompt": "pH 7.36, PaCO2 56, HCO3 31. How is this classified?",
+            "options": [
+              {
+                "text": "Uncompensated respiratory acidosis",
+                "why": "HCO3 has risen."
+              },
+              {
+                "text": "Fully compensated respiratory acidosis",
+                "correct": true,
+                "why": "pH is normal but on the acid side; PaCO2 explains it; HCO3 has risen to compensate."
+              },
+              {
+                "text": "Fully compensated metabolic alkalosis",
+                "why": "The pH is on the acid side, so acidosis is primary."
+              },
+              {
+                "text": "Normal ABG",
+                "why": "Both PaCO2 and HCO3 are abnormal."
+              }
+            ],
+            "explanation": "The body doesn't overcompensate, so the side of 7.40 the pH is on shows the primary problem."
+          },
+          {
+            "id": "compensation-q2",
+            "type": "recall",
+            "prompt": "How long does it take the kidneys to compensate for a respiratory disorder?",
+            "answer": "About 2-3 days.",
+            "explanation": "So a high HCO3 with high PaCO2 suggests a chronic problem, as in COPD."
+          }
+        ],
         "x": 1455,
         "y": 380
       },
@@ -207,6 +779,40 @@
         "group": "interpretation",
         "notes": "Two problems can occur at once.\n- If PaCO2 and HCO3 both push pH the same way (for example, high CO2 and low bicarbonate), it's a mixed acidosis, often with a very low pH, as in cardiac arrest\n- A normal pH with very abnormal values can hide opposing disorders\nReport patterns that don't fit a single cause.",
         "placement": "Last in the section, as the exception to the method: patterns that compensation alone doesn't explain.",
+        "challenges": [
+          {
+            "id": "mixed-disorders-q1",
+            "type": "mcq",
+            "prompt": "pH 7.05, PaCO2 60, HCO3 15. What is this?",
+            "options": [
+              {
+                "text": "Respiratory acidosis with metabolic compensation",
+                "why": "Compensation would raise HCO3."
+              },
+              {
+                "text": "Metabolic acidosis with respiratory compensation",
+                "why": "Compensation would lower PaCO2."
+              },
+              {
+                "text": "Uncompensated metabolic acidosis",
+                "why": "PaCO2 is also abnormal in the acid direction."
+              },
+              {
+                "text": "Mixed respiratory and metabolic acidosis",
+                "correct": true,
+                "why": "Both values push pH down."
+              }
+            ],
+            "explanation": "Mixed acidosis is common in cardiac arrest and causes a very low pH."
+          },
+          {
+            "id": "mixed-disorders-q2",
+            "type": "recall",
+            "prompt": "How can a normal pH hide a serious acid-base problem?",
+            "answer": "Two opposing disorders can cancel each other out (for example, metabolic acidosis with respiratory alkalosis in salicylate poisoning), so very abnormal PaCO2 and HCO3 values sit alongside a normal pH.",
+            "explanation": "Report patterns that don't fit a single cause."
+          }
+        ],
         "x": 1641,
         "y": 380
       },
@@ -216,6 +822,51 @@
         "group": "disorders",
         "notes": "High PaCO2 from hypoventilation.\n- Causes: COPD exacerbation, opioid or sedative overdose, neuromuscular weakness\n- Signs: drowsiness, headache, confusion, slow or shallow breathing\n- Nursing: sit upright, hold sedatives, naloxone as ordered, prepare for BiPAP or intubation\n- Acute hypercapnic respiratory failure: PaCO2 over 50 with pH under 7.35",
         "placement": "Opens the disorders with the one most often met in nursing (sedation, COPD, opioids), and it's needed for CO2 retainers and ventilator care.",
+        "challenges": [
+          {
+            "id": "resp-acidosis-q1",
+            "type": "case",
+            "scenario": "A patient with a COPD exacerbation is drowsy. ABG: pH 7.28, PaCO2 68, HCO3 32.",
+            "prompt": "Interpret the ABG and give your priority actions.",
+            "answer": "Partly compensated respiratory acidosis (acute on chronic): low pH, high PaCO2, raised HCO3. Sit upright, maintain the target SpO2 (often 88-92%), hold sedatives, give bronchodilators as ordered, notify the provider and prepare for BiPAP or intubation.",
+            "explanation": "Drowsiness with a rising PaCO2 signals worsening hypercapnic respiratory failure."
+          },
+          {
+            "id": "resp-acidosis-q2",
+            "type": "sata",
+            "prompt": "Which can cause respiratory acidosis? Select all that apply.",
+            "options": [
+              {
+                "text": "Vomiting",
+                "why": "Causes metabolic alkalosis."
+              },
+              {
+                "text": "Neuromuscular weakness, as in Guillain-Barré syndrome",
+                "correct": true,
+                "why": "Weak breathing muscles."
+              },
+              {
+                "text": "Opioid overdose",
+                "correct": true,
+                "why": "Depresses breathing."
+              },
+              {
+                "text": "COPD exacerbation",
+                "correct": true,
+                "why": "Air trapping and fatigue."
+              },
+              {
+                "text": "Diarrhea",
+                "why": "Causes metabolic acidosis."
+              },
+              {
+                "text": "Anxiety",
+                "why": "Causes hyperventilation."
+              }
+            ],
+            "explanation": "Anything that reduces ventilation raises PaCO2."
+          }
+        ],
         "x": 1627,
         "y": 129
       },
@@ -225,6 +876,39 @@
         "group": "disorders",
         "notes": "Low PaCO2 from hyperventilation.\n- Causes: anxiety, pain, fever, early sepsis, pulmonary embolism, hypoxemia, high altitude, ventilator rate set too high\n- Signs: lightheadedness, tingling around the mouth and fingers, palpitations\n- Nursing: find and treat the cause (rule out hypoxemia and PE before blaming anxiety), coach slow breathing; don't use paper-bag rebreathing",
         "placement": "Paired with respiratory acidosis as its opposite, so learners contrast hypoventilation with hyperventilation.",
+        "challenges": [
+          {
+            "id": "resp-alkalosis-q1",
+            "type": "mcq",
+            "prompt": "A patient is breathing fast and says their fingers are tingling. ABG: pH 7.52, PaCO2 28, PaO2 62. What should the nurse do first?",
+            "options": [
+              {
+                "text": "Treat the low oxygen and look for a cause such as PE",
+                "correct": true,
+                "why": "Hypoxemia is driving the hyperventilation."
+              },
+              {
+                "text": "Reassure them it's anxiety",
+                "why": "Rule out hypoxemia and PE first."
+              },
+              {
+                "text": "Give a sedative",
+                "why": "Could worsen oxygenation."
+              },
+              {
+                "text": "Have the patient breathe into a paper bag",
+                "why": "Not recommended, and dangerous with hypoxemia."
+              }
+            ],
+            "explanation": "Find and treat the cause of respiratory alkalosis."
+          },
+          {
+            "id": "resp-alkalosis-q2",
+            "type": "recall",
+            "prompt": "Name four causes of respiratory alkalosis besides anxiety.",
+            "answer": "Examples: pain, fever, early sepsis, pulmonary embolism, hypoxemia, high altitude, or a ventilator rate set too high."
+          }
+        ],
         "x": 1626,
         "y": 182
       },
@@ -234,6 +918,41 @@
         "group": "disorders",
         "notes": "Low HCO3 from gained acid or lost bicarbonate.\n- Causes: diabetic ketoacidosis, lactic acidosis (shock, sepsis), kidney failure, diarrhea, toxic ingestions\n- Signs: Kussmaul respirations (the lungs compensating), headache, confusion, hypotension, dysrhythmias\n- Acidosis shifts potassium out of cells; potassium falls again as acidosis is corrected\n- Nursing: treat the cause, give fluids and insulin as ordered, monitor potassium and the ECG",
         "placement": "Turns to the metabolic side with its most dangerous disorder, which links to DKA, sepsis and potassium.",
+        "challenges": [
+          {
+            "id": "met-acidosis-q1",
+            "type": "case",
+            "scenario": "A patient in septic shock has pH 7.22, PaCO2 26, HCO3 11 and a lactate of 5.2 mmol/L.",
+            "prompt": "Interpret the ABG and explain the low PaCO2.",
+            "answer": "Partly compensated metabolic acidosis from lactic acidosis: the lungs are blowing off CO2 (fast, deep breathing) to compensate. Treat the cause (fluids, antibiotics, vasopressors as ordered) and monitor potassium and the ECG.",
+            "explanation": "A falling lactate suggests treatment is working."
+          },
+          {
+            "id": "met-acidosis-q2",
+            "type": "mcq",
+            "prompt": "During DKA treatment, the acidosis improves. What happens to potassium?",
+            "options": [
+              {
+                "text": "It's no longer worth monitoring",
+                "why": "Monitor closely to prevent hypokalemia."
+              },
+              {
+                "text": "It doesn't change",
+                "why": "It shifts significantly."
+              },
+              {
+                "text": "It falls as potassium moves back into cells",
+                "correct": true,
+                "why": "Insulin and correcting acidosis shift it in."
+              },
+              {
+                "text": "It rises",
+                "why": "It falls."
+              }
+            ],
+            "explanation": "Acidosis shifts potassium out of cells; correction shifts it back."
+          }
+        ],
         "x": 1632,
         "y": 76
       },
@@ -244,6 +963,14 @@
         "group": "disorders",
         "notes": "In diabetic ketoacidosis, one of the ketones, acetone, is breathed out, giving a fruity or nail-polish smell. Not everyone can smell it, so never rely on it.",
         "placement": "Optional aside right after metabolic acidosis, about a classic DKA sign.",
+        "challenges": [
+          {
+            "id": "fruity-breath-q1",
+            "type": "recall",
+            "prompt": "What causes the fruity breath in DKA?",
+            "answer": "Acetone, a ketone, being breathed out; not everyone can smell it, so never rely on it."
+          }
+        ],
         "x": 1856,
         "y": 76
       },
@@ -253,6 +980,68 @@
         "group": "disorders",
         "notes": "High HCO3 from lost acid or gained base.\n- Causes: vomiting, NG suction, loop and thiazide diuretics, excess antacids or bicarbonate\n- Often comes with low potassium and chloride\n- Signs: muscle cramps, weakness, dysrhythmias; slower, shallower breathing as compensation\n- Nursing: replace fluid, potassium and chloride as ordered; monitor the ECG",
         "placement": "Paired with metabolic acidosis as its opposite, closing the four disorders.",
+        "challenges": [
+          {
+            "id": "met-alkalosis-q1",
+            "type": "mcq",
+            "prompt": "Which patient is most likely to develop metabolic alkalosis?",
+            "options": [
+              {
+                "text": "A patient who took an opioid overdose",
+                "why": "Respiratory acidosis."
+              },
+              {
+                "text": "A patient with severe diarrhea",
+                "why": "Causes metabolic acidosis."
+              },
+              {
+                "text": "A patient in DKA",
+                "why": "Metabolic acidosis."
+              },
+              {
+                "text": "A patient with days of NG suction",
+                "correct": true,
+                "why": "Stomach acid is removed."
+              }
+            ],
+            "explanation": "Metabolic alkalosis often comes with low potassium and chloride."
+          },
+          {
+            "id": "met-alkalosis-q2",
+            "type": "sata",
+            "prompt": "Which findings often accompany metabolic alkalosis? Select all that apply.",
+            "options": [
+              {
+                "text": "Kussmaul respirations",
+                "why": "Compensation for acidosis."
+              },
+              {
+                "text": "A low HCO3",
+                "why": "HCO3 is high."
+              },
+              {
+                "text": "Low chloride",
+                "correct": true,
+                "why": "Lost with gastric acid."
+              },
+              {
+                "text": "A negative base excess",
+                "why": "Base excess is positive."
+              },
+              {
+                "text": "Slower, shallower breathing",
+                "correct": true,
+                "why": "The lungs compensate by retaining CO2."
+              },
+              {
+                "text": "Low potassium",
+                "correct": true,
+                "why": "Common with vomiting and diuretics."
+              }
+            ],
+            "explanation": "Replace fluid, potassium and chloride as ordered, and monitor the ECG."
+          }
+        ],
         "x": 1631,
         "y": 235
       },
@@ -262,6 +1051,39 @@
         "group": "o2-care",
         "notes": "Give oxygen to a target saturation, not a fixed flow.\n- Common target SpO2: about 92–96%, or as ordered\n- Devices: nasal cannula, simple mask, non-rebreather, high-flow nasal cannula, noninvasive ventilation\n- Reassess SpO2, work of breathing and mental status after each change; recheck an ABG if ordered",
         "placement": "Opens the care section with the everyday task, built on hypoxemia and SpO2.",
+        "challenges": [
+          {
+            "id": "o2-therapy-q1",
+            "type": "mcq",
+            "prompt": "What is the best approach to oxygen therapy for most acutely ill adults?",
+            "options": [
+              {
+                "text": "Titrate to a target saturation, often about 92-96% or as ordered",
+                "correct": true,
+                "why": "Too little and too much both cause harm."
+              },
+              {
+                "text": "Always give 15 L/min by non-rebreather",
+                "why": "Too much oxygen isn't harmless."
+              },
+              {
+                "text": "Use a fixed 2 L/min for everyone",
+                "why": "Needs differ."
+              },
+              {
+                "text": "Keep SpO2 at 100%",
+                "why": "Unnecessary and can cause harm."
+              }
+            ],
+            "explanation": "Reassess after every change."
+          },
+          {
+            "id": "o2-therapy-q2",
+            "type": "recall",
+            "prompt": "After changing oxygen therapy, what should the nurse reassess?",
+            "answer": "SpO2, work of breathing, and mental status (and an ABG if ordered)."
+          }
+        ],
         "x": 1640,
         "y": 647
       },
@@ -271,6 +1093,41 @@
         "group": "o2-care",
         "notes": "In some patients with COPD, high oxygen levels raise PaCO2, mainly by worsening ventilation–perfusion matching.\n- Usual target SpO2: 88–92%, as ordered\n- Never withhold oxygen from a hypoxemic patient\n- Watch for drowsiness or confusion and check an ABG when CO2 retention is suspected",
         "placement": "Follows oxygen titration with its key exception, which needs respiratory acidosis.",
+        "challenges": [
+          {
+            "id": "co2-retainers-q1",
+            "type": "case",
+            "scenario": "A patient with COPD who retains CO2 is hypoxemic with an SpO2 of 82%.",
+            "prompt": "Should oxygen be withheld because of CO2 retention? What will you do?",
+            "answer": "No: never withhold oxygen from a hypoxemic patient. Give controlled oxygen to the ordered target (usually 88-92%), then watch for drowsiness or confusion and check an ABG if CO2 retention is suspected.",
+            "explanation": "Hypoxemia kills faster than hypercapnia; controlled oxygen balances both risks."
+          },
+          {
+            "id": "co2-retainers-q2",
+            "type": "mcq",
+            "prompt": "What is the usual target SpO2 for patients who retain CO2?",
+            "options": [
+              {
+                "text": "80-85%",
+                "why": "Too low."
+              },
+              {
+                "text": "88-92%, as ordered",
+                "correct": true,
+                "why": "Avoids both hypoxemia and worsening CO2 retention."
+              },
+              {
+                "text": "98-100%",
+                "why": "Too high; may raise PaCO2."
+              },
+              {
+                "text": "No target; give room air only",
+                "why": "Hypoxemic patients need oxygen."
+              }
+            ],
+            "explanation": "High oxygen raises PaCO2 mainly by worsening ventilation-perfusion matching."
+          }
+        ],
         "x": 1845,
         "y": 560
       },
@@ -280,6 +1137,39 @@
         "group": "o2-care",
         "notes": "- PaCO2 is controlled by minute ventilation: respiratory rate × tidal volume. Raising either lowers PaCO2\n- Oxygenation is controlled by FiO2 and PEEP\n- After a change, an ABG is usually repeated in about 20–30 minutes\nNurses work with respiratory therapy and the provider, and assess the patient's response.",
         "placement": "Uses both oxygenation and PaCO2 control, and both respiratory disorders, so it comes last in the section.",
+        "challenges": [
+          {
+            "id": "ventilator-q1",
+            "type": "mcq",
+            "prompt": "A ventilated patient's PaCO2 is 55 mmHg. Which change would lower it?",
+            "options": [
+              {
+                "text": "Decreasing the respiratory rate",
+                "why": "Raises PaCO2."
+              },
+              {
+                "text": "Increasing PEEP",
+                "why": "Mainly affects oxygenation."
+              },
+              {
+                "text": "Increasing the respiratory rate or tidal volume",
+                "correct": true,
+                "why": "Raises minute ventilation."
+              },
+              {
+                "text": "Increasing FiO2",
+                "why": "Affects oxygenation, not CO2."
+              }
+            ],
+            "explanation": "Minute ventilation (rate × tidal volume) controls PaCO2; FiO2 and PEEP control oxygenation."
+          },
+          {
+            "id": "ventilator-q2",
+            "type": "recall",
+            "prompt": "Which ventilator settings mainly control oxygenation?",
+            "answer": "FiO2 and PEEP."
+          }
+        ],
         "x": 1857,
         "y": 630
       },
@@ -289,6 +1179,39 @@
         "group": "integration",
         "notes": "Lactate is often measured with the ABG. It rises when tissues lack oxygen, as in shock or sepsis.\n- Over 2 mmol/L is elevated; 4 or more signals severe hypoperfusion\n- Repeat lactate as the sepsis protocol directs; a falling value suggests treatment is working",
         "placement": "Opens the final section by linking poor oxygen delivery (hypoxemia) to metabolic acidosis.",
+        "challenges": [
+          {
+            "id": "lactate-q1",
+            "type": "mcq",
+            "prompt": "A septic patient's lactate is 4.6 mmol/L. What does it signal?",
+            "options": [
+              {
+                "text": "Recovery from sepsis",
+                "why": "It signals worsening perfusion."
+              },
+              {
+                "text": "Normal metabolism",
+                "why": "Over 2 is elevated."
+              },
+              {
+                "text": "Hyperventilation",
+                "why": "Not what lactate measures."
+              },
+              {
+                "text": "Severe hypoperfusion",
+                "correct": true,
+                "why": "4 or more mmol/L signals severe hypoperfusion."
+              }
+            ],
+            "explanation": "Repeat lactate as the sepsis protocol directs."
+          },
+          {
+            "id": "lactate-q2",
+            "type": "recall",
+            "prompt": "What does a falling lactate during sepsis treatment suggest?",
+            "answer": "Tissue perfusion is improving and treatment is working."
+          }
+        ],
         "x": 1842,
         "y": 336
       },
@@ -298,6 +1221,52 @@
         "group": "integration",
         "notes": "Each lab sets critical limits for pH, PaCO2 and PaO2.\n- Assess the patient first: airway, breathing, level of consciousness\n- Report promptly with SBAR, including the oxygen device or ventilator settings at the time of the draw\n- Read back the values and document",
         "placement": "Draws on the most dangerous findings from both halves; reporting is the first action once one is found.",
+        "challenges": [
+          {
+            "id": "critical-values-q1",
+            "type": "sata",
+            "prompt": "When reporting a critical ABG, what should the report include? Select all that apply.",
+            "options": [
+              {
+                "text": "The time of the draw",
+                "correct": true,
+                "why": "Results can change quickly."
+              },
+              {
+                "text": "A guess at the diagnosis instead of the values",
+                "why": "Report the findings."
+              },
+              {
+                "text": "The values, read back",
+                "correct": true,
+                "why": "Ensures accuracy."
+              },
+              {
+                "text": "Only the pH",
+                "why": "The full picture matters."
+              },
+              {
+                "text": "Your assessment of airway, breathing and level of consciousness",
+                "correct": true,
+                "why": "Guides the response."
+              },
+              {
+                "text": "The oxygen device or ventilator settings at the time of the draw",
+                "correct": true,
+                "why": "Needed to interpret results."
+              }
+            ],
+            "explanation": "Use SBAR and document who you told and the response."
+          },
+          {
+            "id": "critical-values-q2",
+            "type": "case",
+            "scenario": "The lab calls with a pH of 7.12 and PaCO2 of 82 on a patient you haven't seen in an hour.",
+            "prompt": "What do you do first?",
+            "answer": "Go to the patient and assess the airway, breathing and level of consciousness; support breathing (positioning, oxygen, bag-mask ventilation if needed), call for help or rapid response, and then report with SBAR.",
+            "explanation": "Assess first: the numbers describe a patient who may need immediate airway support."
+          }
+        ],
         "x": 1850,
         "y": 389
       },
@@ -307,6 +1276,68 @@
         "group": "integration",
         "notes": "- COPD exacerbation: respiratory acidosis, often with a high HCO3 from chronic compensation\n- Opioid overdose: acute respiratory acidosis\n- Anxiety or early pulmonary embolism: respiratory alkalosis\n- DKA or sepsis: metabolic acidosis with a low PaCO2 from compensation\n- Prolonged vomiting or NG suction: metabolic alkalosis",
         "placement": "Applies all four disorders and mixed patterns to real patients, so it needs every disorder.",
+        "challenges": [
+          {
+            "id": "matching-q1",
+            "type": "mcq",
+            "prompt": "Which ABG fits an opioid overdose?",
+            "options": [
+              {
+                "text": "pH 7.25, PaCO2 62, HCO3 25",
+                "correct": true,
+                "why": "Acute respiratory acidosis: no time for kidney compensation."
+              },
+              {
+                "text": "pH 7.48, PaCO2 46, HCO3 34",
+                "why": "Metabolic alkalosis, as with vomiting."
+              },
+              {
+                "text": "pH 7.32, PaCO2 30, HCO3 15",
+                "why": "Metabolic acidosis with compensation, as in DKA or sepsis."
+              },
+              {
+                "text": "pH 7.50, PaCO2 30, HCO3 24",
+                "why": "Respiratory alkalosis."
+              }
+            ],
+            "explanation": "Match the pattern to the cause."
+          },
+          {
+            "id": "matching-q2",
+            "type": "sata",
+            "prompt": "Which pairs of condition and ABG pattern are correct? Select all that apply.",
+            "options": [
+              {
+                "text": "Opioid overdose: metabolic acidosis",
+                "why": "It's respiratory acidosis."
+              },
+              {
+                "text": "Anxiety: respiratory acidosis",
+                "why": "Anxiety causes respiratory alkalosis."
+              },
+              {
+                "text": "Diarrhea: metabolic alkalosis",
+                "why": "Diarrhea causes metabolic acidosis."
+              },
+              {
+                "text": "Chronic COPD: respiratory acidosis with high HCO3",
+                "correct": true,
+                "why": "The kidneys compensate."
+              },
+              {
+                "text": "DKA: metabolic acidosis with low PaCO2",
+                "correct": true,
+                "why": "The lungs compensate."
+              },
+              {
+                "text": "Prolonged vomiting: metabolic alkalosis",
+                "correct": true,
+                "why": "Acid is lost."
+              }
+            ],
+            "explanation": "Knowing the usual pattern helps you spot results that don't fit."
+          }
+        ],
         "x": 1835,
         "y": 459
       },
@@ -316,6 +1347,39 @@
         "group": "integration",
         "notes": "- Explain the arterial stick: it hurts more than a routine blood draw; hold still, and pressure will be held afterward\n- Pursed-lip breathing and incentive spirometry for patients with lung disease\n- Home oxygen: use the prescribed flow, and no smoking or open flames nearby\n- Report increasing shortness of breath, drowsiness or confusion",
         "placement": "Gathers teaching from CO2 retention and breathing control into one conversation with the patient.",
+        "challenges": [
+          {
+            "id": "patient-education-q1",
+            "type": "mcq",
+            "prompt": "Which teaching is most important for a patient going home on oxygen?",
+            "options": [
+              {
+                "text": "Increase the flow whenever you feel short of breath",
+                "why": "Use the prescribed flow."
+              },
+              {
+                "text": "No smoking or open flames near the oxygen",
+                "correct": true,
+                "why": "Oxygen supports combustion."
+              },
+              {
+                "text": "Oxygen can be stopped once you feel better",
+                "why": "Follow the prescription."
+              },
+              {
+                "text": "Store the tank next to the stove",
+                "why": "Keep away from heat and flames."
+              }
+            ],
+            "explanation": "Also teach to report increasing breathlessness, drowsiness or confusion."
+          },
+          {
+            "id": "patient-education-q2",
+            "type": "recall",
+            "prompt": "Why is pursed-lip breathing taught to patients with COPD?",
+            "answer": "It slows breathing and keeps the airways open longer, helping empty trapped air and reducing breathlessness."
+          }
+        ],
         "x": 2082,
         "y": 389
       },
@@ -325,6 +1389,68 @@
         "group": "integration",
         "notes": "- First: threats to airway and breathing, such as a falling PaO2, a rising PaCO2 with drowsiness, or a pH under about 7.20\n- Next: treat the cause behind a metabolic disorder and watch potassium\n- Always trend results against the patient's breathing, mental status and oxygen settings, not the numbers alone",
         "placement": "The capstone: deciding what to act on first draws on every section, including ventilator management and lactate.",
+        "challenges": [
+          {
+            "id": "prioritizing-q1",
+            "type": "mcq",
+            "prompt": "Which patient should the nurse see first?",
+            "options": [
+              {
+                "text": "Compensated respiratory acidosis in stable COPD",
+                "why": "Chronic and stable."
+              },
+              {
+                "text": "PaCO2 rising from 50 to 64 and newly drowsy",
+                "correct": true,
+                "why": "Worsening respiratory failure."
+              },
+              {
+                "text": "PaO2 78 on room air, comfortable",
+                "why": "Mildly low with no distress."
+              },
+              {
+                "text": "HCO3 27 on a diuretic, alert",
+                "why": "Mild metabolic alkalosis."
+              }
+            ],
+            "explanation": "Threats to airway and breathing come first."
+          },
+          {
+            "id": "prioritizing-q2",
+            "type": "sata",
+            "prompt": "Which ABG findings need immediate action? Select all that apply.",
+            "options": [
+              {
+                "text": "Rising PaCO2 with drowsiness",
+                "correct": true,
+                "why": "Hypercapnic respiratory failure."
+              },
+              {
+                "text": "pH 7.15",
+                "correct": true,
+                "why": "Severe acidemia."
+              },
+              {
+                "text": "HCO3 25 mEq/L",
+                "why": "Normal."
+              },
+              {
+                "text": "SaO2 94% on 2 L/min, comfortable",
+                "why": "Within most targets."
+              },
+              {
+                "text": "PaO2 52 mmHg on 6 L/min",
+                "correct": true,
+                "why": "Hypoxemic respiratory failure."
+              },
+              {
+                "text": "Fully compensated respiratory acidosis in a stable patient",
+                "why": "Chronic; trend it."
+              }
+            ],
+            "explanation": "Always trend results against breathing, mental status and oxygen settings."
+          }
+        ],
         "x": 2081,
         "y": 459
       }

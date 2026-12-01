@@ -2,6 +2,7 @@ import type { ScopedStorage } from "../../shell/types";
 import { nodeSize } from "./measure";
 import { autoLayout, emptySpace, normalizeSequence, redundantEdges, tidyGroups, uid, type KsGlossaryEntry, type KsGroup, type KsSpace } from "./model";
 import { sampleSpace } from "./sample";
+import { parseChallenges } from "./challenges";
 
 /** All knowledge spaces, persisted as one list in the app's storage. */
 export class SpaceStore {
@@ -145,15 +146,18 @@ export function parseSpace(text: string, newId: string): ParseResult {
     ids.add(id);
     const x = Number(i.x), y = Number(i.y);
     if (!Number.isFinite(x) || !Number.isFinite(y)) missingPos = true;
+    const label = String(i.label ?? i.name ?? i.title ?? "Untitled").trim() || "Untitled";
+    const challenges = parseChallenges(i.challenges ?? i.questions, label, warnings);
     return [{
       id,
-      label: String(i.label ?? i.name ?? i.title ?? "Untitled").trim() || "Untitled",
+      label,
       notes: String(i.notes ?? i.description ?? ""),
       x: Number.isFinite(x) ? x : 0,
       y: Number.isFinite(y) ? y : 0,
       ...(/^(digression|enrichment|optional)$/i.test(String(i.kind ?? "")) ? { kind: "digression" as const } : {}),
       ...(i.group != null && String(i.group).trim() ? { group: String(i.group).trim() } : {}),
       ...(optText(i.placement ?? i.whyHere) ? { placement: optText(i.placement ?? i.whyHere) } : {}),
+      ...(challenges.length ? { challenges } : {}),
     }];
   });
   if (items.length === 0) throw new Error("The file doesn't contain any concepts.");

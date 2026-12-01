@@ -51,6 +51,40 @@
         "group": "primary",
         "notes": "Hemostasis stops bleeding at an injury while keeping blood fluid everywhere else.\n- Phases: vascular spasm, platelet plug, coagulation (fibrin clot), then fibrinolysis\n- Healthy hemostasis is a balance between clotting and anticlotting forces",
         "placement": "Opens the map as an advance organizer: the goal (stop bleeding at the injury, keep blood fluid everywhere else) that every later concept serves.",
+        "challenges": [
+          {
+            "id": "hemostasis-purpose-q1",
+            "type": "mcq",
+            "prompt": "Which sequence lists the phases of hemostasis in order?",
+            "options": [
+              {
+                "text": "Vascular spasm, coagulation, fibrinolysis, platelet plug",
+                "why": "The platelet plug forms before fibrin, and fibrinolysis is last."
+              },
+              {
+                "text": "Coagulation, platelet plug, vascular spasm, fibrinolysis",
+                "why": "The fibrin clot reinforces a platelet plug that already exists."
+              },
+              {
+                "text": "Vascular spasm, platelet plug, coagulation, fibrinolysis",
+                "correct": true,
+                "why": "Constriction comes first, platelets plug the gap, fibrin reinforces it, and fibrinolysis removes the clot later."
+              },
+              {
+                "text": "Platelet plug, vascular spasm, fibrinolysis, coagulation",
+                "why": "Spasm is the immediate first response, and fibrinolysis comes after the clot forms."
+              }
+            ],
+            "explanation": "Each phase prepares for the next: spasm slows loss, platelets plug, fibrin stabilizes, and fibrinolysis restores flow once healing is underway."
+          },
+          {
+            "id": "hemostasis-purpose-q2",
+            "type": "recall",
+            "prompt": "Healthy hemostasis is a balance between which two sets of forces?",
+            "answer": "Clotting (procoagulant) forces and anticlotting (anticoagulant and fibrinolytic) forces.",
+            "explanation": "Too much clotting causes thrombosis; too little causes bleeding. Most disorders and drugs in this map shift that balance."
+          }
+        ],
         "x": 40,
         "y": 76
       },
@@ -60,6 +94,39 @@
         "group": "primary",
         "notes": "Injured vessels constrict right away (local reflexes and endothelin), slowing blood loss.\n- Effective alone only for small vessels\n- Buys time for the platelet plug to form",
         "placement": "The first and simplest response to injury. It needs only the purpose of hemostasis, and it buys time for everything that follows.",
+        "challenges": [
+          {
+            "id": "vascular-spasm-q1",
+            "type": "mcq",
+            "prompt": "Why is vascular spasm alone not enough to stop bleeding from a large artery?",
+            "options": [
+              {
+                "text": "It is blocked by circulating platelets",
+                "why": "Platelets don't block spasm; they release mediators that can add to it."
+              },
+              {
+                "text": "It works well only for small vessels and mainly buys time",
+                "correct": true,
+                "why": "Constriction slows loss but can't close a large vessel; the platelet plug and clot are needed."
+              },
+              {
+                "text": "It occurs only after the fibrin clot forms",
+                "why": "Spasm is the immediate first response, before the clot."
+              },
+              {
+                "text": "It requires vitamin K-dependent factors",
+                "why": "Spasm is a reflex and endothelin effect, not a clotting-factor process."
+              }
+            ],
+            "explanation": "Vascular spasm is fast but limited; its job is to slow blood loss while the platelet plug forms."
+          },
+          {
+            "id": "vascular-spasm-q2",
+            "type": "recall",
+            "prompt": "What two things cause the immediate constriction of an injured vessel?",
+            "answer": "Local reflexes (nerve and smooth muscle responses) and endothelin released from the damaged endothelium."
+          }
+        ],
         "x": 280,
         "y": 76
       },
@@ -69,6 +136,52 @@
         "group": "primary",
         "notes": "Healthy endothelium keeps blood fluid: prostacyclin, nitric oxide, thrombomodulin, heparan sulfate and tPA.\n\nInjury exposes subendothelial collagen and tissue factor, switching the site to procoagulant.",
         "placement": "Comes before the platelet steps, because the switch from an anticoagulant to a procoagulant surface explains why platelets stick only where the vessel is damaged.",
+        "challenges": [
+          {
+            "id": "endothelium-q1",
+            "type": "sata",
+            "prompt": "Which substances made by healthy endothelium help keep blood fluid? Select all that apply.",
+            "options": [
+              {
+                "text": "Tissue plasminogen activator (tPA)",
+                "correct": true,
+                "why": "It starts fibrinolysis."
+              },
+              {
+                "text": "Nitric oxide",
+                "correct": true,
+                "why": "It inhibits platelets and relaxes smooth muscle."
+              },
+              {
+                "text": "Subendothelial collagen",
+                "why": "Collagen is procoagulant; exposed collagen is where platelets adhere."
+              },
+              {
+                "text": "Tissue factor",
+                "why": "Tissue factor is procoagulant; it's exposed when the vessel is injured."
+              },
+              {
+                "text": "Thrombomodulin",
+                "correct": true,
+                "why": "It binds thrombin and switches it to activating protein C."
+              },
+              {
+                "text": "Prostacyclin",
+                "correct": true,
+                "why": "It inhibits platelet activation and dilates vessels."
+              }
+            ],
+            "explanation": "Intact endothelium is anticoagulant. Injury exposes collagen and tissue factor beneath it and flips the site to procoagulant."
+          },
+          {
+            "id": "endothelium-q2",
+            "type": "case",
+            "scenario": "A patient has a long-standing central line, and the vessel wall around the catheter tip is inflamed and damaged.",
+            "prompt": "Why does damaged endothelium favor clot formation at that site?",
+            "answer": "Damage removes the anticoagulant lining (prostacyclin, nitric oxide, thrombomodulin, heparan sulfate, tPA) and exposes subendothelial collagen and tissue factor, which trigger platelet adhesion and coagulation.",
+            "explanation": "Endothelial injury is one corner of Virchow's triad, which is why catheters, surgery and trauma raise clot risk."
+          }
+        ],
         "x": 263,
         "y": 129
       },
@@ -78,6 +191,40 @@
         "group": "primary",
         "notes": "Platelets are anucleate fragments of bone-marrow megakaryocytes; thrombopoietin (made in the liver) drives production.\n- Lifespan about 7–10 days; about a third are held in the spleen\n- Granules store ADP, serotonin, calcium, fibrinogen and vWF",
         "placement": "Learners need to know what platelets are and what they carry before following what they do in adhesion, activation and aggregation.",
+        "challenges": [
+          {
+            "id": "platelets-q1",
+            "type": "mcq",
+            "prompt": "A patient took aspirin 3 days ago. About how long will the drug's effect on the platelets they had at that time last?",
+            "options": [
+              {
+                "text": "For the rest of those platelets' 7-10 day lifespan",
+                "correct": true,
+                "why": "Platelets have no nucleus, so they can't replace the blocked enzyme; new platelets restore function."
+              },
+              {
+                "text": "About 24 hours, until the drug is cleared",
+                "why": "Clearing the drug doesn't help platelets that are already affected."
+              },
+              {
+                "text": "Only while the drug is in the bloodstream (a few hours)",
+                "why": "The effect outlasts the drug in the blood because it's irreversible."
+              },
+              {
+                "text": "Permanently, because bone marrow can't make new platelets",
+                "why": "Megakaryocytes keep producing new, unaffected platelets."
+              }
+            ],
+            "explanation": "Platelets are anucleate fragments, so an irreversible drug effect lasts as long as the platelet does, about 7-10 days."
+          },
+          {
+            "id": "platelets-q2",
+            "type": "recall",
+            "prompt": "Where are platelets made, which hormone drives their production, and where is that hormone made?",
+            "answer": "From megakaryocytes in the bone marrow, driven by thrombopoietin, which is made in the liver.",
+            "explanation": "This is one reason severe liver disease can lower the platelet count."
+          }
+        ],
         "x": 284,
         "y": 199
       },
@@ -87,6 +234,41 @@
         "group": "primary",
         "notes": "von Willebrand factor (vWF) bridges exposed collagen to the platelet receptor GPIb, especially under high shear.\n- Platelets also bind collagen directly (GPVI)\n- Adhesion is the first step of the platelet plug",
         "placement": "The first platelet step. It joins two earlier ideas: the exposed collagen and von Willebrand factor of the injured wall, and the platelet's receptors.",
+        "challenges": [
+          {
+            "id": "platelet-adhesion-q1",
+            "type": "mcq",
+            "prompt": "Which molecule bridges exposed collagen to platelets, especially under high shear?",
+            "options": [
+              {
+                "text": "Factor VIIa",
+                "why": "Factor VIIa binds tissue factor to start coagulation."
+              },
+              {
+                "text": "Thrombomodulin",
+                "why": "Thrombomodulin is an endothelial anticoagulant receptor."
+              },
+              {
+                "text": "Fibrinogen",
+                "why": "Fibrinogen links platelets to each other during aggregation, not to collagen."
+              },
+              {
+                "text": "von Willebrand factor (vWF)",
+                "correct": true,
+                "why": "vWF binds collagen and the platelet receptor GPIb."
+              }
+            ],
+            "explanation": "Adhesion is the first step of the platelet plug; when vWF is low or faulty (von Willebrand disease), adhesion fails."
+          },
+          {
+            "id": "platelet-adhesion-q2",
+            "type": "case",
+            "scenario": "A teenager has frequent nosebleeds, bruises easily and has heavy menstrual periods. Her platelet count is normal.",
+            "prompt": "Which step of platelet plug formation is most likely impaired, and why?",
+            "answer": "Platelet adhesion: this mucocutaneous bleeding pattern with a normal platelet count suggests too little or faulty vWF, which normally bridges collagen to platelet GPIb.",
+            "explanation": "A normal count doesn't mean normal function; von Willebrand disease is the most common inherited bleeding disorder."
+          }
+        ],
         "x": 497,
         "y": 168
       },
@@ -96,6 +278,69 @@
         "group": "primary",
         "notes": "Adherent platelets change shape, release granule contents (ADP, serotonin) and make thromboxane A2 via COX-1.\n- ADP and thromboxane A2 recruit and activate more platelets\n- Activated platelets expose phospholipid surfaces for clotting factors",
         "placement": "Follows adhesion because binding is what triggers activation, and the ADP and thromboxane A2 released here are what recruit more platelets.",
+        "challenges": [
+          {
+            "id": "platelet-activation-q1",
+            "type": "sata",
+            "prompt": "Which events occur during platelet activation? Select all that apply.",
+            "options": [
+              {
+                "text": "Phospholipid surfaces are exposed for clotting factors",
+                "correct": true,
+                "why": "This is where tenase and prothrombinase assemble."
+              },
+              {
+                "text": "Fibrin strands are cross-linked by factor XIIIa",
+                "why": "Cross-linking stabilizes the clot later, in fibrin formation."
+              },
+              {
+                "text": "Plasmin breaks down fibrin",
+                "why": "That's fibrinolysis, which removes the clot."
+              },
+              {
+                "text": "Thromboxane A2 is made via COX-1",
+                "correct": true,
+                "why": "Thromboxane A2 activates more platelets and constricts vessels."
+              },
+              {
+                "text": "Platelets change shape",
+                "correct": true,
+                "why": "Activated platelets spread and extend projections."
+              },
+              {
+                "text": "Granules release ADP and serotonin",
+                "correct": true,
+                "why": "Secretion recruits more platelets."
+              }
+            ],
+            "explanation": "Activation turns a stuck platelet into a recruiter and a surface for clotting reactions."
+          },
+          {
+            "id": "platelet-activation-q2",
+            "type": "mcq",
+            "prompt": "Which drug blocks the thromboxane A2 step of platelet activation?",
+            "options": [
+              {
+                "text": "Clopidogrel",
+                "why": "Clopidogrel blocks the ADP (P2Y12) receptor, a different activation signal."
+              },
+              {
+                "text": "Aspirin",
+                "correct": true,
+                "why": "Aspirin irreversibly blocks COX-1, so platelets can't make thromboxane A2."
+              },
+              {
+                "text": "Warfarin",
+                "why": "Warfarin lowers vitamin K-dependent clotting factors."
+              },
+              {
+                "text": "Heparin",
+                "why": "Heparin works through antithrombin on clotting factors, not platelets."
+              }
+            ],
+            "explanation": "ADP and thromboxane A2 are the two main recruitment signals, and each has drugs that block it."
+          }
+        ],
         "x": 729,
         "y": 160
       },
@@ -105,6 +350,40 @@
         "group": "primary",
         "notes": "Activated GPIIb/IIIa receptors bind fibrinogen, linking platelets into a primary platelet plug.\n- The plug is fragile until fibrin reinforces it\n- GPIIb/IIIa is the final common step of aggregation",
         "placement": "Closes the section with the finished platelet plug, the outcome the platelet steps build toward and the target of antiplatelet drugs later.",
+        "challenges": [
+          {
+            "id": "platelet-aggregation-q1",
+            "type": "mcq",
+            "prompt": "What links activated platelets together into the primary platelet plug?",
+            "options": [
+              {
+                "text": "Fibrinogen bound to GPIIb/IIIa receptors",
+                "correct": true,
+                "why": "Each fibrinogen molecule bridges GPIIb/IIIa receptors on two platelets."
+              },
+              {
+                "text": "Thrombomodulin",
+                "why": "Thrombomodulin is on endothelium and is anticoagulant."
+              },
+              {
+                "text": "vWF bound to GPIb",
+                "why": "That interaction is adhesion to collagen, the earlier step."
+              },
+              {
+                "text": "Cross-linked fibrin",
+                "why": "Fibrin reinforces the plug later, in secondary hemostasis."
+              }
+            ],
+            "explanation": "GPIIb/IIIa is the final common step of aggregation, which is why IV GPIIb/IIIa inhibitors are powerful antiplatelet drugs."
+          },
+          {
+            "id": "platelet-aggregation-q2",
+            "type": "recall",
+            "prompt": "Why is the primary platelet plug not enough on its own to stop bleeding from a moderate injury?",
+            "answer": "It's fragile: it needs fibrin from the coagulation cascade to reinforce and stabilize it.",
+            "explanation": "Primary hemostasis (platelets) and secondary hemostasis (fibrin) work together."
+          }
+        ],
         "x": 955,
         "y": 168
       },
@@ -114,6 +393,41 @@
         "group": "labs",
         "notes": "Typical adult reference range is about 150,000–400,000/µL; ranges vary by lab.\n- Thrombocytopenia raises bleeding risk; spontaneous bleeding becomes more likely at very low counts\n- A normal count says nothing about platelet function",
         "placement": "Opens the labs with the test for primary hemostasis, following the same order as the physiology sections.",
+        "challenges": [
+          {
+            "id": "platelet-count-q1",
+            "type": "case",
+            "scenario": "A patient's platelet count is 22,000/µL. They have new petechiae on the lower legs and are due for an IM injection.",
+            "prompt": "What are your priority nursing actions?",
+            "answer": "Report the count and new bleeding signs to the provider; use bleeding precautions (avoid IM injections and rectal routes if possible, apply pressure longer after venipuncture, soft toothbrush, electric razor, fall prevention); assess for other bleeding, including neurological changes; and ask whether an alternative route or a platelet transfusion is planned.",
+            "explanation": "Spontaneous bleeding becomes more likely as counts fall very low; specific transfusion thresholds vary by protocol."
+          },
+          {
+            "id": "platelet-count-q2",
+            "type": "mcq",
+            "prompt": "A patient's platelet count is normal at 250,000/µL, but they have prolonged bleeding after minor cuts. Which conclusion is correct?",
+            "options": [
+              {
+                "text": "The PT/INR must be prolonged",
+                "why": "A normal PT is common in platelet disorders."
+              },
+              {
+                "text": "Bleeding can't be due to platelets",
+                "why": "Function matters as much as number."
+              },
+              {
+                "text": "Platelet function could still be abnormal",
+                "correct": true,
+                "why": "A normal count says nothing about function; aspirin or von Willebrand disease are examples."
+              },
+              {
+                "text": "The count must be a lab error",
+                "why": "Normal counts are common in platelet function disorders."
+              }
+            ],
+            "explanation": "Ask about antiplatelet drugs and bleeding history when bleeding doesn't match the count."
+          }
+        ],
         "x": 1187,
         "y": 577
       },
@@ -123,6 +437,69 @@
         "group": "cascade",
         "notes": "Most factors are made in the liver and circulate as inactive zymogens; \"a\" marks the active form (Xa).\n- Roman numerals reflect order of discovery, not order in the cascade\n- Many are serine proteases; V and VIII are cofactors; fibrinogen is factor I",
         "placement": "Opens the cascade by introducing the players (numbered factors, inactive precursors, enzymes), so the pathways read as interactions between known players.",
+        "challenges": [
+          {
+            "id": "coag-factors-q1",
+            "type": "mcq",
+            "prompt": "What do the Roman numerals of the clotting factors indicate?",
+            "options": [
+              {
+                "text": "The order in which they act in the cascade",
+                "why": "Factor XII acts early in the intrinsic pathway, for example, and factor I (fibrinogen) last."
+              },
+              {
+                "text": "How much of each factor is in plasma",
+                "why": "The numbers say nothing about concentration."
+              },
+              {
+                "text": "Which organ makes each factor",
+                "why": "Most are made in the liver regardless of number."
+              },
+              {
+                "text": "The order in which the factors were discovered",
+                "correct": true,
+                "why": "They don't reflect the order of reactions, which is why the cascade's numbers jump around."
+              }
+            ],
+            "explanation": "A common trap: the numbering is historical, not mechanistic."
+          },
+          {
+            "id": "coag-factors-q2",
+            "type": "sata",
+            "prompt": "Which statements about coagulation factors are true? Select all that apply.",
+            "options": [
+              {
+                "text": "Factor VI is an important cofactor",
+                "why": "Factor VI turned out to be Va, so the number was retired."
+              },
+              {
+                "text": "Most are made in the liver",
+                "correct": true,
+                "why": "This is why liver failure prolongs clotting times."
+              },
+              {
+                "text": "Fibrinogen is factor I",
+                "correct": true,
+                "why": "Thrombin converts fibrinogen to fibrin."
+              },
+              {
+                "text": "Factors V and VIII are serine proteases",
+                "why": "V and VIII are cofactors, not enzymes."
+              },
+              {
+                "text": "An \"a\" marks the active form, as in Xa",
+                "correct": true,
+                "why": "Xa is activated factor X."
+              },
+              {
+                "text": "They circulate as inactive zymogens",
+                "correct": true,
+                "why": "Activation happens at the injury site."
+              }
+            ],
+            "explanation": "Knowing which factors are enzymes and which are cofactors helps make sense of tenase and prothrombinase."
+          }
+        ],
         "x": 268,
         "y": 353
       },
@@ -132,6 +509,69 @@
         "group": "cascade",
         "notes": "Vitamin K lets the liver gamma-carboxylate factors II, VII, IX and X and proteins C and S.\n- Carboxylation lets them bind calcium and anchor to phospholipid surfaces\n- VKORC1 recycles vitamin K; this is the enzyme warfarin blocks",
         "placement": "Comes before the pathways because the vitamin K–dependent factors and calcium are needed for them to work. It also lays the groundwork for warfarin.",
+        "challenges": [
+          {
+            "id": "vitamin-k-q1",
+            "type": "sata",
+            "prompt": "Which proteins depend on vitamin K? Select all that apply.",
+            "options": [
+              {
+                "text": "Factor VIII",
+                "why": "Factor VIII isn't vitamin K-dependent; it's the factor missing in hemophilia A."
+              },
+              {
+                "text": "Factor II (prothrombin)",
+                "correct": true,
+                "why": "Vitamin K-dependent."
+              },
+              {
+                "text": "Proteins C and S",
+                "correct": true,
+                "why": "These natural anticoagulants are vitamin K-dependent too."
+              },
+              {
+                "text": "Fibrinogen",
+                "why": "Fibrinogen isn't vitamin K-dependent."
+              },
+              {
+                "text": "Factors IX and X",
+                "correct": true,
+                "why": "Both are vitamin K-dependent."
+              },
+              {
+                "text": "Factor VII",
+                "correct": true,
+                "why": "Vitamin K-dependent, and the shortest-lived, so it falls first on warfarin."
+              }
+            ],
+            "explanation": "Remember \"2, 7, 9, 10, C and S\". Warfarin lowers all of them."
+          },
+          {
+            "id": "vitamin-k-q2",
+            "type": "mcq",
+            "prompt": "What does vitamin K-dependent carboxylation allow these factors to do?",
+            "options": [
+              {
+                "text": "Be released from the liver",
+                "why": "They're released, but they're nonfunctional without carboxylation."
+              },
+              {
+                "text": "Bind calcium and anchor to phospholipid surfaces",
+                "correct": true,
+                "why": "Without carboxylation they can't assemble on activated platelets."
+              },
+              {
+                "text": "Bind directly to collagen",
+                "why": "Collagen binding is a platelet and vWF function."
+              },
+              {
+                "text": "Resist breakdown by plasmin",
+                "why": "Carboxylation doesn't affect plasmin."
+              }
+            ],
+            "explanation": "This is why warfarin, which blocks vitamin K recycling via VKORC1, produces functionally inactive factors."
+          }
+        ],
         "x": 489,
         "y": 459
       },
@@ -141,6 +581,40 @@
         "group": "cascade",
         "notes": "Tissue factor exposed by injury binds factor VIIa; the TF–VIIa complex activates factor X (and IX).\n- This is how coagulation starts in the body\n- Assessed by the PT/INR",
         "placement": "The first pathway taught because it is how clotting actually starts in the body: tissue factor from the injured vessel meets factor VII.",
+        "challenges": [
+          {
+            "id": "extrinsic-pathway-q1",
+            "type": "mcq",
+            "prompt": "Which complex starts coagulation in the body after an injury?",
+            "options": [
+              {
+                "text": "Factor IXa with factor VIIIa",
+                "why": "That's the tenase complex, which amplifies later."
+              },
+              {
+                "text": "Factor Xa with factor Va",
+                "why": "That's prothrombinase, in the common pathway."
+              },
+              {
+                "text": "Tissue factor bound to factor VIIa",
+                "correct": true,
+                "why": "The TF-VIIa complex activates factor X (and IX)."
+              },
+              {
+                "text": "Factor XIIa with high-molecular-weight kininogen",
+                "why": "Contact activation isn't how clotting starts in vivo; XII deficiency causes no bleeding."
+              }
+            ],
+            "explanation": "Tissue factor exposed by injury is the physiological trigger of coagulation."
+          },
+          {
+            "id": "extrinsic-pathway-q2",
+            "type": "recall",
+            "prompt": "Which lab test assesses the extrinsic and common pathways, and which factors does it measure?",
+            "answer": "The PT/INR: factors VII, X, V, II and fibrinogen.",
+            "explanation": "Factor VII is the extrinsic pathway's unique factor, so the PT is the first test to prolong when vitamin K-dependent factors fall."
+          }
+        ],
         "x": 718,
         "y": 353
       },
@@ -150,6 +624,40 @@
         "group": "cascade",
         "notes": "XIIa activates XI; XIa activates IX; IXa with cofactor VIIIa (the \"tenase\" complex) activates X.\n- Factor XII deficiency prolongs the aPTT but doesn't cause bleeding\n- VIII and IX are the factors missing in hemophilia A and B",
         "placement": "Taught second: in the body it mainly amplifies thrombin generation, and following the extrinsic pathway lets learners contrast the two triggers before they converge.",
+        "challenges": [
+          {
+            "id": "intrinsic-pathway-q1",
+            "type": "mcq",
+            "prompt": "A patient has a markedly prolonged aPTT because of factor XII deficiency. What bleeding risk does this cause?",
+            "options": [
+              {
+                "text": "Essentially none: factor XII deficiency doesn't cause bleeding",
+                "correct": true,
+                "why": "Factor XII matters in the test tube, not for clotting in the body."
+              },
+              {
+                "text": "Mucocutaneous bleeding, like von Willebrand disease",
+                "why": "That's a vWF problem."
+              },
+              {
+                "text": "Bleeding only after aspirin",
+                "why": "Factor XII deficiency isn't a platelet disorder."
+              },
+              {
+                "text": "Severe joint bleeding, like hemophilia",
+                "why": "That's factor VIII or IX deficiency."
+              }
+            ],
+            "explanation": "Not every prolonged clotting time means bleeding risk; the cause matters."
+          },
+          {
+            "id": "intrinsic-pathway-q2",
+            "type": "recall",
+            "prompt": "Which two factors form the tenase complex, and what does it activate?",
+            "answer": "Factor IXa with its cofactor VIIIa; it activates factor X.",
+            "explanation": "VIII and IX are the factors missing in hemophilia A and B, which is why those disorders bleed."
+          }
+        ],
         "x": 707,
         "y": 423
       },
@@ -159,6 +667,69 @@
         "group": "cascade",
         "notes": "Xa with cofactor Va (the prothrombinase complex) converts prothrombin (II) to thrombin (IIa).\n- Assembles on phospholipid surfaces, with calcium\n- Both the extrinsic and intrinsic pathways feed into it",
         "placement": "Comes after both pathways because it is where they converge on factor X; the classic Y-shaped model is complete only here.",
+        "challenges": [
+          {
+            "id": "common-pathway-q1",
+            "type": "mcq",
+            "prompt": "What does the prothrombinase complex do?",
+            "options": [
+              {
+                "text": "Converts fibrinogen to fibrin",
+                "why": "That's thrombin's job."
+              },
+              {
+                "text": "Activates factor X",
+                "why": "TF-VIIa and tenase activate X."
+              },
+              {
+                "text": "Converts plasminogen to plasmin",
+                "why": "That's tPA, in fibrinolysis."
+              },
+              {
+                "text": "Converts prothrombin (II) to thrombin (IIa)",
+                "correct": true,
+                "why": "Xa with cofactor Va, on phospholipid with calcium, makes thrombin."
+              }
+            ],
+            "explanation": "Both the extrinsic and intrinsic pathways feed into factor X activation and then prothrombinase."
+          },
+          {
+            "id": "common-pathway-q2",
+            "type": "sata",
+            "prompt": "Which are needed for the prothrombinase complex to work efficiently? Select all that apply.",
+            "options": [
+              {
+                "text": "A phospholipid surface, such as activated platelets",
+                "correct": true,
+                "why": "The complex assembles on membranes."
+              },
+              {
+                "text": "Antithrombin",
+                "why": "Antithrombin inhibits Xa and thrombin."
+              },
+              {
+                "text": "Calcium",
+                "correct": true,
+                "why": "It bridges the factors to the membrane."
+              },
+              {
+                "text": "Plasmin",
+                "why": "Plasmin breaks down fibrin."
+              },
+              {
+                "text": "Factor Va",
+                "correct": true,
+                "why": "The cofactor."
+              },
+              {
+                "text": "Factor Xa",
+                "correct": true,
+                "why": "The enzyme."
+              }
+            ],
+            "explanation": "This is why citrate tubes (which bind calcium) keep blood from clotting before testing."
+          }
+        ],
         "x": 961,
         "y": 392
       },
@@ -168,6 +739,69 @@
         "group": "cascade",
         "notes": "Thrombin converts fibrinogen to fibrin and activates factors V, VIII, XI and XIII and platelets (PAR receptors).\n- This positive feedback produces a thrombin burst\n- Bound to thrombomodulin it turns anticoagulant, activating protein C",
         "placement": "The central product of the cascade, placed right after the pathway that makes it. Its several actions explain amplification and set up the regulators.",
+        "challenges": [
+          {
+            "id": "thrombin-q1",
+            "type": "sata",
+            "prompt": "What does thrombin do? Select all that apply.",
+            "options": [
+              {
+                "text": "Activates factor XIII",
+                "correct": true,
+                "why": "XIIIa cross-links fibrin."
+              },
+              {
+                "text": "Activates factors V, VIII and XI",
+                "correct": true,
+                "why": "This positive feedback amplifies clotting."
+              },
+              {
+                "text": "Converts plasminogen to plasmin",
+                "why": "tPA does this."
+              },
+              {
+                "text": "Converts fibrinogen to fibrin",
+                "correct": true,
+                "why": "Its central job."
+              },
+              {
+                "text": "Inactivates factor Va directly",
+                "why": "Activated protein C inactivates Va; thrombin activates protein C only when bound to thrombomodulin."
+              },
+              {
+                "text": "Activates platelets through PAR receptors",
+                "correct": true,
+                "why": "Thrombin is a strong platelet activator."
+              }
+            ],
+            "explanation": "Thrombin amplifies its own production, producing a thrombin burst."
+          },
+          {
+            "id": "thrombin-q2",
+            "type": "mcq",
+            "prompt": "When thrombin binds thrombomodulin on intact endothelium, what happens?",
+            "options": [
+              {
+                "text": "It converts more fibrinogen to fibrin",
+                "why": "Bound to thrombomodulin, thrombin loses its procoagulant actions."
+              },
+              {
+                "text": "It activates protein C and becomes anticoagulant",
+                "correct": true,
+                "why": "This confines clotting to the injury site."
+              },
+              {
+                "text": "It is broken down by plasmin",
+                "why": "Plasmin targets fibrin, not thrombin."
+              },
+              {
+                "text": "It activates more platelets",
+                "why": "Its platelet-activating role is lost when bound."
+              }
+            ],
+            "explanation": "The same enzyme can promote or limit clotting, depending on where it is."
+          }
+        ],
         "x": 1170,
         "y": 392
       },
@@ -177,6 +811,40 @@
         "group": "cascade",
         "notes": "Fibrin strands polymerize through the platelet plug; factor XIIIa cross-links them into a stable clot.\n- The result is the secondary hemostatic plug\n- Clot retraction by platelets pulls wound edges together",
         "placement": "The end point of the cascade: thrombin turns fibrinogen into fibrin, and factor XIII stabilizes the mesh.",
+        "challenges": [
+          {
+            "id": "fibrin-q1",
+            "type": "mcq",
+            "prompt": "Which factor cross-links fibrin into a stable clot?",
+            "options": [
+              {
+                "text": "Factor VIIa",
+                "why": "VIIa starts coagulation with tissue factor."
+              },
+              {
+                "text": "Factor Xa",
+                "why": "Xa makes thrombin."
+              },
+              {
+                "text": "Factor XIIIa",
+                "correct": true,
+                "why": "Thrombin activates XIII; XIIIa cross-links fibrin strands."
+              },
+              {
+                "text": "Thrombomodulin",
+                "why": "Thrombomodulin is an anticoagulant cofactor."
+              }
+            ],
+            "explanation": "Cross-linked fibrin is what D-dimer comes from when it's broken down."
+          },
+          {
+            "id": "fibrin-q2",
+            "type": "recall",
+            "prompt": "What is clot retraction, and what does it do?",
+            "answer": "Platelets contract and pull the fibrin mesh tighter, shrinking the clot and drawing the wound edges together.",
+            "explanation": "The result is the stable secondary hemostatic plug."
+          }
+        ],
         "x": 1395,
         "y": 423
       },
@@ -186,6 +854,41 @@
         "group": "cascade",
         "notes": "Today coagulation is described on cell surfaces, not as separate pathways:\n- Initiation: TF-bearing cells make a little thrombin\n- Amplification: thrombin activates platelets and factors V, VIII and XI\n- Propagation: tenase and prothrombinase on platelets make a thrombin burst",
         "placement": "Placed last on purpose: learners master the simpler classic pathways first, then refine them into the more accurate cell-based model, which ties platelets and the cascade together.",
+        "challenges": [
+          {
+            "id": "cell-based-model-q1",
+            "type": "mcq",
+            "prompt": "In the cell-based model, which phase produces the large thrombin burst?",
+            "options": [
+              {
+                "text": "Initiation, on tissue-factor-bearing cells",
+                "why": "Initiation makes only a little thrombin."
+              },
+              {
+                "text": "Fibrinolysis, on endothelium",
+                "why": "Fibrinolysis breaks clots down."
+              },
+              {
+                "text": "Amplification, in the plasma",
+                "why": "Amplification activates platelets and cofactors so propagation can happen."
+              },
+              {
+                "text": "Propagation, on activated platelet surfaces",
+                "correct": true,
+                "why": "Tenase and prothrombinase assemble on platelets and make thrombin rapidly."
+              }
+            ],
+            "explanation": "Initiation, amplification and propagation happen on cell surfaces, not as separate free-floating pathways."
+          },
+          {
+            "id": "cell-based-model-q2",
+            "type": "case",
+            "scenario": "A student asks why hemophilia causes serious bleeding if the extrinsic pathway (tissue factor and VIIa) is normal and starts clotting.",
+            "prompt": "Using the cell-based model, how would you explain it?",
+            "answer": "TF-VIIa makes only a small amount of thrombin before TFPI shuts it down. Sustained clotting needs propagation on platelets, where tenase (IXa with VIIIa) makes most of the factor Xa. Without VIII or IX there's no thrombin burst.",
+            "explanation": "The cell-based model explains clinical bleeding better than the separate pathways do."
+          }
+        ],
         "x": 1387,
         "y": 353
       },
@@ -195,6 +898,40 @@
         "group": "regulation",
         "notes": "Antithrombin inactivates thrombin and factor Xa (and IXa, XIa).\n- Heparin accelerates it dramatically; this is how heparins work\n- Inherited deficiency increases clot risk",
         "placement": "The first brake, right after thrombin because it inactivates thrombin and factor Xa. It is also how heparin works, which comes later.",
+        "challenges": [
+          {
+            "id": "antithrombin-q1",
+            "type": "mcq",
+            "prompt": "How does heparin work?",
+            "options": [
+              {
+                "text": "It greatly accelerates antithrombin",
+                "correct": true,
+                "why": "Antithrombin then inactivates thrombin and factor Xa much faster."
+              },
+              {
+                "text": "It dissolves existing fibrin",
+                "why": "That's a thrombolytic; heparin prevents clot growth."
+              },
+              {
+                "text": "It blocks vitamin K recycling",
+                "why": "That's warfarin."
+              },
+              {
+                "text": "It directly inhibits factor Xa without a cofactor",
+                "why": "That's the direct Xa inhibitors, such as apixaban."
+              }
+            ],
+            "explanation": "Heparin needs antithrombin, so inherited antithrombin deficiency can cause heparin resistance."
+          },
+          {
+            "id": "antithrombin-q2",
+            "type": "recall",
+            "prompt": "Which clotting factors does antithrombin inactivate?",
+            "answer": "Mainly thrombin and factor Xa (and also IXa and XIa).",
+            "explanation": "Inherited antithrombin deficiency raises clot risk."
+          }
+        ],
         "x": 1410,
         "y": 955
       },
@@ -204,6 +941,68 @@
         "group": "regulation",
         "notes": "Thrombin bound to endothelial thrombomodulin activates protein C; with cofactor protein S it inactivates Va and VIIIa.\n- Both are vitamin K–dependent\n- Factor V Leiden resists this inactivation",
         "placement": "The second brake. It needs thrombin (bound to thrombomodulin) to switch on, and it explains warfarin's early clotting risk and some thrombophilias.",
+        "challenges": [
+          {
+            "id": "protein-c-s-q1",
+            "type": "mcq",
+            "prompt": "A patient has factor V Leiden. Why are they at higher risk of clots?",
+            "options": [
+              {
+                "text": "They make too much factor V",
+                "why": "Factor V Leiden is a structural change, not overproduction."
+              },
+              {
+                "text": "They can't make protein S",
+                "why": "That's a separate deficiency."
+              },
+              {
+                "text": "Their platelets can't adhere",
+                "why": "That would cause bleeding, not clots."
+              },
+              {
+                "text": "Their factor Va resists inactivation by activated protein C",
+                "correct": true,
+                "why": "Clotting isn't switched off normally."
+              }
+            ],
+            "explanation": "Factor V Leiden is the most common inherited thrombophilia in people of European descent."
+          },
+          {
+            "id": "protein-c-s-q2",
+            "type": "sata",
+            "prompt": "Which statements about proteins C and S are true? Select all that apply.",
+            "options": [
+              {
+                "text": "Activated protein C, with protein S, inactivates Va and VIIIa",
+                "correct": true,
+                "why": "These are the key cofactors."
+              },
+              {
+                "text": "Protein S activates factor X",
+                "why": "Protein S is a cofactor for activated protein C."
+              },
+              {
+                "text": "Both are vitamin K-dependent",
+                "correct": true,
+                "why": "Their levels fall when warfarin is started."
+              },
+              {
+                "text": "They are procoagulant factors",
+                "why": "They are natural anticoagulants."
+              },
+              {
+                "text": "They are made by platelets",
+                "why": "They're made in the liver."
+              },
+              {
+                "text": "Protein C is activated by thrombin bound to thrombomodulin",
+                "correct": true,
+                "why": "This is the brake that limits clotting."
+              }
+            ],
+            "explanation": "Protein C falls early on warfarin, which is why acute clots are bridged with heparin."
+          }
+        ],
         "x": 1379,
         "y": 1008
       },
@@ -213,6 +1012,40 @@
         "group": "regulation",
         "notes": "TFPI shuts down the TF–VIIa complex once some factor Xa has formed.\n- It limits initiation, which is why amplification on platelets is needed to sustain clotting",
         "placement": "Completes the brakes by shutting down the trigger (tissue factor with factor VIIa), so learners see regulation at the start of the cascade as well as the end.",
+        "challenges": [
+          {
+            "id": "tfpi-q1",
+            "type": "mcq",
+            "prompt": "What does tissue factor pathway inhibitor (TFPI) do?",
+            "options": [
+              {
+                "text": "Breaks down fibrin",
+                "why": "That's plasmin."
+              },
+              {
+                "text": "Blocks platelet adhesion",
+                "why": "That's not TFPI's role."
+              },
+              {
+                "text": "Shuts down the TF-VIIa complex once some Xa has formed",
+                "correct": true,
+                "why": "This limits initiation."
+              },
+              {
+                "text": "Inactivates thrombin",
+                "why": "That's antithrombin."
+              }
+            ],
+            "explanation": "Because TFPI limits initiation, sustained clotting depends on amplification on platelets."
+          },
+          {
+            "id": "tfpi-q2",
+            "type": "recall",
+            "prompt": "Why does coagulation need amplification on platelets, given that tissue factor starts it?",
+            "answer": "TFPI quickly shuts down the TF-VIIa complex, so only a little thrombin is made; amplification and propagation on platelets keep clotting going.",
+            "explanation": "This links TFPI to the cell-based model and to hemophilia."
+          }
+        ],
         "x": 1160,
         "y": 955
       },
@@ -222,6 +1055,63 @@
         "group": "regulation",
         "notes": "tPA from endothelium converts plasminogen to plasmin, which breaks fibrin into fibrin degradation products.\n- PAI-1 inhibits tPA; alpha-2-antiplasmin inhibits plasmin\n- Keeps clots local and temporary",
         "placement": "Ends the physiology with clot breakdown. It needs fibrin, and it leads to D-dimer and to thrombolytic drugs.",
+        "challenges": [
+          {
+            "id": "fibrinolysis-q1",
+            "type": "mcq",
+            "prompt": "Which enzyme breaks fibrin into fibrin degradation products?",
+            "options": [
+              {
+                "text": "Plasmin",
+                "correct": true,
+                "why": "tPA converts plasminogen to plasmin, which digests fibrin."
+              },
+              {
+                "text": "Factor XIIIa",
+                "why": "XIIIa cross-links fibrin."
+              },
+              {
+                "text": "Thrombin",
+                "why": "Thrombin makes fibrin."
+              },
+              {
+                "text": "Antithrombin",
+                "why": "Antithrombin inhibits clotting enzymes."
+              }
+            ],
+            "explanation": "Fibrinolysis keeps clots local and temporary."
+          },
+          {
+            "id": "fibrinolysis-q2",
+            "type": "sata",
+            "prompt": "Which substances limit fibrinolysis? Select all that apply.",
+            "options": [
+              {
+                "text": "Alpha-2-antiplasmin",
+                "correct": true,
+                "why": "It inhibits plasmin."
+              },
+              {
+                "text": "tPA",
+                "why": "tPA activates fibrinolysis."
+              },
+              {
+                "text": "Plasminogen",
+                "why": "Plasminogen is the precursor of plasmin."
+              },
+              {
+                "text": "Thrombomodulin",
+                "why": "Thrombomodulin activates protein C; it doesn't inhibit fibrinolysis."
+              },
+              {
+                "text": "PAI-1",
+                "correct": true,
+                "why": "It inhibits tPA."
+              }
+            ],
+            "explanation": "The balance of activators and inhibitors decides how quickly a clot is removed."
+          }
+        ],
         "x": 1654,
         "y": 955
       },
@@ -231,6 +1121,41 @@
         "group": "labs",
         "notes": "D-dimer is made when plasmin breaks down cross-linked fibrin: it shows clot formation and breakdown.\n- Sensitive but not specific; a normal result helps rule out VTE when clinical probability is low\n- Fibrinogen (factor I) falls when clotting consumes it, as in DIC",
         "placement": "Closes the labs with tests of clot formation and breakdown, mirroring fibrinolysis as the last physiology step. Both are needed to recognize DIC.",
+        "challenges": [
+          {
+            "id": "d-dimer-fibrinogen-q1",
+            "type": "mcq",
+            "prompt": "A low-risk outpatient with calf pain has a normal D-dimer. What does this result mean?",
+            "options": [
+              {
+                "text": "It confirms a DVT",
+                "why": "A normal D-dimer argues against clot."
+              },
+              {
+                "text": "It helps rule out a VTE",
+                "correct": true,
+                "why": "D-dimer is sensitive, so a normal result with low clinical probability makes VTE unlikely."
+              },
+              {
+                "text": "It's meaningless because D-dimer isn't specific",
+                "why": "Not being specific limits a high result, not a normal one."
+              },
+              {
+                "text": "It means fibrinogen is low",
+                "why": "D-dimer and fibrinogen are separate tests."
+              }
+            ],
+            "explanation": "D-dimer is a rule-out test: high results have many causes (surgery, infection, pregnancy, cancer)."
+          },
+          {
+            "id": "d-dimer-fibrinogen-q2",
+            "type": "case",
+            "scenario": "A patient with septic shock has oozing from IV sites. Labs: platelets 40,000/µL, fibrinogen low, PT and aPTT prolonged, D-dimer very high.",
+            "prompt": "What process do these results suggest, and why is fibrinogen low?",
+            "answer": "Disseminated intravascular coagulation (DIC): widespread clotting consumes platelets and factors, including fibrinogen, while fibrinolysis raises D-dimer.",
+            "explanation": "Falling fibrinogen and rising D-dimer together point to consumption."
+          }
+        ],
         "x": 1866,
         "y": 683
       },
@@ -240,6 +1165,41 @@
         "group": "labs",
         "notes": "Prothrombin time tests the extrinsic and common pathways (VII, X, V, II, fibrinogen).\n- The INR standardizes PT across labs\n- Used to monitor warfarin; many indications target INR 2–3",
         "placement": "Tests the extrinsic and common pathways. It comes before aPTT to match the order the pathways were taught, and it is needed for warfarin.",
+        "challenges": [
+          {
+            "id": "pt-inr-q1",
+            "type": "mcq",
+            "prompt": "Why is the INR, rather than the raw PT in seconds, used to monitor warfarin?",
+            "options": [
+              {
+                "text": "It's more sensitive to heparin",
+                "why": "Heparin is monitored with the aPTT or anti-Xa."
+              },
+              {
+                "text": "It reflects platelet function",
+                "why": "It reflects clotting factors."
+              },
+              {
+                "text": "It standardizes PT results across labs and reagents",
+                "correct": true,
+                "why": "So the same target range applies anywhere."
+              },
+              {
+                "text": "It measures factor VIII",
+                "why": "Neither PT nor INR measures factor VIII."
+              }
+            ],
+            "explanation": "Many warfarin indications target an INR of 2-3, but the target depends on the indication."
+          },
+          {
+            "id": "pt-inr-q2",
+            "type": "case",
+            "scenario": "A patient taking warfarin for atrial fibrillation has an INR of 5.8 and no bleeding.",
+            "prompt": "What should the nurse do?",
+            "answer": "Hold the next warfarin dose and notify the provider promptly; assess for bleeding (gums, urine, stool, bruising, neurological changes); review recent drug changes, diet and illness; and expect orders for dose adjustment and possibly oral vitamin K per protocol.",
+            "explanation": "A high INR means bleeding risk even before bleeding appears; management follows the prescriber's protocol."
+          }
+        ],
         "x": 1208,
         "y": 630
       },
@@ -249,6 +1209,40 @@
         "group": "labs",
         "notes": "Activated partial thromboplastin time tests the intrinsic and common pathways (XII, XI, IX, VIII, X, V, II, fibrinogen).\n- Used to monitor unfractionated heparin (some protocols use anti-Xa levels instead)\n- Prolonged in hemophilia A and B",
         "placement": "Tests the intrinsic and common pathways. Contrasting it with PT/INR lets learners locate a defect, and it sets up heparin monitoring and hemophilia.",
+        "challenges": [
+          {
+            "id": "aptt-q1",
+            "type": "recall",
+            "prompt": "Which anticoagulant is classically monitored with the aPTT?",
+            "answer": "Unfractionated heparin (some protocols use anti-Xa levels instead).",
+            "explanation": "Know which test goes with which drug: INR for warfarin, aPTT or anti-Xa for UFH; DOACs and LMWH usually need no routine monitoring."
+          },
+          {
+            "id": "aptt-q2",
+            "type": "mcq",
+            "prompt": "Which pattern fits hemophilia A?",
+            "options": [
+              {
+                "text": "Prolonged aPTT, normal PT, normal platelet count",
+                "correct": true,
+                "why": "Factor VIII is in the intrinsic pathway, tested by the aPTT."
+              },
+              {
+                "text": "Prolonged PT and aPTT, low platelets, high D-dimer",
+                "why": "That's the pattern of DIC."
+              },
+              {
+                "text": "Prolonged PT, normal aPTT, normal platelets",
+                "why": "That suggests factor VII deficiency or early warfarin effect."
+              },
+              {
+                "text": "Low platelets, normal PT and aPTT",
+                "why": "That's thrombocytopenia."
+              }
+            ],
+            "explanation": "Lab patterns point to the part of hemostasis that's failing."
+          }
+        ],
         "x": 1212,
         "y": 683
       },
@@ -258,6 +1252,51 @@
         "group": "drugs",
         "notes": "- Aspirin irreversibly blocks COX-1, cutting thromboxane A2 for the platelet's lifespan\n- P2Y12 inhibitors (such as clopidogrel) block ADP signaling\n- IV GPIIb/IIIa inhibitors block aggregation directly\nUsed mainly to prevent arterial clots.",
         "placement": "First, because they act on the earliest step (platelet aggregation), so the drugs follow the same path as the physiology.",
+        "challenges": [
+          {
+            "id": "antiplatelets-q1",
+            "type": "sata",
+            "prompt": "Which drugs are antiplatelet agents? Select all that apply.",
+            "options": [
+              {
+                "text": "Warfarin",
+                "why": "An anticoagulant that lowers vitamin K-dependent factors."
+              },
+              {
+                "text": "Alteplase",
+                "why": "A thrombolytic."
+              },
+              {
+                "text": "Enoxaparin",
+                "why": "A low-molecular-weight heparin, an anticoagulant."
+              },
+              {
+                "text": "Clopidogrel",
+                "correct": true,
+                "why": "A P2Y12 (ADP receptor) inhibitor."
+              },
+              {
+                "text": "Aspirin",
+                "correct": true,
+                "why": "Blocks COX-1 irreversibly."
+              },
+              {
+                "text": "IV GPIIb/IIIa inhibitors",
+                "correct": true,
+                "why": "Block aggregation directly."
+              }
+            ],
+            "explanation": "Antiplatelets mainly prevent arterial clots (heart attack, stroke, stent thrombosis)."
+          },
+          {
+            "id": "antiplatelets-q2",
+            "type": "case",
+            "scenario": "A patient on daily aspirin and clopidogrel after a coronary stent asks if they can stop both for a week before a dental extraction.",
+            "prompt": "How should the nurse respond?",
+            "answer": "Advise them not to stop either drug on their own: stopping dual antiplatelet therapy early after a stent risks stent thrombosis. They should tell the dentist and contact the cardiologist or prescriber, who will decide; most dental work can be managed with local measures.",
+            "explanation": "The decision to interrupt antiplatelets balances bleeding against clot risk and belongs to the prescriber."
+          }
+        ],
         "x": 1174,
         "y": 168
       },
@@ -267,6 +1306,68 @@
         "group": "drugs",
         "notes": "Unfractionated heparin (UFH) and low-molecular-weight heparin (LMWH) work through antithrombin.\n- UFH inhibits thrombin and Xa, has a short half-life, and is monitored by aPTT or anti-Xa\n- LMWH acts mainly on Xa and usually needs no routine monitoring\n- Protamine fully reverses UFH and only partly reverses LMWH",
         "placement": "The first anticoagulant, because its mechanism is antithrombin, just learned, and unfractionated heparin is monitored with aPTT.",
+        "challenges": [
+          {
+            "id": "heparins-q1",
+            "type": "mcq",
+            "prompt": "Which agent fully reverses unfractionated heparin?",
+            "options": [
+              {
+                "text": "Desmopressin",
+                "why": "Desmopressin helps some von Willebrand disease."
+              },
+              {
+                "text": "Vitamin K",
+                "why": "Vitamin K reverses warfarin."
+              },
+              {
+                "text": "Idarucizumab",
+                "why": "Idarucizumab reverses dabigatran."
+              },
+              {
+                "text": "Protamine sulfate",
+                "correct": true,
+                "why": "Protamine binds UFH; it only partly reverses LMWH."
+              }
+            ],
+            "explanation": "Know the reversal agent for each anticoagulant."
+          },
+          {
+            "id": "heparins-q2",
+            "type": "sata",
+            "prompt": "Which statements about heparins are true? Select all that apply.",
+            "options": [
+              {
+                "text": "LMWH acts mainly on factor Xa",
+                "correct": true,
+                "why": "And usually needs no routine monitoring."
+              },
+              {
+                "text": "UFH has a short half-life",
+                "correct": true,
+                "why": "Its effect wears off within hours after stopping an infusion."
+              },
+              {
+                "text": "Both UFH and LMWH work through antithrombin",
+                "correct": true,
+                "why": "They accelerate antithrombin."
+              },
+              {
+                "text": "Protamine fully reverses LMWH",
+                "why": "It only partly reverses LMWH."
+              },
+              {
+                "text": "LMWH is monitored with the INR",
+                "why": "The INR is for warfarin."
+              },
+              {
+                "text": "Heparins dissolve existing clots",
+                "why": "They prevent clot growth; the body's fibrinolysis dissolves clots."
+              }
+            ],
+            "explanation": "Kidney function matters for LMWH dosing because it's cleared by the kidneys."
+          }
+        ],
         "x": 1661,
         "y": 199
       },
@@ -276,6 +1377,41 @@
         "group": "drugs",
         "notes": "An immune reaction: antibodies to PF4–heparin complexes activate platelets.\n- Platelet count typically falls by more than 50% about 5–10 days after starting heparin\n- Paradoxically causes clots; stop all heparin and use a non-heparin anticoagulant per protocol",
         "placement": "Right after heparins: a heparin complication recognized by a falling platelet count, so both prerequisites are fresh.",
+        "challenges": [
+          {
+            "id": "hit-q1",
+            "type": "case",
+            "scenario": "A patient on heparin for 7 days has a platelet count that fell from 240,000 to 95,000/µL. Today the left leg is swollen and painful.",
+            "prompt": "What do you suspect, and what are the priority actions?",
+            "answer": "Heparin-induced thrombocytopenia with a new thrombosis. Notify the provider immediately; expect all heparin to be stopped, including flushes and LMWH; label heparin as an allergy; and expect a non-heparin anticoagulant and HIT testing per protocol. Don't give platelets unless ordered.",
+            "explanation": "HIT is paradoxical: low platelets with clots, not bleeding."
+          },
+          {
+            "id": "hit-q2",
+            "type": "mcq",
+            "prompt": "What is the typical timing of the platelet fall in heparin-induced thrombocytopenia?",
+            "options": [
+              {
+                "text": "After several months of therapy",
+                "why": "HIT usually appears within the first two weeks."
+              },
+              {
+                "text": "More than a 50% fall about 5-10 days after starting heparin",
+                "correct": true,
+                "why": "Antibodies to PF4-heparin take days to form."
+              },
+              {
+                "text": "Within the first hour of the first dose",
+                "why": "That's too early for antibodies to form, unless there was recent heparin exposure."
+              },
+              {
+                "text": "Only after heparin is stopped",
+                "why": "HIT develops during exposure."
+              }
+            ],
+            "explanation": "Recent heparin exposure (within about 3 months) can cause a faster onset."
+          }
+        ],
         "x": 1882,
         "y": 129
       },
@@ -285,6 +1421,69 @@
         "group": "drugs",
         "notes": "Blocks VKORC1, lowering functional II, VII, IX and X; monitored with the INR.\n- Full effect takes days; protein C also falls early, so acute clots are bridged with heparin\n- Many drug and dietary vitamin K interactions; consistency matters\n- Reversed with vitamin K; prothrombin complex concentrate for serious bleeding",
         "placement": "Follows heparin to contrast a fast injected drug with a slow oral one. It builds on vitamin K, PT/INR monitoring and protein C, the reason for bridging with heparin.",
+        "challenges": [
+          {
+            "id": "warfarin-q1",
+            "type": "mcq",
+            "prompt": "Why are patients with an acute clot started on heparin along with warfarin?",
+            "options": [
+              {
+                "text": "Warfarin is ineffective without heparin",
+                "why": "It's effective once factor levels fall."
+              },
+              {
+                "text": "Warfarin makes heparin work faster",
+                "why": "They work by different mechanisms."
+              },
+              {
+                "text": "Heparin reverses warfarin's side effects",
+                "why": "Heparin doesn't reverse warfarin."
+              },
+              {
+                "text": "Warfarin takes days to work, and protein C falls early",
+                "correct": true,
+                "why": "Heparin covers the gap and the early prothrombotic period."
+              }
+            ],
+            "explanation": "Heparin is continued until the INR is therapeutic, per protocol."
+          },
+          {
+            "id": "warfarin-q2",
+            "type": "sata",
+            "prompt": "What should a patient starting warfarin be taught? Select all that apply.",
+            "options": [
+              {
+                "text": "Keep regular INR tests",
+                "correct": true,
+                "why": "Doses are adjusted to the INR."
+              },
+              {
+                "text": "Report bleeding signs such as black stools or unusual bruising",
+                "correct": true,
+                "why": "Early reporting prevents serious bleeding."
+              },
+              {
+                "text": "Avoid all green vegetables",
+                "why": "Consistency, not avoidance, is the goal."
+              },
+              {
+                "text": "Keep vitamin K intake (such as leafy greens) consistent",
+                "correct": true,
+                "why": "Sudden changes alter the INR."
+              },
+              {
+                "text": "Double the next dose after a missed dose",
+                "why": "Follow the prescriber's instructions instead."
+              },
+              {
+                "text": "Check with the prescriber or pharmacist before new drugs or supplements",
+                "correct": true,
+                "why": "Many interactions change the INR."
+              }
+            ],
+            "explanation": "Consistency and communication keep warfarin safe."
+          }
+        ],
         "x": 1663,
         "y": 252
       },
@@ -294,6 +1493,69 @@
         "group": "drugs",
         "notes": "- Dabigatran directly inhibits thrombin\n- Apixaban, rivaroxaban and edoxaban inhibit factor Xa\nFixed doses with no routine INR monitoring; kidney function and interactions still matter. Dabigatran can be reversed with idarucizumab; check current guidance for Xa-inhibitor reversal.",
         "placement": "After warfarin because DOACs are easiest to understand by contrast: fixed dosing, no routine INR monitoring, and a single direct target.",
+        "challenges": [
+          {
+            "id": "doacs-q1",
+            "type": "mcq",
+            "prompt": "Which drug is a direct thrombin inhibitor?",
+            "options": [
+              {
+                "text": "Dabigatran",
+                "correct": true,
+                "why": "It can be reversed with idarucizumab."
+              },
+              {
+                "text": "Warfarin",
+                "why": "Warfarin lowers vitamin K-dependent factors."
+              },
+              {
+                "text": "Rivaroxaban",
+                "why": "Rivaroxaban inhibits factor Xa."
+              },
+              {
+                "text": "Apixaban",
+                "why": "Apixaban inhibits factor Xa."
+              }
+            ],
+            "explanation": "Direct oral anticoagulants act on one target: thrombin (dabigatran) or factor Xa (the \"-xabans\")."
+          },
+          {
+            "id": "doacs-q2",
+            "type": "sata",
+            "prompt": "What should the nurse check or teach for a patient on a DOAC? Select all that apply.",
+            "options": [
+              {
+                "text": "Report bleeding signs",
+                "correct": true,
+                "why": "Bleeding is the main risk."
+              },
+              {
+                "text": "Kidney function",
+                "correct": true,
+                "why": "Most DOACs are partly cleared by the kidneys."
+              },
+              {
+                "text": "Drug interactions",
+                "correct": true,
+                "why": "Some drugs raise or lower DOAC levels."
+              },
+              {
+                "text": "Take doses on schedule without skipping",
+                "correct": true,
+                "why": "Their short half-lives mean missed doses quickly lose protection."
+              },
+              {
+                "text": "Strict avoidance of vitamin K foods",
+                "why": "Vitamin K doesn't affect DOACs."
+              },
+              {
+                "text": "Routine INR monitoring",
+                "why": "DOACs don't need routine INR monitoring."
+              }
+            ],
+            "explanation": "Fixed doses don't mean no monitoring: kidneys, interactions and adherence matter."
+          }
+        ],
         "x": 1859,
         "y": 252
       },
@@ -303,6 +1565,40 @@
         "group": "drugs",
         "notes": "Recombinant tPA (such as alteplase) converts plasminogen to plasmin to dissolve an existing clot.\n- Used for selected strokes, MIs and massive PE under strict criteria\n- The main risk is serious bleeding, including intracranial",
         "placement": "The last drug class, matching fibrinolysis as the last physiology step. It is the only class that dissolves an existing clot rather than preventing one.",
+        "challenges": [
+          {
+            "id": "thrombolytics-q1",
+            "type": "mcq",
+            "prompt": "A patient receiving alteplase for an acute ischemic stroke develops a sudden severe headache and vomiting. What is the priority action?",
+            "options": [
+              {
+                "text": "Slow the infusion rate",
+                "why": "Suspected intracranial bleeding means stopping, not slowing."
+              },
+              {
+                "text": "Stop the infusion and notify the provider immediately",
+                "correct": true,
+                "why": "These are signs of intracranial bleeding."
+              },
+              {
+                "text": "Give an antiemetic and continue the infusion",
+                "why": "This could miss a life-threatening bleed."
+              },
+              {
+                "text": "Recheck vital signs in an hour",
+                "why": "This needs immediate action."
+              }
+            ],
+            "explanation": "Serious bleeding, including intracranial, is the main risk of thrombolytics."
+          },
+          {
+            "id": "thrombolytics-q2",
+            "type": "recall",
+            "prompt": "How do thrombolytics such as alteplase differ from anticoagulants?",
+            "answer": "Thrombolytics (recombinant tPA) convert plasminogen to plasmin and dissolve an existing clot; anticoagulants only stop clots from forming or growing.",
+            "explanation": "That's why thrombolytics are reserved for selected strokes, MIs and massive PE under strict criteria."
+          }
+        ],
         "x": 1894,
         "y": 76
       },
@@ -312,6 +1608,41 @@
         "group": "disorders",
         "notes": "X-linked deficiencies of factor VIII (A) or IX (B), so mostly affecting males.\n- Prolonged aPTT with normal PT and platelet count\n- Bleeding into joints and muscles is typical\n- Treated with factor replacement or newer agents (such as emicizumab for A)",
         "placement": "A missing cascade factor, recognized by a prolonged aPTT. Placed after von Willebrand disease so learners can contrast skin and mucosal bleeding with deep joint and muscle bleeding.",
+        "challenges": [
+          {
+            "id": "hemophilia-q1",
+            "type": "case",
+            "scenario": "A 9-year-old boy with hemophilia A falls at school and now has a warm, swollen, painful knee he can't bend.",
+            "prompt": "What is happening, and what does the nurse anticipate?",
+            "answer": "A joint bleed (hemarthrosis). Anticipate prompt factor VIII replacement (or his prescribed treatment plan); rest, ice and elevation of the knee; pain relief with acetaminophen rather than NSAIDs or aspirin; and no IM injections.",
+            "explanation": "Early treatment of joint bleeds prevents long-term joint damage."
+          },
+          {
+            "id": "hemophilia-q2",
+            "type": "mcq",
+            "prompt": "Why does hemophilia mainly affect males?",
+            "options": [
+              {
+                "text": "Females have extra platelets",
+                "why": "Platelets aren't involved."
+              },
+              {
+                "text": "It's caused by testosterone",
+                "why": "It's genetic, not hormonal."
+              },
+              {
+                "text": "The factor VIII and IX genes are on the X chromosome",
+                "correct": true,
+                "why": "Males have one X, so one faulty copy causes disease."
+              },
+              {
+                "text": "Males make less factor VIII",
+                "why": "Production isn't sex-specific; the genetics are."
+              }
+            ],
+            "explanation": "Female carriers can have mild bleeding symptoms."
+          }
+        ],
         "x": 1390,
         "y": 784
       },
@@ -321,6 +1652,69 @@
         "group": "disorders",
         "notes": "The most common inherited bleeding disorder: too little or faulty vWF impairs platelet adhesion.\n- vWF also protects factor VIII, which may be low too\n- Mucocutaneous bleeding: nosebleeds, easy bruising, heavy menstrual bleeding\n- Desmopressin helps many people with type 1",
         "placement": "The first disorder because it is a defect of primary hemostasis (platelet adhesion), matching the physiology order. It also sets up the contrast with hemophilia.",
+        "challenges": [
+          {
+            "id": "vwd-q1",
+            "type": "mcq",
+            "prompt": "Which drug helps many people with type 1 von Willebrand disease?",
+            "options": [
+              {
+                "text": "Aspirin",
+                "why": "Aspirin worsens bleeding and should be avoided."
+              },
+              {
+                "text": "Protamine",
+                "why": "Protamine reverses heparin."
+              },
+              {
+                "text": "Desmopressin",
+                "correct": true,
+                "why": "It releases stored vWF (and factor VIII) from endothelium."
+              },
+              {
+                "text": "Vitamin K",
+                "why": "Vitamin K isn't involved in vWF."
+              }
+            ],
+            "explanation": "In von Willebrand disease, avoid aspirin and NSAIDs."
+          },
+          {
+            "id": "vwd-q2",
+            "type": "sata",
+            "prompt": "Which findings are typical of von Willebrand disease? Select all that apply.",
+            "options": [
+              {
+                "text": "Bleeding mainly into joints",
+                "why": "That's typical of hemophilia."
+              },
+              {
+                "text": "Heavy menstrual bleeding",
+                "correct": true,
+                "why": "Often the presenting problem."
+              },
+              {
+                "text": "Nosebleeds",
+                "correct": true,
+                "why": "Mucocutaneous bleeding is typical."
+              },
+              {
+                "text": "A very low platelet count",
+                "why": "The count is usually normal."
+              },
+              {
+                "text": "Easy bruising",
+                "correct": true,
+                "why": "Mucocutaneous bleeding is typical."
+              },
+              {
+                "text": "Factor VIII may be low",
+                "correct": true,
+                "why": "vWF protects factor VIII."
+              }
+            ],
+            "explanation": "The most common inherited bleeding disorder, affecting both sexes."
+          }
+        ],
         "x": 718,
         "y": 784
       },
@@ -330,6 +1724,51 @@
         "group": "disorders",
         "notes": "Virchow's triad: stasis, endothelial injury and hypercoagulability.\n- Inherited: factor V Leiden, prothrombin G20210A, and protein C, protein S or antithrombin deficiency\n- Acquired: immobility, surgery, cancer, estrogen, antiphospholipid syndrome",
         "placement": "Turns from bleeding to clotting: failures of the brakes (antithrombin, protein C and S) learned in the regulation section.",
+        "challenges": [
+          {
+            "id": "thrombophilia-q1",
+            "type": "sata",
+            "prompt": "Which are part of Virchow's triad? Select all that apply.",
+            "options": [
+              {
+                "text": "Hypercoagulability",
+                "correct": true,
+                "why": "Inherited or acquired clotting tendency."
+              },
+              {
+                "text": "Hemophilia",
+                "why": "That causes bleeding."
+              },
+              {
+                "text": "Thrombocytopenia",
+                "why": "Low platelets raise bleeding risk, not usually clot risk (HIT is an exception)."
+              },
+              {
+                "text": "Vitamin K deficiency",
+                "why": "That causes bleeding."
+              },
+              {
+                "text": "Stasis of blood flow",
+                "correct": true,
+                "why": "Immobility and long journeys cause stasis."
+              },
+              {
+                "text": "Endothelial injury",
+                "correct": true,
+                "why": "Surgery, trauma and catheters damage vessels."
+              }
+            ],
+            "explanation": "Most VTE prevention targets one corner of the triad: early mobility, compression, anticoagulants."
+          },
+          {
+            "id": "thrombophilia-q2",
+            "type": "case",
+            "scenario": "A 34-year-old who smokes and takes an estrogen-containing contraceptive has a long flight and develops a swollen, painful calf.",
+            "prompt": "Which risk factors for thrombosis does she have, and which corners of Virchow's triad do they affect?",
+            "answer": "Immobility on the flight (stasis), estrogen (hypercoagulability) and smoking (endothelial injury and hypercoagulability). She needs prompt evaluation for DVT.",
+            "explanation": "Risk factors add up; teaching includes moving during travel and reviewing estrogen use with smokers."
+          }
+        ],
         "x": 1602,
         "y": 784
       },
@@ -339,6 +1778,41 @@
         "group": "disorders",
         "notes": "Widespread clotting consumes platelets and factors, causing small-vessel clots and bleeding at the same time.\n- Triggers include sepsis, trauma, obstetric complications and cancer\n- Labs: low platelets and fibrinogen, prolonged PT/aPTT, high D-dimer\n- Treat the underlying cause and support as needed",
         "placement": "The capstone: clotting and bleeding at the same time, recognized only by combining the whole lab panel, so it comes last.",
+        "challenges": [
+          {
+            "id": "dic-q1",
+            "type": "mcq",
+            "prompt": "Which lab pattern fits DIC?",
+            "options": [
+              {
+                "text": "Low platelets and fibrinogen, prolonged PT and aPTT, high D-dimer",
+                "correct": true,
+                "why": "Clotting consumes platelets and factors while fibrinolysis raises D-dimer."
+              },
+              {
+                "text": "Prolonged PT only",
+                "why": "That fits early warfarin or vitamin K deficiency."
+              },
+              {
+                "text": "Normal platelets, prolonged aPTT only",
+                "why": "That fits hemophilia."
+              },
+              {
+                "text": "Low platelets only",
+                "why": "That fits isolated thrombocytopenia."
+              }
+            ],
+            "explanation": "DIC is consumption: clotting and bleeding at the same time."
+          },
+          {
+            "id": "dic-q2",
+            "type": "case",
+            "scenario": "A woman develops oozing from her IV sites and bleeding gums after a placental abruption. Labs suggest DIC.",
+            "prompt": "What are the nursing priorities?",
+            "answer": "Treat the cause (urgent obstetric management); monitor for bleeding and organ damage from small-vessel clots (urine output, mental status, skin, oxygenation); give blood products as ordered; minimize invasive procedures and apply pressure to sites; and follow lab trends.",
+            "explanation": "Obstetric complications, sepsis, trauma and cancer are common triggers."
+          }
+        ],
         "x": 2100,
         "y": 784
       },
@@ -349,6 +1823,14 @@
         "group": "cascade",
         "notes": "Factor VI was named, then found to be activated factor V (Va), so the number was retired.",
         "placement": "An optional aside placed right after the factor list, where the gap in the numbering is most likely to prompt the question.",
+        "challenges": [
+          {
+            "id": "no-factor-vi-q1",
+            "type": "recall",
+            "prompt": "Why is there no factor VI?",
+            "answer": "It was named and then found to be activated factor V (Va), so the number was retired."
+          }
+        ],
         "x": 475,
         "y": 353
       },
@@ -359,6 +1841,14 @@
         "group": "cascade",
         "notes": "Horseshoe crab blood cells clot in response to bacterial endotoxin.\n- Their extract (the LAL test) is used to check injectable drugs and devices for endotoxin",
         "placement": "Optional comparative biology, placed with the factors because it shows the same cascade logic in another animal.",
+        "challenges": [
+          {
+            "id": "horseshoe-crab-q1",
+            "type": "recall",
+            "prompt": "What is the LAL test, and what is it used for?",
+            "answer": "An extract of horseshoe crab blood cells that clots in response to bacterial endotoxin; it's used to check injectable drugs and medical devices for endotoxin."
+          }
+        ],
         "x": 476,
         "y": 406
       },
@@ -369,6 +1859,14 @@
         "group": "cascade",
         "notes": "Henrik Dam named it for \"Koagulation\" in the 1930s, after chicks fed a fat-free diet developed bleeding.",
         "placement": "Optional history, placed right after vitamin K while the term is fresh.",
+        "challenges": [
+          {
+            "id": "vitamin-k-name-q1",
+            "type": "recall",
+            "prompt": "Where does the \"K\" in vitamin K come from?",
+            "answer": "Koagulation: Henrik Dam named it in the 1930s after chicks fed a fat-free diet developed bleeding."
+          }
+        ],
         "x": 706,
         "y": 476
       },
@@ -379,6 +1877,14 @@
         "group": "drugs",
         "notes": "Cattle bled to death after eating spoiled sweet clover hay containing dicoumarol.\n- Research at the University of Wisconsin led to warfarin, named for the Wisconsin Alumni Research Foundation (WARF)",
         "placement": "Optional history right after warfarin; the story of its discovery reinforces the vitamin K mechanism.",
+        "challenges": [
+          {
+            "id": "sweet-clover-q1",
+            "type": "recall",
+            "prompt": "How did spoiled sweet clover lead to warfarin?",
+            "answer": "Cattle bled to death after eating spoiled sweet clover hay containing dicoumarol; research at the University of Wisconsin led to warfarin, named for the Wisconsin Alumni Research Foundation (WARF)."
+          }
+        ],
         "x": 1857,
         "y": 199
       },
@@ -389,6 +1895,14 @@
         "group": "disorders",
         "notes": "Queen Victoria passed hemophilia to royal families across Europe.\n- DNA from the Romanov family's remains later showed it was hemophilia B",
         "placement": "Optional history right after hemophilia, illustrating X-linked inheritance.",
+        "challenges": [
+          {
+            "id": "royal-disease-q1",
+            "type": "recall",
+            "prompt": "Which type of hemophilia did the Romanov family have, according to DNA testing?",
+            "answer": "Hemophilia B (factor IX deficiency), passed down from Queen Victoria."
+          }
+        ],
         "x": 1616,
         "y": 837
       }

@@ -21,6 +21,7 @@ You are an expert instructional designer who uses Knowledge Space Theory (KST, D
 - Sections (groups): [e.g. "4–7 sections", specific section names, or "none"]
 - Map direction: [left-to-right, or top-to-bottom]
 - Glossary: [yes (recommended): define the technical terms and abbreviations used in the notes; or "none"]
+- Challenges per concept: [e.g. 2 (recommended), or "none"]
 - Things to include or avoid: [optional]
 - Source material: [optional; paste outlines, objectives or notes here]
 
@@ -42,7 +43,14 @@ You are an expert instructional designer who uses Knowledge Space Theory (KST, D
    - For each group, "rationale": why these concepts belong together as one unit (the unifying idea, and what learners gain from meeting them together); and "placement": why the section comes where it does (which earlier sections make it possible and what it prepares for).
    - For each item, "placement": one or two sentences on why it's taught at that point in the sequence.
    Ground every claim in the map: name the actual prerequisites or later concepts involved. Name the sequencing principle where it helps: prerequisite readiness, advance organizer (big picture first), follow the order of the process, normal before abnormal, simple to complex, concrete to abstract, contrast pairs, mirroring an earlier section's order, just in time, capstone last, or a digression placed where curiosity arises. When an order is a design choice rather than forced by prerequisites, say so ("by choice rather than necessity") and give the reason. Avoid vague phrases such as "logical flow" or "builds on prior knowledge" that don't say which knowledge.
-9. Accuracy. Content must be factually correct and consistent with current mainstream references for the field. If something is uncertain or varies by guideline or institution, say so briefly in the notes rather than inventing specifics.
+9. Challenges. Unless the brief says "none", give every core concept the requested number of challenges (default 2): questions that check a learner has mastered that concept, using what it and its prerequisites teach. Digressions may have one, or none.
+   - Test understanding and judgment (recognize, prioritize, act, evaluate), not trivia or the exact wording of the notes.
+   - Types: "mcq" (multiple choice: 4 options, exactly one correct), "sata" (select all that apply: 5 or 6 options, 2 or more correct, never all), "case" (a short "scenario", a question, and a model "answer" the learner compares with their own) and "recall" (a flashcard: "prompt" on the front, "answer" on the back).
+   - Mix types across the map. A concept's two challenges should be different types, and at least one should be "mcq" or "sata" so learners get marked feedback.
+   - Wrong options are plausible to someone who hasn't mastered the concept (common errors and misconceptions), similar in length and style to the right ones, and never "all of the above" or "none of the above". Vary which position holds the correct option.
+   - Give every option a short "why" (why it's right or wrong), and every challenge a one- or two-sentence "explanation" with the teaching point.
+   - Scenarios are brief and realistic and use the same terms as the notes. Where practice varies by guideline or institution, don't make the variable detail the thing being tested.
+10. Accuracy. Content must be factually correct and consistent with current mainstream references for the field. If something is uncertain or varies by guideline or institution, say so briefly in the notes rather than inventing specifics.
 
 ## Output format
 Return ONLY the JSON object: no explanation before or after, no comments, no trailing commas. Use straight double quotes. Escape any double quotes inside text as \". Use \n for line breaks inside "notes".
@@ -59,7 +67,16 @@ Return ONLY the JSON object: no explanation before or after, no comments, no tra
       { "id": "foundations", "label": "Foundations", "rationale": "Why these concepts belong together.", "placement": "Why this section comes here." }
     ],
     "items": [
-      { "id": "short-kebab-id", "label": "Concept label", "group": "foundations", "notes": "Line one.\n- Bullet one\n- Bullet two", "placement": "Why this concept is taught at this point." },
+      { "id": "short-kebab-id", "label": "Concept label", "group": "foundations", "notes": "Line one.\n- Bullet one\n- Bullet two", "placement": "Why this concept is taught at this point.",
+        "challenges": [
+          { "type": "mcq", "prompt": "Question?", "options": [
+              { "text": "Wrong choice", "why": "Why it's wrong." },
+              { "text": "Right choice", "correct": true, "why": "Why it's right." },
+              { "text": "Wrong choice", "why": "Why it's wrong." },
+              { "text": "Wrong choice", "why": "Why it's wrong." } ],
+            "explanation": "The teaching point." },
+          { "type": "case", "scenario": "A short patient situation.", "prompt": "What should the nurse do first?", "answer": "The model answer.", "explanation": "The teaching point." }
+        ] },
       { "id": "an-optional-aside", "label": "Optional aside", "kind": "digression", "group": "foundations", "notes": "Why this is interesting.", "placement": "Why the aside goes here." }
     ],
     "edges": [
@@ -79,6 +96,7 @@ Field rules:
 - items[].kind: leave it out for core concepts; use "digression" for optional enrichment.
 - groups[]: { "id": short kebab-case id, "label": section name, "rationale", "placement" }. items[].group: the id of the item's group. Leave both out if the brief says no sections.
 - rationale (space), groups[].rationale, groups[].placement, items[].placement: plain text as described in step 8. Always include items[].placement. Include the space and group rationale whenever there are groups.
+- items[].challenges[]: { "type": "mcq" | "sata" | "case" | "recall", "prompt", "scenario"?, "options"?, "answer"?, "explanation"? }. "mcq" and "sata" need "options" ([{ "text", "correct"?: true, "why" }]); "case" needs "scenario" and "answer"; "recall" needs "answer". Leave "challenges" out if the brief says none.
 - orientation: "lr" (left to right) or "tb" (top to bottom), as the brief asks; default "lr".
 - glossary[]: { "term", "definition", "aliases" (optional array) }. Each term unique (ignoring case). Leave it out if the brief says no glossary.
 - edges[]: each object means "from" must be mastered before "to". Both must be ids from items. "from" and "to" must differ.
@@ -93,6 +111,7 @@ Field rules:
 - Every glossary term (or one of its aliases) appears word-for-word in at least one concept's notes or label.
 - The sequence contains every id exactly once, and every concept appears after all of its prerequisites.
 - Every item has a "placement", every group has "rationale" and "placement", and each one names real concepts or sections from the map instead of generic phrases.
+- Every core concept has its challenges; every "mcq" has exactly one correct option, every "sata" two or more (not all), and every "case" or "recall" an "answer".
 - The JSON parses: balanced braces and brackets, commas between elements, none after the last.
 
 Now produce the JSON.
@@ -109,7 +128,8 @@ Now produce the JSON.
 | `space.orientation` | no | `"lr"` (default) or `"tb"` |
 | `space.rationale` | no | Organizing principle for the sections and their order; shown on the overview slide |
 | `space.groups[]` | no | `{ "id", "label" }`; optional `"rationale"` (why together), `"placement"` (why here), `"collapsed": true` |
-| `space.items[]` | yes | `id` (unique string), `label`, `notes`; optional `kind: "digression"`, `group`, `placement` (why here), `x`, `y` |
+| `space.items[]` | yes | `id` (unique string), `label`, `notes`; optional `kind: "digression"`, `group`, `placement` (why here), `challenges`, `x`, `y` |
+| `space.items[].challenges[]` | no | `{ "type", "prompt", "scenario"?, "options"?, "answer"?, "explanation"? }`; types `mcq`, `sata`, `case`, `recall`. Options are `{ "text", "correct"?, "why"? }`. Shown after the concept's slide in Present mode and used by Practice mode |
 | `space.edges[]` | no | `{ "from": prerequisite, "to": dependent }` |
 | `space.sequence[]` | no | Teaching order; fixed automatically if invalid or incomplete |
 | `space.glossary[]` | no | `{ "term", "definition", "aliases"? }`; shown as hover definitions in Present mode |
@@ -121,7 +141,8 @@ Workbench also accepts the object without the `format`/`version`/`space` wrapper
 - keeps redundant links but draws them dashed. Remove them with **Remove Redundant Links**;
 - turns a "digression" that a core concept requires into a core concept, with a note in Output;
 - creates any group an item refers to that wasn't declared in `groups`;
-- keeps only the first of any duplicate glossary terms (ignoring case), with a note in Output.
+- keeps only the first of any duplicate glossary terms (ignoring case), with a note in Output;
+- accepts common variants in challenges (`question`, `choices` as plain strings, `correct` as option indexes, `flashcard`, `front`/`back`), makes a multiple-choice question with several correct options select-all-that-apply, and skips unusable challenges (no options, no correct option, no answer), with a note in Output.
 
 Files exported from Workbench (sidebar → download icon) use the same format, so you can also give an existing map to a model and ask it to extend or revise it.
 

@@ -57,6 +57,8 @@ src/
       matrix-view.ts      Matrix (DSM) mode rendering
       glossary.ts         glossary matching, usage, suggestions, bulk-add parsing, AI prompt
       glossary-view.ts    Glossary mode table editor
+      challenges.ts       challenges: parsing, checks, the interactive card, AI prompt and merge
+      practice.ts         Practice mode: fringe-based practice and the placement check
       sample.ts           sample domain shown on first run
       library.ts          Library (downloads files on demand) and local folders
       library-index.ts    index entry for a map file (no browser APIs; also used by vite.config.ts)

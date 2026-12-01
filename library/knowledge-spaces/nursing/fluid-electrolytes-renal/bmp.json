@@ -57,6 +57,50 @@
         "group": "foundations",
         "notes": "A basic metabolic panel (BMP) measures sodium, potassium, chloride, bicarbonate (CO2), BUN, creatinine, glucose and calcium.\n- It checks fluid and electrolyte balance, kidney function, acid–base status and blood sugar\n- Nurses use it to time medications, adjust IV fluids, set precautions and decide what to report",
         "placement": "Opens the map as an advance organizer: the eight values and the nursing decisions they inform.",
+        "challenges": [
+          {
+            "id": "bmp-purpose-q1",
+            "type": "sata",
+            "prompt": "Which values are part of a basic metabolic panel (BMP)? Select all that apply.",
+            "options": [
+              {
+                "text": "BUN and creatinine",
+                "correct": true,
+                "why": "Kidney function."
+              },
+              {
+                "text": "Sodium and potassium",
+                "correct": true,
+                "why": "Electrolytes."
+              },
+              {
+                "text": "Hemoglobin",
+                "why": "On the CBC."
+              },
+              {
+                "text": "Calcium",
+                "correct": true,
+                "why": "Included on the BMP."
+              },
+              {
+                "text": "Albumin",
+                "why": "On the comprehensive panel (CMP), not the BMP."
+              },
+              {
+                "text": "Glucose",
+                "correct": true,
+                "why": "Blood sugar."
+              }
+            ],
+            "explanation": "The BMP covers fluid and electrolyte balance, kidney function, acid-base status and blood sugar."
+          },
+          {
+            "id": "bmp-purpose-q2",
+            "type": "recall",
+            "prompt": "Give three nursing decisions a BMP result can change.",
+            "answer": "Examples: timing or holding medications (such as insulin, digoxin or diuretics), adjusting IV fluids or potassium replacement, starting precautions (seizure, cardiac monitoring, falls), and deciding what to report."
+          }
+        ],
         "x": 40,
         "y": 76
       },
@@ -66,6 +110,40 @@
         "group": "foundations",
         "notes": "About two-thirds of body water is inside cells (intracellular) and one-third outside (extracellular: interstitial fluid and plasma).\n- Sodium is the main extracellular cation; about 98% of potassium is inside cells\n- Water moves toward the side with higher osmolality\n- The kidneys regulate water, electrolytes and acid–base balance",
         "placement": "Comes before any value, because sodium, potassium and fluid shifts only make sense once learners know where water and each electrolyte live.",
+        "challenges": [
+          {
+            "id": "body-fluids-q1",
+            "type": "mcq",
+            "prompt": "Where is most of the body's potassium?",
+            "options": [
+              {
+                "text": "Inside cells",
+                "correct": true,
+                "why": "About 98% is intracellular, so the serum level is a small window onto the total."
+              },
+              {
+                "text": "Bound to bone",
+                "why": "That's calcium and phosphate."
+              },
+              {
+                "text": "In plasma",
+                "why": "Plasma holds only a small fraction."
+              },
+              {
+                "text": "In interstitial fluid",
+                "why": "Mostly extracellular sodium is there."
+              }
+            ],
+            "explanation": "Because so little potassium is outside cells, shifts in or out quickly change the serum level."
+          },
+          {
+            "id": "body-fluids-q2",
+            "type": "recall",
+            "prompt": "When plasma osmolality rises, which way does water move, and what does that do to brain cells?",
+            "answer": "Out of cells into the plasma, toward the higher osmolality; brain cells shrink.",
+            "explanation": "This is why high sodium shrinks brain cells and low sodium swells them."
+          }
+        ],
         "x": 250,
         "y": 129
       },
@@ -76,6 +154,14 @@
         "group": "foundations",
         "notes": "In 1834 Michael Faraday introduced the words electrolyte, ion, anode and cathode, with help from the scholar William Whewell.",
         "placement": "Optional history right after the word electrolyte is introduced.",
+        "challenges": [
+          {
+            "id": "faraday-q1",
+            "type": "recall",
+            "prompt": "Who introduced the word \"electrolyte\", and when?",
+            "answer": "Michael Faraday, in 1834, with help from William Whewell."
+          }
+        ],
         "x": 494,
         "y": 76
       },
@@ -85,6 +171,51 @@
         "group": "foundations",
         "notes": "A BMP is drawn into the tube your lab specifies (serum, or plasma from a heparin tube).\n- A tight tourniquet left on too long, fist pumping or a hemolyzed sample falsely raises potassium\n- Don't draw above an infusing IV: dextrose or saline contaminates the sample\n- Note fasting status and timing relative to insulin and meals for glucose",
         "placement": "Before reading results, because a falsely high potassium or glucose from collection errors is common, and drawing the sample is often a nursing task.",
+        "challenges": [
+          {
+            "id": "specimen-q1",
+            "type": "sata",
+            "prompt": "Which can falsely raise a potassium result? Select all that apply.",
+            "options": [
+              {
+                "text": "Drawing below an IV site",
+                "why": "That's the correct approach."
+              },
+              {
+                "text": "Repeated fist pumping during the draw",
+                "correct": true,
+                "why": "Muscle activity releases potassium."
+              },
+              {
+                "text": "A tourniquet left on too long",
+                "correct": true,
+                "why": "Local stasis and cell leakage."
+              },
+              {
+                "text": "Labeling at the bedside",
+                "why": "That prevents mislabeling, not false results."
+              },
+              {
+                "text": "Gentle tube inversion",
+                "why": "Proper mixing doesn't raise potassium."
+              },
+              {
+                "text": "A hemolyzed sample",
+                "correct": true,
+                "why": "Potassium leaks from broken red cells."
+              }
+            ],
+            "explanation": "Check for a hemolysis comment before acting on a high potassium that doesn't fit the patient."
+          },
+          {
+            "id": "specimen-q2",
+            "type": "case",
+            "scenario": "A patient's BMP drawn from the arm with D5W running shows glucose 480 mg/dL and sodium 128 mEq/L. A fingerstick glucose taken at the same time is 112 mg/dL.",
+            "prompt": "What's the likely cause, and what should you do?",
+            "answer": "Contamination of the sample by the IV fluid (dextrose and free water). Notify the provider and request a redraw from the other arm, or per policy after pausing the infusion; don't treat the false values.",
+            "explanation": "Never draw above an infusing IV."
+          }
+        ],
         "x": 244,
         "y": 76
       },
@@ -94,6 +225,39 @@
         "group": "foundations",
         "notes": "Compare each value with the lab's reference range, the patient's own baseline and the trend over time.\n- Reference ranges vary by lab\n- How fast a value changed matters as much as the value itself\n- Critical values set by the lab need prompt reporting",
         "placement": "Closes the foundations with the habit used for every value: compare with the range, the baseline and the trend.",
+        "challenges": [
+          {
+            "id": "reading-report-q1",
+            "type": "mcq",
+            "prompt": "A patient's sodium fell from 140 to 131 mEq/L over 12 hours. Why is this concerning even though 131 isn't critical?",
+            "options": [
+              {
+                "text": "Any sodium under 135 needs emergency treatment",
+                "why": "Mild, slow hyponatremia is often managed without emergency care."
+              },
+              {
+                "text": "131 is always a lab error",
+                "why": "It's a plausible value."
+              },
+              {
+                "text": "It isn't concerning",
+                "why": "The speed of change matters."
+              },
+              {
+                "text": "A fast fall is more dangerous than a slow one",
+                "correct": true,
+                "why": "The brain hasn't had time to adapt."
+              }
+            ],
+            "explanation": "How fast a value changed matters as much as the value itself."
+          },
+          {
+            "id": "reading-report-q2",
+            "type": "recall",
+            "prompt": "What three comparisons should you make for every BMP value?",
+            "answer": "Compare it with the lab's reference range, the patient's own baseline, and the trend over time (including how fast it changed)."
+          }
+        ],
         "x": 510,
         "y": 129
       },
@@ -103,6 +267,40 @@
         "group": "sodium",
         "notes": "Typical sodium: about 135–145 mEq/L. Serum sodium mostly reflects water balance: how much water there is compared with sodium.\n- Sodium and water problems show up first in the brain\n- Always assess volume status: dry, normal or overloaded",
         "placement": "Opens the sodium section; it needs the fluid compartments, because serum sodium mainly reflects water balance.",
+        "challenges": [
+          {
+            "id": "sodium-basics-q1",
+            "type": "mcq",
+            "prompt": "What does the serum sodium mostly reflect?",
+            "options": [
+              {
+                "text": "Kidney function",
+                "why": "Creatinine reflects kidney function."
+              },
+              {
+                "text": "Acid-base balance",
+                "why": "Bicarbonate reflects acid-base status."
+              },
+              {
+                "text": "Water balance: water relative to sodium",
+                "correct": true,
+                "why": "Too much water lowers sodium; too little raises it."
+              },
+              {
+                "text": "Total body sodium",
+                "why": "Total sodium can be high with a low serum sodium, as in heart failure."
+              }
+            ],
+            "explanation": "Always assess volume status: dry, normal or overloaded."
+          },
+          {
+            "id": "sodium-basics-q2",
+            "type": "recall",
+            "prompt": "Which organ shows the first signs of sodium and water problems, and why?",
+            "answer": "The brain: changes in sodium move water into or out of brain cells, causing swelling or shrinking within the closed skull.",
+            "explanation": "Neurological checks are the key nursing assessment in sodium disorders."
+          }
+        ],
         "x": 742,
         "y": 300
       },
@@ -112,6 +310,52 @@
         "group": "sodium",
         "notes": "Sodium under 135 mEq/L: too much water for the sodium present.\n- Causes: SIADH, thiazide diuretics, heart failure, excess free water, vomiting with water replacement\n- Signs: headache, nausea, confusion, seizures\n- Nursing: neuro checks, seizure precautions, fluid restriction or saline as ordered\n- Correct slowly (often no more than about 8–10 mEq/L in 24 hours) to avoid osmotic demyelination",
         "placement": "Taught first of the two imbalances because it's the more common one in hospitals and carries the key safety rule of slow correction.",
+        "challenges": [
+          {
+            "id": "hyponatremia-q1",
+            "type": "case",
+            "scenario": "A patient with SIADH after a head injury has a sodium of 124 mEq/L and is newly confused with a headache.",
+            "prompt": "What are your priority nursing actions?",
+            "answer": "Neurological checks and seizure precautions; notify the provider; fluid restriction or hypertonic saline as ordered; strict intake and output; and monitor sodium frequently so it rises slowly (often no more than about 8-10 mEq/L in 24 hours).",
+            "explanation": "Too-fast correction risks osmotic demyelination."
+          },
+          {
+            "id": "hyponatremia-q2",
+            "type": "sata",
+            "prompt": "Which can cause hyponatremia? Select all that apply.",
+            "options": [
+              {
+                "text": "SIADH",
+                "correct": true,
+                "why": "Water is retained."
+              },
+              {
+                "text": "Heart failure",
+                "correct": true,
+                "why": "Water retention dilutes sodium."
+              },
+              {
+                "text": "Diabetes insipidus",
+                "why": "Water loss causes hypernatremia."
+              },
+              {
+                "text": "Vomiting replaced with plain water",
+                "correct": true,
+                "why": "Sodium is lost and water replaced."
+              },
+              {
+                "text": "Thiazide diuretics",
+                "correct": true,
+                "why": "Sodium loss with water retention."
+              },
+              {
+                "text": "Lack of access to water",
+                "why": "Causes hypernatremia."
+              }
+            ],
+            "explanation": "Hyponatremia means too much water for the sodium present."
+          }
+        ],
         "x": 1027,
         "y": 406
       },
@@ -121,6 +365,39 @@
         "group": "sodium",
         "notes": "Sodium over 145 mEq/L: too little water for the sodium present.\n- Causes: dehydration, poor access to water (older or confused adults), diabetes insipidus, osmotic diuresis\n- Signs: thirst, dry mucous membranes, restlessness, confusion\n- Nursing: replace water as ordered, slowly, to avoid cerebral edema",
         "placement": "Right after hyponatremia as a contrast pair: too little water instead of too much, with the same slow-correction principle.",
+        "challenges": [
+          {
+            "id": "hypernatremia-q1",
+            "type": "mcq",
+            "prompt": "Which patient is at highest risk for hypernatremia?",
+            "options": [
+              {
+                "text": "A patient on a thiazide diuretic",
+                "why": "Thiazides tend to lower sodium."
+              },
+              {
+                "text": "A confused older adult who can't get to water on their own",
+                "correct": true,
+                "why": "Poor access to water is a common cause."
+              },
+              {
+                "text": "A patient receiving D5W",
+                "why": "D5W acts as free water and lowers sodium."
+              },
+              {
+                "text": "A patient with SIADH",
+                "why": "SIADH causes hyponatremia."
+              }
+            ],
+            "explanation": "Offer fluids regularly to patients who can't ask or reach for them."
+          },
+          {
+            "id": "hypernatremia-q2",
+            "type": "recall",
+            "prompt": "Why must hypernatremia be corrected slowly?",
+            "answer": "Brain cells have adapted by holding extra particles; lowering sodium too fast lets water rush in, causing cerebral edema and seizures."
+          }
+        ],
         "x": 1025,
         "y": 353
       },
@@ -131,6 +408,14 @@
         "group": "sodium",
         "notes": "Over about 48 hours, brain cells adapt to a sodium change by shedding or gaining osmolytes, small particles that hold their water steady.\n- Low sodium raised too fast: water leaves the adapted cells, they shrink and myelin is damaged, often in the pons (osmotic demyelination syndrome)\n- Signs 2–6 days later: slurred speech, trouble swallowing, weakness; often permanent\n- High sodium lowered too fast: water rushes in, causing cerebral edema and seizures\n- Report a rise past the ordered limit, or a sudden jump in urine output, right away",
         "placement": "Optional aside right after both sodium imbalances, explaining the slow-correction rule they share while it's fresh.",
+        "challenges": [
+          {
+            "id": "sodium-speed-q1",
+            "type": "recall",
+            "prompt": "What is osmotic demyelination syndrome, and when do its signs appear?",
+            "answer": "Damage to myelin (often in the pons) when low sodium is raised too fast; signs such as slurred speech, trouble swallowing and weakness appear 2-6 days later and are often permanent."
+          }
+        ],
         "x": 1235,
         "y": 310
       },
@@ -140,6 +425,40 @@
         "group": "sodium",
         "notes": "Typical chloride: about 98–106 mEq/L. Chloride usually moves with sodium.\n- Low with vomiting or NG suction (stomach acid is lost)\n- High after large volumes of normal saline and with diarrhea",
         "placement": "Last in the section because it mostly follows sodium; it also sets up the anion gap.",
+        "challenges": [
+          {
+            "id": "chloride-q1",
+            "type": "mcq",
+            "prompt": "A patient with continuous NG suction has a low chloride. Why?",
+            "options": [
+              {
+                "text": "Chloride moves into cells",
+                "why": "Chloride doesn't shift like potassium."
+              },
+              {
+                "text": "NG suction adds chloride",
+                "why": "It removes it."
+              },
+              {
+                "text": "Stomach acid (HCl) is being removed",
+                "correct": true,
+                "why": "Losing gastric acid removes chloride."
+              },
+              {
+                "text": "The kidneys are retaining chloride",
+                "why": "Loss through suction is the cause."
+              }
+            ],
+            "explanation": "Vomiting and NG suction also cause metabolic alkalosis."
+          },
+          {
+            "id": "chloride-q2",
+            "type": "recall",
+            "prompt": "Which IV fluid can raise chloride when given in large volumes?",
+            "answer": "0.9% sodium chloride (normal saline), which can cause a high chloride, normal-gap acidosis.",
+            "explanation": "Chloride usually moves with sodium."
+          }
+        ],
         "x": 1045,
         "y": 300
       },
@@ -150,6 +469,14 @@
         "group": "sodium",
         "notes": "High chloride in sweat is the classic test for cystic fibrosis. Old European folklore warned that a child who tasted salty when kissed would not live long.",
         "placement": "Optional aside right after chloride, linking it to a well-known diagnostic test.",
+        "challenges": [
+          {
+            "id": "sweat-chloride-q1",
+            "type": "recall",
+            "prompt": "What is the classic diagnostic test for cystic fibrosis?",
+            "answer": "The sweat chloride test: chloride in sweat is high in cystic fibrosis."
+          }
+        ],
         "x": 1241,
         "y": 380
       },
@@ -159,6 +486,49 @@
         "group": "potassium",
         "notes": "Typical potassium: about 3.5–5.0 mEq/L. Small changes matter because potassium controls the resting electrical charge of heart and muscle cells.\n- Insulin, alkalosis and beta-agonists shift potassium into cells; acidosis and cell injury shift it out\n- The kidneys remove most excess potassium",
         "placement": "Opens the potassium section with why potassium matters to the heart and what shifts it, which both imbalances depend on.",
+        "challenges": [
+          {
+            "id": "potassium-basics-q1",
+            "type": "sata",
+            "prompt": "Which shift potassium into cells (lowering serum potassium)? Select all that apply.",
+            "options": [
+              {
+                "text": "Acidosis",
+                "why": "Shifts potassium out of cells."
+              },
+              {
+                "text": "Insulin",
+                "correct": true,
+                "why": "Used to treat hyperkalemia."
+              },
+              {
+                "text": "Crush injury",
+                "why": "Cell damage releases potassium."
+              },
+              {
+                "text": "Hemolysis",
+                "why": "Releases potassium from red cells."
+              },
+              {
+                "text": "Alkalosis",
+                "correct": true,
+                "why": "Hydrogen leaves cells and potassium enters."
+              },
+              {
+                "text": "Beta-agonists such as albuterol",
+                "correct": true,
+                "why": "Also used to treat hyperkalemia."
+              }
+            ],
+            "explanation": "Shifts change the serum level without changing total body potassium."
+          },
+          {
+            "id": "potassium-basics-q2",
+            "type": "recall",
+            "prompt": "Why do small changes in potassium matter so much?",
+            "answer": "Potassium sets the resting electrical charge of heart and muscle cells, so small changes can cause weakness and dangerous dysrhythmias."
+          }
+        ],
         "x": 749,
         "y": 507
       },
@@ -168,6 +538,41 @@
         "group": "potassium",
         "notes": "Potassium under 3.5 mEq/L.\n- Causes: loop and thiazide diuretics, vomiting, NG suction, diarrhea, insulin\n- Signs: weakness, leg cramps, constipation or ileus; ECG with flat T waves and U waves; dysrhythmias\n- Low potassium increases the risk of digoxin toxicity\n- Low magnesium makes potassium hard to correct",
         "placement": "Taught first because it's more common, and its usual causes (diuretics, GI losses) are familiar.",
+        "challenges": [
+          {
+            "id": "hypokalemia-q1",
+            "type": "case",
+            "scenario": "A patient on furosemide and digoxin has a potassium of 2.9 mEq/L, leg cramps and new irregular heartbeats.",
+            "prompt": "Why is this patient at particular risk, and what will you do?",
+            "answer": "Low potassium increases the risk of digoxin toxicity and dysrhythmias. Place on a cardiac monitor or get an ECG per protocol, hold digoxin and notify the provider, check magnesium, and give potassium replacement as ordered.",
+            "explanation": "Low magnesium makes potassium hard to correct."
+          },
+          {
+            "id": "hypokalemia-q2",
+            "type": "mcq",
+            "prompt": "Which ECG finding is typical of hypokalemia?",
+            "options": [
+              {
+                "text": "Peaked T waves",
+                "why": "Hyperkalemia."
+              },
+              {
+                "text": "Shortened QT",
+                "why": "Hypercalcemia."
+              },
+              {
+                "text": "Wide QRS from the start",
+                "why": "Typical of severe hyperkalemia."
+              },
+              {
+                "text": "Flat T waves and U waves",
+                "correct": true,
+                "why": "Low potassium slows repolarization."
+              }
+            ],
+            "explanation": "Know the ECG clues for each potassium disorder."
+          }
+        ],
         "x": 1031,
         "y": 507
       },
@@ -177,6 +582,69 @@
         "group": "potassium",
         "notes": "- Never give IV potassium by IV push or bolus; it must be diluted and run on a pump\n- Follow the facility's maximum rate (often about 10 mEq/h through a peripheral line); faster rates need cardiac monitoring\n- Check urine output and kidney function before giving\n- IV potassium can burn: check the site often\n- Oral potassium: give with food and a full glass of water",
         "placement": "Right after hypokalemia, so the treatment is learned with its most important safety rule while the reason for it is fresh.",
+        "challenges": [
+          {
+            "id": "k-replacement-q1",
+            "type": "mcq",
+            "prompt": "Which order for IV potassium should the nurse question?",
+            "options": [
+              {
+                "text": "Oral potassium 20 mEq with breakfast",
+                "why": "Oral is given with food and water."
+              },
+              {
+                "text": "Potassium chloride 20 mEq IV push",
+                "correct": true,
+                "why": "IV potassium is never given by push or bolus; it can cause cardiac arrest."
+              },
+              {
+                "text": "Potassium chloride 10 mEq in 100 mL over 1 hour by pump",
+                "why": "A typical peripheral rate."
+              },
+              {
+                "text": "Recheck potassium after the replacement",
+                "why": "Appropriate follow-up."
+              }
+            ],
+            "explanation": "IV potassium must be diluted and run on a pump at the facility's maximum rate."
+          },
+          {
+            "id": "k-replacement-q2",
+            "type": "sata",
+            "prompt": "Before and during IV potassium replacement, what should the nurse check? Select all that apply.",
+            "options": [
+              {
+                "text": "That it's given undiluted",
+                "why": "It must be diluted."
+              },
+              {
+                "text": "That it runs faster if the patient feels well",
+                "why": "Rate limits apply regardless."
+              },
+              {
+                "text": "The IV site for burning or infiltration",
+                "correct": true,
+                "why": "IV potassium irritates veins."
+              },
+              {
+                "text": "That an infusion pump is used",
+                "correct": true,
+                "why": "Prevents accidental fast infusion."
+              },
+              {
+                "text": "Urine output and kidney function",
+                "correct": true,
+                "why": "Potassium is cleared by the kidneys."
+              },
+              {
+                "text": "Cardiac monitoring when the rate requires it",
+                "correct": true,
+                "why": "Faster rates need monitoring."
+              }
+            ],
+            "explanation": "Potassium errors are among the most dangerous IV errors."
+          }
+        ],
         "x": 1247,
         "y": 507
       },
@@ -186,6 +654,52 @@
         "group": "potassium",
         "notes": "Potassium over 5.0 mEq/L.\n- Causes: kidney failure, potassium-sparing diuretics, ACE inhibitors and ARBs, acidosis, tissue injury, or a hemolyzed sample\n- Signs: muscle weakness, palpitations; ECG with peaked T waves, then a wide QRS, which can progress to cardiac arrest\n- Treatment as ordered: IV calcium protects the heart; insulin with dextrose and albuterol shift potassium into cells; diuretics, binders or dialysis remove it",
         "placement": "Comes last because it's the most dangerous potassium problem and its causes point ahead to kidney function.",
+        "challenges": [
+          {
+            "id": "hyperkalemia-q1",
+            "type": "case",
+            "scenario": "A patient with kidney failure has a potassium of 6.8 mEq/L. The monitor shows peaked T waves and a widening QRS.",
+            "prompt": "What treatment does the nurse anticipate, and in what order of purpose?",
+            "answer": "First protect the heart with IV calcium; then shift potassium into cells with insulin plus dextrose (and albuterol); then remove it with diuretics, binders or dialysis. Keep on a cardiac monitor and recheck potassium and glucose.",
+            "explanation": "Calcium doesn't lower potassium; it stabilizes the heart while other treatments work."
+          },
+          {
+            "id": "hyperkalemia-q2",
+            "type": "sata",
+            "prompt": "Which can cause hyperkalemia? Select all that apply.",
+            "options": [
+              {
+                "text": "Kidney failure",
+                "correct": true,
+                "why": "The kidneys can't remove potassium."
+              },
+              {
+                "text": "Insulin",
+                "why": "Shifts potassium into cells."
+              },
+              {
+                "text": "ACE inhibitors and ARBs",
+                "correct": true,
+                "why": "Reduce potassium excretion."
+              },
+              {
+                "text": "Acidosis",
+                "correct": true,
+                "why": "Shifts potassium out of cells."
+              },
+              {
+                "text": "Potassium-sparing diuretics",
+                "correct": true,
+                "why": "Such as spironolactone."
+              },
+              {
+                "text": "Loop diuretics",
+                "why": "Cause hypokalemia."
+              }
+            ],
+            "explanation": "Rule out a hemolyzed sample when the result doesn't fit."
+          }
+        ],
         "x": 1028,
         "y": 560
       },
@@ -195,6 +709,40 @@
         "group": "kidney",
         "notes": "Typical BUN: about 7–20 mg/dL. Urea is made in the liver from protein breakdown and removed by the kidneys.\n- High with dehydration, GI bleeding, high-protein intake, corticosteroids or reduced kidney function\n- Low with liver disease or malnutrition",
         "placement": "Opens the kidney section with the familiar value; it needs only report reading.",
+        "challenges": [
+          {
+            "id": "bun-q1",
+            "type": "mcq",
+            "prompt": "A patient with a GI bleed has a rising BUN with a normal creatinine. Why?",
+            "options": [
+              {
+                "text": "Blood digested in the gut is protein, which the liver turns into urea",
+                "correct": true,
+                "why": "A GI bleed is a protein load."
+              },
+              {
+                "text": "Malnutrition",
+                "why": "Malnutrition lowers BUN."
+              },
+              {
+                "text": "Liver failure",
+                "why": "Liver failure lowers BUN."
+              },
+              {
+                "text": "The kidneys are failing",
+                "why": "Creatinine would rise too."
+              }
+            ],
+            "explanation": "A high BUN-to-creatinine ratio can point to GI bleeding or dehydration."
+          },
+          {
+            "id": "bun-q2",
+            "type": "recall",
+            "prompt": "Where is urea made, and from what?",
+            "answer": "In the liver, from the breakdown of protein; the kidneys remove it.",
+            "explanation": "This is why liver disease and malnutrition lower BUN."
+          }
+        ],
         "x": 743,
         "y": 714
       },
@@ -204,6 +752,39 @@
         "group": "kidney",
         "notes": "Typical creatinine: about 0.6–1.2 mg/dL; lower with less muscle mass. Creatinine comes from muscle and is cleared almost entirely by the kidneys.\n- It's a more specific kidney marker than BUN\n- A rise of 0.3 mg/dL or more within 48 hours, or urine output under 0.5 mL/kg/h for 6 hours, meets criteria for acute kidney injury (AKI)",
         "placement": "Paired with BUN as the more specific kidney marker, and the basis for eGFR and AKI criteria.",
+        "challenges": [
+          {
+            "id": "creatinine-q1",
+            "type": "mcq",
+            "prompt": "Which finding meets a criterion for acute kidney injury (AKI)?",
+            "options": [
+              {
+                "text": "BUN of 22 mg/dL with normal creatinine",
+                "why": "BUN alone isn't an AKI criterion."
+              },
+              {
+                "text": "Creatinine rising by 0.3 mg/dL or more within 48 hours",
+                "correct": true,
+                "why": "Small rises matter."
+              },
+              {
+                "text": "Urine output of 0.8 mL/kg/h",
+                "why": "Above the 0.5 mL/kg/h criterion."
+              },
+              {
+                "text": "Creatinine of 1.1 mg/dL, stable for a year",
+                "why": "Stable and within the typical range."
+              }
+            ],
+            "explanation": "Urine output under 0.5 mL/kg/h for 6 hours also meets AKI criteria."
+          },
+          {
+            "id": "creatinine-q2",
+            "type": "recall",
+            "prompt": "Why is creatinine a more specific kidney marker than BUN?",
+            "answer": "Creatinine comes from muscle at a steady rate and is cleared almost entirely by the kidneys, while BUN is affected by hydration, protein intake, GI bleeding, steroids and the liver."
+          }
+        ],
         "x": 793,
         "y": 661
       },
@@ -213,6 +794,41 @@
         "group": "kidney",
         "notes": "eGFR (estimated glomerular filtration rate) is calculated from creatinine and other factors, and reported with the BMP.\n- About 90 mL/min/1.73 m² or more is normal; under 60 for 3 months or more indicates chronic kidney disease (CKD)\n- Many drugs are dosed or held by eGFR: check before giving renally cleared medications",
         "placement": "Built on creatinine; it turns kidney function into the number nurses use to check drug doses.",
+        "challenges": [
+          {
+            "id": "egfr-q1",
+            "type": "case",
+            "scenario": "A patient with an eGFR of 25 mL/min/1.73 m² has a new order for a renally cleared antibiotic at the standard dose.",
+            "prompt": "What should the nurse do?",
+            "answer": "Check whether the dose needs adjusting for kidney function (drug reference, pharmacist) and clarify with the prescriber before giving it.",
+            "explanation": "Many drugs are dosed or held by eGFR."
+          },
+          {
+            "id": "egfr-q2",
+            "type": "mcq",
+            "prompt": "What eGFR, lasting 3 months or more, indicates chronic kidney disease?",
+            "options": [
+              {
+                "text": "Under 120",
+                "why": "That's within normal."
+              },
+              {
+                "text": "Under 15 at any time",
+                "why": "That's kidney failure, but CKD begins well before it."
+              },
+              {
+                "text": "Under 60 mL/min/1.73 m²",
+                "correct": true,
+                "why": "About 90 or more is normal."
+              },
+              {
+                "text": "Under 90 for one day",
+                "why": "CKD requires 3 months or more."
+              }
+            ],
+            "explanation": "eGFR is calculated from creatinine and other factors."
+          }
+        ],
         "x": 1002,
         "y": 661
       },
@@ -222,6 +838,39 @@
         "group": "kidney",
         "notes": "The ratio of BUN to creatinine is normally about 10–20 to 1.\n- Over 20 to 1 suggests a prerenal cause (dehydration, low blood flow to the kidneys) or GI bleeding\n- Both rising together suggests the kidneys themselves are failing",
         "placement": "Needs both BUN and creatinine, and it distinguishes dehydration from kidney failure.",
+        "challenges": [
+          {
+            "id": "bun-cr-ratio-q1",
+            "type": "mcq",
+            "prompt": "BUN 48 mg/dL, creatinine 1.4 mg/dL. What does the ratio suggest?",
+            "options": [
+              {
+                "text": "Normal kidney function",
+                "why": "BUN is high."
+              },
+              {
+                "text": "Liver failure",
+                "why": "Liver failure lowers BUN."
+              },
+              {
+                "text": "Intrinsic kidney damage",
+                "why": "Both would rise together, keeping the ratio near normal."
+              },
+              {
+                "text": "A prerenal cause such as dehydration, or GI bleeding",
+                "correct": true,
+                "why": "The ratio is about 34 to 1, over 20 to 1."
+              }
+            ],
+            "explanation": "Calculate the ratio: 48 ÷ 1.4 ≈ 34."
+          },
+          {
+            "id": "bun-cr-ratio-q2",
+            "type": "recall",
+            "prompt": "What does it suggest when BUN and creatinine rise together with a normal ratio (10-20 to 1)?",
+            "answer": "The kidneys themselves are failing (intrinsic kidney injury), rather than a prerenal cause."
+          }
+        ],
         "x": 998,
         "y": 714
       },
@@ -231,6 +880,52 @@
         "group": "kidney",
         "notes": "- Accurate intake and output and daily weights\n- Report urine output under about 0.5 mL/kg/h\n- Watch for nephrotoxins: NSAIDs, IV contrast, aminoglycosides such as gentamicin, vancomycin\n- Confirm renal dose adjustments and follow policy for metformin around contrast",
         "placement": "Closes the section by turning the kidney values into nursing action.",
+        "challenges": [
+          {
+            "id": "kidney-protection-q1",
+            "type": "sata",
+            "prompt": "Which are common nephrotoxins? Select all that apply.",
+            "options": [
+              {
+                "text": "Vancomycin",
+                "correct": true,
+                "why": "Especially at high levels."
+              },
+              {
+                "text": "NSAIDs",
+                "correct": true,
+                "why": "Reduce kidney blood flow."
+              },
+              {
+                "text": "IV contrast",
+                "correct": true,
+                "why": "Can cause contrast-associated kidney injury."
+              },
+              {
+                "text": "Acetaminophen at usual doses",
+                "why": "Not a common kidney toxin at usual doses."
+              },
+              {
+                "text": "Aminoglycosides such as gentamicin",
+                "correct": true,
+                "why": "Directly toxic to the tubules."
+              },
+              {
+                "text": "Normal saline",
+                "why": "Not nephrotoxic."
+              }
+            ],
+            "explanation": "Watch kidney function closely when these are used, especially together."
+          },
+          {
+            "id": "kidney-protection-q2",
+            "type": "case",
+            "scenario": "A post-op patient weighing 80 kg has made 150 mL of urine in the last 6 hours.",
+            "prompt": "Is this a concern, and what will you do?",
+            "answer": "Yes: under 0.5 mL/kg/h (40 mL/h for 80 kg, 240 mL in 6 hours). Check for catheter kinks or bladder retention, assess fluid status and vital signs, review nephrotoxic drugs, and notify the provider.",
+            "explanation": "Accurate intake and output and daily weights catch kidney problems early."
+          }
+        ],
         "x": 1251,
         "y": 688
       },
@@ -240,6 +935,39 @@
         "group": "acid-base",
         "notes": "The CO2 on a BMP is total carbon dioxide, mostly bicarbonate: typically about 22–29 mEq/L. It is not the PaCO2 on an arterial blood gas.\n- Low bicarbonate suggests metabolic acidosis\n- High bicarbonate suggests metabolic alkalosis\n- An arterial blood gas (ABG) with pH is needed to confirm",
         "placement": "Opens acid–base with the one value on the panel that reflects it, and clarifies that the BMP's CO2 isn't the blood-gas PaCO2.",
+        "challenges": [
+          {
+            "id": "bicarbonate-q1",
+            "type": "mcq",
+            "prompt": "A BMP shows a CO2 of 16 mEq/L. What does this most likely mean?",
+            "options": [
+              {
+                "text": "Low bicarbonate, suggesting metabolic acidosis",
+                "correct": true,
+                "why": "The BMP's CO2 is mostly bicarbonate."
+              },
+              {
+                "text": "Respiratory acidosis",
+                "why": "That's a PaCO2 problem on the ABG."
+              },
+              {
+                "text": "Low PaCO2 from hyperventilation",
+                "why": "The BMP CO2 isn't the ABG PaCO2."
+              },
+              {
+                "text": "Metabolic alkalosis",
+                "why": "That would raise bicarbonate."
+              }
+            ],
+            "explanation": "An ABG with pH is needed to confirm the disorder."
+          },
+          {
+            "id": "bicarbonate-q2",
+            "type": "recall",
+            "prompt": "How is the CO2 on a BMP different from the PaCO2 on an ABG?",
+            "answer": "The BMP CO2 is total carbon dioxide, mostly bicarbonate (a metabolic value); the PaCO2 is the dissolved carbon dioxide pressure in arterial blood (a respiratory value)."
+          }
+        ],
         "x": 1013,
         "y": 815
       },
@@ -249,6 +977,39 @@
         "group": "acid-base",
         "notes": "Anion gap = sodium − (chloride + bicarbonate); normal is about 8–12 mEq/L, varying by lab.\n- A high gap means unmeasured acids are present\n- A normal gap with low bicarbonate usually means bicarbonate was lost (diarrhea) or chloride was added (large volumes of saline)",
         "placement": "Needs bicarbonate and chloride (and sodium), and turns three values into one that points to a cause.",
+        "challenges": [
+          {
+            "id": "anion-gap-q1",
+            "type": "mcq",
+            "prompt": "Na 140, Cl 100, HCO3 12. What is the anion gap, and what does it mean?",
+            "options": [
+              {
+                "text": "28: high, so unmeasured acids are present",
+                "correct": true,
+                "why": "140 − (100 + 12) = 28."
+              },
+              {
+                "text": "28: normal for diabetics",
+                "why": "There's no separate normal range for diabetics."
+              },
+              {
+                "text": "12: normal",
+                "why": "That leaves out a step in the calculation."
+              },
+              {
+                "text": "52: impossible, so a lab error",
+                "why": "The calculation is wrong."
+              }
+            ],
+            "explanation": "Anion gap = sodium − (chloride + bicarbonate); normal is about 8-12 mEq/L."
+          },
+          {
+            "id": "anion-gap-q2",
+            "type": "recall",
+            "prompt": "What does a normal anion gap with a low bicarbonate usually mean?",
+            "answer": "Bicarbonate was lost (as in diarrhea) or chloride was added (as with large volumes of saline)."
+          }
+        ],
         "x": 1290,
         "y": 815
       },
@@ -258,6 +1019,52 @@
         "group": "acid-base",
         "notes": "- High-gap acidosis: ketoacidosis, lactic acidosis, kidney failure, toxic ingestions (methanol, ethylene glycol, salicylates)\n- Normal-gap acidosis: diarrhea, large saline volumes\n- Metabolic alkalosis: vomiting, NG suction, diuretics, often with low potassium and chloride\nNursing: assess breathing (Kussmaul respirations compensate for acidosis), mental status and the cause.",
         "placement": "Applies the anion gap and kidney function to name the causes of acidosis and alkalosis.",
+        "challenges": [
+          {
+            "id": "acid-base-patterns-q1",
+            "type": "sata",
+            "prompt": "Which cause a high anion gap metabolic acidosis? Select all that apply.",
+            "options": [
+              {
+                "text": "Diabetic ketoacidosis",
+                "correct": true,
+                "why": "Ketoacids."
+              },
+              {
+                "text": "Kidney failure",
+                "correct": true,
+                "why": "Retained acids."
+              },
+              {
+                "text": "Lactic acidosis",
+                "correct": true,
+                "why": "From poor perfusion."
+              },
+              {
+                "text": "Diarrhea",
+                "why": "Normal-gap acidosis."
+              },
+              {
+                "text": "Methanol or ethylene glycol ingestion",
+                "correct": true,
+                "why": "Toxic acids."
+              },
+              {
+                "text": "Vomiting",
+                "why": "Metabolic alkalosis."
+              }
+            ],
+            "explanation": "Ask which acid is being added."
+          },
+          {
+            "id": "acid-base-patterns-q2",
+            "type": "case",
+            "scenario": "A patient with DKA is breathing deeply and rapidly at 32 breaths per minute.",
+            "prompt": "What is this breathing pattern, and why is it happening?",
+            "answer": "Kussmaul respirations: the lungs blow off carbon dioxide to compensate for the metabolic acidosis.",
+            "explanation": "Don't try to slow this breathing; treat the cause."
+          }
+        ],
         "x": 1487,
         "y": 815
       },
@@ -267,6 +1074,39 @@
         "group": "glucose-calcium",
         "notes": "Typical fasting glucose: about 70–99 mg/dL.\n- A random value depends on meals, stress, infection, corticosteroids and dextrose in IV fluids\n- Match the BMP glucose with bedside fingerstick checks and the timing of insulin",
         "placement": "Opens the section with the familiar value and the factors that change it.",
+        "challenges": [
+          {
+            "id": "glucose-q1",
+            "type": "mcq",
+            "prompt": "A patient's BMP glucose is 210 mg/dL. They're receiving D5W and had prednisone this morning. What's the best interpretation?",
+            "options": [
+              {
+                "text": "It confirms diabetes",
+                "why": "One random value with these factors doesn't."
+              },
+              {
+                "text": "It may reflect dextrose and steroids, so compare with fingersticks and timing",
+                "correct": true,
+                "why": "Random glucose depends on many factors."
+              },
+              {
+                "text": "It's a lab error",
+                "why": "Plausible with dextrose and steroids."
+              },
+              {
+                "text": "Give insulin immediately without other checks",
+                "why": "Follow orders and correlate first."
+              }
+            ],
+            "explanation": "Match BMP glucose with bedside checks and insulin timing."
+          },
+          {
+            "id": "glucose-q2",
+            "type": "recall",
+            "prompt": "What is a typical fasting glucose range?",
+            "answer": "About 70-99 mg/dL."
+          }
+        ],
         "x": 780,
         "y": 103
       },
@@ -277,6 +1117,14 @@
         "group": "glucose-calcium",
         "notes": "Diabetes comes from a Greek word for a siphon, for the heavy urine output; mellitus is Latin for honey-sweet. Physicians once diagnosed it by tasting the urine.",
         "placement": "Optional history right after glucose.",
+        "challenges": [
+          {
+            "id": "sweet-urine-q1",
+            "type": "recall",
+            "prompt": "What do \"diabetes\" and \"mellitus\" mean?",
+            "answer": "Diabetes comes from a Greek word for a siphon (heavy urine output); mellitus is Latin for honey-sweet."
+          }
+        ],
         "x": 997,
         "y": 76
       },
@@ -286,6 +1134,51 @@
         "group": "glucose-calcium",
         "notes": "Glucose under 70 mg/dL is hypoglycemia; under 54 mg/dL is clinically significant.\n- Signs: shakiness, sweating, tachycardia, hunger, confusion, seizures\n- If the patient can swallow: 15 g fast-acting carbohydrate, recheck in 15 minutes, repeat if still low, then a snack or meal\n- If not: IV dextrose or glucagon per protocol\n- Find the cause: insulin timing, missed meals, sulfonylureas, kidney impairment",
         "placement": "Taught first among glucose problems because it's the most immediate danger and has a simple, standard nursing response.",
+        "challenges": [
+          {
+            "id": "hypoglycemia-q1",
+            "type": "case",
+            "scenario": "A patient is sweaty and shaky, and their fingerstick glucose is 58 mg/dL. They're alert and can swallow.",
+            "prompt": "What do you do?",
+            "answer": "Give 15 g of fast-acting carbohydrate (such as 4 oz of juice), recheck in 15 minutes and repeat if still under 70 mg/dL; once it's normal, give a snack or meal. Then look for the cause and notify the provider per protocol.",
+            "explanation": "If the patient can't swallow, use IV dextrose or glucagon per protocol."
+          },
+          {
+            "id": "hypoglycemia-q2",
+            "type": "sata",
+            "prompt": "Which can cause hypoglycemia? Select all that apply.",
+            "options": [
+              {
+                "text": "Sulfonylureas",
+                "correct": true,
+                "why": "Stimulate insulin release."
+              },
+              {
+                "text": "Corticosteroids",
+                "why": "Raise glucose."
+              },
+              {
+                "text": "Insulin given and a meal delayed",
+                "correct": true,
+                "why": "Mismatch of insulin and food."
+              },
+              {
+                "text": "Kidney impairment",
+                "correct": true,
+                "why": "Insulin and some drugs are cleared more slowly."
+              },
+              {
+                "text": "Acute infection",
+                "why": "Usually raises glucose."
+              },
+              {
+                "text": "Dextrose infusions",
+                "why": "Raise glucose."
+              }
+            ],
+            "explanation": "Find the cause so it doesn't happen again."
+          }
+        ],
         "x": 987,
         "y": 146
       },
@@ -295,6 +1188,68 @@
         "group": "glucose-calcium",
         "notes": "- Diabetic ketoacidosis (DKA): glucose usually over 250 mg/dL, high anion gap acidosis and ketones\n- Hyperosmolar hyperglycemic state (HHS): glucose often over 600 mg/dL, severe dehydration, few ketones\nInsulin drives potassium into cells, so check potassium before and during an insulin infusion; insulin is usually held until potassium is at least 3.3 mEq/L. Monitor glucose, potassium, the anion gap and fluid status closely.",
         "placement": "Comes after hypoglycemia and needs the anion gap and potassium, because DKA is a high-gap acidosis and insulin shifts potassium.",
+        "challenges": [
+          {
+            "id": "hyperglycemia-q1",
+            "type": "mcq",
+            "prompt": "A patient with DKA has a potassium of 3.0 mEq/L before the insulin infusion. What should the nurse expect?",
+            "options": [
+              {
+                "text": "Give IV calcium",
+                "why": "That's for hyperkalemia."
+              },
+              {
+                "text": "No change to the plan",
+                "why": "Low potassium changes the plan."
+              },
+              {
+                "text": "Potassium replacement first, with insulin held until it's at least 3.3 mEq/L",
+                "correct": true,
+                "why": "Insulin would drive potassium lower."
+              },
+              {
+                "text": "Start insulin at once",
+                "why": "Risks dangerous hypokalemia."
+              }
+            ],
+            "explanation": "Check potassium before and during an insulin infusion."
+          },
+          {
+            "id": "hyperglycemia-q2",
+            "type": "sata",
+            "prompt": "Which findings fit hyperosmolar hyperglycemic state (HHS) rather than DKA? Select all that apply.",
+            "options": [
+              {
+                "text": "Few or no ketones",
+                "correct": true,
+                "why": "Some insulin prevents ketosis."
+              },
+              {
+                "text": "A high anion gap from ketoacids",
+                "why": "Typical of DKA."
+              },
+              {
+                "text": "Severe dehydration",
+                "correct": true,
+                "why": "Prolonged osmotic diuresis."
+              },
+              {
+                "text": "Glucose often over 600 mg/dL",
+                "correct": true,
+                "why": "Typically higher than in DKA."
+              },
+              {
+                "text": "Kussmaul respirations",
+                "why": "Typical of DKA's acidosis."
+              },
+              {
+                "text": "Glucose usually 250-350 mg/dL",
+                "why": "More typical of DKA."
+              }
+            ],
+            "explanation": "Both need fluids, insulin and close monitoring of potassium and glucose."
+          }
+        ],
         "x": 1703,
         "y": 199
       },
@@ -304,6 +1259,39 @@
         "group": "glucose-calcium",
         "notes": "Typical total calcium: about 8.5–10.5 mg/dL. About half is bound to albumin, so a low albumin lowers total calcium without changing the active (ionized) calcium.\n- Albumin is on the comprehensive panel (CMP), not the BMP\n- When in doubt, an ionized calcium measures the active form directly",
         "placement": "Placed late by choice: it doesn't need earlier sections, but the albumin correction is easier once learners are comfortable reading the panel.",
+        "challenges": [
+          {
+            "id": "calcium-q1",
+            "type": "mcq",
+            "prompt": "A patient's total calcium is 7.8 mg/dL and their albumin is low. What's the best next step?",
+            "options": [
+              {
+                "text": "Ignore it",
+                "why": "It still needs checking."
+              },
+              {
+                "text": "Repeat the BMP",
+                "why": "The BMP measures total calcium again."
+              },
+              {
+                "text": "Give IV calcium right away",
+                "why": "The active calcium may be normal."
+              },
+              {
+                "text": "Check an ionized calcium",
+                "correct": true,
+                "why": "Low albumin lowers total calcium without changing the active form."
+              }
+            ],
+            "explanation": "About half of calcium is bound to albumin."
+          },
+          {
+            "id": "calcium-q2",
+            "type": "recall",
+            "prompt": "Why does a low albumin lower the total calcium?",
+            "answer": "About half of calcium is bound to albumin, so less albumin means less bound calcium; the active (ionized) calcium may be normal."
+          }
+        ],
         "x": 799,
         "y": 156
       },
@@ -313,6 +1301,52 @@
         "group": "glucose-calcium",
         "notes": "- Hypocalcemia: tingling around the mouth and fingers, muscle cramps, Chvostek's sign and Trousseau's sign, tetany, seizures, prolonged QT. Watch closely after thyroid or parathyroid surgery and after massive transfusion\n- Hypercalcemia: fatigue, weakness, constipation, kidney stones, confusion, shortened QT. Common causes are cancer and hyperparathyroidism; encourage fluids and mobility as ordered",
         "placement": "Right after calcium, pairing low and high calcium by their contrasting signs.",
+        "challenges": [
+          {
+            "id": "calcium-imbalances-q1",
+            "type": "case",
+            "scenario": "The day after a thyroidectomy, a patient reports tingling around the mouth and fingers. Tapping the cheek makes the facial muscles twitch.",
+            "prompt": "What do you suspect, and what will you do?",
+            "answer": "Hypocalcemia (a positive Chvostek's sign), possibly from parathyroid injury. Notify the provider, check calcium (ideally ionized), place on a cardiac monitor per protocol, keep IV calcium available as ordered, and use seizure precautions.",
+            "explanation": "Watch for tetany, laryngospasm and a prolonged QT."
+          },
+          {
+            "id": "calcium-imbalances-q2",
+            "type": "sata",
+            "prompt": "Which findings suggest hypercalcemia? Select all that apply.",
+            "options": [
+              {
+                "text": "Shortened QT",
+                "correct": true,
+                "why": "Typical ECG change."
+              },
+              {
+                "text": "Confusion",
+                "correct": true,
+                "why": "Neurological depression."
+              },
+              {
+                "text": "Constipation",
+                "correct": true,
+                "why": "Slowed smooth muscle."
+              },
+              {
+                "text": "Positive Trousseau's sign",
+                "why": "Hypocalcemia."
+              },
+              {
+                "text": "Tetany",
+                "why": "Hypocalcemia."
+              },
+              {
+                "text": "Kidney stones",
+                "correct": true,
+                "why": "Excess calcium in the urine."
+              }
+            ],
+            "explanation": "Common causes are cancer and hyperparathyroidism; encourage fluids and mobility as ordered."
+          }
+        ],
         "x": 1011,
         "y": 199
       },
@@ -322,6 +1356,41 @@
         "group": "integration",
         "notes": "Each lab sets critical limits, typically for potassium, sodium, glucose and calcium.\n- Assess the patient first: for potassium, place on a cardiac monitor or get an ECG per protocol\n- Check for a hemolysis comment and ask about a redraw if the result doesn't fit the patient\n- Report promptly using SBAR, read back the value and document",
         "placement": "Opens the final section with reporting, drawing on the most dangerous values from potassium, sodium and glucose.",
+        "challenges": [
+          {
+            "id": "critical-values-q1",
+            "type": "case",
+            "scenario": "The lab calls a potassium of 6.9 mEq/L. The patient is chatting comfortably, and the lab notes the sample is hemolyzed.",
+            "prompt": "What should the nurse do?",
+            "answer": "Assess the patient and get an ECG or cardiac monitoring per protocol; report the value and the hemolysis comment to the provider using SBAR, read back the value, and ask about an urgent redraw. Act on ECG changes immediately.",
+            "explanation": "Hemolysis can explain a false high, but confirm with the patient and a redraw, not assumption."
+          },
+          {
+            "id": "critical-values-q2",
+            "type": "mcq",
+            "prompt": "Which is the correct sequence when the lab calls a critical BMP value?",
+            "options": [
+              {
+                "text": "Wait for a repeat sample before telling anyone",
+                "why": "Report first; a redraw can be requested."
+              },
+              {
+                "text": "Report without assessing, to save time",
+                "why": "Assessment findings make the report useful."
+              },
+              {
+                "text": "Document, then report at the next round",
+                "why": "Critical values need prompt action."
+              },
+              {
+                "text": "Assess the patient, report with SBAR, read back the value, document",
+                "correct": true,
+                "why": "Assessment guides the report."
+              }
+            ],
+            "explanation": "Read back and document who you told, when and the response."
+          }
+        ],
         "x": 1714,
         "y": 300
       },
@@ -331,6 +1400,52 @@
         "group": "integration",
         "notes": "- Loop and thiazide diuretics: low potassium and magnesium; thiazides also low sodium\n- Potassium-sparing diuretics, ACE inhibitors, ARBs and trimethoprim: high potassium\n- Insulin: lowers glucose and potassium; corticosteroids raise glucose\n- NSAIDs and IV contrast can injure the kidneys\n- Lithium levels rise when sodium is low or the patient is dehydrated; digoxin toxicity rises with low potassium",
         "placement": "After the electrolyte, kidney and glucose sections, because each drug effect is explained by a value already learned.",
+        "challenges": [
+          {
+            "id": "meds-bmp-q1",
+            "type": "sata",
+            "prompt": "Which drugs can raise potassium? Select all that apply.",
+            "options": [
+              {
+                "text": "Hydrochlorothiazide",
+                "why": "Lowers potassium."
+              },
+              {
+                "text": "ARBs",
+                "correct": true,
+                "why": "Reduce aldosterone."
+              },
+              {
+                "text": "Trimethoprim",
+                "correct": true,
+                "why": "Blocks potassium excretion."
+              },
+              {
+                "text": "Furosemide",
+                "why": "Lowers potassium."
+              },
+              {
+                "text": "ACE inhibitors",
+                "correct": true,
+                "why": "Reduce aldosterone."
+              },
+              {
+                "text": "Spironolactone",
+                "correct": true,
+                "why": "Potassium-sparing diuretic."
+              }
+            ],
+            "explanation": "Watch potassium closely when these are combined, especially with kidney disease."
+          },
+          {
+            "id": "meds-bmp-q2",
+            "type": "case",
+            "scenario": "A patient on lithium has had vomiting and diarrhea for two days and now has a coarse tremor and confusion. Sodium is 132 mEq/L.",
+            "prompt": "What do you suspect, and why?",
+            "answer": "Lithium toxicity: dehydration and low sodium make the kidneys retain lithium. Hold the dose, notify the provider and anticipate a lithium level and fluids as ordered.",
+            "explanation": "Teach patients on lithium to keep fluid and salt intake steady."
+          }
+        ],
         "x": 1954,
         "y": 343
       },
@@ -340,6 +1455,39 @@
         "group": "integration",
         "notes": "- Isotonic: 0.9% sodium chloride (normal saline) and lactated Ringer's expand the extracellular fluid\n- Hypotonic: 0.45% saline and D5W (once the dextrose is used, it acts as free water) can lower sodium, especially after surgery or with SIADH\n- Large volumes of normal saline can cause high chloride and normal-gap acidosis\n- Lactated Ringer's contains a small amount of potassium (4 mEq/L)\nRecheck the BMP as ordered while fluids run.",
         "placement": "Needs both sodium imbalances and acid–base patterns, because fluid choice can cause hyponatremia or hyperchloremic acidosis.",
+        "challenges": [
+          {
+            "id": "iv-fluids-q1",
+            "type": "mcq",
+            "prompt": "Which IV fluid can lower sodium after surgery, especially with SIADH?",
+            "options": [
+              {
+                "text": "3% saline",
+                "why": "Hypertonic; it raises sodium."
+              },
+              {
+                "text": "0.9% sodium chloride",
+                "why": "Isotonic; it doesn't lower sodium."
+              },
+              {
+                "text": "D5W",
+                "correct": true,
+                "why": "Once the dextrose is used, it acts as free water."
+              },
+              {
+                "text": "Lactated Ringer's",
+                "why": "Isotonic."
+              }
+            ],
+            "explanation": "Hypotonic fluids can cause hyponatremia."
+          },
+          {
+            "id": "iv-fluids-q2",
+            "type": "recall",
+            "prompt": "Which IV fluid contains a small amount of potassium, and how much?",
+            "answer": "Lactated Ringer's, about 4 mEq/L."
+          }
+        ],
         "x": 1717,
         "y": 370
       },
@@ -349,6 +1497,52 @@
         "group": "integration",
         "notes": "- Sodium may be high when more water than sodium is lost\n- BUN rises more than creatinine (ratio over 20 to 1)\n- Glucose and other values are concentrated\nConfirm at the bedside: orthostatic vital signs, mucous membranes, urine output and color, daily weight.",
         "placement": "Combines high sodium and the BUN-to-creatinine ratio into one recognizable pattern, confirmed at the bedside.",
+        "challenges": [
+          {
+            "id": "dehydration-q1",
+            "type": "sata",
+            "prompt": "Which findings suggest dehydration? Select all that apply.",
+            "options": [
+              {
+                "text": "Orthostatic drop in blood pressure",
+                "correct": true,
+                "why": "Low circulating volume."
+              },
+              {
+                "text": "Dark, concentrated urine",
+                "correct": true,
+                "why": "The kidneys conserve water."
+              },
+              {
+                "text": "Crackles in the lungs",
+                "why": "Suggests fluid overload."
+              },
+              {
+                "text": "BUN-to-creatinine ratio over 20 to 1",
+                "correct": true,
+                "why": "A prerenal pattern."
+              },
+              {
+                "text": "High sodium",
+                "correct": true,
+                "why": "More water than sodium lost."
+              },
+              {
+                "text": "Weight gain",
+                "why": "Suggests fluid retention."
+              }
+            ],
+            "explanation": "Confirm lab findings at the bedside."
+          },
+          {
+            "id": "dehydration-q2",
+            "type": "case",
+            "scenario": "An older adult with a week of poor intake has sodium 151 mEq/L, BUN 42 mg/dL and creatinine 1.3 mg/dL.",
+            "prompt": "How do these results fit together, and what bedside findings would you check?",
+            "answer": "Dehydration: high sodium from water loss and a BUN-to-creatinine ratio of about 32 to 1 (prerenal). Check orthostatic vital signs, mucous membranes, urine output and color, mental status and weight.",
+            "explanation": "Replace water slowly as ordered to avoid cerebral edema."
+          }
+        ],
         "x": 1696,
         "y": 423
       },
@@ -358,6 +1552,39 @@
         "group": "integration",
         "notes": "- Potassium-rich foods include bananas, oranges, potatoes and tomatoes; salt substitutes contain potassium chloride, a risk with kidney disease or ACE inhibitors\n- Recognize low blood sugar and treat with 15 g of fast carbohydrate\n- Sick days: ask the prescriber which medicines (such as diuretics or metformin) to pause if vomiting or unable to drink\n- Avoid NSAIDs with kidney disease, and keep follow-up lab appointments",
         "placement": "Gathers the teaching from medications and low glucose into one conversation with the patient.",
+        "challenges": [
+          {
+            "id": "patient-education-q1",
+            "type": "mcq",
+            "prompt": "Which teaching is most important for a patient with kidney disease taking an ACE inhibitor?",
+            "options": [
+              {
+                "text": "Avoid salt substitutes containing potassium chloride",
+                "correct": true,
+                "why": "They can cause dangerous hyperkalemia."
+              },
+              {
+                "text": "Eat extra bananas every day",
+                "why": "High-potassium foods add risk."
+              },
+              {
+                "text": "Take NSAIDs for pain",
+                "why": "NSAIDs harm the kidneys."
+              },
+              {
+                "text": "Stop lab follow-up once you feel well",
+                "why": "Monitoring continues."
+              }
+            ],
+            "explanation": "Potassium-rich foods include bananas, oranges, potatoes and tomatoes."
+          },
+          {
+            "id": "patient-education-q2",
+            "type": "recall",
+            "prompt": "What should patients ask their prescriber about sick days?",
+            "answer": "Which medicines (such as diuretics or metformin) to pause if they're vomiting or can't drink, to avoid dehydration and kidney injury."
+          }
+        ],
         "x": 2192,
         "y": 300
       },
@@ -367,6 +1594,68 @@
         "group": "integration",
         "notes": "- First: findings that threaten life now, such as high potassium with ECG changes, low glucose with confusion, sodium changes with seizures or new confusion, or low calcium with tetany\n- Next: abnormal values without symptoms: trend, report and act on the cause\n- Always weigh the number against the patient's baseline, how fast it changed and how they look",
         "placement": "The capstone: deciding which abnormal finding to act on first draws on every section and on critical-value reporting.",
+        "challenges": [
+          {
+            "id": "prioritizing-q1",
+            "type": "mcq",
+            "prompt": "Which patient should the nurse see first?",
+            "options": [
+              {
+                "text": "Glucose 185 mg/dL after a meal",
+                "why": "Not an emergency."
+              },
+              {
+                "text": "Potassium 6.6 mEq/L with peaked T waves",
+                "correct": true,
+                "why": "A life-threatening dysrhythmia risk."
+              },
+              {
+                "text": "Sodium 133 mEq/L, alert, no symptoms",
+                "why": "Mild and asymptomatic."
+              },
+              {
+                "text": "Creatinine 1.4 mg/dL, stable for months",
+                "why": "Chronic and stable."
+              }
+            ],
+            "explanation": "Life-threatening findings come first: potassium with ECG changes, low glucose with confusion, sodium with seizures, calcium with tetany."
+          },
+          {
+            "id": "prioritizing-q2",
+            "type": "sata",
+            "prompt": "Which findings need immediate action? Select all that apply.",
+            "options": [
+              {
+                "text": "Calcium low with muscle spasms of the hands",
+                "correct": true,
+                "why": "Tetany."
+              },
+              {
+                "text": "Glucose 45 mg/dL and confused",
+                "correct": true,
+                "why": "Severe hypoglycemia."
+              },
+              {
+                "text": "Chloride 108 mEq/L after saline",
+                "why": "Expected; monitor."
+              },
+              {
+                "text": "Bicarbonate 21 mEq/L, asymptomatic",
+                "why": "Mild; trend it."
+              },
+              {
+                "text": "Sodium 121 mEq/L with a seizure",
+                "correct": true,
+                "why": "Severe symptomatic hyponatremia."
+              },
+              {
+                "text": "BUN 24 mg/dL in a stable patient",
+                "why": "Mild; trend it."
+              }
+            ],
+            "explanation": "Weigh every number against the baseline, the speed of change and how the patient looks."
+          }
+        ],
         "x": 1950,
         "y": 413
       }

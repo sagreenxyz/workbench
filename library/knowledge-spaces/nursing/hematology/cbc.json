@@ -51,6 +51,50 @@
         "group": "foundations",
         "notes": "A complete blood count (CBC) measures the three cell lines: red blood cells, white blood cells and platelets.\n- It screens for anemia, infection, inflammation and bleeding risk\n- Nurses use it to plan assessments, safety precautions and teaching, not just to report numbers",
         "placement": "Opens the map as an advance organizer: what the CBC measures and why nurses care, which every later concept serves.",
+        "challenges": [
+          {
+            "id": "cbc-purpose-q1",
+            "type": "sata",
+            "prompt": "Which cell lines does a complete blood count (CBC) measure? Select all that apply.",
+            "options": [
+              {
+                "text": "White blood cells",
+                "correct": true,
+                "why": "Including the total and the differential."
+              },
+              {
+                "text": "Electrolytes",
+                "why": "Electrolytes are on the BMP."
+              },
+              {
+                "text": "Red blood cells",
+                "correct": true,
+                "why": "Including hemoglobin, hematocrit and indices."
+              },
+              {
+                "text": "Arterial oxygen",
+                "why": "That's an ABG."
+              },
+              {
+                "text": "Platelets",
+                "correct": true,
+                "why": "The platelet count."
+              },
+              {
+                "text": "Clotting factors",
+                "why": "Clotting factors are assessed with the PT/INR and aPTT."
+              }
+            ],
+            "explanation": "The CBC screens for anemia, infection, inflammation and bleeding risk."
+          },
+          {
+            "id": "cbc-purpose-q2",
+            "type": "recall",
+            "prompt": "How do nurses use CBC results beyond reporting abnormal numbers?",
+            "answer": "To plan assessments, safety precautions (falls, bleeding, infection) and patient teaching.",
+            "explanation": "A number becomes a nursing priority when you connect it to the patient's risk."
+          }
+        ],
         "x": 40,
         "y": 76
       },
@@ -60,6 +104,40 @@
         "group": "foundations",
         "notes": "Hematopoiesis takes place in the bone marrow, where stem cells become red cells, white cells and platelets.\n- Erythropoietin from the kidneys drives red cell production; thrombopoietin from the liver drives platelets\n- Life spans differ: red cells about 120 days, platelets about 7–10 days, neutrophils less than a day in the blood\n- So marrow suppression lowers neutrophils first and red cells last",
         "placement": "Comes early because cell production and life span explain later patterns: why chemotherapy lowers neutrophils first and why the reticulocyte count shows marrow response.",
+        "challenges": [
+          {
+            "id": "hematopoiesis-q1",
+            "type": "mcq",
+            "prompt": "A patient starts chemotherapy that suppresses the bone marrow. Which cell line usually falls first?",
+            "options": [
+              {
+                "text": "All fall at the same rate",
+                "why": "Life spans differ, so the timing differs."
+              },
+              {
+                "text": "Neutrophils",
+                "correct": true,
+                "why": "They survive less than a day in the blood, so they drop first."
+              },
+              {
+                "text": "Red blood cells",
+                "why": "Red cells live about 120 days, so they fall last."
+              },
+              {
+                "text": "Platelets",
+                "why": "Platelets live 7-10 days, so they fall after neutrophils."
+              }
+            ],
+            "explanation": "Short-lived cells disappear first when production stops."
+          },
+          {
+            "id": "hematopoiesis-q2",
+            "type": "recall",
+            "prompt": "Why do patients with chronic kidney disease often develop anemia?",
+            "answer": "Their kidneys make less erythropoietin, the hormone that drives red cell production.",
+            "explanation": "Erythropoiesis-stimulating agents replace the missing hormone in many of these patients."
+          }
+        ],
         "x": 492,
         "y": 199
       },
@@ -69,6 +147,51 @@
         "group": "foundations",
         "notes": "A CBC is drawn into a lavender-top (EDTA) tube and gently inverted 8–10 times; never shaken.\n- Don't draw above an infusing IV: the sample is diluted\n- A clotted or hemolyzed sample must be redrawn\n- Label at the bedside with two patient identifiers",
         "placement": "Before reading results, because a diluted, clotted or hemolyzed sample makes every value unreliable, and collecting it is often a nursing task.",
+        "challenges": [
+          {
+            "id": "specimen-q1",
+            "type": "sata",
+            "prompt": "Which actions are correct when collecting a CBC? Select all that apply.",
+            "options": [
+              {
+                "text": "Shake the tube to mix it",
+                "why": "Shaking can hemolyze the sample."
+              },
+              {
+                "text": "Label at the bedside with two patient identifiers",
+                "correct": true,
+                "why": "Prevents wrong-patient errors."
+              },
+              {
+                "text": "Gently invert the tube 8-10 times",
+                "correct": true,
+                "why": "Mixes the anticoagulant without damaging cells."
+              },
+              {
+                "text": "Draw from above an infusing IV",
+                "why": "The sample would be diluted."
+              },
+              {
+                "text": "Use a red-top tube",
+                "why": "A red top lets the blood clot."
+              },
+              {
+                "text": "Use a lavender-top (EDTA) tube",
+                "correct": true,
+                "why": "EDTA prevents clotting."
+              }
+            ],
+            "explanation": "Collection errors cause false results and redraws."
+          },
+          {
+            "id": "specimen-q2",
+            "type": "case",
+            "scenario": "A patient's hemoglobin is 7.1 g/dL; it was 12.4 g/dL six hours ago and there are no signs of bleeding. You learn the sample was drawn from the arm with a running IV.",
+            "prompt": "What do you suspect, and what should you do?",
+            "answer": "Hemodilution from IV fluid in the sample. Assess the patient for bleeding signs and stable vital signs, notify the provider, and arrange a redraw from the opposite arm (or below the IV, or after stopping the infusion per policy).",
+            "explanation": "Always ask whether a surprising result fits the patient before acting on it."
+          }
+        ],
         "x": 243,
         "y": 76
       },
@@ -79,6 +202,14 @@
         "group": "foundations",
         "notes": "EDTA in the lavender-top tube binds calcium, so the sample can't clot and the cells stay intact for counting.\n- In a few people EDTA makes platelets clump, falsely lowering the count (pseudothrombocytopenia); a repeat in a citrate (light blue) tube can confirm it",
         "placement": "Optional aside right after specimen collection, while the tube is fresh in mind; it also explains a falsely low platelet count.",
+        "challenges": [
+          {
+            "id": "lavender-top-q1",
+            "type": "recall",
+            "prompt": "Why can EDTA sometimes cause a falsely low platelet count, and how is it confirmed?",
+            "answer": "In a few people EDTA makes platelets clump (pseudothrombocytopenia); a repeat in a citrate (light blue) tube confirms it."
+          }
+        ],
         "x": 503,
         "y": 76
       },
@@ -88,6 +219,39 @@
         "group": "foundations",
         "notes": "Compare each value with the lab's reference range, the patient's own baseline and the trend over time.\n- Reference ranges vary by lab, age, sex and altitude\n- A value inside the range can still be a big change for this patient\n- Critical values set by the lab need prompt reporting",
         "placement": "Closes the foundations with the habit used for every value that follows: compare with the range, the baseline and the trend.",
+        "challenges": [
+          {
+            "id": "reading-report-q1",
+            "type": "mcq",
+            "prompt": "A patient's hemoglobin went from 15.0 to 12.6 g/dL in 24 hours. The lab's range is 12-15.5 g/dL. What is the best interpretation?",
+            "options": [
+              {
+                "text": "It's in range, but the drop is significant and needs follow-up",
+                "correct": true,
+                "why": "Trend and baseline matter, not just the range."
+              },
+              {
+                "text": "It's normal, so no action is needed",
+                "why": "A fall of 2.4 g/dL can signal bleeding."
+              },
+              {
+                "text": "It's a critical value",
+                "why": "It isn't below a critical limit."
+              },
+              {
+                "text": "It's a lab error because it's still normal",
+                "why": "The change is real until shown otherwise."
+              }
+            ],
+            "explanation": "Compare each value with the reference range, the patient's baseline and the trend."
+          },
+          {
+            "id": "reading-report-q2",
+            "type": "recall",
+            "prompt": "Why might two labs report different reference ranges for the same test?",
+            "answer": "Ranges depend on the lab's methods and population, and vary by age, sex and altitude."
+          }
+        ],
         "x": 500,
         "y": 146
       },
@@ -98,6 +262,14 @@
         "group": "foundations",
         "notes": "In 1953 Wallace Coulter patented the impedance method: cells passing through a tiny opening change the electrical resistance, so each one can be counted and sized.\n- Modern analyzers add laser light scatter to sort white cell types",
         "placement": "Optional history right after the report, answering how the numbers on it are produced.",
+        "challenges": [
+          {
+            "id": "coulter-q1",
+            "type": "recall",
+            "prompt": "What did the Coulter principle make possible?",
+            "answer": "Counting and sizing individual cells automatically, by detecting the change in electrical resistance as each cell passes through a tiny opening."
+          }
+        ],
         "x": 722,
         "y": 146
       },
@@ -107,6 +279,39 @@
         "group": "red",
         "notes": "Hemoglobin carries oxygen; hematocrit is the percentage of blood volume made of red cells.\n- Typical adult hemoglobin is about 13.5–17.5 g/dL in men and 12–15.5 g/dL in women; ranges vary by lab\n- Hematocrit is roughly three times the hemoglobin\n- Low values mean less oxygen-carrying capacity (anemia)",
         "placement": "Opens the red cell section with the most familiar values; it needs the report-reading habit and the production of red cells.",
+        "challenges": [
+          {
+            "id": "hgb-hct-q1",
+            "type": "mcq",
+            "prompt": "A patient's hemoglobin is 10 g/dL. What is the expected hematocrit, roughly?",
+            "options": [
+              {
+                "text": "About 50%",
+                "why": "That's too high for this hemoglobin."
+              },
+              {
+                "text": "About 10%",
+                "why": "That treats them as equal."
+              },
+              {
+                "text": "About 30%",
+                "correct": true,
+                "why": "Hematocrit is roughly three times the hemoglobin."
+              },
+              {
+                "text": "About 20%",
+                "why": "That's twice, not three times."
+              }
+            ],
+            "explanation": "The three-times rule is a quick check that results are consistent."
+          },
+          {
+            "id": "hgb-hct-q2",
+            "type": "recall",
+            "prompt": "What does hemoglobin carry, and what does a low hemoglobin mean for the tissues?",
+            "answer": "Oxygen; a low hemoglobin (anemia) means less oxygen-carrying capacity, so tissues may get too little oxygen."
+          }
+        ],
         "x": 725,
         "y": 317
       },
@@ -116,6 +321,52 @@
         "group": "red",
         "notes": "Hemoglobin and hematocrit are concentrations, so they change with plasma volume.\n- Dehydration raises them (hemoconcentration); IV fluids lower them (hemodilution)\n- True polycythemia (more red cells) occurs with chronic hypoxia, smoking or polycythemia vera\n- Interpret results alongside intake and output, weight and vital signs",
         "placement": "Right after hemoglobin and hematocrit, because fluid status is the most common reason they mislead, and learners should check it before calling anything anemia.",
+        "challenges": [
+          {
+            "id": "fluid-hct-q1",
+            "type": "case",
+            "scenario": "A patient admitted with vomiting and diarrhea has a hematocrit of 52%. After 3 liters of IV fluid, it's 41%, with no bleeding.",
+            "prompt": "How do you explain the change?",
+            "answer": "Hemoconcentration on admission from dehydration, corrected by hemodilution from IV fluids. The red cell mass didn't change; the plasma volume did.",
+            "explanation": "Interpret Hgb and Hct alongside intake and output, weight and vital signs."
+          },
+          {
+            "id": "fluid-hct-q2",
+            "type": "sata",
+            "prompt": "Which can cause a high hemoglobin and hematocrit? Select all that apply.",
+            "options": [
+              {
+                "text": "Smoking",
+                "correct": true,
+                "why": "Carbon monoxide causes relative hypoxia."
+              },
+              {
+                "text": "Chronic hypoxia, as in COPD",
+                "correct": true,
+                "why": "Erythropoietin increases red cell production."
+              },
+              {
+                "text": "Acute hemolysis",
+                "why": "Hemolysis lowers hemoglobin."
+              },
+              {
+                "text": "Large-volume IV fluids",
+                "why": "These dilute the blood."
+              },
+              {
+                "text": "Polycythemia vera",
+                "correct": true,
+                "why": "A marrow disorder."
+              },
+              {
+                "text": "Dehydration",
+                "correct": true,
+                "why": "Hemoconcentration."
+              }
+            ],
+            "explanation": "Distinguish relative (fluid) changes from true changes in red cell mass."
+          }
+        ],
         "x": 973,
         "y": 440
       },
@@ -126,6 +377,14 @@
         "group": "red",
         "notes": "People living at high altitude have higher normal hemoglobin: thinner air stimulates erythropoietin.\n- Athletes train at altitude for the same effect; injecting erythropoietin to get it is banned doping",
         "placement": "Optional aside after fluid effects, showing another reason a 'normal' hemoglobin differs between people.",
+        "challenges": [
+          {
+            "id": "altitude-q1",
+            "type": "recall",
+            "prompt": "Why do people living at high altitude have higher normal hemoglobin?",
+            "answer": "Thinner air lowers oxygen levels, which stimulates erythropoietin and red cell production."
+          }
+        ],
         "x": 1225,
         "y": 358
       },
@@ -135,6 +394,40 @@
         "group": "red",
         "notes": "Indices describe the red cells themselves.\n- MCV is average cell size: about 80–100 fL\n- MCH and MCHC reflect hemoglobin per cell (color)\n- RDW is the variation in size; a high RDW often appears early in iron deficiency",
         "placement": "After the basic values, because the indices describe the cells behind an abnormal hemoglobin and are needed to classify anemia.",
+        "challenges": [
+          {
+            "id": "rbc-indices-q1",
+            "type": "mcq",
+            "prompt": "Which index measures the average size of red cells?",
+            "options": [
+              {
+                "text": "MCHC",
+                "why": "MCHC reflects hemoglobin concentration in cells."
+              },
+              {
+                "text": "RDW",
+                "why": "RDW measures variation in size."
+              },
+              {
+                "text": "Reticulocyte count",
+                "why": "That measures young red cells."
+              },
+              {
+                "text": "MCV",
+                "correct": true,
+                "why": "Mean corpuscular volume, about 80-100 fL."
+              }
+            ],
+            "explanation": "MCV is the key to classifying anemia."
+          },
+          {
+            "id": "rbc-indices-q2",
+            "type": "recall",
+            "prompt": "Which index often rises early in iron deficiency, and what does it measure?",
+            "answer": "The RDW (red cell distribution width), which measures the variation in red cell size.",
+            "explanation": "New, smaller cells mix with older normal-sized ones, widening the spread."
+          }
+        ],
         "x": 973,
         "y": 317
       },
@@ -144,6 +437,41 @@
         "group": "red",
         "notes": "Reticulocytes are young red cells, normally about 0.5–2.5% of red cells.\n- A high count means the marrow is responding (blood loss, hemolysis, treatment working)\n- A low count with anemia points to a production problem",
         "placement": "Paired with the indices: size tells what kind of anemia, the reticulocyte count tells whether the marrow is responding.",
+        "challenges": [
+          {
+            "id": "retic-q1",
+            "type": "mcq",
+            "prompt": "A patient with anemia has a low reticulocyte count. What does this suggest?",
+            "options": [
+              {
+                "text": "The marrow isn't producing enough red cells",
+                "correct": true,
+                "why": "A production problem, such as deficiency or marrow suppression."
+              },
+              {
+                "text": "The anemia is being treated successfully",
+                "why": "Successful treatment raises the count."
+              },
+              {
+                "text": "Hemolysis",
+                "why": "Hemolysis usually raises the count."
+              },
+              {
+                "text": "Active bleeding with a good marrow response",
+                "why": "That would raise the count."
+              }
+            ],
+            "explanation": "Reticulocytes show whether the marrow is responding."
+          },
+          {
+            "id": "retic-q2",
+            "type": "case",
+            "scenario": "A patient with iron deficiency anemia started oral iron 10 days ago. Their reticulocyte count has risen from 0.8% to 4%.",
+            "prompt": "What does the rise tell you?",
+            "answer": "The marrow is responding to treatment by making new red cells; hemoglobin should rise over the coming weeks.",
+            "explanation": "A rising reticulocyte count is often the first sign that treatment is working."
+          }
+        ],
         "x": 992,
         "y": 387
       },
@@ -153,6 +481,63 @@
         "group": "red",
         "notes": "- Microcytic (MCV under 80): iron deficiency, thalassemia\n- Normocytic (80–100): acute blood loss, chronic disease, chronic kidney disease\n- Macrocytic (over 100): vitamin B12 or folate deficiency, alcohol use, some drugs\nThe type guides the questions you ask: diet, bleeding history, alcohol use and medications.",
         "placement": "Combines the indices and reticulocyte count into a classification that points to causes, so it needs both.",
+        "challenges": [
+          {
+            "id": "anemia-types-q1",
+            "type": "mcq",
+            "prompt": "A patient has anemia with an MCV of 112 fL. Which cause fits best?",
+            "options": [
+              {
+                "text": "Acute blood loss",
+                "why": "Acute blood loss is normocytic."
+              },
+              {
+                "text": "Iron deficiency",
+                "why": "Iron deficiency is microcytic."
+              },
+              {
+                "text": "Thalassemia",
+                "why": "Thalassemia is microcytic."
+              },
+              {
+                "text": "Vitamin B12 or folate deficiency",
+                "correct": true,
+                "why": "These cause macrocytic anemia."
+              }
+            ],
+            "explanation": "Macrocytic anemia also occurs with alcohol use and some drugs."
+          },
+          {
+            "id": "anemia-types-q2",
+            "type": "sata",
+            "prompt": "Which causes produce a microcytic anemia (MCV under 80)? Select all that apply.",
+            "options": [
+              {
+                "text": "Folate deficiency",
+                "why": "Macrocytic."
+              },
+              {
+                "text": "Chronic kidney disease",
+                "why": "Usually normocytic."
+              },
+              {
+                "text": "Iron deficiency",
+                "correct": true,
+                "why": "The most common cause."
+              },
+              {
+                "text": "Alcohol use",
+                "why": "Often macrocytic."
+              },
+              {
+                "text": "Thalassemia",
+                "correct": true,
+                "why": "An inherited hemoglobin disorder."
+              }
+            ],
+            "explanation": "The MCV type guides questions about diet, bleeding history, alcohol and medications."
+          }
+        ],
         "x": 1215,
         "y": 411
       },
@@ -162,6 +547,52 @@
         "group": "red",
         "notes": "Assess fatigue, pallor, tachycardia, dyspnea on exertion, dizziness, orthostatic hypotension and chest pain.\n- Fall precautions: change position slowly\n- Cluster care and plan rest periods; monitor SpO2 and give oxygen as ordered\n- Report new chest pain, worsening shortness of breath or a falling trend",
         "placement": "Closes the section by turning the classification into nursing action: assessment, safety and when to escalate.",
+        "challenges": [
+          {
+            "id": "anemia-care-q1",
+            "type": "case",
+            "scenario": "A patient with a hemoglobin of 7.4 g/dL wants to walk to the bathroom alone. They became dizzy when sitting up earlier.",
+            "prompt": "What are your priority nursing actions?",
+            "answer": "Use fall precautions: have them sit at the edge of the bed first, rise slowly, and walk with assistance. Check orthostatic vital signs, monitor SpO2 and heart rate, and report chest pain, worsening dyspnea or syncope.",
+            "explanation": "Anemia reduces oxygen delivery; orthostatic dizziness is a fall risk."
+          },
+          {
+            "id": "anemia-care-q2",
+            "type": "sata",
+            "prompt": "Which findings are expected in symptomatic anemia? Select all that apply.",
+            "options": [
+              {
+                "text": "Tachycardia",
+                "correct": true,
+                "why": "The heart compensates."
+              },
+              {
+                "text": "Flushed, ruddy skin",
+                "why": "That suggests polycythemia."
+              },
+              {
+                "text": "Fatigue",
+                "correct": true,
+                "why": "Less oxygen to the tissues."
+              },
+              {
+                "text": "Pallor",
+                "correct": true,
+                "why": "Less hemoglobin in the skin."
+              },
+              {
+                "text": "Bradycardia",
+                "why": "Anemia usually raises the heart rate."
+              },
+              {
+                "text": "Dyspnea on exertion",
+                "correct": true,
+                "why": "Oxygen demand exceeds supply."
+              }
+            ],
+            "explanation": "New chest pain or a falling trend needs prompt reporting."
+          }
+        ],
         "x": 1472,
         "y": 411
       },
@@ -171,6 +602,68 @@
         "group": "white",
         "notes": "Total white blood cells: typically about 4,500–11,000/µL in adults; ranges vary by lab.\n- Leukocytosis (high) often means infection, inflammation, stress or corticosteroids\n- Leukopenia (low) often follows chemotherapy, radiation, viral illness or medications",
         "placement": "Opens the white cell section with the total count, the simplest value, before breaking it into cell types.",
+        "challenges": [
+          {
+            "id": "wbc-count-q1",
+            "type": "mcq",
+            "prompt": "A patient on high-dose corticosteroids has a WBC of 14,500/µL, no fever and no signs of infection. What's the most likely explanation?",
+            "options": [
+              {
+                "text": "Lab error",
+                "why": "This is a known drug effect."
+              },
+              {
+                "text": "A severe bacterial infection",
+                "why": "Possible, but nothing points to it."
+              },
+              {
+                "text": "Corticosteroids raise neutrophils",
+                "correct": true,
+                "why": "Steroids cause leukocytosis without infection."
+              },
+              {
+                "text": "Leukemia",
+                "why": "Unlikely without other findings."
+              }
+            ],
+            "explanation": "Know the medication causes of leukocytosis before assuming infection, while still assessing for it."
+          },
+          {
+            "id": "wbc-count-q2",
+            "type": "sata",
+            "prompt": "Which commonly cause leukopenia? Select all that apply.",
+            "options": [
+              {
+                "text": "Corticosteroids",
+                "why": "Corticosteroids raise the WBC."
+              },
+              {
+                "text": "Acute bacterial infection",
+                "why": "Usually raises the WBC."
+              },
+              {
+                "text": "Viral illness",
+                "correct": true,
+                "why": "Can lower the WBC temporarily."
+              },
+              {
+                "text": "Physical stress",
+                "why": "Stress raises the WBC."
+              },
+              {
+                "text": "Chemotherapy",
+                "correct": true,
+                "why": "Marrow suppression."
+              },
+              {
+                "text": "Radiation",
+                "correct": true,
+                "why": "Marrow suppression."
+              }
+            ],
+            "explanation": "A low WBC means a higher infection risk."
+          }
+        ],
         "x": 769,
         "y": 541
       },
@@ -180,6 +673,39 @@
         "group": "white",
         "notes": "The differential gives the share of each white cell type:\n- Neutrophils about 40–70%: first responders to bacteria\n- Lymphocytes about 20–40%: viruses and immunity\n- Monocytes, eosinophils and basophils make up the rest",
         "placement": "Follows the total because the total alone can hide which cell type changed.",
+        "challenges": [
+          {
+            "id": "differential-q1",
+            "type": "mcq",
+            "prompt": "Which white cells are the first responders to bacterial infection?",
+            "options": [
+              {
+                "text": "Lymphocytes",
+                "why": "Mainly viruses and immunity."
+              },
+              {
+                "text": "Neutrophils",
+                "correct": true,
+                "why": "About 40-70% of white cells."
+              },
+              {
+                "text": "Eosinophils",
+                "why": "Allergy and parasites."
+              },
+              {
+                "text": "Basophils",
+                "why": "A small share involved in allergic reactions."
+              }
+            ],
+            "explanation": "The differential shows which kind of response is happening."
+          },
+          {
+            "id": "differential-q2",
+            "type": "recall",
+            "prompt": "What is the typical share of lymphocytes in the differential, and what do they mainly respond to?",
+            "answer": "About 20-40%; they respond mainly to viruses and drive immunity."
+          }
+        ],
         "x": 999,
         "y": 541
       },
@@ -189,6 +715,41 @@
         "group": "white",
         "notes": "- High neutrophils: bacterial infection, tissue injury, corticosteroids\n- High lymphocytes: viral infection, some leukemias\n- High eosinophils: allergy, asthma, parasites\n- Very high WBC or immature cells (blasts): notify the provider; can signal leukemia",
         "placement": "Applies the differential: each cell type's rise points to a different cause.",
+        "challenges": [
+          {
+            "id": "leuk-patterns-q1",
+            "type": "mcq",
+            "prompt": "A patient with asthma and seasonal allergies has a raised eosinophil count. What's the most likely cause?",
+            "options": [
+              {
+                "text": "Allergy and asthma",
+                "correct": true,
+                "why": "Eosinophils rise in allergic conditions and parasitic infections."
+              },
+              {
+                "text": "Bacterial pneumonia",
+                "why": "That raises neutrophils."
+              },
+              {
+                "text": "Corticosteroid use",
+                "why": "Steroids lower eosinophils."
+              },
+              {
+                "text": "Viral infection",
+                "why": "That raises lymphocytes."
+              }
+            ],
+            "explanation": "Match the cell type to the cause."
+          },
+          {
+            "id": "leuk-patterns-q2",
+            "type": "case",
+            "scenario": "A patient's CBC shows a WBC of 85,000/µL with blasts reported on the differential.",
+            "prompt": "What should the nurse do?",
+            "answer": "Assess the patient (fever, bleeding, fatigue, infection signs) and notify the provider promptly: blasts and a very high WBC can signal leukemia and need urgent evaluation.",
+            "explanation": "Immature cells in the blood are never a routine finding."
+          }
+        ],
         "x": 1216,
         "y": 594
       },
@@ -198,6 +759,39 @@
         "group": "white",
         "notes": "Bands are immature neutrophils released when demand is high.\n- A rise in bands (a left shift) suggests acute bacterial infection\n- More than 10% bands is a warning sign even when the total WBC is normal",
         "placement": "Builds on the differential to show acute bacterial infection, and it sets up both sepsis screening and the ANC (which counts bands).",
+        "challenges": [
+          {
+            "id": "left-shift-q1",
+            "type": "mcq",
+            "prompt": "A patient's WBC is 9,000/µL with 15% bands. What does this suggest?",
+            "options": [
+              {
+                "text": "Nothing, because the total WBC is normal",
+                "why": "Bands matter on their own."
+              },
+              {
+                "text": "A viral infection",
+                "why": "Viral infections raise lymphocytes."
+              },
+              {
+                "text": "An acute bacterial infection (left shift)",
+                "correct": true,
+                "why": "More than 10% bands is a warning sign even with a normal total."
+              },
+              {
+                "text": "An allergic reaction",
+                "why": "Allergies raise eosinophils."
+              }
+            ],
+            "explanation": "A left shift means the marrow is releasing immature neutrophils under demand."
+          },
+          {
+            "id": "left-shift-q2",
+            "type": "recall",
+            "prompt": "What are bands, and why do they rise in acute infection?",
+            "answer": "Immature neutrophils; the marrow releases them early when demand for neutrophils is high."
+          }
+        ],
         "x": 1248,
         "y": 541
       },
@@ -207,6 +801,51 @@
         "group": "white",
         "notes": "Many sepsis screens use SIRS criteria, which include a WBC over 12,000 or under 4,000/µL, or more than 10% bands.\n- Pair the CBC with temperature, heart rate, respiratory rate, blood pressure, mental status and lactate\n- Follow the facility's sepsis protocol: notify promptly; cultures before antibiotics when possible",
         "placement": "Comes right after the left shift, completing the high-WBC side with its most urgent nursing response.",
+        "challenges": [
+          {
+            "id": "sepsis-screen-q1",
+            "type": "sata",
+            "prompt": "Which CBC findings meet a SIRS criterion? Select all that apply.",
+            "options": [
+              {
+                "text": "Hemoglobin 11 g/dL",
+                "why": "Not a SIRS criterion."
+              },
+              {
+                "text": "WBC 10,500/µL with 4% bands",
+                "why": "Within the criteria."
+              },
+              {
+                "text": "Platelets 160,000/µL",
+                "why": "Not a SIRS criterion."
+              },
+              {
+                "text": "WBC 13,500/µL",
+                "correct": true,
+                "why": "Over 12,000."
+              },
+              {
+                "text": "12% bands",
+                "correct": true,
+                "why": "More than 10% bands."
+              },
+              {
+                "text": "WBC 3,200/µL",
+                "correct": true,
+                "why": "Under 4,000."
+              }
+            ],
+            "explanation": "Pair the CBC with temperature, heart rate, respiratory rate, blood pressure, mental status and lactate."
+          },
+          {
+            "id": "sepsis-screen-q2",
+            "type": "case",
+            "scenario": "A post-op patient has a temperature of 38.6 °C, heart rate 118, respiratory rate 24, new confusion, and a WBC of 16,000/µL.",
+            "prompt": "What are your priority actions?",
+            "answer": "Recognize possible sepsis and follow the sepsis protocol: notify the provider or rapid response promptly, obtain blood cultures (before antibiotics when possible) and a lactate as ordered, start ordered fluids and antibiotics quickly, and monitor closely.",
+            "explanation": "Early recognition and treatment reduce sepsis deaths."
+          }
+        ],
         "x": 1470,
         "y": 594
       },
@@ -216,6 +855,40 @@
         "group": "white",
         "notes": "ANC = WBC × (% neutrophils + % bands) ÷ 100.\n- Neutropenia: ANC under 1,500/µL\n- Severe neutropenia: ANC under 500/µL, with high risk of serious infection\nExample: WBC 2,000 with 20% neutrophils and 5% bands gives ANC 500.",
         "placement": "Turns to the low-WBC side. It needs the differential and bands because the formula uses both.",
+        "challenges": [
+          {
+            "id": "anc-q1",
+            "type": "mcq",
+            "prompt": "WBC 3,000/µL, neutrophils 30%, bands 5%. What is the ANC?",
+            "options": [
+              {
+                "text": "900/µL",
+                "why": "This leaves out the bands."
+              },
+              {
+                "text": "1,500/µL",
+                "why": "This uses 50% instead of 35%."
+              },
+              {
+                "text": "105/µL",
+                "why": "The decimal is misplaced."
+              },
+              {
+                "text": "1,050/µL",
+                "correct": true,
+                "why": "3,000 × (30 + 5) ÷ 100 = 1,050."
+              }
+            ],
+            "explanation": "ANC = WBC × (% neutrophils + % bands) ÷ 100."
+          },
+          {
+            "id": "anc-q2",
+            "type": "recall",
+            "prompt": "What ANC defines neutropenia, and what defines severe neutropenia?",
+            "answer": "Neutropenia: under 1,500/µL. Severe neutropenia: under 500/µL, with a high risk of serious infection.",
+            "explanation": "The ANC, not the total WBC, decides neutropenic precautions."
+          }
+        ],
         "x": 1466,
         "y": 541
       },
@@ -225,6 +898,51 @@
         "group": "white",
         "notes": "Hand hygiene is the most important protection.\n- Private room and visitor screening per facility policy; no one with an active infection\n- Avoid rectal temperatures, suppositories and enemas\n- Meticulous oral, skin and IV-site care\n- Infection signs may be subtle because there are too few neutrophils to make pus or redness",
         "placement": "Immediately after the ANC, because an ANC under 1,500 is what triggers these precautions.",
+        "challenges": [
+          {
+            "id": "neutropenic-precautions-q1",
+            "type": "sata",
+            "prompt": "Which actions are part of neutropenic precautions? Select all that apply.",
+            "options": [
+              {
+                "text": "Screen visitors for active infections",
+                "correct": true,
+                "why": "Per facility policy."
+              },
+              {
+                "text": "Use rectal temperatures for accuracy",
+                "why": "Rectal routes are avoided."
+              },
+              {
+                "text": "Meticulous oral, skin and IV-site care",
+                "correct": true,
+                "why": "Prevents portals of entry."
+              },
+              {
+                "text": "Strict hand hygiene",
+                "correct": true,
+                "why": "The most important protection."
+              },
+              {
+                "text": "Wait for pus or redness before reporting infection",
+                "why": "There may be too few neutrophils to make them."
+              },
+              {
+                "text": "Avoid rectal temperatures, suppositories and enemas",
+                "correct": true,
+                "why": "They can injure the mucosa."
+              }
+            ],
+            "explanation": "Infection signs can be subtle, so fever may be the only clue."
+          },
+          {
+            "id": "neutropenic-precautions-q2",
+            "type": "recall",
+            "prompt": "Why might a severely neutropenic patient have an infection without pus or redness?",
+            "answer": "Neutrophils produce pus and much of the local inflammation; with too few, the usual signs may be absent.",
+            "explanation": "Treat fever or subtle changes seriously."
+          }
+        ],
         "x": 1707,
         "y": 541
       },
@@ -235,6 +953,14 @@
         "group": "white",
         "notes": "Strict low-microbial diets (no fresh fruit or vegetables) were long routine for neutropenic patients.\n- Studies haven't shown they prevent infection, and many centers now teach general food safety instead\n- Follow your facility's policy",
         "placement": "Optional aside on a precaution whose evidence has changed, placed with the precautions it relates to.",
+        "challenges": [
+          {
+            "id": "neutropenic-diet-q1",
+            "type": "recall",
+            "prompt": "What does current evidence say about strict low-microbial (neutropenic) diets?",
+            "answer": "Studies haven't shown they prevent infection; many centers now teach general food safety instead. Follow facility policy."
+          }
+        ],
         "x": 1941,
         "y": 541
       },
@@ -244,6 +970,41 @@
         "group": "white",
         "notes": "A fever with neutropenia is a medical emergency: often defined as a single temperature of 38.3 °C (101 °F) or higher, or 38.0 °C (100.4 °F) sustained for an hour.\n- Notify the provider immediately\n- Draw blood cultures as ordered, then start antibiotics, ideally within 1 hour\n- Fever may be the only sign of infection",
         "placement": "Closes the section with its emergency: what to do when infection breaks through the precautions.",
+        "challenges": [
+          {
+            "id": "neutropenic-fever-q1",
+            "type": "case",
+            "scenario": "A patient 10 days after chemotherapy has a temperature of 38.4 °C. Their last ANC was 300/µL. They feel well otherwise.",
+            "prompt": "What should the nurse do, and how quickly?",
+            "answer": "Treat it as a medical emergency: notify the provider immediately, draw blood cultures as ordered, and start antibiotics as soon as possible, ideally within 1 hour. Monitor vital signs closely for sepsis.",
+            "explanation": "Fever may be the only sign of infection in neutropenia."
+          },
+          {
+            "id": "neutropenic-fever-q2",
+            "type": "mcq",
+            "prompt": "Which temperature meets a common definition of neutropenic fever?",
+            "options": [
+              {
+                "text": "Only 39 °C or higher",
+                "why": "That threshold is too high and delays treatment."
+              },
+              {
+                "text": "A single reading of 38.3 °C (101 °F) or higher",
+                "correct": true,
+                "why": "Or 38.0 °C (100.4 °F) sustained for an hour."
+              },
+              {
+                "text": "38.0 °C once, lasting 10 minutes",
+                "why": "38.0 °C must be sustained for an hour."
+              },
+              {
+                "text": "37.5 °C once",
+                "why": "Below the threshold."
+              }
+            ],
+            "explanation": "Definitions vary slightly; follow facility protocol."
+          }
+        ],
         "x": 1973,
         "y": 594
       },
@@ -253,6 +1014,39 @@
         "group": "platelets",
         "notes": "Typical adult range: about 150,000–400,000/µL; ranges vary by lab.\n- Platelets form the first plug at an injury\n- The count says nothing about how well platelets work (aspirin, for example, impairs function)",
         "placement": "Opens the platelet section with the count; it needs report reading and platelet production from the foundations.",
+        "challenges": [
+          {
+            "id": "plt-count-q1",
+            "type": "mcq",
+            "prompt": "A patient taking daily aspirin has a platelet count of 280,000/µL. Which statement is correct?",
+            "options": [
+              {
+                "text": "Bleeding risk is normal",
+                "why": "Function is reduced."
+              },
+              {
+                "text": "The count must be falsely high",
+                "why": "Aspirin doesn't change the count."
+              },
+              {
+                "text": "Aspirin raises the count",
+                "why": "It doesn't."
+              },
+              {
+                "text": "The count is normal, but platelet function is impaired",
+                "correct": true,
+                "why": "Aspirin affects function, not number."
+              }
+            ],
+            "explanation": "The count says nothing about how well platelets work."
+          },
+          {
+            "id": "plt-count-q2",
+            "type": "recall",
+            "prompt": "What is the typical adult platelet range, and what do platelets do first at an injury?",
+            "answer": "About 150,000-400,000/µL (ranges vary by lab); they form the first plug at the injury."
+          }
+        ],
         "x": 761,
         "y": 712
       },
@@ -262,6 +1056,68 @@
         "group": "platelets",
         "notes": "A high platelet count is usually reactive: infection, inflammation, iron deficiency, surgery or after splenectomy.\n- Less often it's a marrow disorder (essential thrombocythemia)\n- Very high counts raise the risk of clots",
         "placement": "Covers the high side briefly first, mirroring the white cell section's high-then-low order.",
+        "challenges": [
+          {
+            "id": "thrombocytosis-q1",
+            "type": "mcq",
+            "prompt": "A patient 5 days after a splenectomy has platelets of 720,000/µL. What's the most likely explanation?",
+            "options": [
+              {
+                "text": "Essential thrombocythemia",
+                "why": "Possible but less likely; reactive causes come first."
+              },
+              {
+                "text": "A reactive rise after splenectomy",
+                "correct": true,
+                "why": "The spleen normally holds about a third of platelets."
+              },
+              {
+                "text": "A lab error",
+                "why": "This is an expected change."
+              },
+              {
+                "text": "Heparin-induced thrombocytopenia",
+                "why": "HIT lowers platelets."
+              }
+            ],
+            "explanation": "Very high counts raise clot risk, so watch for VTE."
+          },
+          {
+            "id": "thrombocytosis-q2",
+            "type": "sata",
+            "prompt": "Which commonly cause a reactive high platelet count? Select all that apply.",
+            "options": [
+              {
+                "text": "Chemotherapy",
+                "why": "Lowers platelets."
+              },
+              {
+                "text": "Infection or inflammation",
+                "correct": true,
+                "why": "Cytokines drive production."
+              },
+              {
+                "text": "Recent surgery",
+                "correct": true,
+                "why": "A reactive response."
+              },
+              {
+                "text": "Heparin-induced thrombocytopenia",
+                "why": "Lowers platelets."
+              },
+              {
+                "text": "DIC",
+                "why": "Consumes platelets."
+              },
+              {
+                "text": "Iron deficiency",
+                "correct": true,
+                "why": "A common reactive cause."
+              }
+            ],
+            "explanation": "Most high platelet counts are reactive, not a marrow disorder."
+          }
+        ],
         "x": 1000,
         "y": 712
       },
@@ -271,6 +1127,69 @@
         "group": "platelets",
         "notes": "A low platelet count comes from less production (chemotherapy, marrow disease), more destruction (immune causes, HIT), consumption (DIC) or pooling in a large spleen.\n- Bleeding risk rises as the count falls; under about 50,000/µL procedures carry risk\n- Under about 10,000–20,000/µL spontaneous bleeding becomes more likely",
         "placement": "The low side, which carries the main nursing risk; its causes connect to chemotherapy, HIT and DIC.",
+        "challenges": [
+          {
+            "id": "thrombocytopenia-q1",
+            "type": "sata",
+            "prompt": "Which mechanisms cause thrombocytopenia? Select all that apply.",
+            "options": [
+              {
+                "text": "Splenectomy",
+                "why": "Raises platelets."
+              },
+              {
+                "text": "More destruction, as with immune causes or HIT",
+                "correct": true,
+                "why": "Platelets are removed faster."
+              },
+              {
+                "text": "Less production, as with chemotherapy",
+                "correct": true,
+                "why": "The marrow makes fewer."
+              },
+              {
+                "text": "Pooling in an enlarged spleen",
+                "correct": true,
+                "why": "Platelets are held in the spleen."
+              },
+              {
+                "text": "Consumption, as in DIC",
+                "correct": true,
+                "why": "Used up in clotting."
+              },
+              {
+                "text": "Iron deficiency",
+                "why": "Usually raises platelets."
+              }
+            ],
+            "explanation": "The mechanism guides treatment."
+          },
+          {
+            "id": "thrombocytopenia-q2",
+            "type": "mcq",
+            "prompt": "At about what platelet count does spontaneous bleeding become more likely?",
+            "options": [
+              {
+                "text": "Only when platelets reach zero",
+                "why": "Risk rises well before that."
+              },
+              {
+                "text": "Under 100,000/µL",
+                "why": "Spontaneous bleeding is unlikely at this level."
+              },
+              {
+                "text": "Under about 10,000-20,000/µL",
+                "correct": true,
+                "why": "Procedures carry risk under about 50,000/µL."
+              },
+              {
+                "text": "Under 150,000/µL",
+                "why": "That's just below normal; bleeding risk is low."
+              }
+            ],
+            "explanation": "Exact thresholds vary by guideline; follow protocol."
+          }
+        ],
         "x": 965,
         "y": 765
       },
@@ -280,6 +1199,52 @@
         "group": "platelets",
         "notes": "Assess for petechiae, ecchymosis, gum or nose bleeding, blood in urine or stool (melena), and headache or confusion (possible intracranial bleeding).\n- Soft toothbrush, electric razor; avoid IM injections and rectal routes\n- Hold pressure at least 5 minutes after needle sticks\n- Avoid aspirin and NSAIDs unless ordered; prevent falls and straining",
         "placement": "Right after thrombocytopenia, so a low count immediately leads to the assessments and safety measures it calls for.",
+        "challenges": [
+          {
+            "id": "bleeding-precautions-q1",
+            "type": "sata",
+            "prompt": "Which are appropriate bleeding precautions? Select all that apply.",
+            "options": [
+              {
+                "text": "Floss vigorously every day",
+                "why": "Can make gums bleed."
+              },
+              {
+                "text": "Use a soft toothbrush and an electric razor",
+                "correct": true,
+                "why": "Prevents mucosal and skin injury."
+              },
+              {
+                "text": "Give aspirin for headache",
+                "why": "Aspirin impairs platelets."
+              },
+              {
+                "text": "Avoid IM injections and rectal routes when possible",
+                "correct": true,
+                "why": "Prevents bleeding into tissue or mucosa."
+              },
+              {
+                "text": "Prevent falls and straining",
+                "correct": true,
+                "why": "Reduces injury and intracranial bleeding risk."
+              },
+              {
+                "text": "Hold pressure at least 5 minutes after needle sticks",
+                "correct": true,
+                "why": "Allows a plug to form."
+              }
+            ],
+            "explanation": "Precautions protect against injury while counts are low."
+          },
+          {
+            "id": "bleeding-precautions-q2",
+            "type": "case",
+            "scenario": "A patient with platelets of 15,000/µL becomes newly confused and complains of a severe headache.",
+            "prompt": "What do you suspect, and what do you do?",
+            "answer": "Possible intracranial bleeding. Perform a quick neurological assessment, keep them safe, and notify the provider or rapid response immediately; anticipate urgent imaging and platelet transfusion as ordered.",
+            "explanation": "Neurological change in a patient at high bleeding risk is an emergency."
+          }
+        ],
         "x": 1235,
         "y": 774
       },
@@ -289,6 +1254,40 @@
         "group": "transfusion",
         "notes": "- Packed red blood cells (PRBCs) for symptomatic or severe anemia\n- Platelets for very low counts or bleeding\n- Fresh frozen plasma (FFP) replaces clotting factors\nABO and Rh compatibility is confirmed by type and crossmatch. O-negative red cells are the emergency universal donor; AB plasma is the universal plasma.",
         "placement": "Opens transfusion with the choice of product; it needs both anemia care and thrombocytopenia because those decide which product is given.",
+        "challenges": [
+          {
+            "id": "blood-products-q1",
+            "type": "mcq",
+            "prompt": "Which product replaces clotting factors?",
+            "options": [
+              {
+                "text": "Fresh frozen plasma (FFP)",
+                "correct": true,
+                "why": "Plasma contains the clotting factors."
+              },
+              {
+                "text": "Albumin",
+                "why": "Albumin expands volume but has no clotting factors."
+              },
+              {
+                "text": "Platelets",
+                "why": "Platelets help the platelet plug."
+              },
+              {
+                "text": "Packed red blood cells",
+                "why": "PRBCs raise oxygen-carrying capacity."
+              }
+            ],
+            "explanation": "Choose the product for the problem: red cells for anemia, platelets for low counts, plasma for factors."
+          },
+          {
+            "id": "blood-products-q2",
+            "type": "recall",
+            "prompt": "What is the emergency universal donor for red cells, and the universal donor for plasma?",
+            "answer": "O-negative red cells; AB plasma.",
+            "explanation": "Red cell and plasma compatibility run in opposite directions, so the universal donors differ."
+          }
+        ],
         "x": 1731,
         "y": 712
       },
@@ -298,6 +1297,52 @@
         "group": "transfusion",
         "notes": "Confirm consent and the order, then verify the patient and unit with a second qualified person at the bedside.\n- Use a blood administration set with filter and only 0.9% sodium chloride\n- Vital signs before, at 15 minutes and per policy; stay with the patient for the first 15 minutes\n- Complete each unit within 4 hours\n- In most stable adults, many guidelines use a restrictive threshold of hemoglobin under 7 g/dL; follow orders and policy",
         "placement": "Follows product choice with safe administration, in the order the task is done.",
+        "challenges": [
+          {
+            "id": "transfusion-q1",
+            "type": "sata",
+            "prompt": "Which actions are required when giving packed red blood cells? Select all that apply.",
+            "options": [
+              {
+                "text": "Verify the patient and unit with a second qualified person at the bedside",
+                "correct": true,
+                "why": "Prevents ABO errors."
+              },
+              {
+                "text": "Stay with the patient for the first 15 minutes",
+                "correct": true,
+                "why": "Most severe reactions start early."
+              },
+              {
+                "text": "Take up to 6 hours per unit",
+                "why": "Each unit should be completed within 4 hours."
+              },
+              {
+                "text": "Run it with D5W to keep the line open",
+                "why": "Dextrose can hemolyze red cells."
+              },
+              {
+                "text": "Use a blood administration set with a filter",
+                "correct": true,
+                "why": "Removes clots and debris."
+              },
+              {
+                "text": "Prime and run only 0.9% sodium chloride with the blood",
+                "correct": true,
+                "why": "Other solutions can cause hemolysis or clotting."
+              }
+            ],
+            "explanation": "Most transfusion deaths come from wrong-patient errors, so identification checks are critical."
+          },
+          {
+            "id": "transfusion-q2",
+            "type": "case",
+            "scenario": "A stable adult with no chest pain or bleeding has a hemoglobin of 7.6 g/dL. The family asks why no transfusion is planned.",
+            "prompt": "How would you explain it?",
+            "answer": "Many guidelines use a restrictive threshold (about 7 g/dL) for stable adults, because transfusion has risks (reactions, overload, infection) and outcomes are similar. The team monitors and treats the cause; a transfusion would be considered if symptoms or the trend change.",
+            "explanation": "Thresholds depend on the patient (for example, active heart disease) and local policy."
+          }
+        ],
         "x": 1948,
         "y": 712
       },
@@ -307,6 +1352,41 @@
         "group": "transfusion",
         "notes": "- Acute hemolytic: fever, chills, back or flank pain, hypotension, dark urine\n- Allergic: itching, hives, up to anaphylaxis\n- TACO (circulatory overload): dyspnea, crackles, hypertension\n- TRALI (lung injury): sudden hypoxemia within 6 hours\nStop the transfusion, keep the IV open with new tubing and saline, stay with the patient, notify the provider and blood bank, and return the bag.",
         "placement": "Last in the task: once blood is running, the nurse watches for reactions and must know how to respond.",
+        "challenges": [
+          {
+            "id": "transfusion-reactions-q1",
+            "type": "case",
+            "scenario": "Twenty minutes into a red cell transfusion, the patient has chills, a temperature rise of 1.5 °C, back pain and a falling blood pressure.",
+            "prompt": "What do you suspect, and what are the immediate actions?",
+            "answer": "An acute hemolytic reaction. Stop the transfusion, keep the IV open with new tubing and 0.9% saline, stay with the patient and monitor vital signs, notify the provider and blood bank, and return the bag and tubing per policy; collect blood and urine samples as ordered.",
+            "explanation": "Stopping early limits how much incompatible blood is given."
+          },
+          {
+            "id": "transfusion-reactions-q2",
+            "type": "mcq",
+            "prompt": "Which signs point to transfusion-associated circulatory overload (TACO)?",
+            "options": [
+              {
+                "text": "Fever, back pain and hypotension",
+                "why": "An acute hemolytic reaction."
+              },
+              {
+                "text": "Dyspnea, crackles and hypertension",
+                "correct": true,
+                "why": "Volume overload, more likely in heart or kidney disease or the elderly."
+              },
+              {
+                "text": "Sudden hypoxemia with hypotension and no fluid overload",
+                "why": "Suggests TRALI."
+              },
+              {
+                "text": "Itching and hives",
+                "why": "An allergic reaction."
+              }
+            ],
+            "explanation": "Slower rates and close monitoring help prevent TACO in at-risk patients."
+          }
+        ],
         "x": 2197,
         "y": 712
       },
@@ -316,6 +1396,39 @@
         "group": "integration",
         "notes": "Each lab sets its own critical limits for hemoglobin, WBC, ANC and platelets.\n- Assess the patient first, then report promptly using SBAR\n- Read back the value and document who you told, when, and the response",
         "placement": "Opens the final section by drawing on all three cell lines' key values; reporting is the first action once a dangerous value is found.",
+        "challenges": [
+          {
+            "id": "critical-values-q1",
+            "type": "mcq",
+            "prompt": "The lab calls with a critical hemoglobin of 5.9 g/dL. What should the nurse do first?",
+            "options": [
+              {
+                "text": "Start a transfusion",
+                "why": "Transfusion needs an order and consent."
+              },
+              {
+                "text": "Ask the lab to repeat the test",
+                "why": "Assessment and reporting come first; a repeat can be ordered."
+              },
+              {
+                "text": "Assess the patient",
+                "correct": true,
+                "why": "Then report promptly using SBAR."
+              },
+              {
+                "text": "Document the value and continue care",
+                "why": "A critical value needs action."
+              }
+            ],
+            "explanation": "Read back the value and document who you told, when, and the response."
+          },
+          {
+            "id": "critical-values-q2",
+            "type": "recall",
+            "prompt": "What must a nurse document after receiving and reporting a critical lab value?",
+            "answer": "The value (read back to the lab), the time, the provider notified, when, and the provider's response or orders."
+          }
+        ],
         "x": 2204,
         "y": 76
       },
@@ -325,6 +1438,41 @@
         "group": "integration",
         "notes": "- Chemotherapy suppresses the marrow; counts are lowest (the nadir) about 7–14 days after treatment\n- Clozapine needs regular ANC monitoring\n- Heparin can cause heparin-induced thrombocytopenia (HIT)\n- Corticosteroids raise neutrophils and lower lymphocytes and eosinophils\n- Anticoagulants and antiplatelet drugs add bleeding risk at any platelet count",
         "placement": "Comes after the cell lines because each drug effect is explained by a value already learned (ANC, platelets, red cell size).",
+        "challenges": [
+          {
+            "id": "meds-cbc-q1",
+            "type": "mcq",
+            "prompt": "A patient taking clozapine needs regular monitoring of which value?",
+            "options": [
+              {
+                "text": "Platelet count",
+                "why": "Not the main concern with clozapine."
+              },
+              {
+                "text": "Hemoglobin",
+                "why": "Not the main concern with clozapine."
+              },
+              {
+                "text": "Reticulocyte count",
+                "why": "Not routinely monitored for clozapine."
+              },
+              {
+                "text": "Absolute neutrophil count",
+                "correct": true,
+                "why": "Clozapine can cause severe neutropenia."
+              }
+            ],
+            "explanation": "Some drugs need ANC monitoring by program rules."
+          },
+          {
+            "id": "meds-cbc-q2",
+            "type": "case",
+            "scenario": "A patient had chemotherapy 9 days ago and asks when they're most likely to get an infection.",
+            "prompt": "How would you answer?",
+            "answer": "Now: counts are usually lowest (the nadir) about 7-14 days after treatment. Teach hand hygiene, avoiding sick contacts, and to report a temperature of 38.0 °C (100.4 °F) or higher right away.",
+            "explanation": "Timing teaching to the nadir targets the period of highest risk."
+          }
+        ],
         "x": 1946,
         "y": 286
       },
@@ -334,6 +1482,51 @@
         "group": "integration",
         "notes": "Pancytopenia means all three cell lines are low, usually from marrow suppression (chemotherapy, radiation, marrow disease, aplastic anemia).\n- Combine anemia care, neutropenic precautions and bleeding precautions\n- Anticipate the nadir and teach the patient when risk is highest",
         "placement": "Combines all three cell lines and their nursing care, and it follows medications because chemotherapy is its most common cause.",
+        "challenges": [
+          {
+            "id": "pancytopenia-q1",
+            "type": "sata",
+            "prompt": "Pancytopenia means which cell lines are low? Select all that apply.",
+            "options": [
+              {
+                "text": "White cells",
+                "correct": true,
+                "why": "Leukopenia, often neutropenia."
+              },
+              {
+                "text": "Red cells",
+                "correct": true,
+                "why": "Anemia."
+              },
+              {
+                "text": "Platelets",
+                "correct": true,
+                "why": "Thrombocytopenia."
+              },
+              {
+                "text": "Reticulocytes only",
+                "why": "Reticulocytes are young red cells, not a separate line."
+              },
+              {
+                "text": "Plasma proteins",
+                "why": "Not part of the CBC."
+              },
+              {
+                "text": "Clotting factors",
+                "why": "Not a cell line."
+              }
+            ],
+            "explanation": "All three cell lines are low, usually from marrow suppression."
+          },
+          {
+            "id": "pancytopenia-q2",
+            "type": "case",
+            "scenario": "A patient with aplastic anemia has Hgb 7.8 g/dL, ANC 400/µL and platelets 18,000/µL.",
+            "prompt": "Which precautions does this patient need?",
+            "answer": "All three: anemia care (fall precautions, rest, oxygen as ordered), neutropenic precautions (hand hygiene, no sick contacts, report fever immediately) and bleeding precautions (soft toothbrush, no IM injections, pressure after sticks).",
+            "explanation": "Combine the precautions and prioritize the most immediate threat."
+          }
+        ],
         "x": 2199,
         "y": 146
       },
@@ -343,6 +1536,68 @@
         "group": "integration",
         "notes": "In acute bleeding, hemoglobin may look near normal at first because whole blood is lost; it falls as fluid shifts in and IV fluids are given.\n- Trend serial hemoglobin and hematocrit\n- Early signs are in the vital signs: tachycardia, hypotension, low urine output\n- Anticipate type and screen and transfusion",
         "placement": "Needs fluid effects on hemoglobin and transfusion, so it comes after both; it shows why a single normal value can mislead.",
+        "challenges": [
+          {
+            "id": "blood-loss-q1",
+            "type": "mcq",
+            "prompt": "A trauma patient arrives with heavy bleeding. The first hemoglobin is 13.2 g/dL. Which statement is correct?",
+            "options": [
+              {
+                "text": "Hemoglobin may look normal early because whole blood is lost",
+                "correct": true,
+                "why": "It falls as fluid shifts in and IV fluids are given."
+              },
+              {
+                "text": "The sample is hemoconcentrated from dehydration",
+                "why": "It reflects whole blood loss, not dehydration."
+              },
+              {
+                "text": "No further monitoring is needed",
+                "why": "Serial values are essential."
+              },
+              {
+                "text": "Bleeding must be minor",
+                "why": "Early hemoglobin can underestimate loss."
+              }
+            ],
+            "explanation": "Early signs of blood loss are in the vital signs, not the hemoglobin."
+          },
+          {
+            "id": "blood-loss-q2",
+            "type": "sata",
+            "prompt": "Which are early signs of significant acute blood loss? Select all that apply.",
+            "options": [
+              {
+                "text": "Bradycardia",
+                "why": "Tachycardia is expected."
+              },
+              {
+                "text": "Warm, flushed skin",
+                "why": "Skin is usually cool and pale."
+              },
+              {
+                "text": "Low urine output",
+                "correct": true,
+                "why": "The kidneys are underperfused."
+              },
+              {
+                "text": "A low hemoglobin on the first sample",
+                "why": "It may still look normal."
+              },
+              {
+                "text": "Tachycardia",
+                "correct": true,
+                "why": "The heart compensates."
+              },
+              {
+                "text": "Anxiety or restlessness",
+                "correct": true,
+                "why": "Early sign of poor perfusion."
+              }
+            ],
+            "explanation": "Hypotension can be a late sign, especially in young people."
+          }
+        ],
         "x": 2200,
         "y": 216
       },
@@ -352,6 +1607,41 @@
         "group": "integration",
         "notes": "- Iron-rich foods (meat, beans, leafy greens) with vitamin C improve absorption\n- Oral iron can cause dark stools and constipation; separate it from antacids and calcium\n- When counts are low: hand hygiene, avoid sick contacts, report a temperature of 38.0 °C (100.4 °F) or higher\n- Bleeding precautions at home, and keep follow-up lab appointments",
         "placement": "Gathers the home-care teaching from anemia, neutropenic fever and bleeding precautions into one conversation with the patient.",
+        "challenges": [
+          {
+            "id": "patient-education-q1",
+            "type": "mcq",
+            "prompt": "What should a patient starting oral iron be taught?",
+            "options": [
+              {
+                "text": "Take it with vitamin C and separate it from antacids and calcium",
+                "correct": true,
+                "why": "Vitamin C helps absorption; antacids and calcium reduce it."
+              },
+              {
+                "text": "Black stools mean bleeding, so stop the iron",
+                "why": "Dark stools are expected with iron."
+              },
+              {
+                "text": "Constipation is rare",
+                "why": "Constipation is common; fluids and fiber help."
+              },
+              {
+                "text": "Take it with milk to protect the stomach",
+                "why": "Calcium reduces absorption."
+              }
+            ],
+            "explanation": "Iron-rich foods (meat, beans, leafy greens) support treatment."
+          },
+          {
+            "id": "patient-education-q2",
+            "type": "case",
+            "scenario": "A patient going home with low counts after chemotherapy asks what to watch for.",
+            "prompt": "What key teaching should you include?",
+            "answer": "Hand hygiene and avoiding sick contacts; report a temperature of 38.0 °C (100.4 °F) or higher right away; bleeding precautions (soft toothbrush, electric razor, avoid aspirin and NSAIDs unless prescribed); report bleeding, black stools or dizziness; and keep follow-up lab appointments.",
+            "explanation": "Teach-back checks the patient understood."
+          }
+        ],
         "x": 2198,
         "y": 286
       },
@@ -361,6 +1651,68 @@
         "group": "integration",
         "notes": "- First: findings with instability, such as fever with an ANC under 500, active bleeding with a falling hemoglobin, or anemia with chest pain or hypotension\n- Next: abnormal values without symptoms: trend, report and start precautions\n- Always weigh the number against the patient's baseline and condition",
         "placement": "The capstone: deciding which abnormal finding to act on first draws on every cell line, the emergencies and critical-value reporting.",
+        "challenges": [
+          {
+            "id": "prioritizing-q1",
+            "type": "mcq",
+            "prompt": "Which patient should the nurse see first?",
+            "options": [
+              {
+                "text": "WBC 12,200/µL on corticosteroids, afebrile",
+                "why": "An expected drug effect."
+              },
+              {
+                "text": "Hemoglobin 9.8 g/dL, no symptoms",
+                "why": "Stable and asymptomatic."
+              },
+              {
+                "text": "Platelets 95,000/µL, no bleeding",
+                "why": "Mildly low with no bleeding."
+              },
+              {
+                "text": "ANC 350/µL with a temperature of 38.5 °C",
+                "correct": true,
+                "why": "Neutropenic fever is an emergency."
+              }
+            ],
+            "explanation": "Prioritize abnormal values paired with instability."
+          },
+          {
+            "id": "prioritizing-q2",
+            "type": "sata",
+            "prompt": "Which findings need immediate action? Select all that apply.",
+            "options": [
+              {
+                "text": "Platelets 12,000/µL with new confusion",
+                "correct": true,
+                "why": "Possible intracranial bleeding."
+              },
+              {
+                "text": "Hemoglobin falling from 11 to 8 g/dL with melena",
+                "correct": true,
+                "why": "Active bleeding."
+              },
+              {
+                "text": "A slightly high WBC after surgery, afebrile",
+                "why": "Expected stress response; keep monitoring."
+              },
+              {
+                "text": "An MCV of 102 fL in a stable patient",
+                "why": "Investigate, but not urgent."
+              },
+              {
+                "text": "Anemia with new chest pain",
+                "correct": true,
+                "why": "Possible myocardial ischemia."
+              },
+              {
+                "text": "Stable mild anemia with a known cause",
+                "why": "Trend and report."
+              }
+            ],
+            "explanation": "Weigh every number against the patient's baseline and condition."
+          }
+        ],
         "x": 2428,
         "y": 286
       }

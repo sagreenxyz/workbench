@@ -23,6 +23,9 @@ import {
   Relations,
   removeWithDependents,
   uid,
+  type ChallengeType,
+  type KsChallenge,
+  type KsItem,
   type KsSpace,
   type StructureStats,
 } from "./model";
@@ -30,14 +33,16 @@ import type { SpaceStore } from "./store";
 import { Presenter } from "./presenter";
 import { MatrixView, type MatrixLevel } from "./matrix-view";
 import { GlossaryView } from "./glossary-view";
+import { PracticeView } from "./practice";
 import { nodeSize } from "./measure";
 import { entryIssues, glossaryAIPrompt, glossaryBuildPrompt, glossaryUsage, GlossaryMatcher, mergeGlossary, parseGlossaryText, suggestTerms } from "./glossary";
+import { challengeBuildPrompt, challengeIssues, CHALLENGE_TYPES, convertChallenge, itemsWithoutChallenges, mergeChallenges, newChallenge, renderChallenge, typeLabel } from "./challenges";
 import { GOALS, optimizeSequence, planSessions, sectionMatrix, sequenceMetrics, type Goal, type SequenceMetrics } from "./dsm";
 
 /** Real box sizes (wrapped labels) for layout. */
 const boxSize = (it: { label: string }) => nodeSize(it.label);
 
-export type Mode = "design" | "explore" | "matrix" | "glossary";
+export type Mode = "design" | "explore" | "practice" | "matrix" | "glossary";
 
 const h = <K extends keyof HTMLElementTagNameMap>(tag: K, className = "", text?: string): HTMLElementTagNameMap[K] => {
   const e = document.createElement(tag);
@@ -65,8 +70,15 @@ export class Designer {
   private dirBtn!: HTMLButtonElement;
   private matrix: MatrixView;
   private glossary: GlossaryView;
+  private practice: PracticeView;
+  /** Challenges answered correctly (Practice mode); saved per browser with the knowledge state. */
+  private correct = new Set<string>();
+  private savedProgress = "";
   /** Last selection in the concept notes field, for "Define selected text". */
   private notesSelection = "";
+  /** The challenge whose editor is open in the side panel, and the one being previewed. */
+  private openChallenge: string | null = null;
+  private previewChallenge: string | null = null;
   private matrixLevel: MatrixLevel = "concepts";
   /** An optimized order waiting to be applied (previewed in the matrix). */
   private proposal: { goal: Goal; order: string[] } | null = null;
@@ -89,10 +101,12 @@ export class Designer {
     this.modeButtons = {
       design: this.toolButton("Design", null, () => this.setMode("design")),
       explore: this.toolButton("Explore states", null, () => this.setMode("explore")),
+      practice: this.toolButton("Practice", null, () => this.setMode("practice")),
       matrix: this.toolButton("Matrix (DSM)", null, () => this.setMode("matrix")),
       glossary: this.toolButton("Glossary", null, () => this.setMode("glossary")),
     };
-    seg.append(this.modeButtons.design, this.modeButtons.explore, this.modeButtons.matrix, this.modeButtons.glossary);
+    seg.append(this.modeButtons.design, this.modeButtons.explore, this.modeButtons.practice, this.modeButtons.matrix, this.modeButtons.glossary);
+    this.modeButtons.practice.title = "Answer challenges for the concepts you're ready to learn (Alt+P)";
 
     const left = h("div", "ks-toolbar-group");
     left.append(
@@ -123,6 +137,7 @@ export class Designer {
         onToggleSelect: (id) => this.toggleInSelection(id),
         onGroupToggle: (gid) => this.toggleFold(gid),
         onNodeClick: (id) => {
+          if (this.mode === "practice") return true;
           if (this.mode !== "explore") return false;
           this.toggleMastered(id);
           return true;
@@ -162,7 +177,24 @@ export class Designer {
         this.select({ kind: "item", id: cid });
       },
     });
-    body.append(this.canvas.el, this.matrix.el, this.glossary.el, sash, this.inspector);
+    this.practice = new PracticeView({
+      get space() {
+        return designer.space;
+      },
+      getMastered: () => this.mastered,
+      setMastered: (ids) => {
+        this.mastered = ids;
+        this.refresh(false);
+      },
+      getCorrect: () => this.correct,
+      setCorrect: (ids) => {
+        this.correct = ids;
+        this.saveProgress();
+      },
+      changed: () => this.renderInspector(),
+    });
+    this.loadProgress();
+    body.append(this.practice.el, this.canvas.el, this.matrix.el, this.glossary.el, sash, this.inspector);
     host.append(toolbar, body);
 
     this.setMode("design");
@@ -283,9 +315,27 @@ export class Designer {
     this.updateUndoButtons();
   }
 
+  private loadProgress(): void {
+    const p = this.ctx.storage.get<{ mastered?: string[]; correct?: string[] } | null>(`progress:${this.space.id}`, null);
+    const ids = new Set(this.space.items.map((i) => i.id));
+    this.mastered = closeDown(this.space, (p?.mastered ?? []).filter((id) => ids.has(id)));
+    this.correct = new Set(p?.correct ?? []);
+    this.savedProgress = JSON.stringify({ mastered: [...this.mastered], correct: [...this.correct] });
+  }
+
+  /** Remember the learner's knowledge state and correct answers for this space (per browser). */
+  private saveProgress(): void {
+    const json = JSON.stringify({ mastered: [...this.mastered], correct: [...this.correct] });
+    if (json === this.savedProgress) return;
+    this.savedProgress = json;
+    if (!this.mastered.size && !this.correct.size) this.ctx.storage.remove(`progress:${this.space.id}`);
+    else this.ctx.storage.set(`progress:${this.space.id}`, JSON.parse(json));
+  }
+
   private refresh(inspector = true): void {
+    this.saveProgress();
     const highlight =
-      this.mode === "explore"
+      this.mode === "explore" || this.mode === "practice"
         ? {
             mastered: this.mastered,
             ready: new Set(outerFringe(this.space, this.mastered)),
@@ -298,6 +348,7 @@ export class Designer {
       selection: this.mode === "design" ? this.selection : { kind: "none" },
     });
     if (this.mode === "glossary") this.glossary.render();
+    if (this.mode === "practice" && inspector) this.practice.render();
     if (this.mode === "matrix") this.matrix.render(this.space, this.proposal?.order ?? this.space.sequence, this.matrixLevel, !!this.proposal);
     if (inspector) this.renderInspector();
     this.dirBtn.textContent = orientationOf(this.space) === "tb" ? "↓ Top to bottom" : "→ Left to right";
@@ -895,6 +946,7 @@ export class Designer {
     const scroll = this.inspector.scrollTop;
     this.inspector.replaceChildren();
     if (this.mode === "explore") this.renderExplore();
+    else if (this.mode === "practice") this.renderPracticePanel();
     else if (this.mode === "matrix") this.renderMatrixPanel();
     else if (this.mode === "glossary") this.renderGlossaryPanel();
     else if (this.selection.kind === "item") this.renderItem(this.selection.id);
@@ -1059,6 +1111,8 @@ export class Designer {
       grpSec.append(h("p", "ks-help", "Group concepts into sections to structure the map and fold them away. Shift+click several concepts, then choose Group."));
     }
 
+    this.renderChallengeOverview();
+
     const seqSec = this.section("Instruction sequence");
     seqSec.append(h("p", "ks-help", "The order Present mode teaches in. Every step comes after its prerequisites. Digressions (italic) are optional."));
     const ol = h("ol", "ks-seq-list");
@@ -1173,6 +1227,8 @@ export class Designer {
       }, { multiline: true, rows: 3, placeholder: "Why learners are ready for this now, and what it sets up. Shown on this concept's slide." }),
     );
 
+    this.renderChallenges(item);
+
     const req = this.section("Requires (prerequisites)");
     const prereqs = rel.prereqs.get(id) ?? [];
     const chips = h("div", "ks-chips");
@@ -1210,6 +1266,246 @@ export class Designer {
     const del = h("button", "wb-button ks-danger", isDigression(item) ? "Delete digression" : "Delete concept");
     del.addEventListener("click", () => this.deleteItem(id));
     danger.append(del);
+  }
+
+  // ------------------------------------------------------------ challenges
+
+  /** A structural change to a concept's challenges: one undo step, then redraw the panel. */
+  private editChallenges(item: KsItem, fn: (list: KsChallenge[]) => void): void {
+    this.snapshot();
+    const list = item.challenges ?? [];
+    fn(list);
+    if (list.length) item.challenges = list;
+    else delete item.challenges;
+    this.store.save(this.space);
+    this.renderInspector();
+  }
+
+  private renderChallenges(item: KsItem): void {
+    const list = item.challenges ?? [];
+    const sec = this.section(`Challenges (${list.length})`);
+    sec.classList.add("ks-challenges-section");
+    sec.append(h("p", "ks-help", list.length
+      ? "Questions that check a learner has mastered this concept. They follow its slide in Present mode and drive Practice mode."
+      : isDigression(item)
+        ? "Optional for digressions. Add a question if you want to check this enrichment too."
+        : "No challenges yet. Add a question so learners can check they've mastered this concept (in Present and Practice modes)."));
+    list.forEach((c, n) => {
+      const issues = challengeIssues(c);
+      const open = this.openChallenge === c.id;
+      const box = h("div", "ks-ch-edit" + (open ? " open" : ""));
+      const head = h("div", "ks-ch-head");
+      const toggle = h("button", "ks-ch-toggle");
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.append(h("span", "ks-ch-caret", open ? "▾" : "▸"), h("span", "ks-ch-num", `${n + 1}.`), h("span", "ks-ch-kind", typeLabel(c.type)), h("span", "ks-ch-preview", c.prompt.trim() || "(no question yet)"));
+      toggle.addEventListener("click", () => {
+        this.openChallenge = open ? null : c.id;
+        this.renderInspector();
+      });
+      head.append(toggle);
+      if (issues.length) {
+        const warn = h("span", "ks-ch-issue", "!");
+        warn.title = issues.join("; ");
+        warn.setAttribute("aria-label", `Problems: ${issues.join("; ")}`);
+        head.append(warn);
+      }
+      const iconBtn = (label: string, text: string, disabled: boolean, fn: () => void) => {
+        const b = h("button", "wb-icon-btn ks-ch-btn", text);
+        b.title = label;
+        b.setAttribute("aria-label", `${label}: challenge ${n + 1}`);
+        b.disabled = disabled;
+        b.addEventListener("click", fn);
+        return b;
+      };
+      head.append(
+        iconBtn("Move up", "↑", n === 0, () => this.editChallenges(item, (l) => l.splice(n - 1, 0, ...l.splice(n, 1)))),
+        iconBtn("Move down", "↓", n === list.length - 1, () => this.editChallenges(item, (l) => l.splice(n + 1, 0, ...l.splice(n, 1)))),
+        iconBtn("Delete", "×", false, () => this.editChallenges(item, (l) => l.splice(n, 1))),
+      );
+      box.append(head);
+      if (open) box.append(this.challengeEditor(item, c));
+      sec.append(box);
+    });
+    const add = h("div", "ks-row ks-ch-add");
+    const select = h("select", "wb-input");
+    select.setAttribute("aria-label", "Challenge type");
+    for (const t of CHALLENGE_TYPES) select.append(new Option(t.label, t.type));
+    const btn = h("button", "wb-button", "Add challenge");
+    btn.addEventListener("click", () => {
+      const c = newChallenge(select.value as ChallengeType);
+      this.openChallenge = c.id;
+      this.editChallenges(item, (l) => l.push(c));
+      this.inspector.querySelector<HTMLTextAreaElement>(".ks-ch-edit.open textarea")?.focus();
+    });
+    add.append(select, btn);
+    sec.append(add);
+  }
+
+  private challengeEditor(item: KsItem, c: KsChallenge): HTMLElement {
+    const body = h("div", "ks-ch-body");
+    const save = () => this.store.save(this.space);
+    const typeRow = h("label", "ks-field");
+    typeRow.append(h("span", "ks-field-label", "Type"));
+    const type = h("select", "wb-input");
+    for (const t of CHALLENGE_TYPES) type.append(new Option(t.label, t.type));
+    type.value = c.type;
+    type.addEventListener("change", () => this.editChallenges(item, (l) => {
+      const i = l.findIndex((x) => x.id === c.id);
+      if (i >= 0) l[i] = convertChallenge(l[i], type.value as ChallengeType);
+    }));
+    typeRow.append(type);
+    body.append(typeRow);
+    body.append(this.field(c.type === "case" ? "Scenario" : "Scenario (optional)", c.scenario ?? "", (v) => {
+      if (v.trim()) c.scenario = v;
+      else delete c.scenario;
+      save();
+    }, { multiline: true, rows: c.type === "case" ? 4 : 2, placeholder: "A short patient situation: age, setting, findings, what's happening now." }));
+    body.append(this.field(c.type === "recall" ? "Front (prompt)" : "Question", c.prompt, (v) => {
+      c.prompt = v;
+      save();
+      const pv = this.inspector.querySelector(".ks-ch-edit.open .ks-ch-preview");
+      if (pv) pv.textContent = v.trim() || "(no question yet)";
+    }, { multiline: true, rows: 2, placeholder: c.type === "recall" ? "What should the learner recall?" : "What should the learner decide or explain?" }));
+
+    if (c.type === "mcq" || c.type === "sata") {
+      const multi = c.type === "sata";
+      const wrap = h("div", "ks-field");
+      wrap.append(h("span", "ks-field-label", multi ? "Options (tick every correct one)" : "Options (choose the correct one)"));
+      const opts = c.options ?? (c.options = []);
+      opts.forEach((o, i) => {
+        const row = h("div", "ks-ch-opt");
+        const mark = h("input");
+        mark.type = multi ? "checkbox" : "radio";
+        mark.name = `ks-ch-${c.id}`;
+        mark.checked = !!o.correct;
+        mark.title = "Correct answer";
+        mark.setAttribute("aria-label", `Option ${i + 1} is correct`);
+        mark.addEventListener("change", () => this.editChallenges(item, () => {
+          if (multi) {
+            if (mark.checked) o.correct = true;
+            else delete o.correct;
+          } else {
+            for (const x of opts) delete x.correct;
+            o.correct = true;
+          }
+        }));
+        const fields = h("div", "ks-ch-opt-fields");
+        fields.append(
+          this.field(`Option ${"ABCDEFGHIJ"[i] ?? i + 1}`, o.text, (v) => { o.text = v; save(); }, { placeholder: "Answer choice" }),
+          this.field("Why (optional)", o.why ?? "", (v) => {
+            if (v.trim()) o.why = v;
+            else delete o.why;
+            save();
+          }, { placeholder: o.correct ? "Why this is right" : "Why this is wrong" }),
+        );
+        const del = h("button", "wb-icon-btn ks-ch-btn", "×");
+        del.title = "Remove option";
+        del.setAttribute("aria-label", `Remove option ${i + 1}`);
+        del.addEventListener("click", () => this.editChallenges(item, () => opts.splice(i, 1)));
+        row.append(mark, fields, del);
+        wrap.append(row);
+      });
+      const addOpt = h("button", "wb-button", "Add option");
+      addOpt.disabled = opts.length >= 8;
+      addOpt.addEventListener("click", () => this.editChallenges(item, () => opts.push({ text: "" })));
+      wrap.append(addOpt);
+      body.append(wrap);
+    } else {
+      body.append(this.field(c.type === "case" ? "Model answer" : "Back (answer)", c.answer ?? "", (v) => {
+        c.answer = v;
+        save();
+      }, { multiline: true, rows: 3, placeholder: c.type === "case" ? "What a strong answer includes: priorities, actions and reasons." : "The answer the learner should recall." }));
+    }
+    body.append(this.field("Explanation (optional)", c.explanation ?? "", (v) => {
+      if (v.trim()) c.explanation = v;
+      else delete c.explanation;
+      save();
+    }, { multiline: true, rows: 2, placeholder: "The teaching point shown after answering." }));
+    const issues = challengeIssues(c);
+    if (issues.length) body.append(h("p", "ks-note", `To fix: ${issues.join("; ")}.`));
+    const pv = h("button", "wb-button", this.previewChallenge === c.id ? "Hide preview" : "Preview as a learner");
+    pv.addEventListener("click", () => {
+      this.previewChallenge = this.previewChallenge === c.id ? null : c.id;
+      this.renderInspector();
+    });
+    body.append(pv);
+    if (this.previewChallenge === c.id) {
+      const box = h("div", "ks-ch-preview-card");
+      box.append(renderChallenge(c, { matcher: new GlossaryMatcher(this.space.glossary) }));
+      body.append(box);
+    }
+    return body;
+  }
+
+  /** Overview: challenge coverage, AI generation and pasting AI results. */
+  private renderChallengeOverview(): void {
+    const s = this.space;
+    const sec = this.section("Challenges");
+    const total = s.items.reduce((n, i) => n + (i.challenges?.length ?? 0), 0);
+    const missing = itemsWithoutChallenges(s.items);
+    const core = s.items.filter((i) => !isDigression(i)).length;
+    sec.append(h("p", "ks-help", `${total} challenge${total === 1 ? "" : "s"} · ${core - missing.length} of ${core} core concepts covered.`));
+    const broken = s.items.flatMap((i) => (i.challenges ?? []).filter((c) => challengeIssues(c).length).map(() => i));
+    if (missing.length || broken.length) {
+      const warn = h("div", "ks-note");
+      const parts = [];
+      if (missing.length) parts.push(`${missing.length} core concept${missing.length === 1 ? " has" : "s have"} no challenges`);
+      if (broken.length) parts.push(`${broken.length} challenge${broken.length === 1 ? " needs" : "s need"} fixing`);
+      warn.append(h("span", "", parts.join("; ") + ". "));
+      const firstMissing = s.sequence.map((id) => missing.find((i) => i.id === id)).find(Boolean) ?? broken[0];
+      if (firstMissing) {
+        const go = h("button", "ks-link-btn", "Go to the next one");
+        go.addEventListener("click", () => this.select({ kind: "item", id: firstMissing.id }));
+        warn.append(go);
+      }
+      sec.append(warn);
+    }
+    const genRow = h("div", "ks-row");
+    const per = h("select", "wb-input");
+    per.setAttribute("aria-label", "Challenges per concept");
+    for (const n of [1, 2, 3]) per.append(new Option(`${n} per concept`, String(n)));
+    per.value = "2";
+    const gen = h("button", "wb-button" + (total ? "" : " primary"), missing.length && total ? "Copy prompt for missing challenges…" : "Copy prompt to generate challenges…");
+    gen.title = "Copies a prompt with this map's concepts and notes. Paste it into any AI chat, then paste the JSON reply below.";
+    gen.addEventListener("click", () => void this.ctx.shell.shareText({
+      title: "Copy AI prompt to write challenges",
+      message: "Paste it into any AI chat, then paste the JSON it returns into Add challenges from AI (Design side panel, with nothing selected).",
+      text: challengeBuildPrompt(s, { perConcept: Number(per.value), onlyMissing: !!total && missing.length > 0 }),
+      filename: `${s.title || "map"} - challenges prompt.txt`,
+    }));
+    genRow.append(per, gen);
+    sec.append(genRow);
+    const paste = h("details", "ks-details");
+    paste.append(h("summary", "", "Add challenges from AI"));
+    const area = h("textarea", "wb-input");
+    area.rows = 5;
+    area.placeholder = '{ "challenges": { "concept-id": [ { "type": "mcq", ... } ] } }';
+    area.setAttribute("aria-label", "Challenges JSON from AI");
+    const apply = h("button", "wb-button", "Add to concepts");
+    apply.addEventListener("click", () => {
+      if (!area.value.trim()) return;
+      const before = JSON.stringify(s);
+      let report;
+      try {
+        report = mergeChallenges(s, area.value);
+      } catch (err) {
+        this.ctx.shell.notify(`Couldn't read the challenges: ${(err as Error).message}`, "error");
+        return;
+      }
+      if (!report.added) {
+        this.ctx.shell.notify("No challenges were added." + (report.warnings[0] ? ` ${report.warnings[0]}` : ""), "info");
+        return;
+      }
+      this.undoStack.push(before);
+      this.redoStack = [];
+      this.updateUndoButtons();
+      this.store.save(s);
+      for (const w of report.warnings) this.ctx.shell.log(`${s.title}: ${w}`);
+      this.ctx.shell.notify(`Added ${report.added} challenge${report.added === 1 ? "" : "s"} to ${report.concepts} concept${report.concepts === 1 ? "" : "s"}.${report.warnings.length ? ` ${report.warnings.length} note${report.warnings.length === 1 ? "" : "s"} in Output.` : ""}`, "info");
+      this.renderInspector();
+    });
+    paste.append(area, apply);
+    sec.append(paste);
   }
 
   /** A "Group" dropdown: no group, an existing group, or a new one. */
@@ -1315,6 +1611,56 @@ export class Designer {
     const del = h("button", "wb-button ks-danger", "Delete link");
     del.addEventListener("click", () => this.deleteEdge(from, to));
     sec.append(row, del);
+  }
+
+  private renderPracticePanel(): void {
+    const s = this.space;
+    const sec = this.section("Practice");
+    sec.append(h("p", "ks-help", "Answer challenges for the concepts you're ready to learn. A concept is mastered when all its challenges are answered correctly, which unlocks what builds on it. Progress is saved in this browser and shared with Explore."));
+    const core = s.items.filter((i) => !isDigression(i));
+    const done = core.filter((i) => this.mastered.has(i.id)).length;
+    const meter = h("div", "ks-meter");
+    const fill = h("div", "ks-meter-fill");
+    fill.style.width = `${core.length ? (done / core.length) * 100 : 0}%`;
+    meter.append(fill);
+    sec.append(meter, h("p", "ks-meter-label", `${done} of ${core.length} core concepts mastered${core.length && done === core.length ? ": goal reached" : ""}`));
+    const { right, wrong } = this.practice.session;
+    if (right + wrong) sec.append(h("p", "ks-help", `This session: ${right} correct, ${wrong} to review.`));
+    const row = h("div", "ks-row");
+    if (this.practice.placing) {
+      const stop = h("button", "wb-button", "Stop placement check");
+      stop.addEventListener("click", () => this.practice.stopPlacement());
+      row.append(stop);
+    } else {
+      const place = h("button", "wb-button", "Placement check");
+      place.title = "Find your starting point: a few questions in the middle of the map, with the rest inferred from the prerequisites. Replaces your current state.";
+      place.disabled = !core.some((i) => i.challenges?.length);
+      place.addEventListener("click", () => this.practice.startPlacement());
+      row.append(place);
+    }
+    const reset = h("button", "wb-button", "Reset progress");
+    reset.addEventListener("click", () => this.practice.resetProgress());
+    row.append(reset);
+    sec.append(row);
+    const missing = core.filter((i) => !i.challenges?.length);
+    if (missing.length) {
+      sec.append(h("p", "ks-note", `${missing.length} core concept${missing.length === 1 ? " has" : "s have"} no challenges; Practice lets you mark ${missing.length === 1 ? "it" : "them"} mastered yourself. Add challenges in Design mode.`));
+    }
+    const ready = outerFringe(s, this.mastered);
+    const sub = this.section("Ready to learn");
+    const chips = h("div", "ks-chips");
+    for (const id of ready) {
+      const it = s.items.find((i) => i.id === id);
+      chips.append(h("span", `ks-chip ks-chip-ready${isDigression(it) ? " ks-chip-digression" : ""}`, (it?.label ?? id) + (isDigression(it) ? " (optional)" : "")));
+    }
+    if (!ready.length) chips.append(h("span", "ks-help", "None."));
+    sub.append(chips);
+    const legend = this.section("Legend");
+    legend.innerHTML += `<ul class="ks-legend">
+      <li><span class="sw mastered"></span>Mastered</li>
+      <li><span class="sw ready"></span>Ready to learn</li>
+      <li><span class="sw recent"></span>Most recently learned</li>
+    </ul>`;
   }
 
   private renderExplore(): void {

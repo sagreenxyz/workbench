@@ -7,6 +7,8 @@
   - **Design mode:** draw concepts and prerequisite links; loops are blocked; redundant links are flagged; undo and redo. Boxes size to their full, wrapped label, and **Auto layout** packs the map compactly (size-aware layers, tighter section lanes, fewer crossings).
   - **Live structure stats:** knowledge states and learning paths.
   - **Editable instruction sequence:** reorder steps, constrained by prerequisites.
+  - **Challenges:** multiple choice, select all that apply, case scenarios and flashcards on each concept, with explanations. Edited in Design, shown after each concept in Present (C to skip), generated with an AI prompt. The five Library maps have two per concept.
+  - **Practice mode** (Alt+P): answer challenges for the concepts you're ready to learn; mastering a concept unlocks what builds on it. A placement check finds your starting point with a few questions. Progress is saved per map in the browser.
   - **Explore mode:** click concepts to build a knowledge state; see the outer fringe (ready to learn) and inner fringe (most recently learned).
   - **Present mode:** full-screen slides walking the sequence. The map appears as it looks in Design mode, with the current concept highlighted. On large maps the view frames the current section. **M** switches to a focused view (other groups folded and dimmed, zoomed to the concept and its neighbors).
   - **Direction and groups:** switch between left-to-right and top-to-bottom (Alt+R). Group concepts into sections (Shift+click, then Ctrl+G, or set Group in the side panel). Fold or unfold groups, or all at once. Auto layout gives each group its own lane. Present adds section slides and folds the other groups on each slide.
@@ -25,7 +27,7 @@
 - **Knowledge Spaces:**
   - Link concepts to lesson files in the Text Editor.
   - Alternative prerequisites ("A or B").
-  - Assessment: questions per concept, with adaptive placement into a knowledge state.
+  - Assessment: probabilistic (stochastic KST) placement, spaced review of mastered concepts, and per-question statistics.
   - Export slides to PDF.
   - DSM: suggest sections by clustering; session breaks as slides in Present mode.
   - Rationale check: flag "why here" text that names a concept no longer before or after it, after reordering.

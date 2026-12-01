@@ -2,12 +2,14 @@ import { icons, iconEl } from "../../shell/icons";
 import { GraphCanvas } from "./canvas";
 import { isDigression, orderedGroups, Relations, type KsSpace } from "./model";
 import { GlossaryMatcher } from "./glossary";
+import { renderChallenge } from "./challenges";
 
 type Slide =
   | { kind: "title" }
   | { kind: "overview" }
   | { kind: "section"; groupId: string; number: number; revisit: boolean }
   | { kind: "item"; id: string; step: number; digression: boolean }
+  | { kind: "challenge"; id: string; challengeId: string; n: number; of: number; step: number; digression: boolean }
   | { kind: "summary" }
   | { kind: "glossary"; termIds: string[]; page: number; pages: number };
 
@@ -77,6 +79,11 @@ export class Presenter {
   /** "design": the map exactly as laid out and folded in Design mode. "focus": zoomed, dimmed and folded per slide. */
   private mapView: "design" | "focus" = "design";
   private mapToggle!: HTMLButtonElement;
+  private includeChallenges = true;
+  private chToggle!: HTMLButtonElement;
+  /** Answered challenge cards, kept so going back shows the learner's answer. */
+  private cards = new Map<string, HTMLElement>();
+  private results = new Map<string, boolean>();
   private matcher: GlossaryMatcher;
   private termPop: HTMLDivElement;
   private termAnchor: HTMLElement | null = null;
@@ -127,7 +134,11 @@ export class Presenter {
     this.mapToggle = h("button", "ks-present-toggle");
     this.mapToggle.title = "Switch the slide map between the Design view and a focused view (M)";
     this.mapToggle.addEventListener("click", (e) => { e.stopPropagation(); this.toggleMapView(); });
-    footer.append(prev, this.counter, next, this.mapToggle, this.digToggle, this.whyToggle, h("span", "ks-present-title", space.title), exit);
+    this.chToggle = h("button", "ks-present-toggle");
+    this.chToggle.title = "Show or skip the challenge slides after each concept (C)";
+    this.chToggle.addEventListener("click", (e) => { e.stopPropagation(); this.toggleChallenges(); });
+    this.chToggle.hidden = !space.items.some((i) => i.challenges?.length);
+    footer.append(prev, this.counter, next, this.mapToggle, this.digToggle, this.whyToggle, this.chToggle, h("span", "ks-present-title", space.title), exit);
     this.termPop = h("div", "ks-term-pop");
     this.termPop.setAttribute("role", "tooltip");
     this.termPop.id = `ks-term-pop-${space.id}`;
@@ -139,6 +150,12 @@ export class Presenter {
 
     this.overlay.addEventListener("keydown", (e) => {
       const k = e.key;
+      // Keys inside a challenge (choosing, typing an answer) belong to it, not to slide navigation.
+      const target = e.target as HTMLElement;
+      if (target.closest?.(".ks-challenge")) {
+        if (target instanceof HTMLTextAreaElement && k !== "Escape") return;
+        if ((k === " " || k === "Enter") && target instanceof HTMLButtonElement) return;
+      }
       const onTerm = (e.target as HTMLElement).classList?.contains("ks-term");
       if (["ArrowRight", "ArrowDown", "PageDown", " ", "Enter"].includes(k) && !(onTerm && (k === " " || k === "Enter"))) this.go(this.index + 1);
       else if (["ArrowLeft", "ArrowUp", "PageUp", "Backspace"].includes(k)) this.go(this.index - 1);
@@ -154,12 +171,13 @@ export class Presenter {
       else if (k === "d" || k === "D") this.toggleDigressions();
       else if (k === "w" || k === "W") this.toggleRationale();
       else if (k === "m" || k === "M") this.toggleMapView();
+      else if (k === "c" || k === "C") this.toggleChallenges();
       else return;
       e.preventDefault();
       e.stopPropagation();
     });
     this.stage.addEventListener("click", (e) => {
-      if ((e.target as Element).closest("button, a, .ks-canvas, .ks-term, .ks-term-pop")) return;
+      if ((e.target as Element).closest("button, a, textarea, .ks-canvas, .ks-term, .ks-term-pop, .ks-slide-challenge")) return;
       if (!this.termPop.hidden) return this.hideTerm();
       this.go(this.index + 1);
     });
@@ -246,6 +264,8 @@ export class Presenter {
       }
       lastGroup = g;
       items.push({ kind: "item", id, step: digression ? step : ++step, digression });
+      const chs = this.includeChallenges ? (it?.challenges ?? []) : [];
+      chs.forEach((c, n) => items.push({ kind: "challenge", id, challengeId: c.id, n: n + 1, of: chs.length, step, digression }));
     }
     // A closing glossary slide lists the defined terms that appear in the slides shown.
     const termIds = new Set<string>();
@@ -286,14 +306,28 @@ export class Presenter {
     return [box];
   }
 
+  private toggleChallenges(): void {
+    if (!this.space.items.some((i) => i.challenges?.length)) return;
+    const current = this.slides[this.index];
+    this.includeChallenges = !this.includeChallenges;
+    this.buildSlides();
+    // Stay on the same slide; from a hidden challenge slide, go to its concept.
+    const i = this.slides.findIndex((x) => x === current || (current.kind === "challenge" || current.kind === "item"
+      ? x.kind === "item" && x.id === current.id
+      : x.kind === current.kind && JSON.stringify(x) === JSON.stringify(current)));
+    if (i >= 0) this.index = i;
+    this.index = Math.min(this.index, this.slides.length - 1);
+    this.render();
+  }
+
   private toggleDigressions(): void {
     if (!this.space.items.some(isDigression)) return;
     const current = this.slides[this.index];
     this.includeDigressions = !this.includeDigressions;
     this.buildSlides();
     // Stay on the same slide, or the nearest core slide before a hidden digression.
-    if (current.kind === "item") {
-      let i = this.slides.findIndex((s) => s.kind === "item" && s.id === current.id);
+    if (current.kind === "item" || current.kind === "challenge") {
+      let i = this.slides.findIndex((s) => s.kind === current.kind && s.id === current.id && (s.kind !== "challenge" || (current.kind === "challenge" && s.challengeId === current.challengeId)));
       if (i < 0) {
         const seq = this.space.sequence;
         for (let j = seq.indexOf(current.id); j >= 0 && i < 0; j--) {
@@ -335,6 +369,10 @@ export class Presenter {
     this.render();
   }
 
+  private challengeCount(): number {
+    return this.slides.filter((x) => x.kind === "challenge").length;
+  }
+
   private label(id: string): string {
     return this.space.items.find((i) => i.id === id)?.label || "Untitled";
   }
@@ -349,6 +387,8 @@ export class Presenter {
     this.mapToggle.textContent = this.mapView === "design" ? "Map: Design view" : "Map: focused";
     this.whyToggle.textContent = this.includeRationale ? "Rationale: shown" : "Rationale: hidden";
     this.whyToggle.classList.toggle("off", !this.includeRationale);
+    this.chToggle.textContent = this.includeChallenges ? "Challenges: shown" : "Challenges: skipped";
+    this.chToggle.classList.toggle("off", !this.includeChallenges);
     this.progress.style.width = `${((this.index + 1) / this.slides.length) * 100}%`;
     const s = this.space;
     const nDig = s.items.filter(isDigression).length;
@@ -451,6 +491,23 @@ export class Presenter {
       this.canvas.setData(s, { highlight: design ? { current: slide.id } : { mastered: before, current: slide.id, dimOthers: true } });
       map.append(this.canvas.el);
       el.append(text, map);
+    } else if (slide.kind === "challenge") {
+      const item = s.items.find((i) => i.id === slide.id);
+      const c = item?.challenges?.find((x) => x.id === slide.challengeId);
+      const wrap = h("div", "ks-challenge-wrap");
+      wrap.append(
+        h("p", "ks-kicker", `Check your understanding${slide.of > 1 ? ` · ${slide.n} of ${slide.of}` : ""}${slide.digression ? " · optional" : ""}`),
+        h("h2", "", this.label(slide.id)),
+      );
+      if (c) {
+        let card = this.cards.get(c.id);
+        if (!card) {
+          card = renderChallenge(c, { matcher: this.matcher, onResult: (r) => this.results.set(c.id, r.correct) });
+          this.cards.set(c.id, card);
+        }
+        wrap.append(card);
+      }
+      el.append(wrap);
     } else if (slide.kind === "glossary") {
       el.classList.add("ks-slide-section");
       el.append(h("p", "ks-kicker", slide.pages > 1 ? `Glossary · ${slide.page} of ${slide.pages}` : "Glossary"), h("h2", "", "Key terms"));
@@ -466,6 +523,10 @@ export class Presenter {
     } else {
       const head = h("header", "ks-slide-head");
       head.append(h("p", "ks-kicker", "Summary"), h("h2", "", `${total} concept${total === 1 ? "" : "s"} covered`));
+      if (this.results.size) {
+        const right = [...this.results.values()].filter(Boolean).length;
+        head.append(h("p", "ks-lede ks-score", `Challenges: ${right} of ${this.results.size} answered correctly${this.results.size < this.challengeCount() ? ` (${this.challengeCount() - this.results.size} not attempted)` : ""}.`));
+      }
       if (nDig) head.append(h("p", "ks-lede", this.includeDigressions ? `Plus ${nDig} optional digression${nDig === 1 ? "" : "s"} for enrichment.` : `${nDig} optional digression${nDig === 1 ? " was" : "s were"} skipped.`));
       const map = h("div", "ks-slide-map");
       const shownIds = this.slides.flatMap((x) => (x.kind === "item" ? [x.id] : []));
@@ -478,6 +539,6 @@ export class Presenter {
     // Keep keyboard focus in the presentation when the focused term was replaced.
     if (hadFocus && !this.overlay.contains(document.activeElement)) this.overlay.focus({ preventScroll: true });
     else if (document.activeElement === document.body) this.overlay.focus({ preventScroll: true });
-    if (slide.kind !== "glossary" && slide.kind !== "title") requestAnimationFrame(() => this.canvas.fit(1.4));
+    if (slide.kind !== "glossary" && slide.kind !== "title" && slide.kind !== "challenge") requestAnimationFrame(() => this.canvas.fit(1.4));
   }
 }

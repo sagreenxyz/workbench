@@ -1,3 +1,4 @@
+import { challengeText } from "./challenges";
 import { analyzeStructure, coreSpace, isDigression, Relations, type KsSpace } from "./model";
 import generateDoc from "../../../docs/ai-prompt-knowledge-space.md?raw";
 import continueDoc from "../../../docs/ai-prompt-continue-knowledge-space.md?raw";
@@ -32,13 +33,14 @@ export function spaceJson(space: KsSpace): string {
               ...(collapsed ? { collapsed } : {}),
             })) }
           : {}),
-        items: items.map(({ id, label, notes, x, y, kind, group, placement }) => ({
+        items: items.map(({ id, label, notes, x, y, kind, group, placement, challenges }) => ({
           id,
           label,
           ...(kind === "digression" ? { kind } : {}),
           ...(group ? { group } : {}),
           notes,
           ...(placement?.trim() ? { placement } : {}),
+          ...(challenges?.length ? { challenges } : {}),
           x: Math.round(x),
           y: Math.round(y),
         })),
@@ -96,6 +98,11 @@ export function spaceToMarkdown(space: KsSpace): string {
     if (notes) {
       lines.push("   - Notes:");
       for (const n of notes.split("\n")) lines.push(n.trim() ? `     ${n.trim()}` : "");
+    }
+    const chs = byId.get(id)?.challenges ?? [];
+    if (chs.length) {
+      lines.push(`   - Challenges (${chs.length}):`);
+      chs.forEach((c, n) => challengeText(c).forEach((l, k) => lines.push(`     ${k === 0 ? `${n + 1}) ` : "   "}${l}`)));
     }
   });
   if (space.glossary?.length) {
