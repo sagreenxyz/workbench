@@ -1,0 +1,306 @@
+/**
+ * Knowledge Space Theory (Doignon & Falmagne) model.
+ *
+ * v1 supports *quasi-ordinal* knowledge spaces: the structure is fully defined by a
+ * prerequisite (surmise) relation that is a partial order. An edge `from → to` means
+ * "`from` must be mastered before `to`". Knowledge states are then exactly the
+ * prerequisite-closed ("down-closed") subsets of the domain.
+ *
+ * Not yet supported: alternative prerequisites ("A or B before C"), i.e. general
+ * knowledge spaces described by surmise systems.
+ */
+
+export interface KsItem {
+  id: string;
+  label: string;
+  notes: string;
+  x: number;
+  y: number;
+}
+
+export interface KsEdge {
+  /** The prerequisite. */
+  from: string;
+  /** The item that requires it. */
+  to: string;
+}
+
+export interface KsSpace {
+  id: string;
+  title: string;
+  description: string;
+  items: KsItem[];
+  edges: KsEdge[];
+  /** Instruction sequence: a learning path (topological order) of every item id. */
+  sequence: string[];
+  updated: number;
+}
+
+export const NODE_HEIGHT = 44;
+
+export function uid(prefix = "i"): string {
+  return prefix + Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-3);
+}
+
+/** Direct prerequisite / dependent lookups for a space. */
+export class Relations {
+  readonly prereqs = new Map<string, string[]>();
+  readonly dependents = new Map<string, string[]>();
+
+  constructor(space: KsSpace) {
+    for (const it of space.items) {
+      this.prereqs.set(it.id, []);
+      this.dependents.set(it.id, []);
+    }
+    for (const e of space.edges) {
+      if (!this.prereqs.has(e.to) || !this.prereqs.has(e.from)) continue;
+      this.prereqs.get(e.to)!.push(e.from);
+      this.dependents.get(e.from)!.push(e.to);
+    }
+  }
+
+  /** All items reachable by following dependents from `id` (not including `id`). */
+  descendants(id: string): Set<string> {
+    return this.walk(id, this.dependents);
+  }
+
+  /** All transitive prerequisites of `id` (not including `id`). */
+  ancestors(id: string): Set<string> {
+    return this.walk(id, this.prereqs);
+  }
+
+  private walk(id: string, next: Map<string, string[]>): Set<string> {
+    const seen = new Set<string>();
+    const stack = [...(next.get(id) ?? [])];
+    while (stack.length) {
+      const v = stack.pop()!;
+      if (seen.has(v)) continue;
+      seen.add(v);
+      stack.push(...(next.get(v) ?? []));
+    }
+    return seen;
+  }
+}
+
+export function hasEdge(space: KsSpace, from: string, to: string): boolean {
+  return space.edges.some((e) => e.from === from && e.to === to);
+}
+
+/** Why an edge from→to can't be added, or null if it can. */
+export function edgeProblem(space: KsSpace, from: string, to: string): string | null {
+  if (from === to) return "An item can't be its own prerequisite.";
+  if (hasEdge(space, from, to)) return "That prerequisite link already exists.";
+  if (new Relations(space).descendants(to).has(from)) {
+    return "That link would make a loop: the item already leads to its proposed prerequisite.";
+  }
+  return null;
+}
+
+/**
+ * Edges implied by other paths (a→c is redundant when a→b→c exists).
+ * The surmise relation is transitive, so these add no information; a Hasse diagram omits them.
+ */
+export function redundantEdges(space: KsSpace): KsEdge[] {
+  const rel = new Relations(space);
+  return space.edges.filter((e) => {
+    // Is `to` reachable from `from` without using the direct edge?
+    const stack = (rel.dependents.get(e.from) ?? []).filter((d) => d !== e.to);
+    const seen = new Set<string>();
+    while (stack.length) {
+      const v = stack.pop()!;
+      if (v === e.to) return true;
+      if (seen.has(v)) continue;
+      seen.add(v);
+      stack.push(...(rel.dependents.get(v) ?? []));
+    }
+    return false;
+  });
+}
+
+/** Smallest knowledge state containing `ids`: add every transitive prerequisite. */
+export function closeDown(space: KsSpace, ids: Iterable<string>): Set<string> {
+  const rel = new Relations(space);
+  const out = new Set<string>();
+  for (const id of ids) {
+    out.add(id);
+    for (const a of rel.ancestors(id)) out.add(a);
+  }
+  return out;
+}
+
+/** Remove `id` and everything that depends on it, keeping the set a valid state. */
+export function removeWithDependents(space: KsSpace, state: Set<string>, id: string): Set<string> {
+  const rel = new Relations(space);
+  const out = new Set(state);
+  out.delete(id);
+  for (const d of rel.descendants(id)) out.delete(d);
+  return out;
+}
+
+/** Outer fringe: items not yet mastered whose prerequisites are all mastered ("ready to learn"). */
+export function outerFringe(space: KsSpace, state: Set<string>): string[] {
+  const rel = new Relations(space);
+  return space.items
+    .filter((it) => !state.has(it.id) && rel.prereqs.get(it.id)!.every((p) => state.has(p)))
+    .map((it) => it.id);
+}
+
+/** Inner fringe: mastered items that nothing else mastered depends on (the most recent learning). */
+export function innerFringe(space: KsSpace, state: Set<string>): string[] {
+  const rel = new Relations(space);
+  return space.items
+    .filter((it) => state.has(it.id) && !rel.dependents.get(it.id)!.some((d) => state.has(d)))
+    .map((it) => it.id);
+}
+
+export interface StructureStats {
+  /** Number of knowledge states (including ∅ and the full domain). */
+  states: number;
+  /** Number of distinct learning paths (gradations), or null if too many states to count. */
+  paths: number | null;
+  /** True if enumeration stopped at the limit (states is then a lower bound). */
+  capped: boolean;
+}
+
+/**
+ * Enumerate the knowledge structure by growing states one learnable item at a time.
+ * Also counts learning paths (maximal chains ∅ → Q) by dynamic programming over states.
+ */
+export function analyzeStructure(space: KsSpace, limit = 20000): StructureStats {
+  const ids = space.items.map((i) => i.id);
+  const n = ids.length;
+  const index = new Map(ids.map((id, i) => [id, i]));
+  const rel = new Relations(space);
+  const prereqIdx = ids.map((id) => rel.prereqs.get(id)!.map((p) => index.get(p)!));
+  const key = (bits: Uint8Array) => String.fromCharCode(...bits.map((b) => 48 + b));
+
+  const seen = new Map<string, Uint8Array>();
+  const empty = new Uint8Array(n);
+  seen.set(key(empty), empty);
+  const queue = [empty];
+  let capped = false;
+  for (let head = 0; head < queue.length; head++) {
+    const s = queue[head];
+    for (let i = 0; i < n; i++) {
+      if (s[i] || !prereqIdx[i].every((p) => s[p])) continue;
+      const t = s.slice();
+      t[i] = 1;
+      const k = key(t);
+      if (seen.has(k)) continue;
+      if (seen.size >= limit) {
+        capped = true;
+        break;
+      }
+      seen.set(k, t);
+      queue.push(t);
+    }
+    if (capped) break;
+  }
+  if (capped) return { states: seen.size, paths: null, capped };
+
+  // paths(S) = Σ over learnable items q of paths(S ∪ {q}); paths(Q) = 1.
+  const memo = new Map<string, number>();
+  const full = "1".repeat(n);
+  const countPaths = (bits: Uint8Array, k: string): number => {
+    if (k === full) return 1;
+    const cached = memo.get(k);
+    if (cached !== undefined) return cached;
+    let total = 0;
+    for (let i = 0; i < n; i++) {
+      if (bits[i] || !prereqIdx[i].every((p) => bits[p])) continue;
+      const t = bits.slice();
+      t[i] = 1;
+      total += countPaths(t, key(t));
+    }
+    memo.set(k, total);
+    return total;
+  };
+  // Iterative order (largest states first) avoids deep recursion.
+  const ordered = [...seen.entries()].sort((a, b) => count1(b[0]) - count1(a[0]));
+  for (const [k, bits] of ordered) countPaths(bits, k);
+  return { states: seen.size, paths: memo.get(key(empty)) ?? 1, capped: false };
+}
+
+function count1(k: string): number {
+  let c = 0;
+  for (const ch of k) if (ch === "1") c++;
+  return c;
+}
+
+/**
+ * A valid learning path that stays as close as possible to `preferred`
+ * (Kahn's algorithm; ties broken by preferred position, then left-to-right, top-to-bottom).
+ */
+export function normalizeSequence(space: KsSpace, preferred: string[] = space.sequence): string[] {
+  const rel = new Relations(space);
+  const pos = new Map(preferred.map((id, i) => [id, i]));
+  const byId = new Map(space.items.map((it) => [it.id, it]));
+  const rank = (id: string) => {
+    const it = byId.get(id)!;
+    return [pos.get(id) ?? Infinity, it.x, it.y] as const;
+  };
+  const cmp = (a: string, b: string) => {
+    const ra = rank(a), rb = rank(b);
+    return ra[0] - rb[0] || ra[1] - rb[1] || ra[2] - rb[2];
+  };
+  const indeg = new Map(space.items.map((it) => [it.id, rel.prereqs.get(it.id)!.length]));
+  const ready = space.items.filter((it) => indeg.get(it.id) === 0).map((it) => it.id);
+  const out: string[] = [];
+  while (ready.length) {
+    ready.sort(cmp);
+    const v = ready.shift()!;
+    out.push(v);
+    for (const d of rel.dependents.get(v)!) {
+      indeg.set(d, indeg.get(d)! - 1);
+      if (indeg.get(d) === 0) ready.push(d);
+    }
+  }
+  return out;
+}
+
+/** Can sequence[i] and sequence[i+1] swap without breaking a prerequisite? */
+export function canSwap(space: KsSpace, seq: string[], i: number): boolean {
+  if (i < 0 || i + 1 >= seq.length) return false;
+  return !hasEdge(space, seq[i], seq[i + 1]);
+}
+
+/** Longest-path layering, then order each layer by the average position of its prerequisites. */
+export function autoLayout(space: KsSpace): void {
+  const rel = new Relations(space);
+  const layer = new Map<string, number>();
+  for (const id of normalizeSequence(space)) {
+    const ps = rel.prereqs.get(id)!;
+    layer.set(id, ps.length ? 1 + Math.max(...ps.map((p) => layer.get(p)!)) : 0);
+  }
+  const layers: string[][] = [];
+  for (const [id, l] of layer) (layers[l] ??= []).push(id);
+  const byId = new Map(space.items.map((it) => [it.id, it]));
+  const COL = 240;
+  const ROW = 76;
+  const yOf = new Map<string, number>();
+  layers.forEach((ids, l) => {
+    if (l > 0) {
+      const bary = (id: string) => {
+        const ps = rel.prereqs.get(id)!;
+        return ps.reduce((s, p) => s + yOf.get(p)!, 0) / ps.length;
+      };
+      ids.sort((a, b) => bary(a) - bary(b));
+    } else {
+      ids.sort((a, b) => byId.get(a)!.y - byId.get(b)!.y);
+    }
+    const height = (ids.length - 1) * ROW;
+    ids.forEach((id, i) => {
+      const it = byId.get(id)!;
+      it.x = 40 + l * COL;
+      it.y = 40 + i * ROW - height / 2 + 240;
+      yOf.set(id, it.y);
+    });
+  });
+  // Shift so the topmost node sits at y = 40.
+  const minY = Math.min(...space.items.map((it) => it.y));
+  if (Number.isFinite(minY)) for (const it of space.items) it.y += 40 - minY;
+}
+
+export function emptySpace(title: string): KsSpace {
+  return { id: uid("s"), title, description: "", items: [], edges: [], sequence: [], updated: Date.now() };
+}

@@ -23,6 +23,8 @@
   --status-bg: #007acc;
   --status-fg: #ffffff;
   --danger: #f48771;
+  --success: #73c991;
+  --warning: #cca700;
   --shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
 }
 .wb[data-theme="light"] {
@@ -46,6 +48,8 @@
   --status-bg: #005fb8;
   --status-fg: #ffffff;
   --danger: #c72e0f;
+  --success: #2e8540;
+  --warning: #a36b00;
   --shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
 }
 

@@ -1,6 +1,9 @@
 # Workbench
 
-A VS Code–style shell for the browser that hosts small sub-applications. The first is a **Text Editor**, and a **Presentation** app is next.
+A VS Code–style shell for the browser that hosts small sub-applications:
+
+- **Text Editor**: notes, Markdown and code in tabs, with a file explorer.
+- **Knowledge Spaces**: design instruction with knowledge space theory. Map concepts and prerequisites, explore knowledge states, and present the learning sequence.
 
 **Live:** https://sagreenxyz.github.io/workbench/
 
@@ -33,5 +36,8 @@ Pushing to `main` deploys to GitHub Pages automatically.
 | Toggle sidebar / panel | Ctrl+B / Ctrl+J |
 | Rename / delete (in explorer) | F2 / Delete |
 | Word wrap | Alt+Z |
+| Knowledge Spaces: add concept / auto layout | Alt+A / Alt+L |
+| Knowledge Spaces: design ↔ explore / present | Alt+E / F5 |
+| Knowledge Spaces: undo / redo | Ctrl+Z / Ctrl+Shift+Z |
 
 On a Mac, use Cmd in place of Ctrl.

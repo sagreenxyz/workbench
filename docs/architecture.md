@@ -44,6 +44,15 @@ src/
       explorer.ts         file tree UI
       editor.ts           CodeMirror 6 setup
       text-editor.css
+    knowledge-space/
+      index.ts            SubApp: sidebar list of spaces, commands, import/export
+      model.ts            KST model: prerequisites, states, fringes, learning paths, layout
+      store.ts            persistence of all spaces
+      designer.ts         one open space: toolbar, canvas, inspector, explore mode, undo
+      canvas.ts           SVG map (pan, zoom, drag, connect); also used read-only in slides
+      presenter.ts        Present mode (full-screen slides)
+      sample.ts           sample domain shown on first run
+      knowledge-space.css
 ```
 
 **Rule:** files in `src/apps/<app>/` may import types from `src/shell/types.ts` and helpers from `src/shell/icons.ts`, and nothing else from the shell. Apps never import from each other.
@@ -83,7 +92,7 @@ See `src/shell/types.ts` for the full, commented contract.
 
 - Command ids are `<app-id>.<verb>`, and tab ids are `<app-id>:<something>`.
 - Keybindings use `Mod` for Ctrl/Cmd. Avoid combos the browser reserves (Ctrl+N, Ctrl+T, Ctrl+W, Ctrl+Tab). Use `whenAppActive` or `when` to scope keys like `Delete` and `F2`.
-- Style with the shell's CSS variables (`--bg`, `--fg`, `--accent`, `--border`…) so light and dark themes work automatically. Prefix CSS classes with a short app prefix (`te-` for the text editor).
+- Style with the shell's CSS variables (`--bg`, `--fg`, `--accent`, `--border`, `--success`, `--warning`, `--danger`…) so light and dark themes work automatically. Prefix CSS classes with a short app prefix (`te-` for the text editor, `ks-` for knowledge spaces).
 - Tabs with unsaved state set `tab.dirty = true` and implement `canClose` to ask before closing.
 
 ## Adding a sub-app

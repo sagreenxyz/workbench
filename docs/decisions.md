@@ -2,6 +2,23 @@
 
 Newest first. Each entry records what we chose, the alternatives, and why.
 
+## 2026-11-30 · Knowledge Spaces v1 models quasi-ordinal spaces only
+**Chose:** a knowledge space is defined by a prerequisite (surmise) relation that is a partial order. An edge means "A must be learned before B". Knowledge states are the prerequisite-closed sets of concepts.
+**Alternatives:** general knowledge spaces with alternative prerequisites ("A *or* B before C"), via surmise systems or by listing states directly.
+**Why:** this is the most common case in instructional design, it's easy to draw and explain, and it keeps states, fringes and learning paths cheap to compute. Loops are rejected. Links implied by other paths are flagged as redundant (the Hasse diagram view). States are enumerated up to 20,000, after which only a lower bound is shown.
+
+## 2026-11-30 · Knowledge Spaces stays self-contained for now
+**Chose:** each concept's notes live inside the knowledge space, not in Text Editor files.
+**Alternatives:** link concepts to files in the Text Editor.
+**Why:** linking needs apps to talk to each other, which the contract doesn't support yet. Revisit when there's a second reason for cross-app links, likely the Presentation app.
+
+## 2026-11-30 · Present mode lives inside the Knowledge Spaces app
+**Chose:** Knowledge Spaces has its own Design / Explore / Present modes. Present mode builds slides from the instruction sequence (title, overview map, one slide per concept with a highlighted map, summary) and uses the browser Fullscreen API on the app's own tab element.
+**Why:** the designer wanted to design and present from one tool. This needs no new shell capability. A general Presentation app can still come later.
+
+## 2026-11-30 · Added `--success` and `--warning` theme tokens
+**Why:** Knowledge Spaces needs a "mastered" color and a caution color that work in light and dark themes. Other apps should use these too, not hard-coded colors.
+
 ## 2026-11-30 · Sub-apps are in-process modules, not iframes
 **Chose:** each sub-app is a TypeScript module that renders into DOM elements the shell gives it.
 **Alternatives:** iframes per app; module federation.

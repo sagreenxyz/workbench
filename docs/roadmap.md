@@ -3,9 +3,22 @@
 ## Now: v0.1 (shipped)
 - Shell: activity bar, sidebar, tabs, Output panel, status bar, command palette, light/dark theme, resizable sidebar and panel, saved layout.
 - Text Editor: explorer (create, rename, delete, folders), CodeMirror tabs with syntax highlighting, save, unsaved-changes prompt, drafts that survive reload, Go to File, Go to Line, word wrap, import from computer (picker or drag-and-drop), download.
+- Knowledge Spaces:
+  - **Design mode:** draw concepts and prerequisite links; loops are blocked; redundant links are flagged; auto layout; undo and redo.
+  - **Live structure stats:** knowledge states and learning paths.
+  - **Editable instruction sequence:** reorder steps, constrained by prerequisites.
+  - **Explore mode:** click concepts to build a knowledge state; see the outer fringe (ready to learn) and inner fringe (most recently learned).
+  - **Present mode:** full-screen slides walking the sequence.
+  - **Import and export:** JSON files, plus a sample domain.
 
 ## Next
-- **Presentation app**: deck explorer in the sidebar, slide editor tab, present mode (full screen), and a theme that follows the shell.
+- **Knowledge Spaces:**
+  - Link concepts to lesson files in the Text Editor.
+  - Alternative prerequisites ("A or B").
+  - Assessment: questions per concept, with adaptive placement into a knowledge state.
+  - Export slides to PDF.
+  - An inspector on small screens (currently hidden below 760px wide).
+- **Presentation app:** general slide decks. It could reuse Knowledge Spaces' Present mode and accept a map as a slide.
 - Decide on storage for images (probably IndexedDB). See `decisions.md`.
 - Markdown preview in the text editor (side-by-side or as its own tab).
 
