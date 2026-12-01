@@ -54,6 +54,8 @@ src/
       ai-export.ts        AI packages (outline + JSON) and the bundled prompts from docs/
       dsm.ts              dependency structure matrix: sequence metrics, optimizer, section matrix, sessions
       matrix-view.ts      Matrix (DSM) mode rendering
+      glossary.ts         glossary matching, usage, suggestions, bulk-add parsing, AI prompt
+      glossary-view.ts    Glossary mode table editor
       sample.ts           sample domain shown on first run
       knowledge-space.css
 ```

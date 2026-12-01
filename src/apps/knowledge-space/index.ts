@@ -192,7 +192,7 @@ class KnowledgeSpaceApp {
     this.status.size.text = sizeText(s);
     const st = d.stats();
     this.status.states.text = `${st.capped ? st.states.toLocaleString() + "+" : st.states.toLocaleString()} states`;
-    this.status.mode.text = d.mode === "design" ? "Design" : d.mode === "explore" ? "Explore" : "Matrix";
+    this.status.mode.text = { design: "Design", explore: "Explore", matrix: "Matrix", glossary: "Glossary" }[d.mode];
   }
 
   // ------------------------------------------------------------ space operations
@@ -366,6 +366,8 @@ class KnowledgeSpaceApp {
     shell.registerCommand({ id: `${APP_ID}.optimizeSections`, title: "Optimize Sequence: Keep Sections Together", category: cat, run: withActive((d) => d.optimize("sections")) });
     shell.registerCommand({ id: `${APP_ID}.optimizeGaps`, title: "Optimize Sequence: Shortest Gaps", category: cat, run: withActive((d) => d.optimize("gaps")) });
     shell.registerCommand({ id: `${APP_ID}.optimizeBalanced`, title: "Optimize Sequence: Balanced", category: cat, run: withActive((d) => d.optimize("balanced")) });
+    shell.registerCommand({ id: `${APP_ID}.glossary`, title: "Open Glossary", category: cat, keybinding: "Alt+G", whenAppActive: true, run: withActive((d) => d.openGlossary()) });
+    shell.registerCommand({ id: `${APP_ID}.defineSelection`, title: "Define Selected Text (Glossary)…", category: cat, run: withActive((d) => void d.defineSelection()) });
     shell.registerCommand({ id: `${APP_ID}.present`, title: "Present", category: cat, keybinding: "F5", whenAppActive: true, run: withActive((d) => d.present()) });
     shell.registerCommand({ id: `${APP_ID}.rename`, title: "Rename Knowledge Space…", category: cat, run: withActive((d) => void this.renameSpace(d.space.id)) });
     shell.registerCommand({ id: `${APP_ID}.delete`, title: "Delete Knowledge Space…", category: cat, run: withActive((d) => void this.deleteSpace(d.space.id)) });

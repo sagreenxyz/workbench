@@ -2,6 +2,15 @@
 
 Newest first. Each entry records what we chose, the alternatives, and why.
 
+## 2026-11-30 · Glossary with hover definitions in Present mode
+**Chose:** `space.glossary` is a list of `{ id, term, definition, aliases? }`, stored in the space JSON (export, import and the AI round trip). In Present mode the first mention of each defined term on a slide (in notes and the title-slide description) is underlined. Hovering, focusing (Tab) or tapping it shows a popup with the definition; Escape closes the popup before it would exit the presentation. Closing **Glossary** slides list the defined terms used in the deck, 12 per slide.
+**Matching:** whole words, case-insensitive. The exception is single-word forms with two or more capitals (INR, vWF, GPIIb/IIIa), which match exactly so "PT" doesn't match ordinary words. Aliases cover abbreviations, expansions and plurals, and the longest form wins.
+**Maintenance:** a Glossary mode with a filterable table (term, aliases, definition, where used). It flags missing definitions, duplicates and unused terms, and suggests undefined abbreviations from the notes. It also has bulk add ("Term: definition" lines or a JSON list; existing terms are updated), an AI prompt for defining terms whose reply pastes into bulk add, and Markdown export. In Design mode, each concept lists the glossary terms in its notes, and *Define selected text* adds a term from a selection. Every edit is undoable.
+**Alternatives:** inline markup in notes (such as `[[term]]`), rejected because it adds syntax authors and AI models must maintain; one shared glossary across spaces (possible later).
+
+## 2026-11-30 · Applying an optimized sequence rearranges the map
+**Chose:** by default, **Apply** in Matrix mode also re-runs auto layout with `followSequence`. Section lanes are ordered by first appearance in the new sequence, and concepts within each column are stacked in teaching order, so Design and Explore visibly reflect the plan. A checkbox keeps the manual layout instead. The sequence change and the layout change are one undo step.
+
 ## 2026-11-30 · Dependency structure matrix for planning the sequence
 **Chose:** a Matrix (DSM) mode beside Design and Explore. Rows and columns are concepts in teaching order, and a mark at (row, column) means "row requires column" (the row-reads-inputs convention). Section blocks are shaded on the diagonal. A Sections view aggregates links between sections and flags backward ones (a section relying on a later section).
 **Why it optimizes secondary goals:** the prerequisite relation is acyclic and the sequence is a topological order, so the concept matrix is always lower-triangular, with no feedback marks to remove. The optimizer instead scores valid orders on:

@@ -12,7 +12,7 @@ export const CONTINUE_INSTRUCTIONS = fenced(continueDoc);
 
 /** The JSON Workbench exports and imports. */
 export function spaceJson(space: KsSpace): string {
-  const { id, title, description, items, edges, sequence, groups, orientation } = space;
+  const { id, title, description, items, edges, sequence, groups, orientation, glossary } = space;
   return JSON.stringify(
     {
       format: "workbench-knowledge-space",
@@ -34,6 +34,7 @@ export function spaceJson(space: KsSpace): string {
         })),
         edges,
         sequence,
+        ...(glossary?.length ? { glossary: glossary.map(({ id, term, definition, aliases }) => ({ id, term, definition, ...(aliases?.length ? { aliases } : {}) })) } : {}),
       },
     },
     null,
@@ -80,6 +81,12 @@ export function spaceToMarkdown(space: KsSpace): string {
       for (const n of notes.split("\n")) lines.push(n.trim() ? `     ${n.trim()}` : "");
     }
   });
+  if (space.glossary?.length) {
+    lines.push("", "### Glossary", "");
+    for (const g of [...space.glossary].sort((a, b) => a.term.localeCompare(b.term))) {
+      lines.push(`- **${g.term}**${g.aliases?.length ? ` (also: ${g.aliases.join(", ")})` : ""}: ${g.definition || "(no definition yet)"}`);
+    }
+  }
   lines.push("", "### Data (Workbench import format)", "", "```json", spaceJson(space), "```");
   return lines.join("\n");
 }

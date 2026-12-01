@@ -37,6 +37,15 @@ export interface KsGroup {
   collapsed?: boolean;
 }
 
+/** A defined term. Present mode shows its definition when the term appears in notes. */
+export interface KsGlossaryEntry {
+  id: string;
+  term: string;
+  definition: string;
+  /** Other forms that should match, e.g. an abbreviation ("vWF") or a plural. */
+  aliases?: string[];
+}
+
 /** "lr": prerequisites flow left to right. "tb": top to bottom. */
 export type Orientation = "lr" | "tb";
 
@@ -60,6 +69,7 @@ export interface KsSpace {
   updated: number;
   groups?: KsGroup[];
   orientation?: Orientation;
+  glossary?: KsGlossaryEntry[];
 }
 
 export const orientationOf = (space: KsSpace): Orientation => space.orientation ?? "lr";
@@ -372,7 +382,7 @@ export function canSwap(space: KsSpace, seq: string[], i: number): boolean {
  * own lane (a band across the layers) so sections never overlap; lanes follow the order
  * groups first appear in the sequence, with ungrouped concepts in a lane of their own.
  */
-export function autoLayout(space: KsSpace): void {
+export function autoLayout(space: KsSpace, opts: { followSequence?: boolean } = {}): void {
   const rel = new Relations(space);
   const seq = normalizeSequence(space);
   const layer = new Map<string, number>();
@@ -405,7 +415,9 @@ export function autoLayout(space: KsSpace): void {
         const ps = rel.prereqs.get(id)!.filter((p) => slotOf.has(p));
         return ps.length ? ps.reduce((s, p) => s + slotOf.get(p)!, 0) / ps.length : Infinity;
       };
-      ids.sort((a, b) => bary(a) - bary(b) || seq.indexOf(a) - seq.indexOf(b));
+      // followSequence: stack each column in teaching order, so the map reads like the plan.
+      if (opts.followSequence) ids.sort((a, b) => seq.indexOf(a) - seq.indexOf(b));
+      else ids.sort((a, b) => bary(a) - bary(b) || seq.indexOf(a) - seq.indexOf(b));
       ids.forEach((id, i) => slotOf.set(id, base + i));
       laneSlots = Math.max(laneSlots, ids.length);
     }

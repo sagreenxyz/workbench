@@ -20,6 +20,7 @@ You are an expert instructional designer who uses Knowledge Space Theory (KST, D
 - Digressions (optional enrichment): [e.g. 2–4 interesting asides, or "none"]
 - Sections (groups): [e.g. "4–7 sections", specific section names, or "none"]
 - Map direction: [left-to-right, or top-to-bottom]
+- Glossary: [yes, define the key technical terms and abbreviations used in the notes; or "none"]
 - Things to include or avoid: [optional]
 - Source material: [optional; paste outlines, objectives or notes here]
 
@@ -34,8 +35,9 @@ You are an expert instructional designer who uses Knowledge Space Theory (KST, D
 3. Notes. For each concept, write slide-ready notes a teacher can present: what the learner should know or be able to do, key facts, and a common misconception or tip where useful. Keep notes to 1–5 short lines. Use "- " at the start of a line for bullet points, and a blank line ("\n\n") between paragraphs. Plain text only: no Markdown headings, bold, tables, links or LaTeX.
 4. Digressions. If the brief asks for them, add a few optional enrichment items: interesting asides, history, real-world context or extensions that are NOT needed to reach the goal. Mark each with "kind": "digression". A digression usually has the core concept it extends as its prerequisite. A digression must NEVER be a prerequisite of a core concept; if something is needed for the goal, it's core, not a digression. Don't count digressions toward the number of concepts.
 5. Groups. Unless the brief says "none", organize the concepts into sections (groups) that a teacher would present as units, such as "Foundations" or "Lab assessment". Every concept, including digressions, belongs to exactly one group. Groups are for structure only: they don't change prerequisites, and links can cross groups freely.
-6. Sequence. Give one recommended teaching order (a learning path) that lists every concept exactly once, where each concept appears after all of its prerequisites. Among valid orders, prefer one that finishes related ideas together and builds steadily in difficulty.
-7. Accuracy. Content must be factually correct and consistent with current mainstream references for the field. If something is uncertain or varies by guideline or institution, say so briefly in the notes rather than inventing specifics.
+6. Glossary. Unless the brief says "none", define the technical terms and abbreviations a learner might not know, as they're written in your notes and labels. Each entry is { "term", "definition", "aliases"? }. The term must appear in at least one concept's notes or label exactly as written; whole words are matched, and case is ignored except for abbreviations with two or more capitals. Use "aliases" for other forms that also appear, such as an abbreviation for a spelled-out term or a plural. Keep definitions to one or two plain sentences, and start an abbreviation's definition with its expansion.
+7. Sequence. Give one recommended teaching order (a learning path) that lists every concept exactly once, where each concept appears after all of its prerequisites. Among valid orders, prefer one that finishes related ideas together and builds steadily in difficulty.
+8. Accuracy. Content must be factually correct and consistent with current mainstream references for the field. If something is uncertain or varies by guideline or institution, say so briefly in the notes rather than inventing specifics.
 
 ## Output format
 Return ONLY the JSON object: no explanation before or after, no comments, no trailing commas. Use straight double quotes. Escape any double quotes inside text as \". Use \n for line breaks inside "notes".
@@ -57,7 +59,10 @@ Return ONLY the JSON object: no explanation before or after, no comments, no tra
     "edges": [
       { "from": "prerequisite-id", "to": "dependent-id" }
     ],
-    "sequence": ["first-id", "second-id"]
+    "sequence": ["first-id", "second-id"],
+    "glossary": [
+      { "term": "Example term", "definition": "One or two plain sentences.", "aliases": ["ET"] }
+    ]
   }
 }
 
@@ -68,6 +73,7 @@ Field rules:
 - items[].kind: leave it out for core concepts; use "digression" for optional enrichment.
 - groups[]: { "id": short kebab-case id, "label": section name }. items[].group: the id of the item's group. Leave both out if the brief says no sections.
 - orientation: "lr" (left to right) or "tb" (top to bottom), as the brief asks; default "lr".
+- glossary[]: { "term", "definition", "aliases" (optional array) }. Each term unique (ignoring case). Leave it out if the brief says no glossary.
 - edges[]: each object means "from" must be mastered before "to". Both must be ids from items. "from" and "to" must differ.
 - sequence: every item id exactly once, in a valid teaching order. Place each digression right after the concept it extends. Where prerequisites allow, keep each group's concepts together so every section is taught as one block.
 - Do not include x or y coordinates; the app lays out the map automatically.
@@ -77,6 +83,7 @@ Field rules:
 - There are no loops and no redundant (implied) links.
 - No link goes from a digression to a core concept.
 - Every items[].group refers to an id in groups.
+- Every glossary term (or one of its aliases) appears word-for-word in at least one concept's notes or label.
 - The sequence contains every id exactly once, and every concept appears after all of its prerequisites.
 - The JSON parses: balanced braces and brackets, commas between elements, none after the last.
 
@@ -96,6 +103,7 @@ Now produce the JSON.
 | `space.items[]` | yes | `id` (unique string), `label`, `notes`; optional `kind: "digression"`, `group`, `x`, `y` |
 | `space.edges[]` | no | `{ "from": prerequisite, "to": dependent }` |
 | `space.sequence[]` | no | Teaching order; fixed automatically if invalid or incomplete |
+| `space.glossary[]` | no | `{ "term", "definition", "aliases"? }`; shown as hover definitions in Present mode |
 
 Workbench also accepts the object without the `format`/`version`/`space` wrapper, and JSON inside a Markdown code block. On import it:
 - lays out the map if coordinates are missing;
@@ -103,6 +111,7 @@ Workbench also accepts the object without the `format`/`version`/`space` wrapper
 - rejects files whose links form a loop, naming the concepts involved;
 - keeps redundant links but draws them dashed. Remove them with **Remove Redundant Links**;
 - turns a "digression" that a core concept requires into a core concept, with a note in Output;
-- creates any group an item refers to that wasn't declared in `groups`.
+- creates any group an item refers to that wasn't declared in `groups`;
+- keeps only the first of any duplicate glossary terms (ignoring case), with a note in Output.
 
 Files exported from Workbench (sidebar → download icon) use the same format, so you can also give an existing map to a model and ask it to extend or revise it.

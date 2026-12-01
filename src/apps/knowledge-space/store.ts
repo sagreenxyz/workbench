@@ -1,5 +1,5 @@
 import type { ScopedStorage } from "../../shell/types";
-import { autoLayout, emptySpace, normalizeSequence, redundantEdges, tidyGroups, type KsGroup, type KsSpace } from "./model";
+import { autoLayout, emptySpace, normalizeSequence, redundantEdges, tidyGroups, uid, type KsGlossaryEntry, type KsGroup, type KsSpace } from "./model";
 import { sampleSpace } from "./sample";
 
 /** All knowledge spaces, persisted as one list in the app's storage. */
@@ -203,6 +203,26 @@ export function parseSpace(text: string, newId: string): ParseResult {
     }
   }
 
+  // Glossary: { term, definition, aliases? }; duplicate terms (ignoring case) are skipped.
+  const glossary: KsGlossaryEntry[] = [];
+  const termKeys = new Set<string>();
+  const glossaryIds = new Set<string>();
+  for (const g of Array.isArray(data.glossary) ? (data.glossary as unknown[]) : []) {
+    const x = (g ?? {}) as Record<string, unknown>;
+    const term = String(x.term ?? x.name ?? "").trim();
+    if (!term) continue;
+    if (termKeys.has(term.toLowerCase())) {
+      warnings.push(`Glossary term "${term}" appears more than once; only the first was kept.`);
+      continue;
+    }
+    termKeys.add(term.toLowerCase());
+    let id = typeof x.id === "string" && x.id.trim() ? x.id.trim() : uid("t");
+    if (glossaryIds.has(id)) id = uid("t");
+    glossaryIds.add(id);
+    const aliases = Array.isArray(x.aliases) ? x.aliases.map(String).map((a) => a.trim()).filter(Boolean) : [];
+    glossary.push({ id, term, definition: String(x.definition ?? ""), ...(aliases.length ? { aliases } : {}) });
+  }
+
   const space: KsSpace = {
     id: newId,
     title: String(data.title ?? "Imported space").trim() || "Imported space",
@@ -210,6 +230,7 @@ export function parseSpace(text: string, newId: string): ParseResult {
     items,
     edges,
     ...(groups.length ? { groups } : {}),
+    ...(glossary.length ? { glossary } : {}),
     ...(/^(tb|top-?bottom|vertical)$/i.test(String(data.orientation ?? "")) ? { orientation: "tb" as const } : {}),
     sequence: Array.isArray(data.sequence) ? data.sequence.map(String).filter((id) => ids.has(id)) : [],
     updated: Date.now(),

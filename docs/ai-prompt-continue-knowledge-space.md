@@ -18,6 +18,7 @@ What the data means:
 - items are concepts (knowledge items). Each has a stable "id", a short "label" and slide-ready "notes".
 - Items with "kind": "digression" are optional enrichment: asides that aren't needed for the goal. They may build on core concepts, but no core concept depends on them. Knowledge states and learning paths are about the core concepts only.
 - groups are sections of the map ({ "id", "label" }, optionally "collapsed"); each item may name its group in "group". Groups are for structure and presentation only; links can cross them. "orientation" is the map's direction: "lr" (left to right) or "tb" (top to bottom).
+- glossary is a list of { "id", "term", "definition", "aliases"? }. In Present mode, terms that appear in concept notes are underlined and show their definition on hover. Matching is whole-word and ignores case, except for abbreviations with two or more capitals.
 - edges are direct prerequisites: { "from": A, "to": B } means A must be mastered before B.
 - sequence is my chosen teaching order (a learning path). Every concept appears after all of its prerequisites.
 - Knowledge states are the sets of concepts closed under prerequisites. The outer fringe of a state is what the learner is ready to learn next.
@@ -32,6 +33,7 @@ Rules for updated JSON:
 - edges: direct prerequisites only. No loops. No redundant links: if A → B and B → C exist, don't also add A → C. Both ends must be ids in items.
 - sequence: every concept id exactly once, each after all of its prerequisites. Keep my existing order where it's still valid. Place each digression right after the concept it extends.
 - groups: keep existing group ids; new concepts go into the most fitting group (or a new one if I ask). Keep "orientation" unless I ask to change it. Where prerequisites allow, keep each group's concepts together in the sequence.
+- glossary: keep existing entry ids. When you add or rename technical terms or abbreviations in notes, add or update glossary entries for them, using the exact wording from the notes (with aliases for other forms). Remove entries for terms that no longer appear anywhere. Definitions: one or two plain sentences.
 - digressions: keep "kind": "digression" on them; leave "kind" out for core concepts. Never add a link from a digression to a core concept; if something is needed for the goal, make it core.
 - notes: plain text, 1–5 short lines, "- " for bullets, "\n" for line breaks, "\n\n" between paragraphs. No Markdown headings, bold, tables or links.
 - Leave out x and y coordinates for new concepts; Workbench lays them out. You may keep or drop existing coordinates.

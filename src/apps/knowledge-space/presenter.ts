@@ -1,13 +1,15 @@
 import { icons, iconEl } from "../../shell/icons";
 import { GraphCanvas } from "./canvas";
 import { isDigression, orderedGroups, Relations, type KsSpace } from "./model";
+import { GlossaryMatcher } from "./glossary";
 
 type Slide =
   | { kind: "title" }
   | { kind: "overview" }
   | { kind: "section"; groupId: string; number: number; revisit: boolean }
   | { kind: "item"; id: string; step: number; digression: boolean }
-  | { kind: "summary" };
+  | { kind: "summary" }
+  | { kind: "glossary"; termIds: string[]; page: number; pages: number };
 
 const h = <K extends keyof HTMLElementTagNameMap>(tag: K, className = "", text?: string): HTMLElementTagNameMap[K] => {
   const e = document.createElement(tag);
@@ -16,13 +18,22 @@ const h = <K extends keyof HTMLElementTagNameMap>(tag: K, className = "", text?:
   return e;
 };
 
-/** Render notes: blank lines split paragraphs; lines starting with "- " or "* " become bullets. */
-export function renderNotes(notes: string): HTMLElement {
+/**
+ * Render notes: blank lines split paragraphs; lines starting with "- " or "* " become bullets.
+ * With a glossary matcher, the first mention of each defined term is marked for hover.
+ */
+export function renderNotes(notes: string, matcher?: GlossaryMatcher, seen = new Set<string>()): HTMLElement {
   const box = h("div", "ks-notes");
   let list: HTMLUListElement | null = null;
   let para: string[] = [];
+  const textEl = <K extends "p" | "li">(tag: K, text: string) => {
+    const e = h(tag);
+    if (matcher) e.append(matcher.annotate(text, seen));
+    else e.textContent = text;
+    return e;
+  };
   const flushPara = () => {
-    if (para.length) box.append(h("p", "", para.join(" ")));
+    if (para.length) box.append(textEl("p", para.join(" ")));
     para = [];
   };
   for (const raw of notes.split("\n")) {
@@ -31,7 +42,7 @@ export function renderNotes(notes: string): HTMLElement {
     if (bullet) {
       flushPara();
       list ??= box.appendChild(h("ul"));
-      list.append(h("li", "", bullet[1]));
+      list.append(textEl("li", bullet[1]));
     } else if (!line) {
       flushPara();
       list = null;
@@ -58,6 +69,9 @@ export class Presenter {
   private index = 0;
   private includeDigressions = true;
   private digToggle!: HTMLButtonElement;
+  private matcher: GlossaryMatcher;
+  private termPop: HTMLDivElement;
+  private termAnchor: HTMLElement | null = null;
   private wasFullscreen = false;
   private onFsChange = () => {
     if (document.fullscreenElement === this.overlay) this.wasFullscreen = true;
@@ -69,6 +83,7 @@ export class Presenter {
     private space: KsSpace,
     private onStop: () => void,
   ) {
+    this.matcher = new GlossaryMatcher(space.glossary);
     this.buildSlides();
     this.overlay = h("div", "ks-present");
     this.overlay.tabIndex = -1;
@@ -98,26 +113,100 @@ export class Presenter {
     this.digToggle.addEventListener("click", (e) => { e.stopPropagation(); this.toggleDigressions(); });
     this.digToggle.hidden = !space.items.some(isDigression);
     footer.append(prev, this.counter, next, this.digToggle, h("span", "ks-present-title", space.title), exit);
-    this.overlay.append(this.stage, bar, footer);
+    this.termPop = h("div", "ks-term-pop");
+    this.termPop.setAttribute("role", "tooltip");
+    this.termPop.id = `ks-term-pop-${space.id}`;
+    this.termPop.hidden = true;
+    this.overlay.append(this.stage, bar, footer, this.termPop);
+    this.setupTermPopups();
 
     this.canvas = new GraphCanvas({ editable: false, autoFit: true });
 
     this.overlay.addEventListener("keydown", (e) => {
       const k = e.key;
-      if (["ArrowRight", "ArrowDown", "PageDown", " ", "Enter"].includes(k)) this.go(this.index + 1);
+      const onTerm = (e.target as HTMLElement).classList?.contains("ks-term");
+      if (["ArrowRight", "ArrowDown", "PageDown", " ", "Enter"].includes(k) && !(onTerm && (k === " " || k === "Enter"))) this.go(this.index + 1);
       else if (["ArrowLeft", "ArrowUp", "PageUp", "Backspace"].includes(k)) this.go(this.index - 1);
       else if (k === "Home") this.go(0);
       else if (k === "End") this.go(this.slides.length - 1);
-      else if (k === "Escape") this.stop();
+      else if (k === "Escape") {
+        if (!this.termPop.hidden) this.hideTerm();
+        else this.stop();
+      }
+      else if ((k === "Enter" || k === " ") && (e.target as HTMLElement).classList?.contains("ks-term")) {
+        this.toggleTerm(e.target as HTMLElement);
+      }
       else if (k === "d" || k === "D") this.toggleDigressions();
       else return;
       e.preventDefault();
       e.stopPropagation();
     });
     this.stage.addEventListener("click", (e) => {
-      if ((e.target as Element).closest("button, a, .ks-canvas")) return;
+      if ((e.target as Element).closest("button, a, .ks-canvas, .ks-term, .ks-term-pop")) return;
+      if (!this.termPop.hidden) return this.hideTerm();
       this.go(this.index + 1);
     });
+  }
+
+  // ------------------------------------------------------------ glossary popups
+
+  private setupTermPopups(): void {
+    const termOf = (e: Event) => (e.target as Element | null)?.closest?.<HTMLElement>(".ks-term") ?? null;
+    this.stage.addEventListener("mouseover", (e) => {
+      const t = termOf(e);
+      if (t) this.showTerm(t);
+    });
+    this.stage.addEventListener("mouseout", (e) => {
+      const t = termOf(e);
+      if (t && t === this.termAnchor && !t.contains(e.relatedTarget as Node)) this.hideTerm();
+    });
+    this.stage.addEventListener("focusin", (e) => {
+      const t = termOf(e);
+      if (t) this.showTerm(t);
+    });
+    this.stage.addEventListener("focusout", (e) => {
+      if (termOf(e) === this.termAnchor) this.hideTerm();
+    });
+    // Tap (touch) or click toggles the popup.
+    this.stage.addEventListener("click", (e) => {
+      const t = termOf(e);
+      if (t) {
+        e.stopPropagation();
+        this.toggleTerm(t);
+      }
+    }, true);
+  }
+
+  private toggleTerm(t: HTMLElement): void {
+    if (this.termAnchor === t && !this.termPop.hidden) this.hideTerm();
+    else this.showTerm(t);
+  }
+
+  private showTerm(t: HTMLElement): void {
+    const entry = this.space.glossary?.find((g) => g.id === t.dataset.term);
+    if (!entry) return;
+    this.termAnchor?.removeAttribute("aria-describedby");
+    this.termAnchor = t;
+    t.setAttribute("aria-describedby", this.termPop.id);
+    this.termPop.replaceChildren(h("strong", "", entry.term), h("p", "", entry.definition || "No definition yet."));
+    if (entry.aliases?.length) this.termPop.append(h("span", "ks-term-also", `Also: ${entry.aliases.join(", ")}`));
+    this.termPop.hidden = false;
+    // Position below the term (or above, if there's no room), inside the overlay.
+    const o = this.overlay.getBoundingClientRect();
+    const r = t.getBoundingClientRect();
+    const pw = this.termPop.offsetWidth, ph = this.termPop.offsetHeight;
+    let left = r.left - o.left + r.width / 2 - pw / 2;
+    left = Math.max(12, Math.min(o.width - pw - 12, left));
+    let top = r.bottom - o.top + 10;
+    if (top + ph > o.height - 12) top = r.top - o.top - ph - 10;
+    this.termPop.style.left = `${left}px`;
+    this.termPop.style.top = `${Math.max(12, top)}px`;
+  }
+
+  private hideTerm(): void {
+    this.termPop.hidden = true;
+    this.termAnchor?.removeAttribute("aria-describedby");
+    this.termAnchor = null;
   }
 
   private buildSlides(): void {
@@ -141,7 +230,24 @@ export class Presenter {
       lastGroup = g;
       items.push({ kind: "item", id, step: digression ? step : ++step, digression });
     }
-    this.slides = [{ kind: "title" }, { kind: "overview" }, ...items, { kind: "summary" }];
+    // A closing glossary slide lists the defined terms that appear in the slides shown.
+    const termIds = new Set<string>();
+    for (const sl of items) {
+      if (sl.kind !== "item") continue;
+      const it = byId.get(sl.id);
+      if (it) for (const t of this.matcher.idsIn(`${it.label}\n${it.notes}`)) termIds.add(t);
+    }
+    // Alphabetical, 12 terms per slide so everything stays readable.
+    const sorted = (this.space.glossary ?? []).filter((g) => termIds.has(g.id)).sort((a, b) => a.term.localeCompare(b.term, undefined, { sensitivity: "base" }));
+    const PER = 12;
+    const pages = Math.ceil(sorted.length / PER);
+    const glossarySlide: Slide[] = Array.from({ length: pages }, (_, p) => ({
+      kind: "glossary" as const,
+      termIds: sorted.slice(p * PER, (p + 1) * PER).map((g) => g.id),
+      page: p + 1,
+      pages,
+    }));
+    this.slides = [{ kind: "title" }, { kind: "overview" }, ...items, { kind: "summary" }, ...glossarySlide];
   }
 
   private toggleDigressions(): void {
@@ -198,7 +304,9 @@ export class Presenter {
   }
 
   private render(): void {
+    this.hideTerm();
     const slide = this.slides[this.index];
+    const seen = new Set<string>();
     this.counter.textContent = `${this.index + 1} / ${this.slides.length}`;
     this.digToggle.textContent = this.includeDigressions ? "Digressions: shown" : "Digressions: skipped";
     this.digToggle.classList.toggle("off", !this.includeDigressions);
@@ -216,7 +324,11 @@ export class Presenter {
     this.canvas.setFold(allGroups.length ? allGroups.filter((g) => g !== ownGroup) : null);
     if (slide.kind === "title") {
       el.append(h("p", "ks-kicker", "Knowledge map"), h("h1", "", s.title || "Untitled"));
-      if (s.description) el.append(h("p", "ks-lede", s.description));
+      if (s.description) {
+        const lede = h("p", "ks-lede");
+        lede.append(this.matcher.annotate(s.description, seen));
+        el.append(lede);
+      }
       el.append(h("p", "ks-meta", `${total} concept${total === 1 ? "" : "s"}${nDig ? ` · ${nDig} optional digression${nDig === 1 ? "" : "s"}` : ""} · ${s.edges.length} prerequisite link${s.edges.length === 1 ? "" : "s"}`));
       el.append(h("p", "ks-hint", "Press → or Space to begin"));
     } else if (slide.kind === "overview") {
@@ -274,7 +386,7 @@ export class Presenter {
         text.append(h("p", "ks-builds-label", "A starting point: no prerequisites"));
       }
       const notes = s.items.find((i) => i.id === slide.id)?.notes ?? "";
-      if (notes.trim()) text.append(renderNotes(notes));
+      if (notes.trim()) text.append(renderNotes(notes, this.matcher, seen));
       const unlocks = (rel.dependents.get(slide.id) ?? []).filter((d) => !before.has(d) && shown.has(d));
       if (unlocks.length) {
         const u = h("div", "ks-builds ks-unlocks");
@@ -289,6 +401,18 @@ export class Presenter {
       this.canvas.setData(s, { highlight: { mastered: before, current: slide.id, dimOthers: true } });
       map.append(this.canvas.el);
       el.append(text, map);
+    } else if (slide.kind === "glossary") {
+      el.classList.add("ks-slide-section");
+      el.append(h("p", "ks-kicker", slide.pages > 1 ? `Glossary · ${slide.page} of ${slide.pages}` : "Glossary"), h("h2", "", "Key terms"));
+      const dl = h("dl", "ks-glossary-list");
+      const entries = slide.termIds.map((id) => s.glossary?.find((g) => g.id === id)).filter((g): g is NonNullable<typeof g> => !!g);
+      for (const g of entries) {
+        const wrap = h("div");
+        wrap.append(h("dt", "", g.term + (g.aliases?.length ? ` (${g.aliases.join(", ")})` : "")), h("dd", "", g.definition));
+        dl.append(wrap);
+      }
+      el.append(dl);
+      this.canvas.setFocus(null);
     } else {
       const head = h("header", "ks-slide-head");
       head.append(h("p", "ks-kicker", "Summary"), h("h2", "", `${total} concept${total === 1 ? "" : "s"} covered`));
@@ -299,7 +423,11 @@ export class Presenter {
       map.append(this.canvas.el);
       el.append(head, map);
     }
+    const hadFocus = this.overlay.contains(document.activeElement);
     this.stage.replaceChildren(el);
-    requestAnimationFrame(() => this.canvas.fit(1.4));
+    // Keep keyboard focus in the presentation when the focused term was replaced.
+    if (hadFocus && !this.overlay.contains(document.activeElement)) this.overlay.focus({ preventScroll: true });
+    else if (document.activeElement === document.body) this.overlay.focus({ preventScroll: true });
+    if (slide.kind !== "glossary" && slide.kind !== "title") requestAnimationFrame(() => this.canvas.fit(1.4));
   }
 }

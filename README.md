@@ -41,5 +41,6 @@ Pushing to `main` deploys to GitHub Pages automatically.
 | Knowledge Spaces: add concept / auto layout | Alt+A / Alt+L |
 | Knowledge Spaces: design ↔ explore / present | Alt+E / F5 |
 | Knowledge Spaces: undo / redo | Ctrl+Z / Ctrl+Shift+Z |
+| Knowledge Spaces: matrix / glossary | Alt+M / Alt+G |
 
 On a Mac, use Cmd in place of Ctrl.

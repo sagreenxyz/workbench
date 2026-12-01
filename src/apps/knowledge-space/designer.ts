@@ -27,9 +27,11 @@ import {
 import type { SpaceStore } from "./store";
 import { Presenter } from "./presenter";
 import { MatrixView, type MatrixLevel } from "./matrix-view";
+import { GlossaryView } from "./glossary-view";
+import { entryIssues, glossaryAIPrompt, glossaryUsage, GlossaryMatcher, mergeGlossary, parseGlossaryText, suggestTerms } from "./glossary";
 import { GOALS, optimizeSequence, planSessions, sectionMatrix, sequenceMetrics, type Goal, type SequenceMetrics } from "./dsm";
 
-export type Mode = "design" | "explore" | "matrix";
+export type Mode = "design" | "explore" | "matrix" | "glossary";
 
 const h = <K extends keyof HTMLElementTagNameMap>(tag: K, className = "", text?: string): HTMLElementTagNameMap[K] => {
   const e = document.createElement(tag);
@@ -56,6 +58,9 @@ export class Designer {
   private presenter: Presenter | null = null;
   private dirBtn!: HTMLButtonElement;
   private matrix: MatrixView;
+  private glossary: GlossaryView;
+  /** Last selection in the concept notes field, for "Define selected text". */
+  private notesSelection = "";
   private matrixLevel: MatrixLevel = "concepts";
   /** An optimized order waiting to be applied (previewed in the matrix). */
   private proposal: { goal: Goal; order: string[] } | null = null;
@@ -79,8 +84,9 @@ export class Designer {
       design: this.toolButton("Design", null, () => this.setMode("design")),
       explore: this.toolButton("Explore states", null, () => this.setMode("explore")),
       matrix: this.toolButton("Matrix (DSM)", null, () => this.setMode("matrix")),
+      glossary: this.toolButton("Glossary", null, () => this.setMode("glossary")),
     };
-    seg.append(this.modeButtons.design, this.modeButtons.explore, this.modeButtons.matrix);
+    seg.append(this.modeButtons.design, this.modeButtons.explore, this.modeButtons.matrix, this.modeButtons.glossary);
 
     const left = h("div", "ks-toolbar-group");
     left.append(
@@ -135,7 +141,22 @@ export class Designer {
       this.setMode("design");
       this.select({ kind: "item", id });
     });
-    body.append(this.canvas.el, this.matrix.el, sash, this.inspector);
+    const designer = this;
+    this.glossary = new GlossaryView({
+      get space() {
+        return designer.space;
+      },
+      beginEdit: () => this.snapshot(),
+      changed: (panel) => {
+        this.store.save(this.space);
+        if (panel) this.renderInspector();
+      },
+      selectConcept: (cid) => {
+        this.setMode("design");
+        this.select({ kind: "item", id: cid });
+      },
+    });
+    body.append(this.canvas.el, this.matrix.el, this.glossary.el, sash, this.inspector);
     host.append(toolbar, body);
 
     this.setMode("design");
@@ -270,6 +291,7 @@ export class Designer {
       highlight,
       selection: this.mode === "design" ? this.selection : { kind: "none" },
     });
+    if (this.mode === "glossary") this.glossary.render();
     if (this.mode === "matrix") this.matrix.render(this.space, this.proposal?.order ?? this.space.sequence, this.matrixLevel, !!this.proposal);
     if (inspector) this.renderInspector();
     this.dirBtn.textContent = orientationOf(this.space) === "tb" ? "↓ Top to bottom" : "→ Left to right";
@@ -401,11 +423,16 @@ export class Designer {
 
   private applyProposal(): void {
     if (!this.proposal) return;
+    const rearrange = this.ctx.storage.get<boolean>("applyRearranges", true);
     this.snapshot();
     this.space.sequence = this.proposal.order;
     this.proposal = null;
+    // Make Design and Explore reflect the new order: section lanes and the stacking
+    // inside each column follow the teaching sequence.
+    if (rearrange) autoLayout(this.space, { followSequence: true });
     this.commit({ structural: false });
-    this.ctx.shell.notify("Instruction sequence updated. Press Ctrl+Z to undo.");
+    requestAnimationFrame(() => this.canvas.fit());
+    this.ctx.shell.notify(`Instruction sequence updated${rearrange ? " and the map rearranged to follow it" : ""}. Press Ctrl+Z to undo.`);
   }
 
   private renderMatrixPanel(): void {
@@ -480,6 +507,13 @@ export class Designer {
       const moved = this.proposal.order.filter((id, i) => s.sequence[i] !== id).length;
       opt.append(h("p", "ks-note", `Previewing "${GOALS[this.proposal.goal].label}": ${moved} of ${s.sequence.length} positions change. The matrix shows the proposed order.`));
       const r = h("div", "ks-row");
+      const re = h("label", "ks-inline ks-apply-opt");
+      const reBox = h("input");
+      reBox.type = "checkbox";
+      reBox.checked = this.ctx.storage.get<boolean>("applyRearranges", true);
+      reBox.addEventListener("change", () => this.ctx.storage.set("applyRearranges", reBox.checked));
+      re.append(reBox, h("span", "", "Also rearrange the map to follow the new order"));
+      opt.append(re);
       const apply = h("button", "wb-button primary", "Apply to instruction sequence");
       apply.addEventListener("click", () => this.applyProposal());
       const discard = h("button", "wb-button", "Discard");
@@ -546,6 +580,131 @@ export class Designer {
       void this.ctx.shell.shareText({ title: "Copy session roadmap", text: md, filename: `${s.title || "roadmap"} - roadmap.md`, mimeType: "text/markdown" });
     });
     sess.append(copy);
+  }
+
+  // ------------------------------------------------------------ glossary
+
+  openGlossary(termId?: string): void {
+    this.setMode("glossary");
+    if (termId) requestAnimationFrame(() => this.glossary.focusEntry(termId));
+  }
+
+  /** Add the text selected in a concept's notes as a glossary term. */
+  async defineSelection(): Promise<void> {
+    const term = this.notesSelection.replace(/\s+/g, " ").trim();
+    if (!term) {
+      this.ctx.shell.notify("Select a word or phrase in the notes first.");
+      return;
+    }
+    const existing = this.space.glossary?.find((g) => g.term.toLowerCase() === term.toLowerCase() || g.aliases?.some((a) => a.toLowerCase() === term.toLowerCase()));
+    if (existing) {
+      this.openGlossary(existing.id);
+      this.ctx.shell.notify(`"${existing.term}" is already in the glossary.`);
+      return;
+    }
+    const definition = await this.ctx.shell.prompt({
+      title: `Define "${term}"`,
+      placeholder: "Definition shown on hover in Present mode",
+      validate: (v) => (v.trim() ? null : "Enter a definition (you can refine it later in Glossary mode)."),
+    });
+    if (definition == null) return;
+    this.snapshot();
+    mergeGlossary(this.space, [{ term, definition: definition.trim() }]);
+    this.commit({ structural: false });
+    this.ctx.shell.notify(`Added "${term}" to the glossary.`);
+  }
+
+  private renderGlossaryPanel(): void {
+    const s = this.space;
+    const list = s.glossary ?? [];
+    const usage = glossaryUsage(s);
+    const issues = list.map((e) => entryIssues(s, e, usage));
+    const count = (label: string) => issues.filter((i) => i.includes(label)).length;
+
+    const sum = this.section("Glossary");
+    sum.append(h("p", "ks-help", "Terms defined here are underlined in Present mode wherever they appear in concept notes; hovering, tapping or tabbing to one shows its definition. Only the first mention on each slide is marked."));
+    const dl = h("dl", "ks-stats");
+    const add = (k: string, v: number) => dl.append(h("dt", "", k), h("dd", "", String(v)));
+    add("Terms", list.length);
+    add("Missing definition", count("No definition"));
+    add("Not used in any notes", count("Not used in any notes"));
+    add("Duplicates", count("Duplicate term"));
+    sum.append(dl);
+    const rules = h("details", "ks-details");
+    rules.append(h("summary", "", "How terms are matched"));
+    rules.append(h("ul", "ks-tips"));
+    rules.lastElementChild!.innerHTML = `
+      <li>Whole words only: "plasmin" doesn't match inside "plasminogen".</li>
+      <li>Case is ignored, except for abbreviations with two or more capitals (INR, vWF), which match exactly.</li>
+      <li>Use <em>Also matches</em> for other forms: an abbreviation, an expansion or a plural.</li>
+      <li>Longer terms win: "prothrombin time" is matched before "prothrombin".</li>`;
+    sum.append(rules);
+
+    // Suggestions.
+    const suggestions = suggestTerms(s);
+    const sug = this.section(`Suggested terms (${suggestions.length})`);
+    sug.append(h("p", "ks-help", "Abbreviations and technical-looking words used in your notes that aren't in the glossary yet."));
+    if (suggestions.length) {
+      const chips = h("div", "ks-chips");
+      for (const t of suggestions) {
+        const c = h("button", "ks-chip ks-suggest", `+ ${t.term}`);
+        c.title = `Used ${t.count}×: "${t.example}"`;
+        c.addEventListener("click", () => this.glossary.addEntry(t.term));
+        chips.append(c);
+      }
+      sug.append(chips);
+    } else {
+      sug.append(h("p", "ks-help", "No suggestions right now."));
+    }
+
+    // AI help.
+    const undefinedTerms = list.filter((e) => e.term.trim() && !e.definition.trim()).map((e) => {
+      const it = s.items.find((i) => (usage.get(e.id) ?? []).includes(i.id));
+      return { term: e.term, example: (it?.notes.split("\n").find((l) => l.toLowerCase().includes(e.term.toLowerCase())) ?? it?.label ?? "").slice(0, 120) };
+    });
+    const toDefine = [...undefinedTerms, ...suggestions.map((t) => ({ term: t.term, example: t.example }))];
+    const ai = this.section("Define terms with AI");
+    ai.append(h("p", "ks-help", `Copies a prompt asking any AI model to define ${toDefine.length ? `${toDefine.length} term${toDefine.length === 1 ? "" : "s"} (undefined entries and suggestions)` : "terms"}. Paste its reply into Bulk add below.`));
+    const aiBtn = h("button", "wb-button", "Copy AI prompt…");
+    aiBtn.disabled = !toDefine.length;
+    aiBtn.addEventListener("click", () => void this.ctx.shell.shareText({
+      title: "Copy AI prompt for glossary definitions",
+      message: "Paste it into any AI chat, then paste the JSON it returns into Bulk add.",
+      text: glossaryAIPrompt(s, toDefine),
+      filename: `${s.title || "glossary"} - glossary prompt.txt`,
+    }));
+    ai.append(aiBtn);
+
+    // Bulk add.
+    const bulk = this.section("Bulk add");
+    bulk.append(h("p", "ks-help", "Paste one term per line (\"Term: definition\", \"Term - definition\" or tab-separated), or a JSON list of { term, definition, aliases }. Existing terms are updated."));
+    const ta = h("textarea", "wb-input ks-bulk");
+    ta.rows = 6;
+    ta.placeholder = "INR: International normalized ratio, a standardized PT result\nTFPI - Tissue factor pathway inhibitor";
+    const bulkBtn = h("button", "wb-button primary", "Add to glossary");
+    bulkBtn.addEventListener("click", () => {
+      const { entries, skipped } = parseGlossaryText(ta.value);
+      if (!entries.length) {
+        this.ctx.shell.notify("Nothing to add: no \"term: definition\" lines or JSON entries found.", "error");
+        return;
+      }
+      this.snapshot();
+      const { added, updated } = mergeGlossary(s, entries);
+      this.commit({ structural: false });
+      for (const line of skipped) this.ctx.shell.log(`Glossary bulk add skipped: ${line}`);
+      this.ctx.shell.notify(`Glossary: ${added} added, ${updated} updated${skipped.length ? `, ${skipped.length} line${skipped.length === 1 ? "" : "s"} skipped (see Output)` : ""}.`);
+    });
+    bulk.append(ta, bulkBtn);
+
+    // Export.
+    const ex = this.section("Export");
+    const exBtn = h("button", "wb-button", "Copy glossary…");
+    exBtn.disabled = !list.length;
+    exBtn.addEventListener("click", () => {
+      const md = [`# Glossary: ${s.title}`, "", ...[...list].sort((a, b) => a.term.localeCompare(b.term)).map((g) => `- **${g.term}**${g.aliases?.length ? ` (${g.aliases.join(", ")})` : ""}: ${g.definition}`)].join("\n");
+      void this.ctx.shell.shareText({ title: "Copy glossary", text: md, filename: `${s.title || "glossary"} - glossary.md`, mimeType: "text/markdown" });
+    });
+    ex.append(exBtn, h("p", "ks-help", "The glossary is also saved inside the knowledge space's JSON export and the Export for AI package."));
   }
 
   setMode(mode: Mode): void {
@@ -709,6 +868,7 @@ export class Designer {
     this.inspector.replaceChildren();
     if (this.mode === "explore") this.renderExplore();
     else if (this.mode === "matrix") this.renderMatrixPanel();
+    else if (this.mode === "glossary") this.renderGlossaryPanel();
     else if (this.selection.kind === "item") this.renderItem(this.selection.id);
     else if (this.selection.kind === "items") this.renderMulti(this.selection.ids);
     else if (this.selection.kind === "group") this.renderGroup(this.selection.id);
@@ -896,8 +1056,41 @@ export class Designer {
       this.field("Notes", item.notes, (v) => {
         item.notes = v;
         this.store.save(this.space);
+        renderTerms();
       }, { multiline: true, placeholder: "What should a learner know or be able to do? Shown on this concept's slide.\n\nStart lines with - for bullets." }),
     );
+    // Glossary terms found in this concept, and a quick way to define more.
+    const notesArea = sec.querySelector<HTMLTextAreaElement>("textarea");
+    const trackSelection = () => {
+      if (!notesArea) return;
+      const sel = notesArea.value.slice(notesArea.selectionStart, notesArea.selectionEnd).trim();
+      if (sel) this.notesSelection = sel;
+    };
+    notesArea?.addEventListener("select", trackSelection);
+    notesArea?.addEventListener("keyup", trackSelection);
+    notesArea?.addEventListener("mouseup", trackSelection);
+    this.notesSelection = "";
+    const termsWrap = h("div", "ks-field ks-notes-terms");
+    const renderTerms = () => {
+      const matcher = new GlossaryMatcher(this.space.glossary);
+      const ids = matcher.idsIn(`${item.label}\n${item.notes}`);
+      termsWrap.replaceChildren(h("span", "ks-field-label", "Glossary terms in these notes"));
+      const chips = h("div", "ks-chips");
+      for (const g of (this.space.glossary ?? []).filter((x) => ids.has(x.id))) {
+        const c = h("button", "ks-chip ks-term-chip", g.term);
+        c.title = g.definition || "No definition yet";
+        c.addEventListener("click", () => this.openGlossary(g.id));
+        chips.append(c);
+      }
+      if (!ids.size) chips.append(h("span", "ks-help", "None yet."));
+      const define = h("button", "wb-button", "Define selected text…");
+      define.title = "Select a word or phrase in the notes, then click to add it to the glossary";
+      define.addEventListener("mousedown", (e) => e.preventDefault());
+      define.addEventListener("click", () => void this.defineSelection());
+      termsWrap.append(chips, define);
+    };
+    renderTerms();
+    sec.append(termsWrap);
     sec.append(this.groupPicker([item.id], item.group ?? ""));
     const typeWrap = h("div", "ks-field");
     typeWrap.append(h("span", "ks-field-label", "Type"));

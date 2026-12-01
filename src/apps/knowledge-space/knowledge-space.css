@@ -425,3 +425,68 @@ button.ks-dsm-rowh { cursor: pointer; }
 .ks-sessions li { margin-bottom: 8px; }
 .ks-sessions strong { display: block; color: var(--fg-strong); font-weight: 600; }
 .ks-sessions span { color: var(--fg-muted); line-height: 1.45; }
+
+/* ---------- glossary: present mode ---------- */
+.ks-term {
+  text-decoration: underline dotted color-mix(in srgb, var(--accent) 80%, transparent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
+  cursor: help;
+  border-radius: 3px;
+  outline: none;
+}
+.ks-term:hover, .ks-term:focus-visible { background: color-mix(in srgb, var(--accent) 16%, transparent); }
+.ks-term[aria-describedby] { background: color-mix(in srgb, var(--accent) 22%, transparent); }
+.ks-term-pop {
+  position: absolute; z-index: 40; max-width: min(420px, 80vw);
+  background: var(--bg-elevated); color: var(--fg);
+  border: 1px solid var(--border-strong); border-left: 3px solid var(--accent);
+  border-radius: 8px; box-shadow: var(--shadow);
+  padding: 10px 14px; pointer-events: none;
+  font-size: clamp(13px, 1.1vw, 16px); line-height: 1.45;
+  animation: ks-pop-in 0.12s ease-out;
+}
+.ks-term-pop[hidden] { display: none; }
+.ks-term-pop strong { display: block; color: var(--fg-strong); margin-bottom: 2px; }
+.ks-term-pop p { margin: 0; }
+.ks-term-also { display: block; margin-top: 6px; color: var(--fg-muted); font-size: 0.85em; }
+@keyframes ks-pop-in { from { opacity: 0; transform: translateY(-3px); } }
+.ks-glossary-list { columns: 2; column-gap: 4vw; margin: 12px 0 0; overflow-y: auto; font-size: clamp(14px, 1.3vw, 18px); }
+.ks-glossary-list > div { break-inside: avoid; margin-bottom: 0.8em; }
+.ks-glossary-list dt { font-weight: 700; color: var(--fg-strong); }
+.ks-glossary-list dd { margin: 2px 0 0; color: var(--fg); line-height: 1.4; }
+.ks-slide-glossary { overflow-y: auto; }
+
+/* ---------- glossary: editor ---------- */
+.ks-gloss { display: none; flex: 1; min-width: 0; flex-direction: column; background: var(--bg); }
+.ks-host[data-mode="glossary"] .ks-gloss { display: flex; }
+.ks-host[data-mode="glossary"] .ks-canvas { display: none; }
+.ks-gloss-bar { flex: none; display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-bottom: 1px solid var(--border); }
+.ks-gloss-search { max-width: 340px; }
+.ks-gloss-count { color: var(--fg-muted); font-size: 12px; margin-right: auto; }
+.ks-gloss-body { flex: 1; min-height: 0; overflow: auto; padding: 4px 16px 32px; }
+.ks-gloss-row {
+  display: grid; grid-template-columns: minmax(150px, 1.1fr) minmax(120px, 0.8fr) minmax(220px, 2.4fr) minmax(120px, 1fr) 28px;
+  gap: 8px; align-items: start; padding: 8px 0; border-bottom: 1px solid var(--border);
+}
+.ks-gloss-row.flash { background: color-mix(in srgb, var(--accent) 12%, transparent); transition: background 0.6s; }
+.ks-gloss-head { position: sticky; top: 0; z-index: 1; background: var(--bg); color: var(--fg-faint); font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; padding: 8px 0 6px; }
+.ks-gloss-term { font-weight: 600; }
+.ks-gloss-def { resize: vertical; font: 13px/1.45 var(--font-ui); min-height: 34px; }
+.ks-gloss-used { display: flex; flex-wrap: wrap; gap: 4px; padding-top: 4px; }
+.ks-gloss-chip { font-size: 11px; padding: 1px 8px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ks-gloss-issues { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.ks-gloss-issue { font-size: 10.5px; padding: 1px 6px; border-radius: 8px; color: var(--danger); border: 1px solid color-mix(in srgb, var(--danger) 50%, transparent); }
+.ks-gloss-issue.minor { color: var(--fg-muted); border-color: var(--border-strong); }
+.ks-gloss-del { margin-top: 4px; }
+.ks-gloss-empty { padding: 40px 8px; max-width: 520px; color: var(--fg); }
+.ks-gloss-nomatch { padding: 16px 0; }
+.ks-suggest { font-family: var(--font-mono); font-size: 11.5px; }
+.ks-term-chip { text-decoration: underline dotted var(--accent); text-underline-offset: 3px; }
+.ks-notes-terms .ks-chips { margin-bottom: 6px; }
+.ks-bulk { font: 12px/1.45 var(--font-mono); margin-bottom: 8px; resize: vertical; }
+.ks-details summary { cursor: pointer; color: var(--fg-muted); font-size: 12px; margin: 4px 0; }
+@media (max-width: 1100px) {
+  .ks-gloss-row { grid-template-columns: minmax(130px, 1fr) minmax(200px, 2fr) 28px; }
+  .ks-gloss-alias, .ks-gloss-used, .ks-gloss-head span:nth-child(2), .ks-gloss-head span:nth-child(4) { display: none; }
+}
