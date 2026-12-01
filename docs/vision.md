@@ -19,8 +19,9 @@
 | App | Status | Purpose |
 |---|---|---|
 | Text Editor | v0.1 shipped | Notes, Markdown and code files in tabs, with an explorer |
-| Knowledge Spaces | v0.1 shipped | Design instruction with knowledge space theory: map concepts and prerequisites, explore knowledge states, and present the learning sequence |
-| Presentations | Planned | General slide decks. Knowledge Spaces already has a Present mode for its maps |
+| Knowledge Spaces | v0.1 shipped | Design instruction with knowledge space theory: map concepts and prerequisites, explore knowledge states, and preview the learning sequence as slides (Present mode is a development preview, not the finished presentation) |
+| Present | Planned | The production presentation tool: delivers a finished presentation built from a knowledge space |
+| Compile | Planned | Builds a stand-alone presentation from a knowledge space and exports it as a web page or other formats |
 
 ## Principles
 

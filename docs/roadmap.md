@@ -10,7 +10,7 @@
   - **Challenges:** multiple choice, select all that apply, case scenarios and flashcards on each concept, with explanations. Edited in Design, shown in Present after each concept, after each section or at the end (the designer chooses; C to skip), generated with an AI prompt. The five Library maps have two per concept.
   - **Practice mode** (Alt+P): answer challenges for the concepts you're ready to learn; mastering a concept unlocks what builds on it. A placement check finds your starting point with a few questions. Progress is saved per map in the browser.
   - **Explore mode:** click concepts to build a knowledge state; see the outer fringe (ready to learn) and inner fringe (most recently learned).
-  - **Present mode:** full-screen slides walking the sequence. The map appears as it looks in Design mode, with the current concept highlighted. On large maps the view frames the current section. **M** switches to a focused view (other groups folded and dimmed, zoomed to the concept and its neighbors). **Read aloud** (S) narrates each slide with the browser's voices, with speed and voice choices; **Auto-play** (P) advances on its own and waits for answers on challenge slides.
+  - **Present mode** (a development preview of the presentation design, not the production presentation): full-screen slides walking the sequence. The map appears as it looks in Design mode, with the current concept highlighted. On large maps the view frames the current section. **M** switches to a focused view (other groups folded and dimmed, zoomed to the concept and its neighbors). **Read aloud** (S) narrates each slide with the browser's voices, with speed and voice choices; **Auto-play** (P) advances on its own and waits for answers on challenge slides.
   - **Direction and groups:** switch between left-to-right and top-to-bottom (Alt+R). Group concepts into sections (Shift+click, then Ctrl+G, or set Group in the side panel). Fold or unfold groups, or all at once. Auto layout gives each group its own lane. Present adds section slides and folds the other groups on each slide.
   - **Matrix (DSM) mode** (Alt+M): a concept and section dependency structure matrix with gap shading. It reports sequence-quality metrics (average and longest gap, section switches, split sections, backward section links, minimum stages). An optimizer with three goals previews changes. Apply is undoable and, by default, rearranges the map to follow the new order. A session roadmap can be copied as Markdown.
   - **Glossary** (Alt+G): terms with definitions stored in the space JSON. In Present mode, defined terms in notes are underlined, with a definition popup on hover, tap or Tab, plus closing glossary slides. Glossary mode is a table editor with issue flags, suggested terms, bulk add, export, and AI prompts that generate the whole glossary from the notes or define selected terms. In Design, each concept lists its terms, and *Define selected text* adds one.
@@ -28,11 +28,11 @@
   - Link concepts to lesson files in the Text Editor.
   - Alternative prerequisites ("A or B").
   - Assessment: probabilistic (stochastic KST) placement, spaced review of mastered concepts, and per-question statistics.
-  - Export slides to PDF.
   - DSM: suggest sections by clustering; session breaks as slides in Present mode.
   - Rationale check: flag "why here" text that names a concept no longer before or after it, after reordering.
   - An inspector on small screens (currently hidden below 760px wide).
-- **Presentation app:** general slide decks. It could reuse Knowledge Spaces' Present mode and accept a map as a slide.
+- **Present tool (production):** delivers the finished presentation built from a knowledge space. Knowledge Spaces' Present mode stays as the designer's preview.
+- **Compile tool:** generates a stand-alone presentation from a knowledge space, exportable as a web page and other formats (such as PDF).
 - Decide on storage for images (probably IndexedDB). See `decisions.md`.
 - Markdown preview in the text editor (side-by-side or as its own tab).
 
