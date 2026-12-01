@@ -227,7 +227,15 @@ export class GraphCanvas {
     this.viewport.setAttribute("transform", `translate(${x},${y}) scale(${k})`);
   }
 
-  /** Zoom and pan so the whole map is visible. */
+  /** Items to frame when fitting; null frames the whole map. */
+  private focusIds: Set<string> | null = null;
+
+  /** Frame only these items on later fits (e.g. a concept and its neighbours). */
+  setFocus(ids: Iterable<string> | null): void {
+    this.focusIds = ids ? new Set(ids) : null;
+  }
+
+  /** Zoom and pan so the whole map (or the focused items) is visible. */
   fit(maxScale = 1.25): void {
     const space = this.space;
     const W = this.el.clientWidth, H = this.el.clientHeight;
@@ -242,7 +250,8 @@ export class GraphCanvas {
       return;
     }
     let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
-    for (const it of space.items) {
+    const framed = this.focusIds ? space.items.filter((it) => this.focusIds!.has(it.id)) : space.items;
+    for (const it of framed.length ? framed : space.items) {
       const w = this.widths.get(it.id) ?? nodeWidth(it.label);
       minX = Math.min(minX, it.x - 14);
       minY = Math.min(minY, it.y - 14);

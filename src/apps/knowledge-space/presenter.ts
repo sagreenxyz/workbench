@@ -191,6 +191,7 @@ export class Presenter {
     const total = s.sequence.length - nDig;
     const el = h("div", `ks-slide ks-slide-${slide.kind}`);
 
+    if (slide.kind !== "item") this.canvas.setFocus(null);
     if (slide.kind === "title") {
       el.append(h("p", "ks-kicker", "Knowledge map"), h("h1", "", s.title || "Untitled"));
       if (s.description) el.append(h("p", "ks-lede", s.description));
@@ -235,6 +236,9 @@ export class Presenter {
         text.append(u);
       }
       const map = h("div", "ks-slide-map");
+      // Large maps: frame the concept and its direct neighbours so labels stay readable.
+      const neighbours = [slide.id, ...prereqs, ...(rel.dependents.get(slide.id) ?? []).filter((d) => shown.has(d))];
+      this.canvas.setFocus(s.items.length > 14 ? neighbours : null);
       this.canvas.setData(s, { highlight: { mastered: before, current: slide.id, dimOthers: true } });
       map.append(this.canvas.el);
       el.append(text, map);
