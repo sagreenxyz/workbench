@@ -11,6 +11,7 @@ export function contentKey(s: KsSpace): string {
     d: s.description,
     r: s.rationale ?? "",
     o: s.orientation ?? "lr",
+    cp: s.challengePlacement ?? "concept",
     g: (s.groups ?? []).map(({ id, label, rationale, placement }) => [id, label, rationale ?? "", placement ?? ""]),
     i: s.items.map(({ id, label, notes, kind, group, placement, challenges }) => [id, label, notes, kind ?? "", group ?? "", placement ?? "", challenges ?? []]),
     e: s.edges.map((e) => [e.from, e.to]),

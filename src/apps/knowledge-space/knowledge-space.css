@@ -673,3 +673,6 @@ button.ks-dsm-rowh { cursor: pointer; }
 .ks-challenge:focus { outline: none; }
 /* A correct option the learner didn't pick: dashed, so missed answers stand out. */
 .ks-challenge.answered .ks-challenge-option.is-correct:not(.chosen) { border-style: dashed; }
+
+.ks-ch-placement { flex-wrap: wrap; }
+.ks-ch-placement .ks-tool { flex: 1 1 auto; }

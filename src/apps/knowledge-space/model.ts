@@ -111,7 +111,11 @@ export interface KsSpace {
   glossary?: KsGlossaryEntry[];
   /** Pedagogical rationale: the organizing principle behind the sections and their order. */
   rationale?: string;
+  /** When Present mode shows challenges: after each concept (default), after each section, or at the end. */
+  challengePlacement?: ChallengePlacement;
 }
+
+export type ChallengePlacement = "concept" | "section" | "end";
 
 export const orientationOf = (space: KsSpace): Orientation => space.orientation ?? "lr";
 

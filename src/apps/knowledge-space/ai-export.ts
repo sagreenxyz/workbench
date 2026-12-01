@@ -13,7 +13,7 @@ export const CONTINUE_INSTRUCTIONS = fenced(continueDoc);
 
 /** The JSON Workbench exports and imports. */
 export function spaceJson(space: KsSpace): string {
-  const { id, title, description, items, edges, sequence, groups, orientation, glossary, rationale } = space;
+  const { id, title, description, items, edges, sequence, groups, orientation, glossary, rationale, challengePlacement } = space;
   return JSON.stringify(
     {
       format: "workbench-knowledge-space",
@@ -24,6 +24,7 @@ export function spaceJson(space: KsSpace): string {
         description,
         ...(orientation === "tb" ? { orientation } : {}),
         ...(rationale?.trim() ? { rationale } : {}),
+        ...(challengePlacement && challengePlacement !== "concept" ? { challengePlacement } : {}),
         ...(groups?.length
           ? { groups: groups.map(({ id, label, collapsed, rationale, placement }) => ({
               id,
@@ -69,6 +70,10 @@ export function spaceToMarkdown(space: KsSpace): string {
     `- Space id: \`${space.id}\``,
   ];
   if (space.description.trim()) lines.push(`- Description: ${space.description.trim().replace(/\s*\n\s*/g, " ")}`);
+  if (space.items.some((i) => i.challenges?.length)) {
+    const where = { concept: "after each concept", section: "after each section", end: "at the end" }[space.challengePlacement ?? "concept"];
+    lines.push(`- Challenges are shown in Present mode ${where}`);
+  }
   if (space.rationale?.trim()) lines.push(`- Organizing rationale: ${space.rationale.trim().replace(/\s*\n\s*/g, " ")}`);
   lines.push(
     `- ${space.items.length - digressions} core concepts · ${digressions} digressions · ${space.edges.length} prerequisite links`,

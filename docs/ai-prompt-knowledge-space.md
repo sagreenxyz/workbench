@@ -127,6 +127,7 @@ Now produce the JSON.
 | `space.description` | no | Shown on the title slide |
 | `space.orientation` | no | `"lr"` (default) or `"tb"` |
 | `space.rationale` | no | Organizing principle for the sections and their order; shown on the overview slide |
+| `space.challengePlacement` | no | When Present shows challenges: `"concept"` (default, after each concept), `"section"` (a review after each section) or `"end"` (a final review) |
 | `space.groups[]` | no | `{ "id", "label" }`; optional `"rationale"` (why together), `"placement"` (why here), `"collapsed": true` |
 | `space.items[]` | yes | `id` (unique string), `label`, `notes`; optional `kind: "digression"`, `group`, `placement` (why here), `challenges`, `x`, `y` |
 | `space.items[].challenges[]` | no | `{ "type", "prompt", "scenario"?, "options"?, "answer"?, "explanation"? }`; types `mcq`, `sata`, `case`, `recall`. Options are `{ "text", "correct"?, "why"? }`. Shown after the concept's slide in Present mode and used by Practice mode |

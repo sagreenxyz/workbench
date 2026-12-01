@@ -248,6 +248,9 @@ export function parseSpace(text: string, newId: string): ParseResult {
     ...(optText(data.rationale) ? { rationale: optText(data.rationale) } : {}),
     ...(glossary.length ? { glossary } : {}),
     ...(/^(tb|top-?bottom|vertical)$/i.test(String(data.orientation ?? "")) ? { orientation: "tb" as const } : {}),
+    ...(/^(section|group|end|final)$/i.test(String(data.challengePlacement ?? ""))
+      ? { challengePlacement: /^(section|group)$/i.test(String(data.challengePlacement)) ? ("section" as const) : ("end" as const) }
+      : {}),
     sequence: Array.isArray(data.sequence) ? data.sequence.map(String).filter((id) => ids.has(id)) : [],
     updated: Date.now(),
   };

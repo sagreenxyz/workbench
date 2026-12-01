@@ -9,7 +9,8 @@ type Slide =
   | { kind: "overview" }
   | { kind: "section"; groupId: string; number: number; revisit: boolean }
   | { kind: "item"; id: string; step: number; digression: boolean }
-  | { kind: "challenge"; id: string; challengeId: string; n: number; of: number; step: number; digression: boolean }
+  | { kind: "challenge"; id: string; challengeId: string; n: number; of: number; step: number; digression: boolean; block?: string }
+  | { kind: "review"; title: string; count: number; concepts: number; end: boolean }
   | { kind: "summary" }
   | { kind: "glossary"; termIds: string[]; page: number; pages: number };
 
@@ -252,12 +253,30 @@ export class Presenter {
     let step = 0;
     let lastGroup: string | undefined;
     const items: Slide[] = [];
+    // Challenges after each concept (default), gathered after each section, or all at the end.
+    const placement = this.space.challengePlacement ?? "concept";
+    let pending: { id: string; challengeId: string; digression: boolean }[] = [];
+    const groupLabel = (gid: string | undefined) => this.space.groups?.find((x) => x.id === gid)?.label;
+    const flush = (gid: string | undefined | null) => {
+      if (!pending.length) return;
+      const block = gid === null ? "Final review" : `Section review · ${groupLabel(gid) ?? "Other concepts"}`;
+      items.push({
+        kind: "review",
+        title: gid === null ? "Final review" : `Review: ${groupLabel(gid) ?? "Other concepts"}`,
+        count: pending.length,
+        concepts: new Set(pending.map((p) => p.id)).size,
+        end: gid === null,
+      });
+      pending.forEach((p, n) => items.push({ kind: "challenge", ...p, n: n + 1, of: pending.length, step: 0, block }));
+      pending = [];
+    };
     for (const id of this.space.sequence) {
       const it = byId.get(id);
       const digression = isDigression(it);
       if (digression && !this.includeDigressions) continue;
       // A section slide opens each group (again, if the sequence comes back to it).
       const g = it?.group && groupIds.has(it.group) ? it.group : undefined;
+      if (g !== lastGroup && placement === "section") flush(lastGroup);
       if (g && g !== lastGroup) {
         items.push({ kind: "section", groupId: g, number: sectionNo.get(g) ?? 0, revisit: seen.has(g) });
         seen.add(g);
@@ -265,8 +284,10 @@ export class Presenter {
       lastGroup = g;
       items.push({ kind: "item", id, step: digression ? step : ++step, digression });
       const chs = this.includeChallenges ? (it?.challenges ?? []) : [];
-      chs.forEach((c, n) => items.push({ kind: "challenge", id, challengeId: c.id, n: n + 1, of: chs.length, step, digression }));
+      if (placement === "concept") chs.forEach((c, n) => items.push({ kind: "challenge", id, challengeId: c.id, n: n + 1, of: chs.length, step, digression }));
+      else for (const c of chs) pending.push({ id, challengeId: c.id, digression });
     }
+    flush(placement === "section" ? lastGroup : null);
     // A closing glossary slide lists the defined terms that appear in the slides shown.
     const termIds = new Set<string>();
     for (const sl of items) {
@@ -491,12 +512,20 @@ export class Presenter {
       this.canvas.setData(s, { highlight: design ? { current: slide.id } : { mastered: before, current: slide.id, dimOthers: true } });
       map.append(this.canvas.el);
       el.append(text, map);
+    } else if (slide.kind === "review") {
+      el.classList.add("ks-slide-title");
+      el.append(
+        h("p", "ks-kicker", "Check your understanding"),
+        h("h2", "", slide.title),
+        h("p", "ks-lede", `${slide.count} question${slide.count === 1 ? "" : "s"} on ${slide.concepts} concept${slide.concepts === 1 ? "" : "s"}${slide.end ? " from the whole map" : " from this section"}.`),
+        h("p", "ks-hint", "Press → to begin"),
+      );
     } else if (slide.kind === "challenge") {
       const item = s.items.find((i) => i.id === slide.id);
       const c = item?.challenges?.find((x) => x.id === slide.challengeId);
       const wrap = h("div", "ks-challenge-wrap");
       wrap.append(
-        h("p", "ks-kicker", `Check your understanding${slide.of > 1 ? ` · ${slide.n} of ${slide.of}` : ""}${slide.digression ? " · optional" : ""}`),
+        h("p", "ks-kicker", `${slide.block ?? "Check your understanding"}${slide.of > 1 ? ` · ${slide.n} of ${slide.of}` : ""}${slide.digression ? " · optional" : ""}`),
         h("h2", "", this.label(slide.id)),
       );
       if (c) {
@@ -539,6 +568,6 @@ export class Presenter {
     // Keep keyboard focus in the presentation when the focused term was replaced.
     if (hadFocus && !this.overlay.contains(document.activeElement)) this.overlay.focus({ preventScroll: true });
     else if (document.activeElement === document.body) this.overlay.focus({ preventScroll: true });
-    if (slide.kind !== "glossary" && slide.kind !== "title" && slide.kind !== "challenge") requestAnimationFrame(() => this.canvas.fit(1.4));
+    if (slide.kind !== "glossary" && slide.kind !== "title" && slide.kind !== "challenge" && slide.kind !== "review") requestAnimationFrame(() => this.canvas.fit(1.4));
   }
 }

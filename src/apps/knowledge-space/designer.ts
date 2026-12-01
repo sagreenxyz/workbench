@@ -23,6 +23,7 @@ import {
   Relations,
   removeWithDependents,
   uid,
+  type ChallengePlacement,
   type ChallengeType,
   type KsChallenge,
   type KsItem,
@@ -1460,6 +1461,34 @@ export class Designer {
       }
       sec.append(warn);
     }
+    // When Present mode shows the challenges.
+    const placeWrap = h("div", "ks-field");
+    placeWrap.append(h("span", "ks-field-label", "Show challenges in Present"));
+    const seg = h("div", "ks-segmented ks-ch-placement");
+    seg.setAttribute("role", "group");
+    seg.setAttribute("aria-label", "When to show challenges in Present mode");
+    const current = s.challengePlacement ?? "concept";
+    const choices: [ChallengePlacement, string, string][] = [
+      ["concept", "After each concept", "Right after the concept's slide, while it's fresh"],
+      ["section", "After each section", "Gathered into a review at the end of each section, so learners retrieve after a short delay"],
+      ["end", "At the end", "One final review of the whole map, before the summary"],
+    ];
+    for (const [value, text, tip] of choices) {
+      const b = h("button", "ks-tool" + (value === current ? " active" : ""), text);
+      b.title = tip;
+      b.setAttribute("aria-pressed", String(value === current));
+      b.addEventListener("click", () => {
+        if (value === current) return;
+        this.snapshot();
+        if (value === "concept") delete s.challengePlacement;
+        else s.challengePlacement = value;
+        this.store.save(s, { notify: true });
+        this.renderInspector();
+      });
+      seg.append(b);
+    }
+    placeWrap.append(seg, h("p", "ks-help", choices.find((c) => c[0] === current)![2] + "."));
+    sec.append(placeWrap);
     const genRow = h("div", "ks-row");
     const per = h("select", "wb-input");
     per.setAttribute("aria-label", "Challenges per concept");
