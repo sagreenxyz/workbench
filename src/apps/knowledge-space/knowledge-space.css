@@ -257,3 +257,30 @@ p.ks-builds-label { margin: 0 0 18px; }
   .ks-slide-text { flex: none; max-height: 50%; justify-content: flex-start; }
 }
 .ks-present:focus, .ks-present:focus-visible { outline: none; }
+
+/* ---------- digressions (optional enrichment) ---------- */
+.ks-node.digression .ks-node-box { fill: var(--bg); stroke: var(--warning); stroke-dasharray: 3 3; }
+.ks-node.digression .ks-node-label { font-style: italic; fill: var(--fg); }
+.ks-node.digression .ks-seq circle { stroke: var(--warning); }
+.ks-node.digression .ks-seq text { fill: var(--warning); }
+.ks-node.digression.mastered .ks-node-box { fill: color-mix(in srgb, var(--success) 14%, var(--bg)); stroke: var(--success); }
+.ks-node.digression.current .ks-node-box { fill: var(--warning); stroke: var(--warning); stroke-dasharray: none; }
+.ks-node.digression.current .ks-node-label { fill: var(--bg); }
+.ks-edge.to-digression .ks-edge-line { stroke-width: 1.2; opacity: 0.7; }
+.ks-edge.to-digression .ks-edge-arrow { opacity: 0.7; }
+.ks-seq-list li.digression .ks-seq-name { font-style: italic; color: var(--fg-muted); }
+.ks-seq-list li.digression::before { content: "+"; color: var(--warning); }
+.ks-chip-digression { font-style: italic; }
+.ks-legend .sw.digression { border: 1.5px dashed var(--warning); }
+.ks-kind { display: flex; }
+.ks-kind .ks-tool { flex: 1; justify-content: center; }
+.ks-seq-list li.digression { counter-increment: none; }
+.ks-digression-slide .ks-kicker { color: var(--warning); }
+.ks-digression-slide h2 { font-style: italic; }
+.ks-present-toggle {
+  border: 1px solid var(--border-strong); border-radius: 12px; background: none; color: var(--fg-muted);
+  font-size: 12px; padding: 3px 10px; margin-left: 8px; cursor: pointer;
+}
+.ks-present-toggle:hover { color: var(--fg-strong); }
+.ks-present-toggle.off { border-style: dashed; }
+.ks-present-toggle[hidden] { display: none; }

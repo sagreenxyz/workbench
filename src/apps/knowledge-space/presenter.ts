@@ -1,11 +1,11 @@
 import { icons, iconEl } from "../../shell/icons";
 import { GraphCanvas } from "./canvas";
-import { Relations, type KsSpace } from "./model";
+import { isDigression, Relations, type KsSpace } from "./model";
 
 type Slide =
   | { kind: "title" }
   | { kind: "overview" }
-  | { kind: "item"; id: string; step: number }
+  | { kind: "item"; id: string; step: number; digression: boolean }
   | { kind: "summary" };
 
 const h = <K extends keyof HTMLElementTagNameMap>(tag: K, className = "", text?: string): HTMLElementTagNameMap[K] => {
@@ -53,8 +53,10 @@ export class Presenter {
   private counter: HTMLSpanElement;
   private progress: HTMLDivElement;
   private canvas: GraphCanvas;
-  private slides: Slide[];
+  private slides: Slide[] = [];
   private index = 0;
+  private includeDigressions = true;
+  private digToggle!: HTMLButtonElement;
   private wasFullscreen = false;
   private onFsChange = () => {
     if (document.fullscreenElement === this.overlay) this.wasFullscreen = true;
@@ -66,12 +68,7 @@ export class Presenter {
     private space: KsSpace,
     private onStop: () => void,
   ) {
-    this.slides = [
-      { kind: "title" },
-      { kind: "overview" },
-      ...space.sequence.map((id, i) => ({ kind: "item" as const, id, step: i + 1 })),
-      { kind: "summary" },
-    ];
+    this.buildSlides();
     this.overlay = h("div", "ks-present");
     this.overlay.tabIndex = -1;
     this.overlay.setAttribute("role", "dialog");
@@ -95,7 +92,11 @@ export class Presenter {
     exit.setAttribute("aria-label", "Exit presentation");
     exit.append(iconEl(icons.close));
     exit.addEventListener("click", (e) => { e.stopPropagation(); this.stop(); });
-    footer.append(prev, this.counter, next, h("span", "ks-present-title", space.title), exit);
+    this.digToggle = h("button", "ks-present-toggle");
+    this.digToggle.title = "Show or skip optional digression slides (D)";
+    this.digToggle.addEventListener("click", (e) => { e.stopPropagation(); this.toggleDigressions(); });
+    this.digToggle.hidden = !space.items.some(isDigression);
+    footer.append(prev, this.counter, next, this.digToggle, h("span", "ks-present-title", space.title), exit);
     this.overlay.append(this.stage, bar, footer);
 
     this.canvas = new GraphCanvas({ editable: false, autoFit: true });
@@ -107,6 +108,7 @@ export class Presenter {
       else if (k === "Home") this.go(0);
       else if (k === "End") this.go(this.slides.length - 1);
       else if (k === "Escape") this.stop();
+      else if (k === "d" || k === "D") this.toggleDigressions();
       else return;
       e.preventDefault();
       e.stopPropagation();
@@ -115,6 +117,39 @@ export class Presenter {
       if ((e.target as Element).closest("button, a, .ks-canvas")) return;
       this.go(this.index + 1);
     });
+  }
+
+  private buildSlides(): void {
+    const byId = new Map(this.space.items.map((i) => [i.id, i]));
+    let step = 0;
+    const items: Slide[] = [];
+    for (const id of this.space.sequence) {
+      const digression = isDigression(byId.get(id));
+      if (digression && !this.includeDigressions) continue;
+      items.push({ kind: "item", id, step: digression ? step : ++step, digression });
+    }
+    this.slides = [{ kind: "title" }, { kind: "overview" }, ...items, { kind: "summary" }];
+  }
+
+  private toggleDigressions(): void {
+    if (!this.space.items.some(isDigression)) return;
+    const current = this.slides[this.index];
+    this.includeDigressions = !this.includeDigressions;
+    this.buildSlides();
+    // Stay on the same slide, or the nearest core slide before a hidden digression.
+    if (current.kind === "item") {
+      let i = this.slides.findIndex((s) => s.kind === "item" && s.id === current.id);
+      if (i < 0) {
+        const seq = this.space.sequence;
+        for (let j = seq.indexOf(current.id); j >= 0 && i < 0; j--) {
+          i = this.slides.findIndex((s) => s.kind === "item" && s.id === seq[j]);
+        }
+      }
+      this.index = Math.max(1, i);
+    } else if (current.kind === "summary") {
+      this.index = this.slides.length - 1;
+    }
+    this.render();
   }
 
   start(): void {
@@ -148,29 +183,39 @@ export class Presenter {
   private render(): void {
     const slide = this.slides[this.index];
     this.counter.textContent = `${this.index + 1} / ${this.slides.length}`;
+    this.digToggle.textContent = this.includeDigressions ? "Digressions: shown" : "Digressions: skipped";
+    this.digToggle.classList.toggle("off", !this.includeDigressions);
     this.progress.style.width = `${((this.index + 1) / this.slides.length) * 100}%`;
     const s = this.space;
-    const total = s.sequence.length;
+    const nDig = s.items.filter(isDigression).length;
+    const total = s.sequence.length - nDig;
     const el = h("div", `ks-slide ks-slide-${slide.kind}`);
 
     if (slide.kind === "title") {
       el.append(h("p", "ks-kicker", "Knowledge map"), h("h1", "", s.title || "Untitled"));
       if (s.description) el.append(h("p", "ks-lede", s.description));
-      el.append(h("p", "ks-meta", `${total} concept${total === 1 ? "" : "s"} · ${s.edges.length} prerequisite link${s.edges.length === 1 ? "" : "s"}`));
+      el.append(h("p", "ks-meta", `${total} concept${total === 1 ? "" : "s"}${nDig ? ` · ${nDig} optional digression${nDig === 1 ? "" : "s"}` : ""} · ${s.edges.length} prerequisite link${s.edges.length === 1 ? "" : "s"}`));
       el.append(h("p", "ks-hint", "Press → or Space to begin"));
     } else if (slide.kind === "overview") {
       const head = h("header", "ks-slide-head");
       head.append(h("p", "ks-kicker", "The big picture"), h("h2", "", "How the concepts connect"));
-      head.append(h("p", "ks-lede", "Arrows point from a concept to the ones that build on it."));
+      head.append(h("p", "ks-lede", nDig
+        ? "Arrows point from a concept to the ones that build on it. Dashed boxes are optional digressions."
+        : "Arrows point from a concept to the ones that build on it."));
       const map = h("div", "ks-slide-map");
       this.canvas.setData(s, { highlight: {} });
       map.append(this.canvas.el);
       el.append(head, map);
     } else if (slide.kind === "item") {
       const rel = new Relations(s);
-      const before = new Set(s.sequence.slice(0, slide.step - 1));
-      const text = h("div", "ks-slide-text");
-      text.append(h("p", "ks-kicker", `Step ${slide.step} of ${total}`), h("h2", "", this.label(slide.id)));
+      const shown = new Set(this.slides.flatMap((x) => (x.kind === "item" ? [x.id] : [])));
+      const seqPos = s.sequence.indexOf(slide.id);
+      const before = new Set(s.sequence.slice(0, seqPos).filter((id) => shown.has(id)));
+      const text = h("div", "ks-slide-text" + (slide.digression ? " ks-digression-slide" : ""));
+      text.append(
+        h("p", "ks-kicker", slide.digression ? "Digression · optional enrichment" : `Step ${slide.step} of ${total}`),
+        h("h2", "", this.label(slide.id)),
+      );
       const prereqs = rel.prereqs.get(slide.id) ?? [];
       if (prereqs.length) {
         const builds = h("div", "ks-builds");
@@ -182,7 +227,7 @@ export class Presenter {
       }
       const notes = s.items.find((i) => i.id === slide.id)?.notes ?? "";
       if (notes.trim()) text.append(renderNotes(notes));
-      const unlocks = (rel.dependents.get(slide.id) ?? []).filter((d) => !before.has(d));
+      const unlocks = (rel.dependents.get(slide.id) ?? []).filter((d) => !before.has(d) && shown.has(d));
       if (unlocks.length) {
         const u = h("div", "ks-builds ks-unlocks");
         u.append(h("span", "ks-builds-label", "Leads to"));
@@ -196,8 +241,10 @@ export class Presenter {
     } else {
       const head = h("header", "ks-slide-head");
       head.append(h("p", "ks-kicker", "Summary"), h("h2", "", `${total} concept${total === 1 ? "" : "s"} covered`));
+      if (nDig) head.append(h("p", "ks-lede", this.includeDigressions ? `Plus ${nDig} optional digression${nDig === 1 ? "" : "s"} for enrichment.` : `${nDig} optional digression${nDig === 1 ? " was" : "s were"} skipped.`));
       const map = h("div", "ks-slide-map");
-      this.canvas.setData(s, { highlight: { mastered: new Set(s.sequence) } });
+      const shownIds = this.slides.flatMap((x) => (x.kind === "item" ? [x.id] : []));
+      this.canvas.setData(s, { highlight: { mastered: new Set(shownIds) } });
       map.append(this.canvas.el);
       el.append(head, map);
     }

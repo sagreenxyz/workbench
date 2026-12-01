@@ -6,7 +6,10 @@ import {
   autoLayout,
   canSwap,
   closeDown,
+  coreSpace,
+  digressionProblem,
   edgeProblem,
+  isDigression,
   innerFringe,
   normalizeSequence,
   outerFringe,
@@ -72,6 +75,7 @@ export class Designer {
       seg,
       h("span", "ks-toolbar-sep"),
       this.toolButton("Add concept", icons.newFile, () => this.addItem()),
+      this.toolButton("Add digression", icons.sparkle, () => this.addItem(undefined, undefined, "digression")),
       this.toolButton("Auto layout", icons.collapse, () => this.autoLayout()),
       this.toolButton("Fit", null, () => this.canvas.fit()),
     );
@@ -138,8 +142,9 @@ export class Designer {
   }
 
   stats(): StructureStats {
-    const key = this.space.items.map((i) => i.id).join(",") + "|" + this.space.edges.map((e) => edgeKey(e.from, e.to)).join(",");
-    if (this.statsCache?.key !== key) this.statsCache = { key, stats: analyzeStructure(this.space) };
+    const key = this.space.items.map((i) => i.id + (isDigression(i) ? "*" : "")).join(",") + "|" + this.space.edges.map((e) => edgeKey(e.from, e.to)).join(",");
+    // Goal statistics use the trace on the core concepts; digressions are optional.
+    if (this.statsCache?.key !== key) this.statsCache = { key, stats: analyzeStructure(coreSpace(this.space)) };
     return this.statsCache.stats;
   }
 
@@ -235,13 +240,25 @@ export class Designer {
     this.refresh();
   }
 
-  addItem(x?: number, y?: number): void {
+  addItem(x?: number, y?: number, kind: "core" | "digression" = "core"): void {
     if (this.mode !== "design") this.setMode("design");
     this.snapshot();
-    const c = x === undefined ? this.canvas.centre() : { x, y: y! };
+    // A new digression hangs off the selected concept, if any.
+    const anchor = kind === "digression" && this.selection.kind === "item"
+      ? this.space.items.find((i) => i.id === (this.selection as { id: string }).id)
+      : undefined;
+    const c = x !== undefined ? { x, y: y! } : anchor ? { x: anchor.x + 60, y: anchor.y + 110 } : this.canvas.centre();
     const n = this.space.items.length + 1;
-    const item = { id: uid(), label: `Concept ${n}`, notes: "", x: Math.round(c.x - 50), y: Math.round(c.y - 22) };
+    const item = {
+      id: uid(),
+      label: kind === "digression" ? `Digression ${n}` : `Concept ${n}`,
+      notes: "",
+      x: Math.round(anchor ? c.x : c.x - 50),
+      y: Math.round(anchor ? c.y : c.y - 22),
+      ...(kind === "digression" ? { kind } : {}),
+    };
     this.space.items.push(item);
+    if (anchor) this.space.edges.push({ from: anchor.id, to: item.id });
     this.selection = { kind: "item", id: item.id };
     this.commit();
     requestAnimationFrame(() => {
@@ -314,6 +331,25 @@ export class Designer {
       ? removeWithDependents(this.space, this.mastered, id)
       : closeDown(this.space, [...this.mastered, id]);
     this.refresh();
+  }
+
+  private setKind(id: string, kind: "core" | "digression"): void {
+    const item = this.space.items.find((i) => i.id === id);
+    if (!item || (kind === "digression") === isDigression(item)) return;
+    if (kind === "digression") {
+      const problem = digressionProblem(this.space, id);
+      if (problem) return this.ctx.shell.notify(problem, "error");
+    } else {
+      const byId = new Map(this.space.items.map((i) => [i.id, i]));
+      const optionalPrereqs = this.space.edges.filter((e) => e.to === id && isDigression(byId.get(e.from))).map((e) => byId.get(e.from)!.label);
+      if (optionalPrereqs.length) {
+        return this.ctx.shell.notify(`This builds on digressions (${optionalPrereqs.join(", ")}). Make those core first, or remove the links.`, "error");
+      }
+    }
+    this.snapshot();
+    if (kind === "digression") item.kind = "digression";
+    else delete item.kind;
+    this.commit();
   }
 
   private moveInSequence(i: number, dir: -1 | 1): void {
@@ -433,10 +469,12 @@ export class Designer {
       dt.title = tip;
       dl.append(dt, h("dd", "", v));
     };
-    add("Concepts", String(s.items.length), "Items in the domain");
+    const nDig = s.items.filter(isDigression).length;
+    add("Core concepts", String(s.items.length - nDig), "Concepts a learner must master to reach the goal");
+    add("Digressions", String(nDig), "Optional enrichment: outside the goal, never required by a core concept");
     add("Prerequisite links", String(s.edges.length), "Pairs where one item must come before another");
-    add("Knowledge states", stats.capped ? `${stats.states.toLocaleString()}+` : stats.states.toLocaleString(), "Combinations of mastered concepts that respect every prerequisite");
-    add("Learning paths", stats.paths === null ? "too many to count" : formatBig(stats.paths), "Different orders in which a learner could master everything");
+    add("Knowledge states", stats.capped ? `${stats.states.toLocaleString()}+` : stats.states.toLocaleString(), "Combinations of mastered core concepts that respect every prerequisite (digressions excluded)");
+    add("Learning paths", stats.paths === null ? "too many to count" : formatBig(stats.paths), "Different orders in which a learner could master every core concept");
     sum.append(dl);
     const red = redundantEdges(s);
     if (red.length) {
@@ -451,10 +489,10 @@ export class Designer {
     }
 
     const seqSec = this.section("Instruction sequence");
-    seqSec.append(h("p", "ks-help", "The order Present mode teaches in. Every step comes after its prerequisites."));
+    seqSec.append(h("p", "ks-help", "The order Present mode teaches in. Every step comes after its prerequisites. Digressions (italic) are optional."));
     const ol = h("ol", "ks-seq-list");
     s.sequence.forEach((id, i) => {
-      const li = h("li");
+      const li = h("li", isDigression(s.items.find((it) => it.id === id)) ? "digression" : "");
       const name = h("button", "ks-seq-name", this.label(id));
       name.addEventListener("click", () => this.select({ kind: "item", id }));
       const up = h("button", "wb-icon-btn ks-seq-move");
@@ -477,6 +515,7 @@ export class Designer {
     tips.append(h("ul", "ks-tips"));
     tips.lastElementChild!.innerHTML = `
       <li>Double-click the canvas to add a concept.</li>
+      <li>Select a concept and click <em>Add digression</em> to attach optional enrichment to it.</li>
       <li>Drag from the dot on a concept's right edge to a concept that <em>requires</em> it.</li>
       <li>Click a concept or link to edit it; press Delete to remove it.</li>
       <li>Drag the background to pan; scroll to zoom.</li>`;
@@ -498,8 +537,23 @@ export class Designer {
         this.store.save(this.space);
       }, { multiline: true, placeholder: "What should a learner know or be able to do? Shown on this concept's slide.\n\nStart lines with - for bullets." }),
     );
-    const step = this.space.sequence.indexOf(id);
-    if (step >= 0) sec.append(h("p", "ks-help", `Step ${step + 1} of ${this.space.sequence.length} in the instruction sequence.`));
+    const typeWrap = h("div", "ks-field");
+    typeWrap.append(h("span", "ks-field-label", "Type"));
+    const seg = h("div", "ks-segmented ks-kind");
+    for (const [k, text] of [["core", "Core concept"], ["digression", "Digression"]] as const) {
+      const b = h("button", "ks-tool" + ((k === "digression") === isDigression(item) ? " active" : ""), text);
+      b.setAttribute("aria-pressed", String((k === "digression") === isDigression(item)));
+      b.addEventListener("click", () => this.setKind(id, k));
+      seg.append(b);
+    }
+    typeWrap.append(seg);
+    typeWrap.append(h("p", "ks-help", isDigression(item)
+      ? "Optional enrichment. Not needed for the goal, so it's left out of states, learning paths and progress."
+      : "Needed to reach the goal of the instruction."));
+    sec.append(typeWrap);
+    const coreSeq = this.space.sequence.filter((sid) => !isDigression(this.space.items.find((i) => i.id === sid)));
+    const step = coreSeq.indexOf(id);
+    if (step >= 0) sec.append(h("p", "ks-help", `Step ${step + 1} of ${coreSeq.length} in the instruction sequence.`));
 
     const req = this.section("Requires (prerequisites)");
     const prereqs = rel.prereqs.get(id) ?? [];
@@ -530,7 +584,12 @@ export class Designer {
     }
 
     const danger = this.section("");
-    const del = h("button", "wb-button ks-danger", "Delete concept");
+    if (!isDigression(item)) {
+      const addDig = h("button", "wb-button", "Add a digression from this concept");
+      addDig.addEventListener("click", () => this.addItem(undefined, undefined, "digression"));
+      danger.append(addDig, document.createTextNode(" "));
+    }
+    const del = h("button", "wb-button ks-danger", isDigression(item) ? "Delete digression" : "Delete concept");
     del.addEventListener("click", () => this.deleteItem(id));
     danger.append(del);
   }
@@ -559,15 +618,20 @@ export class Designer {
     const sec = this.section("Explore knowledge states");
     sec.append(h("p", "ks-help", "Click concepts on the map to mark them mastered. Prerequisites are added automatically, and removing a concept removes everything built on it, so the selection is always a valid knowledge state."));
 
+    const core = s.items.filter((i) => !isDigression(i));
+    const coreDone = core.filter((i) => this.mastered.has(i.id)).length;
+    const digDone = this.mastered.size - coreDone;
     const meter = h("div", "ks-meter");
     const fill = h("div", "ks-meter-fill");
-    fill.style.width = `${s.items.length ? (this.mastered.size / s.items.length) * 100 : 0}%`;
+    fill.style.width = `${core.length ? (coreDone / core.length) * 100 : 0}%`;
     meter.append(fill);
-    sec.append(meter, h("p", "ks-meter-label", `${this.mastered.size} of ${s.items.length} concepts mastered`));
+    const goal = core.length > 0 && coreDone === core.length;
+    sec.append(meter, h("p", "ks-meter-label",
+      `${coreDone} of ${core.length} core concepts mastered${digDone ? ` · plus ${digDone} digression${digDone === 1 ? "" : "s"}` : ""}${goal ? ": goal reached" : ""}`));
 
     const row = h("div", "ks-row");
     const next = h("button", "wb-button primary", "Learn next in sequence");
-    const nextId = s.sequence.find((id) => !this.mastered.has(id));
+    const nextId = s.sequence.find((id) => !this.mastered.has(id) && !isDigression(s.items.find((i) => i.id === id)));
     next.disabled = !nextId;
     next.addEventListener("click", () => nextId && this.toggleMastered(nextId));
     const reset = h("button", "wb-button", "Reset");
@@ -575,9 +639,9 @@ export class Designer {
       this.mastered = new Set();
       this.refresh();
     });
-    const all = h("button", "wb-button", "Master all");
+    const all = h("button", "wb-button", "Master all core");
     all.addEventListener("click", () => {
-      this.mastered = new Set(s.items.map((i) => i.id));
+      this.mastered = closeDown(s, core.map((i) => i.id));
       this.refresh();
     });
     row.append(next, reset, all);
@@ -588,7 +652,8 @@ export class Designer {
       sub.append(h("p", "ks-help", help));
       const chips = h("div", "ks-chips");
       for (const id of ids) {
-        const c = h("button", `ks-chip ks-chip-${cls}`, this.label(id));
+        const dig = isDigression(s.items.find((i) => i.id === id));
+        const c = h("button", `ks-chip ks-chip-${cls}${dig ? " ks-chip-digression" : ""}`, this.label(id) + (dig ? " (optional)" : ""));
         c.addEventListener("click", () => this.toggleMastered(id));
         chips.append(c);
       }
@@ -603,6 +668,7 @@ export class Designer {
       <li><span class="sw mastered"></span>Mastered</li>
       <li><span class="sw ready"></span>Ready to learn</li>
       <li><span class="sw recent"></span>Most recently learned</li>
+      <li><span class="sw digression"></span>Digression (optional enrichment)</li>
     </ul>`;
   }
 }

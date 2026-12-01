@@ -145,6 +145,7 @@ export function parseSpace(text: string, newId: string): ParseResult {
       notes: String(i.notes ?? i.description ?? ""),
       x: Number.isFinite(x) ? x : 0,
       y: Number.isFinite(y) ? y : 0,
+      ...(/^(digression|enrichment|optional)$/i.test(String(i.kind ?? "")) ? { kind: "digression" as const } : {}),
     }];
   });
   if (items.length === 0) throw new Error("The file doesn't contain any concepts.");
@@ -166,6 +167,20 @@ export function parseSpace(text: string, newId: string): ParseResult {
     seen.add(key);
     return [{ from, to }];
   });
+
+  // A digression that a core concept depends on is essential: make it core.
+  const byId = new Map(items.map((i) => [i.id, i]));
+  for (let changed = true; changed; ) {
+    changed = false;
+    for (const e of edges) {
+      const from = byId.get(e.from)!, to = byId.get(e.to)!;
+      if (from.kind === "digression" && to.kind !== "digression") {
+        delete from.kind;
+        changed = true;
+        warnings.push(`"${from.label}" was marked as a digression but "${to.label}" requires it, so it was made a core concept.`);
+      }
+    }
+  }
 
   const space: KsSpace = {
     id: newId,

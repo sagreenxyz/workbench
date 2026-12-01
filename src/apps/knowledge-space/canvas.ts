@@ -1,4 +1,4 @@
-import { NODE_HEIGHT, type KsItem, type KsSpace } from "./model";
+import { NODE_HEIGHT, isDigression, type KsItem, type KsSpace } from "./model";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 
@@ -150,7 +150,10 @@ export class GraphCanvas {
     for (const it of space.items) this.widths.set(it.id, nodeWidth(it.label));
     const h = this.highlight;
     const sel = this.selection;
-    const seqIndex = new Map(space.sequence.map((id, i) => [id, i + 1]));
+    // Step numbers count core concepts only; digressions get a "+" badge.
+    const seqIndex = new Map<string, string>();
+    let step = 0;
+    for (const id of space.sequence) seqIndex.set(id, isDigression(byId.get(id)) ? "+" : String(++step));
 
     for (const e of space.edges) {
       const a = byId.get(e.from), b = byId.get(e.to);
@@ -159,6 +162,7 @@ export class GraphCanvas {
       const g = el("g", { class: "ks-edge" });
       const key = edgeKey(e.from, e.to);
       if (this.redundant.has(key)) g.classList.add("redundant");
+      if (isDigression(b)) g.classList.add("to-digression");
       if (sel.kind === "edge" && sel.from === e.from && sel.to === e.to) g.classList.add("selected");
       if (h.mastered?.has(e.from) && (h.mastered?.has(e.to) || h.current === e.to || h.ready?.has(e.to))) g.classList.add("lit");
       if (h.dimOthers && !(h.mastered?.has(e.to) || h.current === e.to)) g.classList.add("dim");
@@ -178,6 +182,7 @@ export class GraphCanvas {
       const g = el("g", { class: "ks-node", transform: `translate(${it.x},${it.y})` });
       g.dataset.id = it.id;
       if (sel.kind === "item" && sel.id === it.id) g.classList.add("selected");
+      if (isDigression(it)) g.classList.add("digression");
       if (h.mastered?.has(it.id)) g.classList.add("mastered");
       if (h.ready?.has(it.id)) g.classList.add("ready");
       if (h.recent?.has(it.id)) g.classList.add("recent");
@@ -193,7 +198,7 @@ export class GraphCanvas {
         const badge = el("g", { class: "ks-seq", transform: "translate(0,0)" });
         badge.append(el("circle", { r: 9 }));
         const t = el("text", { y: 3.5, "text-anchor": "middle" });
-        t.textContent = String(seqIndex.get(it.id));
+        t.textContent = seqIndex.get(it.id)!;
         badge.append(t);
         g.append(badge);
       }

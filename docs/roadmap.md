@@ -9,6 +9,7 @@
   - **Editable instruction sequence:** reorder steps, constrained by prerequisites.
   - **Explore mode:** click concepts to build a knowledge state; see the outer fringe (ready to learn) and inner fringe (most recently learned).
   - **Present mode:** full-screen slides walking the sequence.
+  - **Digressions:** optional enrichment items that core concepts never depend on. They're drawn dashed and left out of goal statistics, and their slides can be shown or skipped while presenting (D). See `decisions.md`.
   - **Import and export:** JSON files, plus a sample domain.
   - **Export for AI:** per space (sparkle icon on each space) or the whole workspace (command palette → Export Workspace for AI Session…, also on the Welcome tab). The package includes instructions, an outline and import-ready JSON. Re-importing the AI's reply offers Replace (undoable) or Import as Copy.
   - **AI generation:** a copy-paste prompt (`docs/ai-prompt-knowledge-space.md`, also available from the sparkle icon in the sidebar) makes any AI model produce an importable map. The importer tolerates code fences, missing coordinates and bad links.

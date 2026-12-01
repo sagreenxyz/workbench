@@ -8,7 +8,14 @@
  *
  * Not yet supported: alternative prerequisites ("A or B before C"), i.e. general
  * knowledge spaces described by surmise systems.
+ *
+ * Digressions: items marked `kind: "digression"` are optional enrichment. They may have
+ * prerequisites, but no core item may depend on them. The core concepts are therefore
+ * closed downward, and the trace (projection) of the full structure onto the core is
+ * exactly the structure of the core items alone. Goal-related statistics use that trace.
  */
+
+export type ItemKind = "core" | "digression";
 
 export interface KsItem {
   id: string;
@@ -16,7 +23,11 @@ export interface KsItem {
   notes: string;
   x: number;
   y: number;
+  /** Defaults to "core". Digressions are optional enrichment outside the goal. */
+  kind?: ItemKind;
 }
+
+export const isDigression = (it: KsItem | undefined) => it?.kind === "digression";
 
 export interface KsEdge {
   /** The prerequisite. */
@@ -93,7 +104,30 @@ export function edgeProblem(space: KsSpace, from: string, to: string): string | 
   if (new Relations(space).descendants(to).has(from)) {
     return "That link would make a loop: the item already leads to its proposed prerequisite.";
   }
+  const byId = new Map(space.items.map((i) => [i.id, i]));
+  if (isDigression(byId.get(from)) && !isDigression(byId.get(to))) {
+    return "A digression can't be a prerequisite of a core concept. If it's needed to learn that concept, make it core.";
+  }
   return null;
+}
+
+/** Why `id` can't become a digression (core items depend on it), or null if it can. */
+export function digressionProblem(space: KsSpace, id: string): string | null {
+  const byId = new Map(space.items.map((i) => [i.id, i]));
+  const coreDeps = space.edges.filter((e) => e.from === id && !isDigression(byId.get(e.to))).map((e) => byId.get(e.to)?.label);
+  if (!coreDeps.length) return null;
+  return `Core concepts depend on this one (${coreDeps.join(", ")}), so it's essential. Remove those links first, or make them digressions too.`;
+}
+
+/** The core concepts only: the trace of the knowledge structure on the goal domain. */
+export function coreSpace(space: KsSpace): KsSpace {
+  const core = new Set(space.items.filter((i) => !isDigression(i)).map((i) => i.id));
+  return {
+    ...space,
+    items: space.items.filter((i) => core.has(i.id)),
+    edges: space.edges.filter((e) => core.has(e.from) && core.has(e.to)),
+    sequence: space.sequence.filter((id) => core.has(id)),
+  };
 }
 
 /**
@@ -234,10 +268,13 @@ function count1(k: string): number {
 export function normalizeSequence(space: KsSpace, preferred: string[] = space.sequence): string[] {
   const rel = new Relations(space);
   const pos = new Map(preferred.map((id, i) => [id, i]));
+  // Items not in `preferred` (e.g. newly added) go right after their last prerequisite.
+  const virt = new Map<string, number>();
+  const position = (id: string) => pos.get(id) ?? virt.get(id) ?? Infinity;
   const byId = new Map(space.items.map((it) => [it.id, it]));
   const rank = (id: string) => {
     const it = byId.get(id)!;
-    return [pos.get(id) ?? Infinity, it.x, it.y] as const;
+    return [position(id), it.x, it.y] as const;
   };
   const cmp = (a: string, b: string) => {
     const ra = rank(a), rb = rank(b);
@@ -252,7 +289,10 @@ export function normalizeSequence(space: KsSpace, preferred: string[] = space.se
     out.push(v);
     for (const d of rel.dependents.get(v)!) {
       indeg.set(d, indeg.get(d)! - 1);
-      if (indeg.get(d) === 0) ready.push(d);
+      if (indeg.get(d) === 0) {
+        if (!pos.has(d)) virt.set(d, position(v) + 0.5);
+        ready.push(d);
+      }
     }
   }
   return out;

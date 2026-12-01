@@ -1,6 +1,6 @@
 import type { AppContext, StatusItem, SubApp } from "../../shell/types";
 import { icons, iconEl } from "../../shell/icons";
-import { uid, type KsSpace } from "./model";
+import { isDigression, uid, type KsSpace } from "./model";
 import { SpaceStore, parseSpace } from "./store";
 import { Designer } from "./designer";
 import "./knowledge-space.css";
@@ -17,6 +17,11 @@ export const knowledgeSpaceApp: SubApp = {
     new KnowledgeSpaceApp(ctx);
   },
 };
+
+function sizeText(s: KsSpace): string {
+  const dig = s.items.filter(isDigression).length;
+  return `${s.items.length - dig} concepts${dig ? ` + ${dig} digression${dig === 1 ? "" : "s"}` : ""} · ${s.edges.length} links`;
+}
 
 const isTextInput = (el: Element | null) =>
   !!el && (el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement || el instanceof HTMLSelectElement || (el as HTMLElement).isContentEditable);
@@ -97,7 +102,7 @@ class KnowledgeSpaceApp {
       name.textContent = s.title || "Untitled";
       const meta = document.createElement("span");
       meta.className = "ks-space-meta";
-      meta.textContent = `${s.items.length} concepts · ${s.edges.length} links`;
+      meta.textContent = sizeText(s);
       text.append(name, meta);
       const actions = document.createElement("span");
       actions.className = "ks-space-actions";
@@ -184,7 +189,7 @@ class KnowledgeSpaceApp {
     const d = this.active;
     if (!d) return;
     const s = d.space;
-    this.status.size.text = `${s.items.length} concepts · ${s.edges.length} links`;
+    this.status.size.text = sizeText(s);
     const st = d.stats();
     this.status.states.text = `${st.capped ? st.states.toLocaleString() + "+" : st.states.toLocaleString()} states`;
     this.status.mode.text = d.mode === "design" ? "Design" : "Explore";

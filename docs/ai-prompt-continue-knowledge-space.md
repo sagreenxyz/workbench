@@ -16,6 +16,7 @@ The data below is a knowledge space built with Knowledge Space Theory (KST, Doig
 
 What the data means:
 - items are concepts (knowledge items). Each has a stable "id", a short "label" and slide-ready "notes".
+- Items with "kind": "digression" are optional enrichment: asides that aren't needed for the goal. They may build on core concepts, but no core concept depends on them. Knowledge states and learning paths are about the core concepts only.
 - edges are direct prerequisites: { "from": A, "to": B } means A must be mastered before B.
 - sequence is my chosen teaching order (a learning path). Every concept appears after all of its prerequisites.
 - Knowledge states are the sets of concepts closed under prerequisites. The outer fringe of a state is what the learner is ready to learn next.
@@ -28,7 +29,8 @@ Rules for updated JSON:
 - Keep "space.id" exactly as it is, so Workbench recognizes this as the same space.
 - Keep the "id" of every existing concept unchanged, even if you rename its label. Give new concepts new unique lowercase kebab-case ids. Never reuse a deleted id for a different concept.
 - edges: direct prerequisites only. No loops. No redundant links: if A → B and B → C exist, don't also add A → C. Both ends must be ids in items.
-- sequence: every concept id exactly once, each after all of its prerequisites. Keep my existing order where it's still valid.
+- sequence: every concept id exactly once, each after all of its prerequisites. Keep my existing order where it's still valid. Place each digression right after the concept it extends.
+- digressions: keep "kind": "digression" on them; leave "kind" out for core concepts. Never add a link from a digression to a core concept; if something is needed for the goal, make it core.
 - notes: plain text, 1–5 short lines, "- " for bullets, "\n" for line breaks, "\n\n" between paragraphs. No Markdown headings, bold, tables or links.
 - Leave out x and y coordinates for new concepts; Workbench lays them out. You may keep or drop existing coordinates.
 - Content must be accurate and consistent with current mainstream references. Flag anything uncertain in the notes rather than inventing specifics.

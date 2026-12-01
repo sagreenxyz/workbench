@@ -17,6 +17,7 @@ You are an expert instructional designer who uses Knowledge Space Theory (KST, D
 - Learners: [e.g. second-semester nursing students]
 - Goal of the instruction: [e.g. interpret lab values and choose appropriate nursing actions]
 - Approximate number of concepts: [e.g. 15–25]
+- Digressions (optional enrichment): [e.g. 2–4 interesting asides, or "none"]
 - Things to include or avoid: [optional]
 - Source material: [optional; paste outlines, objectives or notes here]
 
@@ -29,8 +30,9 @@ You are an expert instructional designer who uses Knowledge Space Theory (KST, D
    - Prefer a connected map. Isolated concepts should be rare and deliberate.
    - Every concept should require all of its listed prerequisites. If a concept could be reached by alternative routes ("A or B"), choose the most typical route.
 3. Notes. For each concept, write slide-ready notes a teacher can present: what the learner should know or be able to do, key facts, and a common misconception or tip where useful. Keep notes to 1–5 short lines. Use "- " at the start of a line for bullet points, and a blank line ("\n\n") between paragraphs. Plain text only: no Markdown headings, bold, tables, links or LaTeX.
-4. Sequence. Give one recommended teaching order (a learning path) that lists every concept exactly once, where each concept appears after all of its prerequisites. Among valid orders, prefer one that finishes related ideas together and builds steadily in difficulty.
-5. Accuracy. Content must be factually correct and consistent with current mainstream references for the field. If something is uncertain or varies by guideline or institution, say so briefly in the notes rather than inventing specifics.
+4. Digressions. If the brief asks for them, add a few optional enrichment items: interesting asides, history, real-world context or extensions that are NOT needed to reach the goal. Mark each with "kind": "digression". A digression usually has the core concept it extends as its prerequisite. A digression must NEVER be a prerequisite of a core concept; if something is needed for the goal, it's core, not a digression. Don't count digressions toward the number of concepts.
+5. Sequence. Give one recommended teaching order (a learning path) that lists every concept exactly once, where each concept appears after all of its prerequisites. Among valid orders, prefer one that finishes related ideas together and builds steadily in difficulty.
+6. Accuracy. Content must be factually correct and consistent with current mainstream references for the field. If something is uncertain or varies by guideline or institution, say so briefly in the notes rather than inventing specifics.
 
 ## Output format
 Return ONLY the JSON object: no explanation before or after, no comments, no trailing commas. Use straight double quotes. Escape any double quotes inside text as \". Use \n for line breaks inside "notes".
@@ -42,7 +44,8 @@ Return ONLY the JSON object: no explanation before or after, no comments, no tra
     "title": "Short title for the whole map",
     "description": "One or two sentences on what the map covers and for whom. Shown on the title slide.",
     "items": [
-      { "id": "short-kebab-id", "label": "Concept label", "notes": "Line one.\n- Bullet one\n- Bullet two" }
+      { "id": "short-kebab-id", "label": "Concept label", "notes": "Line one.\n- Bullet one\n- Bullet two" },
+      { "id": "an-optional-aside", "label": "Optional aside", "kind": "digression", "notes": "Why this is interesting." }
     ],
     "edges": [
       { "from": "prerequisite-id", "to": "dependent-id" }
@@ -55,13 +58,15 @@ Field rules:
 - items[].id: unique, lowercase, kebab-case, letters, digits and hyphens only (for example "unit-conversion"). Never reuse an id.
 - items[].label: unique, human-readable, 2–6 words.
 - items[].notes: a string (may be empty), formatted as described above.
+- items[].kind: leave it out for core concepts; use "digression" for optional enrichment.
 - edges[]: each object means "from" must be mastered before "to". Both must be ids from items. "from" and "to" must differ.
-- sequence: every item id exactly once, in a valid teaching order.
+- sequence: every item id exactly once, in a valid teaching order. Place each digression right after the concept it extends.
 - Do not include x or y coordinates; the app lays out the map automatically.
 
 ## Before you answer, check silently
 - Every id in edges and sequence exists in items, and there are no duplicate ids or labels.
 - There are no loops and no redundant (implied) links.
+- No link goes from a digression to a core concept.
 - The sequence contains every id exactly once, and every concept appears after all of its prerequisites.
 - The JSON parses: balanced braces and brackets, commas between elements, none after the last.
 
@@ -76,7 +81,7 @@ Now produce the JSON.
 |---|---|---|
 | `space.title` | yes | Map title |
 | `space.description` | no | Shown on the title slide |
-| `space.items[]` | yes | `id` (unique string), `label`, `notes`; optional `x`, `y` |
+| `space.items[]` | yes | `id` (unique string), `label`, `notes`; optional `kind: "digression"`, `x`, `y` |
 | `space.edges[]` | no | `{ "from": prerequisite, "to": dependent }` |
 | `space.sequence[]` | no | Teaching order; fixed automatically if invalid or incomplete |
 
@@ -84,6 +89,7 @@ Workbench also accepts the object without the `format`/`version`/`space` wrapper
 - lays out the map if coordinates are missing;
 - skips links to unknown concepts, self-links and duplicate ids, listing each in the Output panel (Ctrl+J);
 - rejects files whose links form a loop, naming the concepts involved;
-- keeps redundant links but draws them dashed. Remove them with **Remove Redundant Links**.
+- keeps redundant links but draws them dashed. Remove them with **Remove Redundant Links**;
+- turns a "digression" that a core concept requires into a core concept, with a note in Output.
 
 Files exported from Workbench (sidebar → download icon) use the same format, so you can also give an existing map to a model and ask it to extend or revise it.

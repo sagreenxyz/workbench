@@ -1,4 +1,4 @@
-import { analyzeStructure, Relations, type KsSpace } from "./model";
+import { analyzeStructure, coreSpace, isDigression, Relations, type KsSpace } from "./model";
 import generateDoc from "../../../docs/ai-prompt-knowledge-space.md?raw";
 import continueDoc from "../../../docs/ai-prompt-continue-knowledge-space.md?raw";
 
@@ -21,7 +21,14 @@ export function spaceJson(space: KsSpace): string {
         id,
         title,
         description,
-        items: items.map(({ id, label, notes, x, y }) => ({ id, label, notes, x: Math.round(x), y: Math.round(y) })),
+        items: items.map(({ id, label, notes, x, y, kind }) => ({
+          id,
+          label,
+          ...(kind === "digression" ? { kind } : {}),
+          notes,
+          x: Math.round(x),
+          y: Math.round(y),
+        })),
         edges,
         sequence,
       },
@@ -35,7 +42,9 @@ export function spaceJson(space: KsSpace): string {
 export function spaceToMarkdown(space: KsSpace): string {
   const rel = new Relations(space);
   const label = new Map(space.items.map((i) => [i.id, i.label || "Untitled"]));
-  const stats = analyzeStructure(space);
+  const stats = analyzeStructure(coreSpace(space));
+  const byId = new Map(space.items.map((i) => [i.id, i]));
+  const digressions = space.items.filter(isDigression).length;
   const states = stats.capped ? `${stats.states.toLocaleString()}+` : stats.states.toLocaleString();
   const paths = stats.paths === null ? "too many to count" : stats.paths.toLocaleString();
   const lines: string[] = [
@@ -45,14 +54,15 @@ export function spaceToMarkdown(space: KsSpace): string {
   ];
   if (space.description.trim()) lines.push(`- Description: ${space.description.trim().replace(/\s*\n\s*/g, " ")}`);
   lines.push(
-    `- ${space.items.length} concepts · ${space.edges.length} prerequisite links · ${states} knowledge states · ${paths} learning paths`,
+    `- ${space.items.length - digressions} core concepts · ${digressions} digressions · ${space.edges.length} prerequisite links`,
+    `- Core structure (digressions excluded): ${states} knowledge states · ${paths} learning paths`,
     "",
-    "### Concepts in teaching order",
+    "### Concepts in teaching order (digressions are optional enrichment)",
     "",
   );
   space.sequence.forEach((id, i) => {
     const pre = rel.prereqs.get(id) ?? [];
-    lines.push(`${i + 1}. **${label.get(id)}** (\`${id}\`)`);
+    lines.push(`${i + 1}. **${label.get(id)}** (\`${id}\`)${isDigression(byId.get(id)) ? " · digression (optional)" : ""}`);
     lines.push(`   - Requires: ${pre.length ? pre.map((p) => label.get(p)).join(", ") : "nothing (starting point)"}`);
     const notes = space.items.find((it) => it.id === id)?.notes.trim();
     if (notes) {

@@ -2,6 +2,12 @@
 
 Newest first. Each entry records what we chose, the alternatives, and why.
 
+## 2026-11-30 · Digressions are items outside the goal domain
+**Chose:** concepts can be marked `kind: "digression"` (optional enrichment). A digression may have prerequisites (usually the concept it extends), but no core concept may depend on it. This is enforced when linking, when changing an item's type, and on import, where an offending "digression" becomes core.
+**KST basis:** with that rule the core concepts are closed downward, so the trace (projection) of the full knowledge structure onto the core domain is exactly the structure of the core items alone. Knowledge states, learning-path counts, Explore progress ("goal reached") and Present step numbers use that trace. Digressions sit around it as optional branches.
+**Present:** digression slides are labeled "Digression · optional enrichment" and appear right after the concept they extend. **D**, or the footer toggle, shows or skips them mid-presentation.
+**Alternatives:** keeping digressions outside the map as notes attached to a concept. Rejected because digressions can have their own prerequisites and belong on the map visually.
+
 ## 2026-11-30 · Shell contract: `shareText` and `registerAIExport`
 **Chose:** two additions to `ShellAPI`.
 - `shareText({ title, text, filename })` offers Copy to Clipboard or Download in one standard dialog. It falls back to a download if the clipboard is blocked.

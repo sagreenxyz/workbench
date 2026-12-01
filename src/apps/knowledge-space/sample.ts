@@ -15,7 +15,10 @@ export function sampleSpace(): KsSpace {
     ["ivrate", "IV flow rate (mL/hr)", "Find the hourly rate for an infusion pump from total volume and time."],
     ["ivdrip", "IV drip rate (gtt/min)", "For gravity tubing: drops per minute = volume (mL) × drop factor (gtt/mL) ÷ time (min)."],
     ["peds", "Safe dose range checks", "Compare an ordered dose with a reference range calculated from the patient's weight."],
+    ["whymetric", "Why one unit system?", "A single decimal-based system makes conversions predictable and reduces errors.\n\n- Household and older apothecary units still turn up in home settings"],
+    ["estimate", "Estimate before you calculate", "Ballpark the answer first, so a misplaced decimal point stands out when you check your result."],
   ];
+  const digressions = new Set(["whymetric", "estimate"]);
   const edges: [string, string][] = [
     ["metric", "convert"],
     ["fractions", "convert"],
@@ -32,13 +35,22 @@ export function sampleSpace(): KsSpace {
     ["dimensional", "ivrate"],
     ["ivrate", "ivdrip"],
     ["weight", "peds"],
+    ["metric", "whymetric"],
+    ["dho", "estimate"],
   ];
   const ids = new Map(items.map(([key]) => [key, uid()]));
   const space: KsSpace = {
     id: uid("s"),
     title: "Dosage Calculation Foundations",
     description: "A sample map of the skills that build toward medication dosage calculations.",
-    items: items.map(([key, label, notes], i) => ({ id: ids.get(key)!, label, notes, x: 0, y: i * 10 })),
+    items: items.map(([key, label, notes], i) => ({
+      id: ids.get(key)!,
+      label,
+      notes,
+      x: 0,
+      y: i * 10,
+      ...(digressions.has(key) ? { kind: "digression" as const } : {}),
+    })),
     edges: edges.map(([a, b]) => ({ from: ids.get(a)!, to: ids.get(b)! })),
     sequence: [],
     updated: Date.now(),
