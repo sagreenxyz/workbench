@@ -1,0 +1,881 @@
+{
+  "format": "workbench-knowledge-space",
+  "version": 1,
+  "space": {
+    "id": "kst-thyroid-nursing",
+    "title": "Thyroid Disorders: Nursing Care",
+    "description": "The thyroid gland and its disorders: normal function, testing, hypothyroidism and Hashimoto's, myxedema coma, hyperthyroidism and Graves' disease, treatment, thyroid storm and special situations. For nursing students.",
+    "rationale": "The map starts with the normal gland: what it makes, how the hypothalamus and pituitary control it, and what thyroid hormone does. Every disorder is then explained as too little or too much of that hormone, and every lab result as the feedback loop responding. Testing comes next so learners can recognize each disorder by its lab pattern. Hypothyroidism is taught before hyperthyroidism because it's more common and its treatment, levothyroxine, is also the end point of radioactive iodine and thyroidectomy. Each condition runs from causes to its emergency (myxedema coma, thyroid storm). Special situations follow, and the last section contrasts the two states and prioritizes emergencies.",
+    "groups": [
+      {
+        "id": "foundations",
+        "label": "Thyroid foundations",
+        "rationale": "These concepts describe the healthy gland: its hormones, the feedback loop that controls them, the iodine it needs and what the hormone does. Taught as one unit, they give learners the model of normal function that every disorder, lab and treatment later changes.",
+        "placement": "First, because every later concept is a disturbance of this system: hypothyroidism and hyperthyroidism are too little and too much hormone, and TSH changes only make sense once the feedback loop is understood."
+      },
+      {
+        "id": "testing",
+        "label": "Assessment & testing",
+        "rationale": "TSH, free T4, antibodies, imaging and the bedside exam are the tools for one question: is thyroid function abnormal, and why? Together they let learners read a lab pattern, name its likely cause and connect it to what they see in the patient.",
+        "placement": "After the foundations because each test measures part of the feedback loop or the gland's iodine uptake. Before the disorders, because each disorder is recognized by its lab pattern and antibodies."
+      },
+      {
+        "id": "hypo",
+        "label": "Hypothyroidism",
+        "rationale": "Every concept here is about too little thyroid hormone: its causes and signs, its most common cause (Hashimoto's), its treatment (levothyroxine) and its emergency (myxedema coma). Taught together, they follow one clinical story from diagnosis to crisis.",
+        "placement": "First of the two disorders, partly by necessity: levothyroxine is needed later because radioactive iodine and thyroidectomy usually end in lifelong replacement. It also comes first because hypothyroidism is more common and its treatment simpler."
+      },
+      {
+        "id": "hyper",
+        "label": "Hyperthyroidism",
+        "rationale": "These concepts are about too much thyroid hormone: its signs, its main cause (Graves' disease) with its eye disease, and the other causes that can mimic it. Grouping them keeps recognition separate from treatment.",
+        "placement": "After hypothyroidism so learners can contrast each sign with its opposite. It needs the antibodies and uptake scan from the testing section to tell Graves' disease from nodules and thyroiditis."
+      },
+      {
+        "id": "hyper-tx",
+        "label": "Treating hyperthyroidism",
+        "rationale": "Antithyroid drugs, radioactive iodine and surgery are the three treatment options for one problem, so they're compared side by side. Thyroid storm belongs here because its triggers include stopping antithyroid drugs, radioactive iodine and surgery, and its treatment uses the same drugs.",
+        "placement": "After recognizing hyperthyroidism, and after levothyroxine, because radioactive iodine and thyroidectomy usually lead to lifelong replacement. Treatment is split from recognition to keep each section short."
+      },
+      {
+        "id": "special",
+        "label": "Special situations",
+        "rationale": "Pregnancy, newborns, older adults and nodules each change how thyroid disease looks or is treated. Taught together, they show the same knowledge applied to groups where the usual rules shift.",
+        "placement": "After both disorders and their treatments, because each situation modifies them: drug choice in pregnancy, levothyroxine dosing in infants and older adults, and surgery for cancer."
+      },
+      {
+        "id": "integration",
+        "label": "Putting it together",
+        "rationale": "These concepts combine everything: the hypo-versus-hyper contrast, medication effects, teaching and prioritizing emergencies. Each draws on several earlier sections, so they belong together at the end.",
+        "placement": "Last, as the capstone. Prioritizing thyroid emergencies needs both disorders, both crises and post-thyroidectomy care, so the map closes with the clinical judgment that is its goal."
+      }
+    ],
+    "items": [
+      {
+        "id": "thyroid-purpose",
+        "label": "The thyroid gland",
+        "group": "foundations",
+        "notes": "A butterfly-shaped gland in the front of the neck, below the larynx and wrapped around the trachea.\n- It makes thyroxine (T4) and triiodothyronine (T3); most T4 is converted to the more active T3 in the tissues\n- It also makes calcitonin\n- The parathyroid glands sit behind it and control calcium, which matters in thyroid surgery",
+        "placement": "Opens the map as an advance organizer: the gland, its hormones and its neighbors, the parathyroids, which matter later in surgery.",
+        "x": 40,
+        "y": 76
+      },
+      {
+        "id": "shield-name",
+        "label": "Why it's called the thyroid",
+        "kind": "digression",
+        "group": "foundations",
+        "notes": "In 1656 the English anatomist Thomas Wharton named it from the Greek for shield-shaped, after the cartilage it sits beneath.",
+        "placement": "Optional history right after the gland is introduced.",
+        "x": 235,
+        "y": 76
+      },
+      {
+        "id": "hpt-axis",
+        "label": "The hypothalamic–pituitary–thyroid axis",
+        "group": "foundations",
+        "notes": "The hypothalamus releases TRH, which tells the pituitary to release TSH, which tells the thyroid to make T4 and T3.\n- Rising thyroid hormone switches TRH and TSH off (negative feedback)\n- So when the thyroid fails, TSH rises; when the thyroid overproduces, TSH falls",
+        "placement": "Comes early because the feedback loop explains every TSH result later in the map.",
+        "x": 229,
+        "y": 199
+      },
+      {
+        "id": "iodine",
+        "label": "Iodine and hormone production",
+        "group": "foundations",
+        "notes": "The thyroid needs iodine from the diet to make T4 and T3.\n- Worldwide, iodine deficiency is a leading cause of goiter and hypothyroidism\n- Large iodine loads (amiodarone, IV contrast) can push the thyroid toward either too little or too much hormone",
+        "placement": "Explains what the gland needs to make hormone; it sets up goiter, uptake scans, radioactive iodine and amiodarone.",
+        "x": 254,
+        "y": 129
+      },
+      {
+        "id": "iodized-salt",
+        "label": "The story of iodized salt",
+        "kind": "digression",
+        "group": "foundations",
+        "notes": "Goiter was common around the Great Lakes, an iodine-poor region. In 1924 iodized salt went on sale across the United States, and goiter rates fell sharply.",
+        "placement": "Optional history right after iodine, showing a public-health fix for iodine deficiency.",
+        "x": 483,
+        "y": 138
+      },
+      {
+        "id": "hormone-effects",
+        "label": "What thyroid hormone does",
+        "group": "foundations",
+        "notes": "Thyroid hormone sets the body's metabolic rate.\n- Heat production, heart rate and contractility, bowel motility, energy, mood and thinking\n- Growth and brain development in children\nToo little slows everything down; too much speeds everything up.",
+        "placement": "Closes the foundations with what the hormone does, which turns into the signs of too little and too much.",
+        "x": 230,
+        "y": 286
+      },
+      {
+        "id": "tsh-ft4",
+        "label": "TSH and free T4",
+        "group": "testing",
+        "notes": "TSH is the best first screening test; free T4 confirms the picture.\n- Typical adult TSH: about 0.4–4.0 mIU/L; free T4 about 0.8–1.8 ng/dL; ranges vary by lab\n- After a levothyroxine dose change, TSH is usually rechecked in about 6–8 weeks",
+        "placement": "Opens testing with the screening test, which needs the feedback loop to interpret.",
+        "x": 507,
+        "y": 387
+      },
+      {
+        "id": "lab-patterns",
+        "label": "Reading thyroid lab patterns",
+        "group": "testing",
+        "notes": "- High TSH, low free T4: primary hypothyroidism\n- Low TSH, high free T4 (or T3): primary hyperthyroidism\n- Abnormal TSH with normal free T4: subclinical disease\n- Low or normal TSH with low free T4: a pituitary or hypothalamic (central) cause",
+        "placement": "Combines TSH and free T4 into patterns that name each disorder, so it needs both values.",
+        "x": 713,
+        "y": 387
+      },
+      {
+        "id": "antibodies",
+        "label": "Thyroid antibodies",
+        "group": "testing",
+        "notes": "Autoimmune disease explains most thyroid dysfunction.\n- TPO antibodies: positive in most people with Hashimoto's thyroiditis\n- TSH receptor antibodies (TRAb or TSI): stimulate the gland in Graves' disease",
+        "placement": "Adds the cause behind the pattern: the autoimmune markers for Hashimoto's and Graves'.",
+        "x": 743,
+        "y": 510
+      },
+      {
+        "id": "imaging",
+        "label": "Thyroid ultrasound and uptake scans",
+        "group": "testing",
+        "notes": "- Ultrasound shows size, nodules and their features; it guides biopsy\n- A radioactive iodine uptake scan shows how actively the gland takes up iodine: high and even in Graves' disease, patchy with toxic nodules, low in thyroiditis\n- Uptake scans aren't done in pregnancy or breastfeeding",
+        "placement": "Needs iodine uptake and the lab patterns; it separates causes of hyperthyroidism and evaluates nodules.",
+        "x": 968,
+        "y": 387
+      },
+      {
+        "id": "thyroid-assessment",
+        "label": "Assessing the thyroid at the bedside",
+        "group": "testing",
+        "notes": "- Inspect and gently palpate the neck for enlargement (goiter) or nodules; note hoarseness or trouble swallowing\n- Heart rate and rhythm, temperature, weight change, skin, bowel habits, reflexes, mood and energy\n- Ask about medications, recent iodine contrast, pregnancy and family history",
+        "placement": "Closes testing with the nurse's own assessment, built on what the hormone does.",
+        "x": 714,
+        "y": 440
+      },
+      {
+        "id": "hypothyroidism",
+        "label": "Hypothyroidism",
+        "group": "hypo",
+        "notes": "Too little thyroid hormone slows the body down.\n- Causes: Hashimoto's thyroiditis (most common where diets have enough iodine), thyroid surgery or radioactive iodine, lithium, amiodarone, iodine deficiency\n- Signs: fatigue, cold intolerance, weight gain, constipation, dry skin and hair, bradycardia, depression, slowed reflexes, heavy periods\n- Onset is gradual, so symptoms are easily missed",
+        "placement": "Opens the hypothyroid section with recognition: it needs the lab pattern and the bedside signs.",
+        "x": 991,
+        "y": 953
+      },
+      {
+        "id": "hashimoto",
+        "label": "Hashimoto's thyroiditis",
+        "group": "hypo",
+        "notes": "An autoimmune disease in which lymphocytes slowly destroy the thyroid.\n- Much more common in women; often runs in families with other autoimmune diseases\n- May cause a painless goiter and positive TPO antibodies\n- Early on it can briefly cause hyperthyroid symptoms before the gland fails",
+        "placement": "Follows with the most common cause, which needs the antibodies from the testing section.",
+        "x": 1193,
+        "y": 953
+      },
+      {
+        "id": "hashimoto-history",
+        "label": "Who was Hashimoto?",
+        "kind": "digression",
+        "group": "hypo",
+        "notes": "Hakaru Hashimoto, a Japanese surgeon, described the disease in 1912 while studying in Germany, calling it struma lymphomatosa. It took decades for the condition to be recognized as autoimmune.",
+        "placement": "Optional history right after the disease named for him.",
+        "x": 1432,
+        "y": 953
+      },
+      {
+        "id": "levothyroxine",
+        "label": "Levothyroxine therapy",
+        "group": "hypo",
+        "notes": "Synthetic T4, usually taken for life.\n- Take on an empty stomach with water, 30–60 minutes before breakfast, at the same time each day\n- Separate from calcium, iron and antacids by about 4 hours\n- Older adults and people with heart disease start at a lower dose; watch for chest pain and palpitations\n- Too much causes hyperthyroid symptoms and bone loss",
+        "placement": "Treatment follows recognition; it's needed again for radioactive iodine, thyroidectomy and special populations.",
+        "x": 1195,
+        "y": 1006
+      },
+      {
+        "id": "myxedema-coma",
+        "label": "Myxedema coma",
+        "group": "hypo",
+        "notes": "A life-threatening extreme of untreated hypothyroidism, often triggered by infection, cold, surgery, sedatives or opioids, or stopped medication.\n- Signs: hypothermia, decreased consciousness, slow shallow breathing, bradycardia, hypotension, low sodium and glucose\n- ICU care as ordered: airway support, IV levothyroxine with hydrocortisone, passive rewarming with blankets (active warming can cause vascular collapse), cautious fluids\n- Avoid sedatives and opioids",
+        "placement": "Closes the section with its emergency; IV levothyroxine is part of the treatment, so it comes after the drug.",
+        "x": 1446,
+        "y": 1006
+      },
+      {
+        "id": "hyperthyroidism",
+        "label": "Hyperthyroidism",
+        "group": "hyper",
+        "notes": "Too much thyroid hormone speeds the body up.\n- Signs: heat intolerance, sweating, weight loss despite a big appetite, tachycardia or atrial fibrillation, tremor, anxiety, insomnia, frequent stools, light periods\n- Long-term risks: heart failure and bone loss\n- Older adults may show only weight loss, fatigue or atrial fibrillation",
+        "placement": "Opens the hyperthyroid section, mirroring hypothyroidism so each sign can be contrasted with its opposite.",
+        "x": 989,
+        "y": 611
+      },
+      {
+        "id": "graves",
+        "label": "Graves' disease",
+        "group": "hyper",
+        "notes": "The most common cause of hyperthyroidism: antibodies stimulate the TSH receptor, so the gland overproduces.\n- Diffuse, painless goiter, sometimes with a bruit over the gland\n- Unique features: eye disease and, rarely, thickened skin on the shins (pretibial myxedema)\n- More common in women and in smokers",
+        "placement": "Follows with the most common cause, which needs the receptor antibodies.",
+        "x": 1215,
+        "y": 681
+      },
+      {
+        "id": "graves-eyes",
+        "label": "Graves' eye disease",
+        "group": "hyper",
+        "notes": "Swelling behind the eyes pushes them forward (exophthalmos).\n- Signs: staring look, lid lag, gritty or dry eyes, light sensitivity, double vision\n- Nursing: artificial tears, sunglasses, raise the head of the bed, tape lids closed at night if they don't close fully\n- Smoking makes it worse; report vision changes promptly",
+        "placement": "Right after Graves' disease, because the eye disease is unique to it and needs its own nursing care.",
+        "x": 1437,
+        "y": 681
+      },
+      {
+        "id": "nodules-thyroiditis",
+        "label": "Toxic nodules and thyroiditis",
+        "group": "hyper",
+        "notes": "- Toxic nodular goiter: one or more nodules make hormone on their own; more common in older adults\n- Thyroiditis (after pregnancy, after a viral illness, or painless): the inflamed gland leaks stored hormone, causing temporary hyperthyroidism, often followed by a hypothyroid phase\nThe uptake scan tells them apart from Graves' disease.",
+        "placement": "Closes recognition with the other causes, told apart by the uptake scan.",
+        "x": 1208,
+        "y": 611
+      },
+      {
+        "id": "antithyroid-drugs",
+        "label": "Antithyroid medications",
+        "group": "hyper-tx",
+        "notes": "- Methimazole is the usual first choice; propylthiouracil (PTU) is used in the first trimester of pregnancy and in thyroid storm\n- Rare but serious: agranulocytosis (stop the drug and report fever or sore throat right away) and liver injury, especially with PTU\n- Beta-blockers such as propranolol control tremor and tachycardia while hormone levels fall",
+        "placement": "Opens treatment with the usual first step for Graves' disease.",
+        "x": 1426,
+        "y": 1107
+      },
+      {
+        "id": "rai",
+        "label": "Radioactive iodine therapy",
+        "group": "hyper-tx",
+        "notes": "An oral dose of radioactive iodine destroys overactive thyroid tissue over weeks to months.\n- Most patients become hypothyroid and need lifelong levothyroxine\n- Not given in pregnancy or breastfeeding\n- For several days afterward, follow the radiation-safety instructions: keep distance from others, especially children and pregnant people, sleep alone, flush twice",
+        "placement": "The second option, which needs Graves' disease and levothyroxine because most patients become hypothyroid afterward.",
+        "x": 1417,
+        "y": 1160
+      },
+      {
+        "id": "thyroidectomy",
+        "label": "Thyroidectomy nursing care",
+        "group": "hyper-tx",
+        "notes": "- Airway first: neck swelling, bleeding or stridor; keep suction, oxygen and a tracheostomy tray at the bedside\n- Hoarseness can mean laryngeal nerve injury\n- Low calcium from parathyroid injury, usually in 1–3 days: tingling, Chvostek's sign and Trousseau's sign; keep IV calcium available\n- Before surgery, make the patient euthyroid; after, semi-Fowler's position and lifelong levothyroxine if total",
+        "placement": "The third option: patients are prepared with antithyroid drugs, and most need levothyroxine afterward.",
+        "x": 1663,
+        "y": 1107
+      },
+      {
+        "id": "kocher",
+        "label": "The surgeon who won a Nobel Prize",
+        "kind": "digression",
+        "group": "hyper-tx",
+        "notes": "Swiss surgeon Theodor Kocher made thyroid surgery safe, cutting death rates dramatically, and received the 1909 Nobel Prize in Physiology or Medicine.",
+        "placement": "Optional history right after thyroidectomy.",
+        "x": 1931,
+        "y": 1107
+      },
+      {
+        "id": "thyroid-storm",
+        "label": "Thyroid storm",
+        "group": "hyper-tx",
+        "notes": "A life-threatening surge of thyroid hormone, triggered by infection, surgery, stopping antithyroid drugs, radioactive iodine, iodine contrast or childbirth.\n- Signs: high fever, heart rate often over 140, atrial fibrillation, agitation or delirium, vomiting and diarrhea, heart failure\n- ICU care as ordered: beta-blocker, PTU or methimazole, iodine given at least an hour after the antithyroid drug, corticosteroids, fluids\n- Cool with acetaminophen and cooling measures; avoid aspirin, which raises free hormone",
+        "placement": "Closes the section with its emergency, whose treatment uses the antithyroid drugs just learned.",
+        "x": 1707,
+        "y": 1160
+      },
+      {
+        "id": "pregnancy",
+        "label": "Thyroid disease in pregnancy",
+        "group": "special",
+        "notes": "- Hypothyroidism: levothyroxine needs usually rise early in pregnancy; TSH is checked often\n- Hyperthyroidism: PTU in the first trimester, then methimazole; radioactive iodine is contraindicated\n- Untreated disease raises the risk of miscarriage, preterm birth and problems with fetal brain development\n- Watch for postpartum thyroiditis in the year after delivery",
+        "placement": "Needs both the antithyroid drugs (which one is safe when) and radioactive iodine (which is contraindicated).",
+        "x": 1694,
+        "y": 835
+      },
+      {
+        "id": "congenital",
+        "label": "Congenital hypothyroidism",
+        "group": "special",
+        "notes": "Babies born without enough thyroid hormone look normal at first, so every newborn is screened with a heel-stick blood test.\n- Starting levothyroxine within the first weeks of life prevents intellectual disability\n- Teach parents to crush the tablet into a little breast milk, formula or water, not a full bottle",
+        "placement": "Applies levothyroxine to newborns, where early treatment prevents lasting harm.",
+        "x": 1416,
+        "y": 782
+      },
+      {
+        "id": "older-adults",
+        "label": "Thyroid disease in older adults",
+        "group": "special",
+        "notes": "- Hypothyroidism can be mistaken for normal aging, depression or dementia\n- Hyperthyroidism may be apathetic: weight loss, fatigue and atrial fibrillation without the usual nervousness\n- Start levothyroxine low and go slow, watching for angina",
+        "placement": "Needs both levothyroxine dosing and hyperthyroidism, because both look different in older adults.",
+        "x": 1425,
+        "y": 835
+      },
+      {
+        "id": "nodules-cancer",
+        "label": "Thyroid nodules and cancer",
+        "group": "special",
+        "notes": "Most nodules are benign.\n- Ultrasound and fine-needle aspiration biopsy decide which need treatment\n- Papillary cancer is the most common type and usually very treatable\n- Treatment is thyroidectomy, sometimes followed by radioactive iodine, then lifelong levothyroxine",
+        "placement": "Needs imaging and thyroidectomy, since those decide and deliver treatment.",
+        "x": 1918,
+        "y": 782
+      },
+      {
+        "id": "hypo-vs-hyper",
+        "label": "Hypo- and hyperthyroidism side by side",
+        "group": "integration",
+        "notes": "- Slow versus fast: bradycardia and tachycardia, constipation and diarrhea, weight gain and loss\n- Cold versus heat intolerance; dry skin versus warm, moist skin\n- Lethargy and depression versus anxiety and insomnia\n- High TSH versus low TSH; myxedema coma versus thyroid storm",
+        "placement": "Opens the final section by contrasting the two disorders now that both are known.",
+        "x": 1665,
+        "y": 76
+      },
+      {
+        "id": "meds-thyroid",
+        "label": "Medications that affect the thyroid",
+        "group": "integration",
+        "notes": "- Amiodarone (rich in iodine) can cause either hypothyroidism or hyperthyroidism\n- Lithium can cause hypothyroidism and goiter\n- Iodine contrast can trigger hyperthyroidism in people with nodules\n- High-dose biotin supplements can falsely change thyroid test results; they're often stopped for a few days before testing\n- Calcium, iron and antacids block levothyroxine absorption",
+        "placement": "Draws on levothyroxine and antithyroid drugs to cover the other medications that affect thyroid function or tests.",
+        "x": 1667,
+        "y": 146
+      },
+      {
+        "id": "patient-education",
+        "label": "Teaching patients with thyroid disease",
+        "group": "integration",
+        "notes": "- Take thyroid medicine every day, the same way each day; don't stop it without the prescriber\n- Report signs of too much (palpitations, tremor, weight loss) or too little (fatigue, cold, weight gain)\n- On methimazole or PTU: report fever, sore throat or yellowing skin right away\n- Keep lab appointments; plan pregnancy with the prescriber",
+        "placement": "Gathers teaching from medications, radioactive iodine and eye care into one conversation with the patient.",
+        "x": 1935,
+        "y": 146
+      },
+      {
+        "id": "prioritizing",
+        "label": "Prioritizing thyroid emergencies",
+        "group": "integration",
+        "notes": "- First: the airway after thyroidectomy (swelling, stridor) and the two endocrine emergencies, thyroid storm and myxedema coma\n- Next: low calcium after surgery, rapid atrial fibrillation, signs of agranulocytosis\n- Then: chronic symptoms, teaching and medication timing",
+        "placement": "The capstone: ranking thyroid emergencies needs both crises, post-thyroidectomy care and the hypo-versus-hyper contrast.",
+        "x": 1948,
+        "y": 76
+      }
+    ],
+    "edges": [
+      {
+        "from": "thyroid-purpose",
+        "to": "shield-name"
+      },
+      {
+        "from": "thyroid-purpose",
+        "to": "hpt-axis"
+      },
+      {
+        "from": "thyroid-purpose",
+        "to": "iodine"
+      },
+      {
+        "from": "thyroid-purpose",
+        "to": "hormone-effects"
+      },
+      {
+        "from": "iodine",
+        "to": "iodized-salt"
+      },
+      {
+        "from": "hpt-axis",
+        "to": "tsh-ft4"
+      },
+      {
+        "from": "tsh-ft4",
+        "to": "lab-patterns"
+      },
+      {
+        "from": "tsh-ft4",
+        "to": "antibodies"
+      },
+      {
+        "from": "iodine",
+        "to": "imaging"
+      },
+      {
+        "from": "lab-patterns",
+        "to": "imaging"
+      },
+      {
+        "from": "hormone-effects",
+        "to": "thyroid-assessment"
+      },
+      {
+        "from": "lab-patterns",
+        "to": "hypothyroidism"
+      },
+      {
+        "from": "thyroid-assessment",
+        "to": "hypothyroidism"
+      },
+      {
+        "from": "hypothyroidism",
+        "to": "hashimoto"
+      },
+      {
+        "from": "antibodies",
+        "to": "hashimoto"
+      },
+      {
+        "from": "hashimoto",
+        "to": "hashimoto-history"
+      },
+      {
+        "from": "hypothyroidism",
+        "to": "levothyroxine"
+      },
+      {
+        "from": "levothyroxine",
+        "to": "myxedema-coma"
+      },
+      {
+        "from": "lab-patterns",
+        "to": "hyperthyroidism"
+      },
+      {
+        "from": "thyroid-assessment",
+        "to": "hyperthyroidism"
+      },
+      {
+        "from": "hyperthyroidism",
+        "to": "graves"
+      },
+      {
+        "from": "antibodies",
+        "to": "graves"
+      },
+      {
+        "from": "graves",
+        "to": "graves-eyes"
+      },
+      {
+        "from": "hyperthyroidism",
+        "to": "nodules-thyroiditis"
+      },
+      {
+        "from": "imaging",
+        "to": "nodules-thyroiditis"
+      },
+      {
+        "from": "graves",
+        "to": "antithyroid-drugs"
+      },
+      {
+        "from": "graves",
+        "to": "rai"
+      },
+      {
+        "from": "levothyroxine",
+        "to": "rai"
+      },
+      {
+        "from": "antithyroid-drugs",
+        "to": "thyroidectomy"
+      },
+      {
+        "from": "levothyroxine",
+        "to": "thyroidectomy"
+      },
+      {
+        "from": "thyroidectomy",
+        "to": "kocher"
+      },
+      {
+        "from": "antithyroid-drugs",
+        "to": "thyroid-storm"
+      },
+      {
+        "from": "rai",
+        "to": "pregnancy"
+      },
+      {
+        "from": "antithyroid-drugs",
+        "to": "pregnancy"
+      },
+      {
+        "from": "levothyroxine",
+        "to": "congenital"
+      },
+      {
+        "from": "levothyroxine",
+        "to": "older-adults"
+      },
+      {
+        "from": "hyperthyroidism",
+        "to": "older-adults"
+      },
+      {
+        "from": "imaging",
+        "to": "nodules-cancer"
+      },
+      {
+        "from": "thyroidectomy",
+        "to": "nodules-cancer"
+      },
+      {
+        "from": "hashimoto",
+        "to": "hypo-vs-hyper"
+      },
+      {
+        "from": "graves",
+        "to": "hypo-vs-hyper"
+      },
+      {
+        "from": "levothyroxine",
+        "to": "meds-thyroid"
+      },
+      {
+        "from": "antithyroid-drugs",
+        "to": "meds-thyroid"
+      },
+      {
+        "from": "meds-thyroid",
+        "to": "patient-education"
+      },
+      {
+        "from": "rai",
+        "to": "patient-education"
+      },
+      {
+        "from": "graves-eyes",
+        "to": "patient-education"
+      },
+      {
+        "from": "myxedema-coma",
+        "to": "prioritizing"
+      },
+      {
+        "from": "thyroid-storm",
+        "to": "prioritizing"
+      },
+      {
+        "from": "thyroidectomy",
+        "to": "prioritizing"
+      },
+      {
+        "from": "hypo-vs-hyper",
+        "to": "prioritizing"
+      }
+    ],
+    "sequence": [
+      "thyroid-purpose",
+      "shield-name",
+      "hpt-axis",
+      "iodine",
+      "iodized-salt",
+      "hormone-effects",
+      "tsh-ft4",
+      "lab-patterns",
+      "antibodies",
+      "imaging",
+      "thyroid-assessment",
+      "hypothyroidism",
+      "hashimoto",
+      "hashimoto-history",
+      "levothyroxine",
+      "myxedema-coma",
+      "hyperthyroidism",
+      "graves",
+      "graves-eyes",
+      "nodules-thyroiditis",
+      "antithyroid-drugs",
+      "rai",
+      "thyroidectomy",
+      "kocher",
+      "thyroid-storm",
+      "pregnancy",
+      "congenital",
+      "older-adults",
+      "nodules-cancer",
+      "hypo-vs-hyper",
+      "meds-thyroid",
+      "patient-education",
+      "prioritizing"
+    ],
+    "glossary": [
+      {
+        "id": "t-thyroxine",
+        "term": "Thyroxine",
+        "definition": "The main hormone the thyroid makes, called T4; the body converts it to the more active T3.",
+        "aliases": [
+          "T4"
+        ]
+      },
+      {
+        "id": "t-triiodothyronine",
+        "term": "Triiodothyronine",
+        "definition": "The more active thyroid hormone, called T3.",
+        "aliases": [
+          "T3"
+        ]
+      },
+      {
+        "id": "t-calcitonin",
+        "term": "Calcitonin",
+        "definition": "A hormone made by the thyroid that lowers blood calcium slightly."
+      },
+      {
+        "id": "t-parathyroid-glands",
+        "term": "Parathyroid glands",
+        "definition": "Four small glands behind the thyroid that control blood calcium."
+      },
+      {
+        "id": "t-larynx",
+        "term": "Larynx",
+        "definition": "The voice box, just above the trachea."
+      },
+      {
+        "id": "t-trachea",
+        "term": "Trachea",
+        "definition": "The windpipe."
+      },
+      {
+        "id": "t-trh",
+        "term": "TRH",
+        "definition": "Thyrotropin-releasing hormone: released by the hypothalamus to stimulate TSH release."
+      },
+      {
+        "id": "t-tsh",
+        "term": "TSH",
+        "definition": "Thyroid-stimulating hormone: released by the pituitary to stimulate the thyroid."
+      },
+      {
+        "id": "t-hypothalamus",
+        "term": "Hypothalamus",
+        "definition": "The part of the brain that starts the hormone signal to the pituitary."
+      },
+      {
+        "id": "t-pituitary",
+        "term": "Pituitary",
+        "definition": "The gland at the base of the brain that releases TSH and other hormones."
+      },
+      {
+        "id": "t-negative-feedback",
+        "term": "Negative feedback",
+        "definition": "Control in which rising hormone levels switch off the signal that produced them."
+      },
+      {
+        "id": "t-goiter",
+        "term": "Goiter",
+        "definition": "An enlarged thyroid gland."
+      },
+      {
+        "id": "t-amiodarone",
+        "term": "Amiodarone",
+        "definition": "A heart rhythm drug rich in iodine that can cause hypothyroidism or hyperthyroidism."
+      },
+      {
+        "id": "t-free-t4",
+        "term": "Free T4",
+        "definition": "The unbound, active portion of T4 in the blood."
+      },
+      {
+        "id": "t-levothyroxine",
+        "term": "Levothyroxine",
+        "definition": "Synthetic T4, used to replace thyroid hormone."
+      },
+      {
+        "id": "t-subclinical",
+        "term": "Subclinical",
+        "definition": "Describes an abnormal TSH with a normal free T4, often with few symptoms."
+      },
+      {
+        "id": "t-central",
+        "term": "Central",
+        "definition": "Describes thyroid problems caused by the pituitary or hypothalamus rather than the thyroid itself."
+      },
+      {
+        "id": "t-tpo-antibodies",
+        "term": "TPO antibodies",
+        "definition": "Antibodies against thyroid peroxidase, an enzyme in the thyroid; a marker of Hashimoto's thyroiditis."
+      },
+      {
+        "id": "t-tsi",
+        "term": "TSI",
+        "definition": "Thyroid-stimulating immunoglobulin: antibodies that switch on the TSH receptor in Graves' disease.",
+        "aliases": [
+          "TRAb"
+        ]
+      },
+      {
+        "id": "t-radioactive-iodine-uptake-scan",
+        "term": "Radioactive iodine uptake scan",
+        "definition": "A test measuring how much iodine the thyroid absorbs, and where."
+      },
+      {
+        "id": "t-nodules",
+        "term": "Nodules",
+        "definition": "Lumps within the thyroid gland."
+      },
+      {
+        "id": "t-hypothyroidism",
+        "term": "Hypothyroidism",
+        "definition": "Too little thyroid hormone."
+      },
+      {
+        "id": "t-hyperthyroidism",
+        "term": "Hyperthyroidism",
+        "definition": "Too much thyroid hormone."
+      },
+      {
+        "id": "t-hashimoto-s-thyroiditis",
+        "term": "Hashimoto's thyroiditis",
+        "definition": "An autoimmune disease that gradually destroys the thyroid; the most common cause of hypothyroidism where iodine intake is adequate.",
+        "aliases": [
+          "Hashimoto's"
+        ]
+      },
+      {
+        "id": "t-lithium",
+        "term": "Lithium",
+        "definition": "A mood stabilizer that can cause hypothyroidism and goiter."
+      },
+      {
+        "id": "t-bradycardia",
+        "term": "Bradycardia",
+        "definition": "A heart rate below 60 beats per minute."
+      },
+      {
+        "id": "t-tachycardia",
+        "term": "Tachycardia",
+        "definition": "A heart rate above 100 beats per minute."
+      },
+      {
+        "id": "t-lymphocytes",
+        "term": "Lymphocytes",
+        "definition": "White blood cells of the immune system; in Hashimoto's they attack the thyroid."
+      },
+      {
+        "id": "t-myxedema-coma",
+        "term": "Myxedema coma",
+        "definition": "A life-threatening extreme of hypothyroidism with hypothermia and decreased consciousness."
+      },
+      {
+        "id": "t-hypothermia",
+        "term": "Hypothermia",
+        "definition": "A body temperature below 35 °C (95 °F)."
+      },
+      {
+        "id": "t-hydrocortisone",
+        "term": "Hydrocortisone",
+        "definition": "A corticosteroid given in thyroid emergencies, partly in case the adrenal glands are also failing."
+      },
+      {
+        "id": "t-atrial-fibrillation",
+        "term": "Atrial fibrillation",
+        "definition": "An irregular, often fast heart rhythm; common in hyperthyroidism."
+      },
+      {
+        "id": "t-graves-disease",
+        "term": "Graves' disease",
+        "definition": "An autoimmune disease in which antibodies stimulate the thyroid, causing hyperthyroidism."
+      },
+      {
+        "id": "t-bruit",
+        "term": "Bruit",
+        "definition": "A whooshing sound heard with a stethoscope over increased blood flow."
+      },
+      {
+        "id": "t-pretibial-myxedema",
+        "term": "Pretibial myxedema",
+        "definition": "Thickened, discolored skin on the shins seen in some people with Graves' disease."
+      },
+      {
+        "id": "t-exophthalmos",
+        "term": "Exophthalmos",
+        "definition": "Bulging of the eyes, seen in Graves' eye disease."
+      },
+      {
+        "id": "t-lid-lag",
+        "term": "Lid lag",
+        "definition": "The upper eyelid lagging behind the eye when looking down."
+      },
+      {
+        "id": "t-toxic-nodular-goiter",
+        "term": "Toxic nodular goiter",
+        "definition": "Thyroid nodules that make hormone on their own, causing hyperthyroidism."
+      },
+      {
+        "id": "t-thyroiditis",
+        "term": "Thyroiditis",
+        "definition": "Inflammation of the thyroid, which can release stored hormone."
+      },
+      {
+        "id": "t-methimazole",
+        "term": "Methimazole",
+        "definition": "The usual first-choice antithyroid drug; it blocks thyroid hormone production."
+      },
+      {
+        "id": "t-propylthiouracil",
+        "term": "Propylthiouracil",
+        "definition": "An antithyroid drug used in early pregnancy and thyroid storm; it can injure the liver.",
+        "aliases": [
+          "PTU"
+        ]
+      },
+      {
+        "id": "t-agranulocytosis",
+        "term": "Agranulocytosis",
+        "definition": "A dangerous drop in neutrophils that leaves the body open to infection."
+      },
+      {
+        "id": "t-propranolol",
+        "term": "Propranolol",
+        "definition": "A beta-blocker that eases tremor and tachycardia in hyperthyroidism."
+      },
+      {
+        "id": "t-euthyroid",
+        "term": "Euthyroid",
+        "definition": "Having normal thyroid hormone levels."
+      },
+      {
+        "id": "t-stridor",
+        "term": "Stridor",
+        "definition": "A high-pitched breathing sound that signals airway narrowing."
+      },
+      {
+        "id": "t-chvostek-s-sign",
+        "term": "Chvostek's sign",
+        "definition": "Twitching of the face when the facial nerve is tapped, a sign of low calcium."
+      },
+      {
+        "id": "t-trousseau-s-sign",
+        "term": "Trousseau's sign",
+        "definition": "Spasm of the hand when a blood pressure cuff is inflated, a sign of low calcium."
+      },
+      {
+        "id": "t-semi-fowler-s",
+        "term": "semi-Fowler's",
+        "definition": "Lying with the head of the bed raised about 30–45 degrees."
+      },
+      {
+        "id": "t-thyroid-storm",
+        "term": "Thyroid storm",
+        "definition": "A life-threatening surge of thyroid hormone with fever, tachycardia and delirium."
+      },
+      {
+        "id": "t-postpartum-thyroiditis",
+        "term": "Postpartum thyroiditis",
+        "definition": "Thyroid inflammation in the year after pregnancy, often causing hyperthyroidism and then hypothyroidism."
+      },
+      {
+        "id": "t-congenital-hypothyroidism",
+        "term": "Congenital hypothyroidism",
+        "definition": "Hypothyroidism present at birth, found by newborn screening."
+      },
+      {
+        "id": "t-fine-needle-aspiration",
+        "term": "Fine-needle aspiration",
+        "definition": "A biopsy using a thin needle to sample cells from a nodule."
+      },
+      {
+        "id": "t-papillary",
+        "term": "Papillary",
+        "definition": "The most common type of thyroid cancer."
+      },
+      {
+        "id": "t-biotin",
+        "term": "Biotin",
+        "definition": "A B vitamin; high-dose supplements can interfere with thyroid blood tests."
+      }
+    ]
+  }
+}

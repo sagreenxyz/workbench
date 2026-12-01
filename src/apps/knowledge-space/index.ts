@@ -5,6 +5,7 @@ import { SpaceStore, parseSpace } from "./store";
 import { Designer } from "./designer";
 import "./knowledge-space.css";
 import { GENERATE_PROMPT, spaceJson, spacePackage, workspaceSection } from "./ai-export";
+import { LIBRARY, LocalFolder, canPickDirectory, contentKey, type LibraryEntry } from "./library";
 
 const APP_ID = "knowledge-space";
 
@@ -31,6 +32,11 @@ class KnowledgeSpaceApp {
   private designers = new Map<string, Designer>();
   private activeId: string | null = null;
   private listEl!: HTMLElement;
+  private libraryEl!: HTMLElement;
+  private folderEl!: HTMLElement;
+  private localFolder: LocalFolder | null = null;
+  /** Folded sidebar sections and folders ("section:library", "lib:nursing/endocrine"…). */
+  private collapsed = new Set<string>();
   private restoring = false;
   private status: { size: StatusItem; states: StatusItem; mode: StatusItem };
 
@@ -49,11 +55,33 @@ class KnowledgeSpaceApp {
         this.listEl = document.createElement("div");
         this.listEl.className = "ks-space-list";
         this.listEl.setAttribute("role", "list");
-        el.append(this.listEl);
+        this.libraryEl = document.createElement("div");
+        this.folderEl = document.createElement("div");
+        el.append(
+          this.sectionHeader("spaces", "My spaces"),
+          this.listEl,
+          this.sectionHeader("library", "Library", "Maps kept in the Workbench library (a copy of the Project's knowledge-spaces folder)"),
+          this.libraryEl,
+          this.sectionHeader("folder", "Local folder", "Knowledge-space files in a folder on this computer"),
+          this.folderEl,
+        );
         this.renderList();
+        this.renderLibrary();
+        this.renderFolder();
       },
     });
-    this.store.onChange(() => this.renderList());
+    this.collapsed = new Set(ctx.storage.get<string[]>("sidebarCollapsed", []));
+    this.store.onChange(() => {
+      this.renderList();
+      this.renderLibrary();
+      this.renderFolder();
+    });
+    void LocalFolder.remembered().then(async (f) => {
+      if (!f) return;
+      this.localFolder = f;
+      if (await f.hasPermission()) await f.scan().catch(() => {});
+      this.renderFolder();
+    });
 
     this.status = {
       size: shell.createStatusItem({ align: "right", priority: 30 }),
@@ -131,6 +159,235 @@ class KnowledgeSpaceApp {
       });
       this.listEl.append(row);
     }
+  }
+
+  // ------------------------------------------------------------ library and local folder
+
+  private toggleCollapsed(key: string): void {
+    if (this.collapsed.has(key)) this.collapsed.delete(key);
+    else this.collapsed.add(key);
+    this.ctx.storage.set("sidebarCollapsed", [...this.collapsed]);
+  }
+
+  /** A foldable sidebar section heading. */
+  private sectionHeader(key: string, label: string, tooltip?: string): HTMLElement {
+    const head = document.createElement("button");
+    head.className = "ks-side-section";
+    if (tooltip) head.title = tooltip;
+    const paint = () => {
+      const open = !this.collapsed.has(`section:${key}`);
+      head.replaceChildren(iconEl(open ? icons.chevronDown : icons.chevronRight, "icon"), document.createTextNode(label));
+      head.setAttribute("aria-expanded", String(open));
+      head.nextElementSibling?.toggleAttribute("hidden", !open);
+    };
+    head.addEventListener("click", () => {
+      this.toggleCollapsed(`section:${key}`);
+      paint();
+    });
+    queueMicrotask(paint);
+    return head;
+  }
+
+  /** How a file relates to the user's spaces: not added, already added, or a different version. */
+  private entryState(e: LibraryEntry): "new" | "same" | "different" {
+    const mine = e.id ? this.store.get(e.id) : undefined;
+    if (!mine) return "new";
+    return e.contentKey === contentKey(mine) ? "same" : "different";
+  }
+
+  /** A folder tree of knowledge-space files. */
+  private renderTree(host: HTMLElement, entries: LibraryEntry[], prefix: string, from: string): void {
+    const tree = document.createElement("div");
+    tree.className = "ks-tree";
+    tree.setAttribute("role", "tree");
+    const shown = new Set<string>();
+    for (const e of entries) {
+      // Folder rows for any folders not shown yet.
+      let hidden = false;
+      e.folders.forEach((name, depth) => {
+        const path = e.folders.slice(0, depth + 1).join("/");
+        const key = `${prefix}:${path}`;
+        if (!shown.has(path) && !hidden) {
+          shown.add(path);
+          const row = document.createElement("button");
+          row.className = "ks-tree-folder";
+          row.style.paddingLeft = `${14 + depth * 14}px`;
+          const open = !this.collapsed.has(key);
+          row.setAttribute("aria-expanded", String(open));
+          row.append(iconEl(open ? icons.chevronDown : icons.chevronRight, "icon"), iconEl(open ? icons.folderOpen : icons.folder, "icon"), document.createTextNode(name));
+          row.addEventListener("click", () => {
+            this.toggleCollapsed(key);
+            if (prefix === "lib") this.renderLibrary();
+            else this.renderFolder();
+          });
+          tree.append(row);
+        }
+        if (this.collapsed.has(key)) hidden = true;
+      });
+      if (hidden) continue;
+      const state = this.entryState(e);
+      const row = document.createElement("button");
+      row.className = "ks-tree-file";
+      row.setAttribute("role", "treeitem");
+      row.style.paddingLeft = `${14 + e.folders.length * 14}px`;
+      row.title = `${e.description || e.title}\n${e.path}`;
+      const text = document.createElement("span");
+      text.className = "ks-space-text";
+      const name = document.createElement("span");
+      name.className = "ks-space-name";
+      name.textContent = e.title;
+      const meta = document.createElement("span");
+      meta.className = "ks-space-meta";
+      meta.textContent = `${e.fileName} · ${e.concepts} items`;
+      text.append(name, meta);
+      row.append(iconEl(icons.graph, "icon ks-space-icon"), text);
+      if (state !== "new") {
+        const badge = document.createElement("span");
+        badge.className = "ks-tree-badge" + (state === "different" ? " differs" : "");
+        badge.textContent = state === "same" ? "Added" : "Differs";
+        badge.title = state === "same" ? "Already in your spaces" : "Your copy differs from this file";
+        row.append(badge);
+      }
+      row.addEventListener("click", () => void this.openEntry(e, from));
+      tree.append(row);
+    }
+    host.append(tree);
+  }
+
+  private renderLibrary(): void {
+    if (!this.libraryEl) return;
+    this.libraryEl.replaceChildren();
+    if (!LIBRARY.length) {
+      this.libraryEl.append(this.sideNote("The library is empty."));
+      return;
+    }
+    this.renderTree(this.libraryEl, LIBRARY, "lib", "the library");
+  }
+
+  private renderFolder(): void {
+    if (!this.folderEl) return;
+    this.folderEl.replaceChildren();
+    const f = this.localFolder;
+    if (!f) {
+      this.folderEl.append(this.sideNote("Open a folder on this computer to browse its knowledge-space files."));
+      const btn = document.createElement("button");
+      btn.className = "wb-button ks-side-btn";
+      btn.textContent = "Open Folder…";
+      btn.addEventListener("click", () => void this.openFolder());
+      this.folderEl.append(btn);
+      return;
+    }
+    const bar = document.createElement("div");
+    bar.className = "ks-folder-bar";
+    const name = document.createElement("span");
+    name.className = "ks-folder-name";
+    name.append(iconEl(icons.folderOpen, "icon"), document.createTextNode(f.name));
+    const tool = (icon: string, title: string, fn: () => void) => {
+      const b = document.createElement("button");
+      b.className = "wb-icon-btn";
+      b.title = title;
+      b.setAttribute("aria-label", title);
+      b.append(iconEl(icon));
+      b.addEventListener("click", fn);
+      return b;
+    };
+    bar.append(
+      name,
+      tool(icons.refresh, "Refresh", () => void this.refreshFolder()),
+      tool(icons.folder, "Open a Different Folder…", () => void this.openFolder()),
+      tool(icons.close, "Close Folder", () => void this.closeFolder()),
+    );
+    this.folderEl.append(bar);
+    void f.hasPermission().then((ok) => {
+      if (ok) {
+        if (!f.entries.length) this.folderEl.append(this.sideNote(f.skipped ? `No knowledge-space files found (${f.skipped} other JSON file${f.skipped === 1 ? "" : "s"} skipped).` : "No knowledge-space files found."));
+        else this.renderTree(this.folderEl, f.entries, "dir", `"${f.name}"`);
+      } else {
+        const btn = document.createElement("button");
+        btn.className = "wb-button ks-side-btn";
+        btn.textContent = "Reconnect Folder";
+        btn.title = "The browser needs your permission again to read this folder";
+        btn.addEventListener("click", async () => {
+          if (await f.requestPermission()) await this.refreshFolder();
+        });
+        this.folderEl.append(btn);
+      }
+    });
+  }
+
+  private sideNote(text: string): HTMLElement {
+    const p = document.createElement("p");
+    p.className = "ks-side-note";
+    p.textContent = text;
+    return p;
+  }
+
+  private async openFolder(): Promise<void> {
+    try {
+      const f = await LocalFolder.pick();
+      if (!f) return;
+      this.localFolder = f;
+      this.collapsed.delete("section:folder");
+      this.renderFolder();
+      this.ctx.shell.revealApp();
+      this.ctx.shell.notify(`Opened "${f.name}": ${f.entries.length} knowledge space${f.entries.length === 1 ? "" : "s"} found.${canPickDirectory ? "" : " This browser can't remember folders, so open it again after reloading."}`);
+    } catch (err) {
+      this.ctx.shell.notify(`Couldn't open the folder: ${(err as Error).message}`, "error");
+    }
+  }
+
+  private async refreshFolder(): Promise<void> {
+    if (!this.localFolder) return;
+    try {
+      await this.localFolder.scan();
+    } catch (err) {
+      this.ctx.shell.notify(`Couldn't read the folder: ${(err as Error).message}`, "error");
+    }
+    this.renderFolder();
+  }
+
+  private async closeFolder(): Promise<void> {
+    await this.localFolder?.forget();
+    this.localFolder = null;
+    this.renderFolder();
+  }
+
+  /** Open a library or folder file: open the matching space, or bring the file in. */
+  private async openEntry(e: LibraryEntry, from: string): Promise<void> {
+    if (this.entryState(e) === "same") {
+      this.ctx.shell.revealApp();
+      this.open(e.id!);
+      return;
+    }
+    try {
+      await this.bringIn(await e.read(), e.fileName, from);
+    } catch (err) {
+      this.ctx.shell.notify(`Couldn't open ${e.fileName}: ${(err as Error).message}`, "error");
+    }
+  }
+
+  private async pickFromLibrary(): Promise<void> {
+    const sources: { entry: LibraryEntry; from: string }[] = [
+      ...LIBRARY.map((entry) => ({ entry, from: "the library" })),
+      ...(this.localFolder?.entries ?? []).map((entry) => ({ entry, from: `"${this.localFolder!.name}"` })),
+    ];
+    if (!sources.length) {
+      this.ctx.shell.notify("The library is empty, and no local folder is open.");
+      return;
+    }
+    const picked = await this.ctx.shell.quickPick({
+      placeholder: "Open a knowledge space from the library or local folder",
+      items: sources.map((x) => {
+        const state = this.entryState(x.entry);
+        return {
+          label: x.entry.title,
+          description: x.from === "the library" ? `Library · ${x.entry.path}` : `${this.localFolder!.name} · ${x.entry.path}`,
+          detail: state === "same" ? "Already in your spaces" : state === "different" ? "Your copy differs from this file" : x.entry.description,
+          value: x,
+        };
+      }),
+    });
+    if (picked) await this.openEntry(picked.entry, picked.from);
   }
 
   // ------------------------------------------------------------ tabs
@@ -289,44 +546,64 @@ class KnowledgeSpaceApp {
       const file = input.files?.[0];
       if (!file) return;
       try {
-        const { space, warnings, sourceId } = parseSpace(await file.text(), uid("s"));
-        const existing = sourceId ? this.store.get(sourceId) : undefined;
-        let replaced = false;
-        if (existing) {
-          const choice = await this.ctx.shell.dialog({
-            title: `Update "${existing.title}"?`,
-            message: `This file is a version of a knowledge space you already have (${existing.items.length} concepts now, ${space.items.length} in the file). Replace it with the file's version, or keep both?`,
-            buttons: [
-              { id: "replace", label: "Replace (undoable)", primary: true },
-              { id: "copy", label: "Import as Copy" },
-              { id: "cancel", label: "Cancel" },
-            ],
-          });
-          if (choice === null || choice === "cancel") return;
-          if (choice === "replace") {
-            this.ctx.shell.revealApp();
-            this.open(existing.id);
-            this.designers.get(existing.id)?.replaceContent(space);
-            replaced = true;
-          } else {
-            space.title = `${space.title} (copy)`;
-          }
-        }
-        if (!replaced) {
-          // A first import keeps the file's id, so importing a later version of the same file offers Replace.
-          if (!existing && sourceId) space.id = sourceId;
-          this.store.add(space);
-          this.ctx.shell.revealApp();
-          this.open(space.id);
-        }
-        this.ctx.shell.notify(`${replaced ? "Updated" : "Imported"} "${space.title}" (${space.items.length} concepts, ${space.edges.length} links).${replaced ? " Press Ctrl+Z to undo." : ""}`);
-        for (const w of warnings) this.ctx.shell.log(`Import: ${w}`);
-        if (warnings.length) this.ctx.shell.notify(`${warnings.length} import note${warnings.length === 1 ? "" : "s"}; see the Output panel (Ctrl+J).`);
+        await this.bringIn(await file.text(), file.name, "the file");
       } catch (err) {
         this.ctx.shell.notify(`Couldn't import ${file.name}: ${(err as Error).message}`, "error");
       }
     });
     input.click();
+  }
+
+  /**
+   * Bring a knowledge space in from a file, the library or a local folder.
+   * If the user already has a space with the same id, they choose: open theirs, replace it, or keep both.
+   */
+  private async bringIn(text: string, fileName: string, from: string): Promise<void> {
+    const { space, warnings, sourceId } = parseSpace(text, uid("s"));
+    const existing = sourceId ? this.store.get(sourceId) : undefined;
+    let replaced = false;
+    if (existing) {
+      if (contentKey(existing) === contentKey(space)) {
+        this.ctx.shell.revealApp();
+        this.open(existing.id);
+        this.ctx.shell.notify(`"${existing.title}" is already in your spaces and matches ${from}.`);
+        return;
+      }
+      const choice = await this.ctx.shell.dialog({
+        title: `Update "${existing.title}"?`,
+        message: `You already have a version of this knowledge space (${existing.items.length} concepts now, ${space.items.length} in ${from}). Replace yours with this version, keep both, or open yours unchanged?`,
+        buttons: [
+          { id: "replace", label: "Replace (undoable)", primary: true },
+          { id: "copy", label: "Import as Copy" },
+          { id: "open", label: "Open Mine" },
+          { id: "cancel", label: "Cancel" },
+        ],
+      });
+      if (choice === null || choice === "cancel") return;
+      if (choice === "open") {
+        this.ctx.shell.revealApp();
+        this.open(existing.id);
+        return;
+      }
+      if (choice === "replace") {
+        this.ctx.shell.revealApp();
+        this.open(existing.id);
+        this.designers.get(existing.id)?.replaceContent(space);
+        replaced = true;
+      } else {
+        space.title = `${space.title} (copy)`;
+      }
+    }
+    if (!replaced) {
+      // A first import keeps the file's id, so importing a later version of the same file offers Replace.
+      if (!existing && sourceId) space.id = sourceId;
+      this.store.add(space);
+      this.ctx.shell.revealApp();
+      this.open(space.id);
+    }
+    this.ctx.shell.notify(`${replaced ? "Updated" : "Imported"} "${space.title}" from ${from === "the file" ? fileName : from} (${space.items.length} concepts, ${space.edges.length} links).${replaced ? " Press Ctrl+Z to undo." : ""}`);
+    for (const w of warnings) this.ctx.shell.log(`Import (${fileName}): ${w}`);
+    if (warnings.length) this.ctx.shell.notify(`${warnings.length} import note${warnings.length === 1 ? "" : "s"}; see the Output panel (Ctrl+J).`);
   }
 
   // ------------------------------------------------------------ commands
@@ -343,6 +620,9 @@ class KnowledgeSpaceApp {
 
     shell.registerCommand({ id: `${APP_ID}.newSpace`, title: "New Knowledge Space…", category: cat, run: () => this.newSpace() });
     shell.registerCommand({ id: `${APP_ID}.import`, title: "Import from JSON…", category: cat, run: () => this.importSpace() });
+    shell.registerCommand({ id: `${APP_ID}.openFromLibrary`, title: "Open from Library…", category: cat, keybinding: "Alt+O", run: () => this.pickFromLibrary() });
+    shell.registerCommand({ id: `${APP_ID}.openFolder`, title: "Open Local Folder…", category: cat, run: () => this.openFolder() });
+    shell.registerCommand({ id: `${APP_ID}.refreshFolder`, title: "Refresh Local Folder", category: cat, run: () => this.refreshFolder() });
     shell.registerCommand({ id: `${APP_ID}.copyPrompt`, title: "Copy AI Prompt for Generating a Space", category: cat, run: () => this.copyPrompt() });
     shell.registerCommand({ id: `${APP_ID}.exportForAI`, title: "Export for AI Session…", category: cat, run: withActive((d) => void this.exportForAI(d.space)) });
     shell.registerCommand({ id: `${APP_ID}.export`, title: "Export to JSON", category: cat, run: withActive((d) => this.exportSpace(d.space)) });

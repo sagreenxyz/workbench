@@ -1,0 +1,938 @@
+{
+  "format": "workbench-knowledge-space",
+  "version": 1,
+  "space": {
+    "id": "kst-cbc-nursing",
+    "title": "Nursing Care and the CBC",
+    "description": "How nurses collect, read and act on a complete blood count: red cells, white cells, platelets, transfusion and prioritizing abnormal results. For nursing students.",
+    "rationale": "The map moves from how a CBC is collected and read, through each cell line, to nursing action. Each cell-line section pairs the values with the clinical risk they signal (oxygen delivery, infection, bleeding) and the nursing care for that risk, so learners connect a number to what they do about it while it's fresh. Transfusion follows the red cell and platelet sections because both lead to it. The last section combines the cell lines: reporting critical values, medication effects, combined patterns, teaching and prioritizing.",
+    "groups": [
+      {
+        "id": "foundations",
+        "label": "CBC foundations",
+        "rationale": "Every CBC value depends on these: where the cells come from, how a reliable specimen is collected, and how to read a result against the reference range, the patient's baseline and the trend. Taught first as one unit, they give learners one consistent way to interpret every later value.",
+        "placement": "First, because no value means anything until learners know how the sample was collected and how to read the report. Hematopoiesis and reading the report are prerequisites of all three cell-line sections."
+      },
+      {
+        "id": "red",
+        "label": "Red cells & oxygen delivery",
+        "rationale": "Every concept here answers one clinical question: is this patient carrying enough oxygen? The values (hemoglobin, hematocrit, indices, reticulocytes), the causes they point to, the effect of fluid status and nursing care for anemia are taught together, so the numbers lead straight to assessment and care.",
+        "placement": "First of the cell lines by choice rather than necessity: each cell-line section depends only on the foundations. Red cells come first because hemoglobin and hematocrit are the most familiar values and anemia is the most common abnormal finding, so learners practice the value → cause → nursing action pattern on familiar ground."
+      },
+      {
+        "id": "white",
+        "label": "White cells & infection risk",
+        "rationale": "One clinical question unites these concepts: what is this patient's risk of infection, and is an infection already present? The count and differential lead to the left shift and the ANC, and those lead directly to sepsis screening, neutropenic precautions and neutropenic fever.",
+        "placement": "Second, reusing the value → cause → action pattern from red cells on a harder cell line, with five cell types and a calculation (the ANC). Nothing here requires red-cell concepts; the order is chosen to build complexity gradually."
+      },
+      {
+        "id": "platelets",
+        "label": "Platelets & bleeding risk",
+        "rationale": "These concepts answer one question: what is this patient's bleeding risk? The platelet count, the causes of high and low counts and bleeding precautions are taught together, so a low count immediately triggers the right assessments and safety measures.",
+        "placement": "Third and shortest, completing the cell lines with the same pattern. It comes before transfusion because platelet transfusion is one of the decisions that section covers."
+      },
+      {
+        "id": "transfusion",
+        "label": "Blood transfusion",
+        "rationale": "Blood products, safe administration and reactions make up one nursing skill: giving blood safely. They follow the order of the task itself: choose the right product, give it correctly, then watch for reactions.",
+        "placement": "After the red cell and platelet sections, because red cell and platelet transfusions treat the severe anemia and thrombocytopenia covered there. Before the last section, where acute blood loss draws on transfusion."
+      },
+      {
+        "id": "integration",
+        "label": "Putting it together",
+        "rationale": "These concepts combine the cell lines: reporting critical values, recognizing medication effects, interpreting pancytopenia and acute blood loss, teaching patients and deciding what to act on first. Each one needs two or more earlier sections, so they belong together at the end.",
+        "placement": "Last, as the capstone. Prioritizing CBC findings requires every cell line, the nursing responses and critical-value reporting, so the map closes with the clinical judgment that is its goal."
+      }
+    ],
+    "items": [
+      {
+        "id": "cbc-purpose",
+        "label": "Purpose of the CBC",
+        "group": "foundations",
+        "notes": "A complete blood count (CBC) measures the three cell lines: red blood cells, white blood cells and platelets.\n- It screens for anemia, infection, inflammation and bleeding risk\n- Nurses use it to plan assessments, safety precautions and teaching, not just to report numbers",
+        "placement": "Opens the map as an advance organizer: what the CBC measures and why nurses care, which every later concept serves.",
+        "x": 40,
+        "y": 76
+      },
+      {
+        "id": "hematopoiesis",
+        "label": "Where blood cells come from",
+        "group": "foundations",
+        "notes": "Hematopoiesis takes place in the bone marrow, where stem cells become red cells, white cells and platelets.\n- Erythropoietin from the kidneys drives red cell production; thrombopoietin from the liver drives platelets\n- Life spans differ: red cells about 120 days, platelets about 7–10 days, neutrophils less than a day in the blood\n- So marrow suppression lowers neutrophils first and red cells last",
+        "placement": "Comes early because cell production and life span explain later patterns: why chemotherapy lowers neutrophils first and why the reticulocyte count shows marrow response.",
+        "x": 492,
+        "y": 199
+      },
+      {
+        "id": "specimen",
+        "label": "Collecting a CBC specimen",
+        "group": "foundations",
+        "notes": "A CBC is drawn into a lavender-top (EDTA) tube and gently inverted 8–10 times; never shaken.\n- Don't draw above an infusing IV: the sample is diluted\n- A clotted or hemolyzed sample must be redrawn\n- Label at the bedside with two patient identifiers",
+        "placement": "Before reading results, because a diluted, clotted or hemolyzed sample makes every value unreliable, and collecting it is often a nursing task.",
+        "x": 243,
+        "y": 76
+      },
+      {
+        "id": "lavender-top",
+        "label": "Why the CBC tube is lavender",
+        "kind": "digression",
+        "group": "foundations",
+        "notes": "EDTA in the lavender-top tube binds calcium, so the sample can't clot and the cells stay intact for counting.\n- In a few people EDTA makes platelets clump, falsely lowering the count (pseudothrombocytopenia); a repeat in a citrate (light blue) tube can confirm it",
+        "placement": "Optional aside right after specimen collection, while the tube is fresh in mind; it also explains a falsely low platelet count.",
+        "x": 503,
+        "y": 76
+      },
+      {
+        "id": "reading-report",
+        "label": "Reading a CBC report",
+        "group": "foundations",
+        "notes": "Compare each value with the lab's reference range, the patient's own baseline and the trend over time.\n- Reference ranges vary by lab, age, sex and altitude\n- A value inside the range can still be a big change for this patient\n- Critical values set by the lab need prompt reporting",
+        "placement": "Closes the foundations with the habit used for every value that follows: compare with the range, the baseline and the trend.",
+        "x": 500,
+        "y": 146
+      },
+      {
+        "id": "coulter",
+        "label": "How analyzers count cells",
+        "kind": "digression",
+        "group": "foundations",
+        "notes": "In 1953 Wallace Coulter patented the impedance method: cells passing through a tiny opening change the electrical resistance, so each one can be counted and sized.\n- Modern analyzers add laser light scatter to sort white cell types",
+        "placement": "Optional history right after the report, answering how the numbers on it are produced.",
+        "x": 722,
+        "y": 146
+      },
+      {
+        "id": "hgb-hct",
+        "label": "RBC count, hemoglobin & hematocrit",
+        "group": "red",
+        "notes": "Hemoglobin carries oxygen; hematocrit is the percentage of blood volume made of red cells.\n- Typical adult hemoglobin is about 13.5–17.5 g/dL in men and 12–15.5 g/dL in women; ranges vary by lab\n- Hematocrit is roughly three times the hemoglobin\n- Low values mean less oxygen-carrying capacity (anemia)",
+        "placement": "Opens the red cell section with the most familiar values; it needs the report-reading habit and the production of red cells.",
+        "x": 725,
+        "y": 317
+      },
+      {
+        "id": "fluid-hct",
+        "label": "Fluid status and Hgb/Hct",
+        "group": "red",
+        "notes": "Hemoglobin and hematocrit are concentrations, so they change with plasma volume.\n- Dehydration raises them (hemoconcentration); IV fluids lower them (hemodilution)\n- True polycythemia (more red cells) occurs with chronic hypoxia, smoking or polycythemia vera\n- Interpret results alongside intake and output, weight and vital signs",
+        "placement": "Right after hemoglobin and hematocrit, because fluid status is the most common reason they mislead, and learners should check it before calling anything anemia.",
+        "x": 973,
+        "y": 440
+      },
+      {
+        "id": "altitude",
+        "label": "Altitude and hemoglobin",
+        "kind": "digression",
+        "group": "red",
+        "notes": "People living at high altitude have higher normal hemoglobin: thinner air stimulates erythropoietin.\n- Athletes train at altitude for the same effect; injecting erythropoietin to get it is banned doping",
+        "placement": "Optional aside after fluid effects, showing another reason a 'normal' hemoglobin differs between people.",
+        "x": 1225,
+        "y": 358
+      },
+      {
+        "id": "rbc-indices",
+        "label": "RBC indices (MCV, MCH, MCHC, RDW)",
+        "group": "red",
+        "notes": "Indices describe the red cells themselves.\n- MCV is average cell size: about 80–100 fL\n- MCH and MCHC reflect hemoglobin per cell (color)\n- RDW is the variation in size; a high RDW often appears early in iron deficiency",
+        "placement": "After the basic values, because the indices describe the cells behind an abnormal hemoglobin and are needed to classify anemia.",
+        "x": 973,
+        "y": 317
+      },
+      {
+        "id": "retic",
+        "label": "Reticulocyte count",
+        "group": "red",
+        "notes": "Reticulocytes are young red cells, normally about 0.5–2.5% of red cells.\n- A high count means the marrow is responding (blood loss, hemolysis, treatment working)\n- A low count with anemia points to a production problem",
+        "placement": "Paired with the indices: size tells what kind of anemia, the reticulocyte count tells whether the marrow is responding.",
+        "x": 992,
+        "y": 387
+      },
+      {
+        "id": "anemia-types",
+        "label": "Classifying anemia by MCV",
+        "group": "red",
+        "notes": "- Microcytic (MCV under 80): iron deficiency, thalassemia\n- Normocytic (80–100): acute blood loss, chronic disease, chronic kidney disease\n- Macrocytic (over 100): vitamin B12 or folate deficiency, alcohol use, some drugs\nThe type guides the questions you ask: diet, bleeding history, alcohol use and medications.",
+        "placement": "Combines the indices and reticulocyte count into a classification that points to causes, so it needs both.",
+        "x": 1215,
+        "y": 411
+      },
+      {
+        "id": "anemia-care",
+        "label": "Nursing care for anemia",
+        "group": "red",
+        "notes": "Assess fatigue, pallor, tachycardia, dyspnea on exertion, dizziness, orthostatic hypotension and chest pain.\n- Fall precautions: change position slowly\n- Cluster care and plan rest periods; monitor SpO2 and give oxygen as ordered\n- Report new chest pain, worsening shortness of breath or a falling trend",
+        "placement": "Closes the section by turning the classification into nursing action: assessment, safety and when to escalate.",
+        "x": 1472,
+        "y": 411
+      },
+      {
+        "id": "wbc-count",
+        "label": "WBC count",
+        "group": "white",
+        "notes": "Total white blood cells: typically about 4,500–11,000/µL in adults; ranges vary by lab.\n- Leukocytosis (high) often means infection, inflammation, stress or corticosteroids\n- Leukopenia (low) often follows chemotherapy, radiation, viral illness or medications",
+        "placement": "Opens the white cell section with the total count, the simplest value, before breaking it into cell types.",
+        "x": 769,
+        "y": 541
+      },
+      {
+        "id": "differential",
+        "label": "WBC differential",
+        "group": "white",
+        "notes": "The differential gives the share of each white cell type:\n- Neutrophils about 40–70%: first responders to bacteria\n- Lymphocytes about 20–40%: viruses and immunity\n- Monocytes, eosinophils and basophils make up the rest",
+        "placement": "Follows the total because the total alone can hide which cell type changed.",
+        "x": 999,
+        "y": 541
+      },
+      {
+        "id": "leuk-patterns",
+        "label": "Reading white cell patterns",
+        "group": "white",
+        "notes": "- High neutrophils: bacterial infection, tissue injury, corticosteroids\n- High lymphocytes: viral infection, some leukemias\n- High eosinophils: allergy, asthma, parasites\n- Very high WBC or immature cells (blasts): notify the provider; can signal leukemia",
+        "placement": "Applies the differential: each cell type's rise points to a different cause.",
+        "x": 1216,
+        "y": 594
+      },
+      {
+        "id": "left-shift",
+        "label": "Bands & left shift",
+        "group": "white",
+        "notes": "Bands are immature neutrophils released when demand is high.\n- A rise in bands (a left shift) suggests acute bacterial infection\n- More than 10% bands is a warning sign even when the total WBC is normal",
+        "placement": "Builds on the differential to show acute bacterial infection, and it sets up both sepsis screening and the ANC (which counts bands).",
+        "x": 1248,
+        "y": 541
+      },
+      {
+        "id": "sepsis-screen",
+        "label": "Leukocytosis and sepsis screening",
+        "group": "white",
+        "notes": "Many sepsis screens use SIRS criteria, which include a WBC over 12,000 or under 4,000/µL, or more than 10% bands.\n- Pair the CBC with temperature, heart rate, respiratory rate, blood pressure, mental status and lactate\n- Follow the facility's sepsis protocol: notify promptly; cultures before antibiotics when possible",
+        "placement": "Comes right after the left shift, completing the high-WBC side with its most urgent nursing response.",
+        "x": 1470,
+        "y": 594
+      },
+      {
+        "id": "anc",
+        "label": "Absolute neutrophil count",
+        "group": "white",
+        "notes": "ANC = WBC × (% neutrophils + % bands) ÷ 100.\n- Neutropenia: ANC under 1,500/µL\n- Severe neutropenia: ANC under 500/µL, with high risk of serious infection\nExample: WBC 2,000 with 20% neutrophils and 5% bands gives ANC 500.",
+        "placement": "Turns to the low-WBC side. It needs the differential and bands because the formula uses both.",
+        "x": 1466,
+        "y": 541
+      },
+      {
+        "id": "neutropenic-precautions",
+        "label": "Neutropenic precautions",
+        "group": "white",
+        "notes": "Hand hygiene is the most important protection.\n- Private room and visitor screening per facility policy; no one with an active infection\n- Avoid rectal temperatures, suppositories and enemas\n- Meticulous oral, skin and IV-site care\n- Infection signs may be subtle because there are too few neutrophils to make pus or redness",
+        "placement": "Immediately after the ANC, because an ANC under 1,500 is what triggers these precautions.",
+        "x": 1707,
+        "y": 541
+      },
+      {
+        "id": "neutropenic-diet",
+        "label": "The neutropenic diet debate",
+        "kind": "digression",
+        "group": "white",
+        "notes": "Strict low-microbial diets (no fresh fruit or vegetables) were long routine for neutropenic patients.\n- Studies haven't shown they prevent infection, and many centers now teach general food safety instead\n- Follow your facility's policy",
+        "placement": "Optional aside on a precaution whose evidence has changed, placed with the precautions it relates to.",
+        "x": 1941,
+        "y": 541
+      },
+      {
+        "id": "neutropenic-fever",
+        "label": "Neutropenic fever",
+        "group": "white",
+        "notes": "A fever with neutropenia is a medical emergency: often defined as a single temperature of 38.3 °C (101 °F) or higher, or 38.0 °C (100.4 °F) sustained for an hour.\n- Notify the provider immediately\n- Draw blood cultures as ordered, then start antibiotics, ideally within 1 hour\n- Fever may be the only sign of infection",
+        "placement": "Closes the section with its emergency: what to do when infection breaks through the precautions.",
+        "x": 1973,
+        "y": 594
+      },
+      {
+        "id": "plt-count",
+        "label": "Platelet count",
+        "group": "platelets",
+        "notes": "Typical adult range: about 150,000–400,000/µL; ranges vary by lab.\n- Platelets form the first plug at an injury\n- The count says nothing about how well platelets work (aspirin, for example, impairs function)",
+        "placement": "Opens the platelet section with the count; it needs report reading and platelet production from the foundations.",
+        "x": 761,
+        "y": 712
+      },
+      {
+        "id": "thrombocytosis",
+        "label": "Thrombocytosis",
+        "group": "platelets",
+        "notes": "A high platelet count is usually reactive: infection, inflammation, iron deficiency, surgery or after splenectomy.\n- Less often it's a marrow disorder (essential thrombocythemia)\n- Very high counts raise the risk of clots",
+        "placement": "Covers the high side briefly first, mirroring the white cell section's high-then-low order.",
+        "x": 1000,
+        "y": 712
+      },
+      {
+        "id": "thrombocytopenia",
+        "label": "Thrombocytopenia: causes & risk",
+        "group": "platelets",
+        "notes": "A low platelet count comes from less production (chemotherapy, marrow disease), more destruction (immune causes, HIT), consumption (DIC) or pooling in a large spleen.\n- Bleeding risk rises as the count falls; under about 50,000/µL procedures carry risk\n- Under about 10,000–20,000/µL spontaneous bleeding becomes more likely",
+        "placement": "The low side, which carries the main nursing risk; its causes connect to chemotherapy, HIT and DIC.",
+        "x": 965,
+        "y": 765
+      },
+      {
+        "id": "bleeding-precautions",
+        "label": "Bleeding precautions",
+        "group": "platelets",
+        "notes": "Assess for petechiae, ecchymosis, gum or nose bleeding, blood in urine or stool (melena), and headache or confusion (possible intracranial bleeding).\n- Soft toothbrush, electric razor; avoid IM injections and rectal routes\n- Hold pressure at least 5 minutes after needle sticks\n- Avoid aspirin and NSAIDs unless ordered; prevent falls and straining",
+        "placement": "Right after thrombocytopenia, so a low count immediately leads to the assessments and safety measures it calls for.",
+        "x": 1235,
+        "y": 774
+      },
+      {
+        "id": "blood-products",
+        "label": "Blood products & compatibility",
+        "group": "transfusion",
+        "notes": "- Packed red blood cells (PRBCs) for symptomatic or severe anemia\n- Platelets for very low counts or bleeding\n- Fresh frozen plasma (FFP) replaces clotting factors\nABO and Rh compatibility is confirmed by type and crossmatch. O-negative red cells are the emergency universal donor; AB plasma is the universal plasma.",
+        "placement": "Opens transfusion with the choice of product; it needs both anemia care and thrombocytopenia because those decide which product is given.",
+        "x": 1731,
+        "y": 712
+      },
+      {
+        "id": "transfusion",
+        "label": "Giving a blood transfusion safely",
+        "group": "transfusion",
+        "notes": "Confirm consent and the order, then verify the patient and unit with a second qualified person at the bedside.\n- Use a blood administration set with filter and only 0.9% sodium chloride\n- Vital signs before, at 15 minutes and per policy; stay with the patient for the first 15 minutes\n- Complete each unit within 4 hours\n- In most stable adults, many guidelines use a restrictive threshold of hemoglobin under 7 g/dL; follow orders and policy",
+        "placement": "Follows product choice with safe administration, in the order the task is done.",
+        "x": 1948,
+        "y": 712
+      },
+      {
+        "id": "transfusion-reactions",
+        "label": "Recognizing transfusion reactions",
+        "group": "transfusion",
+        "notes": "- Acute hemolytic: fever, chills, back or flank pain, hypotension, dark urine\n- Allergic: itching, hives, up to anaphylaxis\n- TACO (circulatory overload): dyspnea, crackles, hypertension\n- TRALI (lung injury): sudden hypoxemia within 6 hours\nStop the transfusion, keep the IV open with new tubing and saline, stay with the patient, notify the provider and blood bank, and return the bag.",
+        "placement": "Last in the task: once blood is running, the nurse watches for reactions and must know how to respond.",
+        "x": 2197,
+        "y": 712
+      },
+      {
+        "id": "critical-values",
+        "label": "Reporting critical CBC values",
+        "group": "integration",
+        "notes": "Each lab sets its own critical limits for hemoglobin, WBC, ANC and platelets.\n- Assess the patient first, then report promptly using SBAR\n- Read back the value and document who you told, when, and the response",
+        "placement": "Opens the final section by drawing on all three cell lines' key values; reporting is the first action once a dangerous value is found.",
+        "x": 2204,
+        "y": 76
+      },
+      {
+        "id": "meds-cbc",
+        "label": "Medications that affect the CBC",
+        "group": "integration",
+        "notes": "- Chemotherapy suppresses the marrow; counts are lowest (the nadir) about 7–14 days after treatment\n- Clozapine needs regular ANC monitoring\n- Heparin can cause heparin-induced thrombocytopenia (HIT)\n- Corticosteroids raise neutrophils and lower lymphocytes and eosinophils\n- Anticoagulants and antiplatelet drugs add bleeding risk at any platelet count",
+        "placement": "Comes after the cell lines because each drug effect is explained by a value already learned (ANC, platelets, red cell size).",
+        "x": 1946,
+        "y": 286
+      },
+      {
+        "id": "pancytopenia",
+        "label": "Pancytopenia & marrow suppression",
+        "group": "integration",
+        "notes": "Pancytopenia means all three cell lines are low, usually from marrow suppression (chemotherapy, radiation, marrow disease, aplastic anemia).\n- Combine anemia care, neutropenic precautions and bleeding precautions\n- Anticipate the nadir and teach the patient when risk is highest",
+        "placement": "Combines all three cell lines and their nursing care, and it follows medications because chemotherapy is its most common cause.",
+        "x": 2199,
+        "y": 146
+      },
+      {
+        "id": "blood-loss",
+        "label": "Acute blood loss on the CBC",
+        "group": "integration",
+        "notes": "In acute bleeding, hemoglobin may look near normal at first because whole blood is lost; it falls as fluid shifts in and IV fluids are given.\n- Trend serial hemoglobin and hematocrit\n- Early signs are in the vital signs: tachycardia, hypotension, low urine output\n- Anticipate type and screen and transfusion",
+        "placement": "Needs fluid effects on hemoglobin and transfusion, so it comes after both; it shows why a single normal value can mislead.",
+        "x": 2200,
+        "y": 216
+      },
+      {
+        "id": "patient-education",
+        "label": "Teaching patients about CBC results",
+        "group": "integration",
+        "notes": "- Iron-rich foods (meat, beans, leafy greens) with vitamin C improve absorption\n- Oral iron can cause dark stools and constipation; separate it from antacids and calcium\n- When counts are low: hand hygiene, avoid sick contacts, report a temperature of 38.0 °C (100.4 °F) or higher\n- Bleeding precautions at home, and keep follow-up lab appointments",
+        "placement": "Gathers the home-care teaching from anemia, neutropenic fever and bleeding precautions into one conversation with the patient.",
+        "x": 2198,
+        "y": 286
+      },
+      {
+        "id": "prioritizing",
+        "label": "Prioritizing abnormal CBC findings",
+        "group": "integration",
+        "notes": "- First: findings with instability, such as fever with an ANC under 500, active bleeding with a falling hemoglobin, or anemia with chest pain or hypotension\n- Next: abnormal values without symptoms: trend, report and start precautions\n- Always weigh the number against the patient's baseline and condition",
+        "placement": "The capstone: deciding which abnormal finding to act on first draws on every cell line, the emergencies and critical-value reporting.",
+        "x": 2428,
+        "y": 286
+      }
+    ],
+    "edges": [
+      {
+        "from": "cbc-purpose",
+        "to": "hematopoiesis"
+      },
+      {
+        "from": "cbc-purpose",
+        "to": "specimen"
+      },
+      {
+        "from": "specimen",
+        "to": "lavender-top"
+      },
+      {
+        "from": "specimen",
+        "to": "reading-report"
+      },
+      {
+        "from": "reading-report",
+        "to": "coulter"
+      },
+      {
+        "from": "reading-report",
+        "to": "hgb-hct"
+      },
+      {
+        "from": "hematopoiesis",
+        "to": "hgb-hct"
+      },
+      {
+        "from": "hgb-hct",
+        "to": "fluid-hct"
+      },
+      {
+        "from": "fluid-hct",
+        "to": "altitude"
+      },
+      {
+        "from": "hgb-hct",
+        "to": "rbc-indices"
+      },
+      {
+        "from": "hgb-hct",
+        "to": "retic"
+      },
+      {
+        "from": "rbc-indices",
+        "to": "anemia-types"
+      },
+      {
+        "from": "retic",
+        "to": "anemia-types"
+      },
+      {
+        "from": "anemia-types",
+        "to": "anemia-care"
+      },
+      {
+        "from": "reading-report",
+        "to": "wbc-count"
+      },
+      {
+        "from": "hematopoiesis",
+        "to": "wbc-count"
+      },
+      {
+        "from": "wbc-count",
+        "to": "differential"
+      },
+      {
+        "from": "differential",
+        "to": "leuk-patterns"
+      },
+      {
+        "from": "differential",
+        "to": "left-shift"
+      },
+      {
+        "from": "left-shift",
+        "to": "sepsis-screen"
+      },
+      {
+        "from": "leuk-patterns",
+        "to": "sepsis-screen"
+      },
+      {
+        "from": "left-shift",
+        "to": "anc"
+      },
+      {
+        "from": "anc",
+        "to": "neutropenic-precautions"
+      },
+      {
+        "from": "neutropenic-precautions",
+        "to": "neutropenic-diet"
+      },
+      {
+        "from": "neutropenic-precautions",
+        "to": "neutropenic-fever"
+      },
+      {
+        "from": "reading-report",
+        "to": "plt-count"
+      },
+      {
+        "from": "hematopoiesis",
+        "to": "plt-count"
+      },
+      {
+        "from": "plt-count",
+        "to": "thrombocytosis"
+      },
+      {
+        "from": "plt-count",
+        "to": "thrombocytopenia"
+      },
+      {
+        "from": "thrombocytopenia",
+        "to": "bleeding-precautions"
+      },
+      {
+        "from": "anemia-care",
+        "to": "blood-products"
+      },
+      {
+        "from": "thrombocytopenia",
+        "to": "blood-products"
+      },
+      {
+        "from": "blood-products",
+        "to": "transfusion"
+      },
+      {
+        "from": "transfusion",
+        "to": "transfusion-reactions"
+      },
+      {
+        "from": "hgb-hct",
+        "to": "critical-values"
+      },
+      {
+        "from": "anc",
+        "to": "critical-values"
+      },
+      {
+        "from": "plt-count",
+        "to": "critical-values"
+      },
+      {
+        "from": "anemia-types",
+        "to": "meds-cbc"
+      },
+      {
+        "from": "anc",
+        "to": "meds-cbc"
+      },
+      {
+        "from": "thrombocytopenia",
+        "to": "meds-cbc"
+      },
+      {
+        "from": "meds-cbc",
+        "to": "pancytopenia"
+      },
+      {
+        "from": "anemia-care",
+        "to": "pancytopenia"
+      },
+      {
+        "from": "neutropenic-precautions",
+        "to": "pancytopenia"
+      },
+      {
+        "from": "bleeding-precautions",
+        "to": "pancytopenia"
+      },
+      {
+        "from": "fluid-hct",
+        "to": "blood-loss"
+      },
+      {
+        "from": "transfusion",
+        "to": "blood-loss"
+      },
+      {
+        "from": "anemia-care",
+        "to": "patient-education"
+      },
+      {
+        "from": "neutropenic-fever",
+        "to": "patient-education"
+      },
+      {
+        "from": "bleeding-precautions",
+        "to": "patient-education"
+      },
+      {
+        "from": "critical-values",
+        "to": "prioritizing"
+      },
+      {
+        "from": "pancytopenia",
+        "to": "prioritizing"
+      },
+      {
+        "from": "blood-loss",
+        "to": "prioritizing"
+      },
+      {
+        "from": "sepsis-screen",
+        "to": "prioritizing"
+      },
+      {
+        "from": "neutropenic-fever",
+        "to": "prioritizing"
+      }
+    ],
+    "sequence": [
+      "cbc-purpose",
+      "hematopoiesis",
+      "specimen",
+      "lavender-top",
+      "reading-report",
+      "coulter",
+      "hgb-hct",
+      "fluid-hct",
+      "altitude",
+      "rbc-indices",
+      "retic",
+      "anemia-types",
+      "anemia-care",
+      "wbc-count",
+      "differential",
+      "leuk-patterns",
+      "left-shift",
+      "sepsis-screen",
+      "anc",
+      "neutropenic-precautions",
+      "neutropenic-diet",
+      "neutropenic-fever",
+      "plt-count",
+      "thrombocytosis",
+      "thrombocytopenia",
+      "bleeding-precautions",
+      "blood-products",
+      "transfusion",
+      "transfusion-reactions",
+      "critical-values",
+      "meds-cbc",
+      "pancytopenia",
+      "blood-loss",
+      "patient-education",
+      "prioritizing"
+    ],
+    "glossary": [
+      {
+        "id": "t-complete-blood-count",
+        "term": "Complete blood count",
+        "definition": "A blood test that counts and describes red cells, white cells and platelets.",
+        "aliases": [
+          "CBC"
+        ]
+      },
+      {
+        "id": "t-hematopoiesis",
+        "term": "Hematopoiesis",
+        "definition": "The production of all blood cells from stem cells in the bone marrow."
+      },
+      {
+        "id": "t-erythropoietin",
+        "term": "Erythropoietin",
+        "definition": "A hormone made mainly by the kidneys that stimulates red blood cell production."
+      },
+      {
+        "id": "t-thrombopoietin",
+        "term": "Thrombopoietin",
+        "definition": "A hormone made mainly by the liver that stimulates platelet production."
+      },
+      {
+        "id": "t-edta",
+        "term": "EDTA",
+        "definition": "Ethylenediaminetetraacetic acid: the anticoagulant in lavender-top tubes; it binds calcium so blood can't clot."
+      },
+      {
+        "id": "t-hemolyzed",
+        "term": "Hemolyzed",
+        "definition": "Describes a sample in which red cells have broken open, which makes some results unreliable.",
+        "aliases": [
+          "hemolysis"
+        ]
+      },
+      {
+        "id": "t-hemoglobin",
+        "term": "Hemoglobin",
+        "definition": "The iron-containing protein in red blood cells that carries oxygen.",
+        "aliases": [
+          "Hgb"
+        ]
+      },
+      {
+        "id": "t-hematocrit",
+        "term": "Hematocrit",
+        "definition": "The percentage of blood volume made up of red blood cells.",
+        "aliases": [
+          "Hct"
+        ]
+      },
+      {
+        "id": "t-anemia",
+        "term": "Anemia",
+        "definition": "A lower than normal hemoglobin or red cell count, reducing the blood's ability to carry oxygen."
+      },
+      {
+        "id": "t-hemoconcentration",
+        "term": "Hemoconcentration",
+        "definition": "A rise in the concentration of blood cells because plasma volume has fallen, as in dehydration."
+      },
+      {
+        "id": "t-hemodilution",
+        "term": "Hemodilution",
+        "definition": "A fall in the concentration of blood cells because plasma volume has risen, as after IV fluids."
+      },
+      {
+        "id": "t-polycythemia",
+        "term": "Polycythemia",
+        "definition": "An abnormally high red cell mass. Polycythemia vera is a marrow disorder that causes it.",
+        "aliases": [
+          "polycythemia vera"
+        ]
+      },
+      {
+        "id": "t-mcv",
+        "term": "MCV",
+        "definition": "Mean corpuscular volume: the average size of red blood cells."
+      },
+      {
+        "id": "t-mch",
+        "term": "MCH",
+        "definition": "Mean corpuscular hemoglobin: the average amount of hemoglobin in each red cell."
+      },
+      {
+        "id": "t-mchc",
+        "term": "MCHC",
+        "definition": "Mean corpuscular hemoglobin concentration: the average concentration of hemoglobin in red cells."
+      },
+      {
+        "id": "t-rdw",
+        "term": "RDW",
+        "definition": "Red cell distribution width: how much red cells vary in size."
+      },
+      {
+        "id": "t-reticulocytes",
+        "term": "Reticulocytes",
+        "definition": "Young red blood cells recently released from the bone marrow.",
+        "aliases": [
+          "reticulocyte"
+        ]
+      },
+      {
+        "id": "t-microcytic",
+        "term": "Microcytic",
+        "definition": "Describes red cells that are smaller than normal (low MCV)."
+      },
+      {
+        "id": "t-normocytic",
+        "term": "Normocytic",
+        "definition": "Describes red cells of normal size (normal MCV)."
+      },
+      {
+        "id": "t-macrocytic",
+        "term": "Macrocytic",
+        "definition": "Describes red cells that are larger than normal (high MCV)."
+      },
+      {
+        "id": "t-thalassemia",
+        "term": "Thalassemia",
+        "definition": "An inherited disorder of hemoglobin production that causes small red cells and anemia."
+      },
+      {
+        "id": "t-orthostatic-hypotension",
+        "term": "Orthostatic hypotension",
+        "definition": "A drop in blood pressure on standing, causing dizziness and fall risk."
+      },
+      {
+        "id": "t-leukocytosis",
+        "term": "Leukocytosis",
+        "definition": "A white blood cell count above the normal range."
+      },
+      {
+        "id": "t-leukopenia",
+        "term": "Leukopenia",
+        "definition": "A white blood cell count below the normal range."
+      },
+      {
+        "id": "t-neutrophils",
+        "term": "Neutrophils",
+        "definition": "The most common white cells; they respond first to bacterial infection."
+      },
+      {
+        "id": "t-lymphocytes",
+        "term": "Lymphocytes",
+        "definition": "White cells (T cells, B cells and natural killer cells) central to immunity and viral defense."
+      },
+      {
+        "id": "t-monocytes",
+        "term": "Monocytes",
+        "definition": "White cells that become macrophages in tissues and clear debris and microbes."
+      },
+      {
+        "id": "t-eosinophils",
+        "term": "Eosinophils",
+        "definition": "White cells involved in allergic reactions and defense against parasites."
+      },
+      {
+        "id": "t-basophils",
+        "term": "Basophils",
+        "definition": "Rare white cells that release histamine in allergic reactions."
+      },
+      {
+        "id": "t-bands",
+        "term": "Bands",
+        "definition": "Immature neutrophils; more of them suggests the marrow is responding to acute infection."
+      },
+      {
+        "id": "t-left-shift",
+        "term": "Left shift",
+        "definition": "An increase in immature neutrophils (bands) in the blood, usually from acute bacterial infection."
+      },
+      {
+        "id": "t-blasts",
+        "term": "Blasts",
+        "definition": "Very immature blood cells normally found only in the marrow; in the blood they can signal leukemia."
+      },
+      {
+        "id": "t-sirs",
+        "term": "SIRS",
+        "definition": "Systemic inflammatory response syndrome: criteria (temperature, heart rate, respiratory rate, WBC) used in some sepsis screens."
+      },
+      {
+        "id": "t-lactate",
+        "term": "Lactate",
+        "definition": "A blood marker that rises when tissues aren't getting enough oxygen; used in sepsis assessment."
+      },
+      {
+        "id": "t-anc",
+        "term": "ANC",
+        "definition": "Absolute neutrophil count: the number of neutrophils (including bands) per microliter of blood."
+      },
+      {
+        "id": "t-neutropenia",
+        "term": "Neutropenia",
+        "definition": "A low neutrophil count (ANC under 1,500/µL), which raises the risk of infection."
+      },
+      {
+        "id": "t-thrombocytopenia",
+        "term": "Thrombocytopenia",
+        "definition": "A platelet count below the normal range."
+      },
+      {
+        "id": "t-thrombocytosis",
+        "term": "Thrombocytosis",
+        "definition": "A platelet count above the normal range."
+      },
+      {
+        "id": "t-essential-thrombocythemia",
+        "term": "Essential thrombocythemia",
+        "definition": "A bone marrow disorder that produces too many platelets."
+      },
+      {
+        "id": "t-splenectomy",
+        "term": "Splenectomy",
+        "definition": "Surgical removal of the spleen."
+      },
+      {
+        "id": "t-hit",
+        "term": "HIT",
+        "definition": "Heparin-induced thrombocytopenia: an immune reaction to heparin that lowers platelets and causes clots.",
+        "aliases": [
+          "heparin-induced thrombocytopenia"
+        ]
+      },
+      {
+        "id": "t-dic",
+        "term": "DIC",
+        "definition": "Disseminated intravascular coagulation: widespread clotting that uses up platelets and clotting factors, causing clots and bleeding."
+      },
+      {
+        "id": "t-petechiae",
+        "term": "Petechiae",
+        "definition": "Tiny red or purple pinpoint spots from bleeding under the skin."
+      },
+      {
+        "id": "t-ecchymosis",
+        "term": "Ecchymosis",
+        "definition": "A bruise: a larger flat area of bleeding under the skin."
+      },
+      {
+        "id": "t-melena",
+        "term": "Melena",
+        "definition": "Black, tarry stool caused by bleeding in the upper digestive tract."
+      },
+      {
+        "id": "t-nsaids",
+        "term": "NSAIDs",
+        "definition": "Nonsteroidal anti-inflammatory drugs, such as ibuprofen; they impair platelet function and can increase bleeding."
+      },
+      {
+        "id": "t-packed-red-blood-cells",
+        "term": "Packed red blood cells",
+        "definition": "Red cells concentrated from donated blood, given to raise hemoglobin.",
+        "aliases": [
+          "PRBCs"
+        ]
+      },
+      {
+        "id": "t-fresh-frozen-plasma",
+        "term": "Fresh frozen plasma",
+        "definition": "Plasma frozen soon after donation; it replaces clotting factors.",
+        "aliases": [
+          "FFP"
+        ]
+      },
+      {
+        "id": "t-crossmatch",
+        "term": "Crossmatch",
+        "definition": "A test that checks a donor unit against the recipient's blood before transfusion."
+      },
+      {
+        "id": "t-taco",
+        "term": "TACO",
+        "definition": "Transfusion-associated circulatory overload: fluid overload from transfusion, causing dyspnea, crackles and hypertension."
+      },
+      {
+        "id": "t-trali",
+        "term": "TRALI",
+        "definition": "Transfusion-related acute lung injury: sudden lung injury and hypoxemia within 6 hours of a transfusion."
+      },
+      {
+        "id": "t-sbar",
+        "term": "SBAR",
+        "definition": "Situation, Background, Assessment, Recommendation: a structured way to report to a provider."
+      },
+      {
+        "id": "t-nadir",
+        "term": "Nadir",
+        "definition": "The lowest point of blood counts after chemotherapy, usually about 7–14 days after treatment."
+      },
+      {
+        "id": "t-clozapine",
+        "term": "Clozapine",
+        "definition": "An antipsychotic that can cause severe neutropenia, so the ANC is monitored during treatment."
+      },
+      {
+        "id": "t-corticosteroids",
+        "term": "Corticosteroids",
+        "definition": "Steroid drugs such as prednisone; they raise the neutrophil count and lower lymphocytes and eosinophils."
+      },
+      {
+        "id": "t-pancytopenia",
+        "term": "Pancytopenia",
+        "definition": "Low red cells, white cells and platelets at the same time."
+      },
+      {
+        "id": "t-aplastic-anemia",
+        "term": "Aplastic anemia",
+        "definition": "Failure of the bone marrow to make enough of all blood cell types."
+      }
+    ]
+  }
+}

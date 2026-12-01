@@ -2,6 +2,12 @@
 
 Newest first. Each entry records what we chose, the alternatives, and why.
 
+## 2026-12-01 · A bundled Library and local folders for Knowledge Spaces maps
+**Chose:** the maps kept in the claude.ai Project (`knowledge-spaces/…`) are mirrored into the repo at `library/knowledge-spaces/` and bundled into the build with `import.meta.glob`. The sidebar shows them in a **Library** section as a folder tree, and **Open from Library…** (Alt+O) offers them in a quick pick. A **Local folder** section opens a folder on the user's computer with the File System Access API (Chrome, Edge). The folder is remembered in IndexedDB, and permission is asked again after a reload. Other browsers fall back to a folder picker (`<input webkitdirectory>`) that lasts for the session only.
+**Matching:** each library or folder file is compared with the user's spaces by a content fingerprint (`contentKey`) that ignores positions and fold state. Rows show **Added** when the user's copy matches and **Differs** when it doesn't. Opening a matching file just opens the space. Opening a different version shows the usual Replace (undoable) / Import as Copy dialog, plus **Open Mine**. The same path (`bringIn`) now handles file imports, so importing an identical file opens the existing space instead of asking.
+**Alternatives:** fetching from the Project at runtime (not possible: the Project has no public API reachable from a static GitHub Pages site, and it would need the user's claude.ai sign-in); fetching JSON files lazily from Pages instead of bundling (smaller first load, but the single-file build would no longer work offline or from a saved copy).
+**Trade-offs:** the bundle grows by roughly the size of the library (about 230 KB now, ~1.06 MB total). New or updated maps must be written to both the Project and `library/knowledge-spaces/`. Revisit lazy loading if the library passes a few MB.
+
 ## 2026-11-30 · A first import keeps the file's space id
 **Bug fixed:** importing a file for the first time gave the space a new random id, so importing a later version of the same file never matched it. **Replace** wasn't offered, and a duplicate was created. Now a first import keeps the file's `space.id`, and **Import as Copy** still gets a fresh id. Spaces imported before this fix keep their random ids: import the file once more, delete the older copy, and later versions will offer Replace.
 

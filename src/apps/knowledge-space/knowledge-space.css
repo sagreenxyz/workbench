@@ -20,6 +20,39 @@
 .ks-list-empty { padding: 16px 20px; color: var(--fg-muted); }
 .ks-list-empty p { margin: 0 0 12px; }
 
+/* ---------- sidebar sections: my spaces, library, local folder ---------- */
+.ks-side-section {
+  display: flex; align-items: center; gap: 4px; width: 100%;
+  padding: 6px 8px; border: 0; background: none; cursor: pointer;
+  font: inherit; font-size: 11px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
+  color: var(--fg-muted); border-top: 1px solid var(--border);
+}
+.ks-side-section:first-child { border-top: 0; }
+.ks-side-section:hover { color: var(--fg-strong); }
+.ks-side-section:focus-visible { outline: 1px solid var(--focus); outline-offset: -1px; }
+.ks-side-section .icon { width: 14px; height: 14px; }
+.ks-side-section + [hidden] { display: none; }
+.ks-tree { padding: 0 0 10px; }
+.ks-tree-folder, .ks-tree-file {
+  display: flex; align-items: center; gap: 6px; width: 100%;
+  border: 0; background: none; text-align: left; font: inherit; color: var(--fg); cursor: pointer;
+  padding-top: 4px; padding-bottom: 4px; padding-right: 8px;
+}
+.ks-tree-folder .icon { width: 14px; height: 14px; flex: none; color: var(--fg-muted); }
+.ks-tree-file { padding-top: 5px; padding-bottom: 5px; }
+.ks-tree-folder:hover, .ks-tree-file:hover { background: var(--bg-hover); }
+.ks-tree-folder:focus-visible, .ks-tree-file:focus-visible { outline: 1px solid var(--focus); outline-offset: -1px; }
+.ks-tree-badge {
+  flex: none; font-size: 10px; padding: 1px 6px; border-radius: 8px;
+  color: var(--success); border: 1px solid color-mix(in srgb, var(--success) 50%, transparent);
+}
+.ks-tree-badge.differs { color: var(--warning); border-color: color-mix(in srgb, var(--warning) 50%, transparent); }
+.ks-side-note { margin: 2px 16px 8px; color: var(--fg-muted); font-size: 12px; }
+.ks-side-btn { margin: 0 16px 12px; }
+.ks-folder-bar { display: flex; align-items: center; gap: 2px; padding: 2px 8px 4px 14px; }
+.ks-folder-name { flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px; color: var(--fg-strong); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.ks-folder-name .icon { width: 14px; height: 14px; flex: none; color: var(--fg-muted); }
+
 /* ---------- designer layout ---------- */
 .ks-host { display: flex; flex-direction: column; overflow: hidden !important; }
 .ks-toolbar {

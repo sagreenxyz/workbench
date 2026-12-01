@@ -1,0 +1,1003 @@
+{
+  "format": "workbench-knowledge-space",
+  "version": 1,
+  "space": {
+    "id": "kst-bmp-nursing",
+    "title": "Nursing Care and the BMP",
+    "description": "How nurses collect, read and act on a basic metabolic panel: sodium and water, potassium, kidney function, acid–base, glucose and calcium. For nursing students.",
+    "rationale": "The map starts with where body water and electrolytes live and how a reliable sample is drawn, then takes the panel apart by clinical question: water balance (sodium, chloride), cardiac risk (potassium), kidney function (BUN, creatinine, eGFR), acid–base (bicarbonate, anion gap), and glucose and calcium. Each section pairs the values with the nursing actions they trigger. Kidney function comes before acid–base because failing kidneys are a major cause of acidosis, and glucose comes after acid–base because diabetic ketoacidosis needs the anion gap and potassium. The last section combines the panel: critical values, medications, IV fluids, dehydration, teaching and prioritizing.",
+    "groups": [
+      {
+        "id": "foundations",
+        "label": "BMP foundations",
+        "rationale": "Every BMP value rests on these ideas: what the panel is for, where water and electrolytes are in the body, how a sample can be falsely abnormal, and how to read a result against the range, the baseline and the trend. Taught together, they give one way of interpreting every later value.",
+        "placement": "First, because the fluid compartments explain why sodium reflects water and why potassium shifts, and because a hemolyzed or contaminated sample can make a result meaningless. Every later section depends on reading the report."
+      },
+      {
+        "id": "sodium",
+        "label": "Sodium & water",
+        "rationale": "These concepts answer one question: is this patient's water balance right? Sodium and chloride move together and are interpreted with volume status, and their imbalances share the same nursing focus: neurological assessment and slow, careful correction.",
+        "placement": "First of the electrolytes because sodium is the main extracellular electrolyte and the clearest link to the fluid compartments just learned. It must precede acid–base, because the anion gap uses sodium and chloride."
+      },
+      {
+        "id": "potassium",
+        "label": "Potassium & the heart",
+        "rationale": "One clinical risk ties these together: potassium changes can stop the heart. The normal role, both imbalances and safe replacement are taught as one unit so learners connect every potassium value with the ECG and a specific nursing safety rule.",
+        "placement": "Second, after sodium, by choice rather than necessity: it depends only on the foundations. It comes early because it's the most dangerous value on the panel, and it must come before glucose, since insulin treatment for DKA shifts potassium."
+      },
+      {
+        "id": "kidney",
+        "label": "Kidney function",
+        "rationale": "BUN, creatinine, eGFR and their ratio all answer one question: how well are the kidneys filtering, and why might they not be? Together they lead to the nursing work of protecting the kidneys and dosing drugs safely.",
+        "placement": "After the electrolytes, because learners first see what the kidneys regulate and then learn how to measure the regulator. It must come before acid–base, because kidney failure is a major cause of metabolic acidosis."
+      },
+      {
+        "id": "acid-base",
+        "label": "Acid–base",
+        "rationale": "Bicarbonate, the anion gap and the resulting patterns form one reasoning chain: is there a metabolic acid–base problem, and what kind? Taught together, they let learners move from a single number to a likely cause.",
+        "placement": "After sodium and chloride (the anion gap uses both) and after kidney function (a cause of acidosis). It comes before glucose because diabetic ketoacidosis is a high-gap acidosis."
+      },
+      {
+        "id": "glucose-calcium",
+        "label": "Glucose & calcium",
+        "rationale": "Glucose and calcium are the two values on the panel outside water, potassium, kidney and acid–base balance. Each is taught from normal value to nursing response, and grouping them keeps the electrolyte sections focused. This grouping is a practical choice more than a conceptual one.",
+        "placement": "After acid–base and potassium, because high glucose (DKA) needs the anion gap and potassium shifts. Calcium has no such prerequisite and could come earlier; it sits here to keep the later sections short."
+      },
+      {
+        "id": "integration",
+        "label": "Putting it together",
+        "rationale": "These concepts combine the whole panel: reporting critical values, medication effects, IV fluids, dehydration, teaching and prioritizing. Each needs two or more earlier sections, so they belong together at the end.",
+        "placement": "Last, as the capstone. Prioritizing BMP findings draws on every section and on critical-value reporting, so the map closes with the clinical judgment that is its goal."
+      }
+    ],
+    "items": [
+      {
+        "id": "bmp-purpose",
+        "label": "Purpose of the BMP",
+        "group": "foundations",
+        "notes": "A basic metabolic panel (BMP) measures sodium, potassium, chloride, bicarbonate (CO2), BUN, creatinine, glucose and calcium.\n- It checks fluid and electrolyte balance, kidney function, acid–base status and blood sugar\n- Nurses use it to time medications, adjust IV fluids, set precautions and decide what to report",
+        "placement": "Opens the map as an advance organizer: the eight values and the nursing decisions they inform.",
+        "x": 40,
+        "y": 76
+      },
+      {
+        "id": "body-fluids",
+        "label": "Body fluids & electrolytes",
+        "group": "foundations",
+        "notes": "About two-thirds of body water is inside cells (intracellular) and one-third outside (extracellular: interstitial fluid and plasma).\n- Sodium is the main extracellular cation; about 98% of potassium is inside cells\n- Water moves toward the side with higher osmolality\n- The kidneys regulate water, electrolytes and acid–base balance",
+        "placement": "Comes before any value, because sodium, potassium and fluid shifts only make sense once learners know where water and each electrolyte live.",
+        "x": 250,
+        "y": 129
+      },
+      {
+        "id": "faraday",
+        "label": "Who named the electrolyte",
+        "kind": "digression",
+        "group": "foundations",
+        "notes": "In 1834 Michael Faraday introduced the words electrolyte, ion, anode and cathode, with help from the scholar William Whewell.",
+        "placement": "Optional history right after the word electrolyte is introduced.",
+        "x": 494,
+        "y": 76
+      },
+      {
+        "id": "specimen",
+        "label": "Collecting a BMP specimen",
+        "group": "foundations",
+        "notes": "A BMP is drawn into the tube your lab specifies (serum, or plasma from a heparin tube).\n- A tight tourniquet left on too long, fist pumping or a hemolyzed sample falsely raises potassium\n- Don't draw above an infusing IV: dextrose or saline contaminates the sample\n- Note fasting status and timing relative to insulin and meals for glucose",
+        "placement": "Before reading results, because a falsely high potassium or glucose from collection errors is common, and drawing the sample is often a nursing task.",
+        "x": 244,
+        "y": 76
+      },
+      {
+        "id": "reading-report",
+        "label": "Reading a BMP report",
+        "group": "foundations",
+        "notes": "Compare each value with the lab's reference range, the patient's own baseline and the trend over time.\n- Reference ranges vary by lab\n- How fast a value changed matters as much as the value itself\n- Critical values set by the lab need prompt reporting",
+        "placement": "Closes the foundations with the habit used for every value: compare with the range, the baseline and the trend.",
+        "x": 510,
+        "y": 129
+      },
+      {
+        "id": "sodium-basics",
+        "label": "Sodium and water balance",
+        "group": "sodium",
+        "notes": "Typical sodium: about 135–145 mEq/L. Serum sodium mostly reflects water balance: how much water there is compared with sodium.\n- Sodium and water problems show up first in the brain\n- Always assess volume status: dry, normal or overloaded",
+        "placement": "Opens the sodium section; it needs the fluid compartments, because serum sodium mainly reflects water balance.",
+        "x": 742,
+        "y": 300
+      },
+      {
+        "id": "hyponatremia",
+        "label": "Hyponatremia",
+        "group": "sodium",
+        "notes": "Sodium under 135 mEq/L: too much water for the sodium present.\n- Causes: SIADH, thiazide diuretics, heart failure, excess free water, vomiting with water replacement\n- Signs: headache, nausea, confusion, seizures\n- Nursing: neuro checks, seizure precautions, fluid restriction or saline as ordered\n- Correct slowly (often no more than about 8–10 mEq/L in 24 hours) to avoid osmotic demyelination",
+        "placement": "Taught first of the two imbalances because it's the more common one in hospitals and carries the key safety rule of slow correction.",
+        "x": 1027,
+        "y": 406
+      },
+      {
+        "id": "hypernatremia",
+        "label": "Hypernatremia",
+        "group": "sodium",
+        "notes": "Sodium over 145 mEq/L: too little water for the sodium present.\n- Causes: dehydration, poor access to water (older or confused adults), diabetes insipidus, osmotic diuresis\n- Signs: thirst, dry mucous membranes, restlessness, confusion\n- Nursing: replace water as ordered, slowly, to avoid cerebral edema",
+        "placement": "Right after hyponatremia as a contrast pair: too little water instead of too much, with the same slow-correction principle.",
+        "x": 1025,
+        "y": 353
+      },
+      {
+        "id": "sodium-speed",
+        "label": "Why fast sodium correction harms",
+        "kind": "digression",
+        "group": "sodium",
+        "notes": "Over about 48 hours, brain cells adapt to a sodium change by shedding or gaining osmolytes, small particles that hold their water steady.\n- Low sodium raised too fast: water leaves the adapted cells, they shrink and myelin is damaged, often in the pons (osmotic demyelination syndrome)\n- Signs 2–6 days later: slurred speech, trouble swallowing, weakness; often permanent\n- High sodium lowered too fast: water rushes in, causing cerebral edema and seizures\n- Report a rise past the ordered limit, or a sudden jump in urine output, right away",
+        "placement": "Optional aside right after both sodium imbalances, explaining the slow-correction rule they share while it's fresh.",
+        "x": 1235,
+        "y": 310
+      },
+      {
+        "id": "chloride",
+        "label": "Chloride",
+        "group": "sodium",
+        "notes": "Typical chloride: about 98–106 mEq/L. Chloride usually moves with sodium.\n- Low with vomiting or NG suction (stomach acid is lost)\n- High after large volumes of normal saline and with diarrhea",
+        "placement": "Last in the section because it mostly follows sodium; it also sets up the anion gap.",
+        "x": 1045,
+        "y": 300
+      },
+      {
+        "id": "sweat-chloride",
+        "label": "Sweat chloride and cystic fibrosis",
+        "kind": "digression",
+        "group": "sodium",
+        "notes": "High chloride in sweat is the classic test for cystic fibrosis. Old European folklore warned that a child who tasted salty when kissed would not live long.",
+        "placement": "Optional aside right after chloride, linking it to a well-known diagnostic test.",
+        "x": 1241,
+        "y": 380
+      },
+      {
+        "id": "potassium-basics",
+        "label": "Potassium and the heart",
+        "group": "potassium",
+        "notes": "Typical potassium: about 3.5–5.0 mEq/L. Small changes matter because potassium controls the resting electrical charge of heart and muscle cells.\n- Insulin, alkalosis and beta-agonists shift potassium into cells; acidosis and cell injury shift it out\n- The kidneys remove most excess potassium",
+        "placement": "Opens the potassium section with why potassium matters to the heart and what shifts it, which both imbalances depend on.",
+        "x": 749,
+        "y": 507
+      },
+      {
+        "id": "hypokalemia",
+        "label": "Hypokalemia",
+        "group": "potassium",
+        "notes": "Potassium under 3.5 mEq/L.\n- Causes: loop and thiazide diuretics, vomiting, NG suction, diarrhea, insulin\n- Signs: weakness, leg cramps, constipation or ileus; ECG with flat T waves and U waves; dysrhythmias\n- Low potassium increases the risk of digoxin toxicity\n- Low magnesium makes potassium hard to correct",
+        "placement": "Taught first because it's more common, and its usual causes (diuretics, GI losses) are familiar.",
+        "x": 1031,
+        "y": 507
+      },
+      {
+        "id": "k-replacement",
+        "label": "Giving potassium safely",
+        "group": "potassium",
+        "notes": "- Never give IV potassium by IV push or bolus; it must be diluted and run on a pump\n- Follow the facility's maximum rate (often about 10 mEq/h through a peripheral line); faster rates need cardiac monitoring\n- Check urine output and kidney function before giving\n- IV potassium can burn: check the site often\n- Oral potassium: give with food and a full glass of water",
+        "placement": "Right after hypokalemia, so the treatment is learned with its most important safety rule while the reason for it is fresh.",
+        "x": 1247,
+        "y": 507
+      },
+      {
+        "id": "hyperkalemia",
+        "label": "Hyperkalemia",
+        "group": "potassium",
+        "notes": "Potassium over 5.0 mEq/L.\n- Causes: kidney failure, potassium-sparing diuretics, ACE inhibitors and ARBs, acidosis, tissue injury, or a hemolyzed sample\n- Signs: muscle weakness, palpitations; ECG with peaked T waves, then a wide QRS, which can progress to cardiac arrest\n- Treatment as ordered: IV calcium protects the heart; insulin with dextrose and albuterol shift potassium into cells; diuretics, binders or dialysis remove it",
+        "placement": "Comes last because it's the most dangerous potassium problem and its causes point ahead to kidney function.",
+        "x": 1028,
+        "y": 560
+      },
+      {
+        "id": "bun",
+        "label": "Blood urea nitrogen (BUN)",
+        "group": "kidney",
+        "notes": "Typical BUN: about 7–20 mg/dL. Urea is made in the liver from protein breakdown and removed by the kidneys.\n- High with dehydration, GI bleeding, high-protein intake, corticosteroids or reduced kidney function\n- Low with liver disease or malnutrition",
+        "placement": "Opens the kidney section with the familiar value; it needs only report reading.",
+        "x": 743,
+        "y": 714
+      },
+      {
+        "id": "creatinine",
+        "label": "Creatinine",
+        "group": "kidney",
+        "notes": "Typical creatinine: about 0.6–1.2 mg/dL; lower with less muscle mass. Creatinine comes from muscle and is cleared almost entirely by the kidneys.\n- It's a more specific kidney marker than BUN\n- A rise of 0.3 mg/dL or more within 48 hours, or urine output under 0.5 mL/kg/h for 6 hours, meets criteria for acute kidney injury (AKI)",
+        "placement": "Paired with BUN as the more specific kidney marker, and the basis for eGFR and AKI criteria.",
+        "x": 793,
+        "y": 661
+      },
+      {
+        "id": "egfr",
+        "label": "eGFR and drug dosing",
+        "group": "kidney",
+        "notes": "eGFR (estimated glomerular filtration rate) is calculated from creatinine and other factors, and reported with the BMP.\n- About 90 mL/min/1.73 m² or more is normal; under 60 for 3 months or more indicates chronic kidney disease (CKD)\n- Many drugs are dosed or held by eGFR: check before giving renally cleared medications",
+        "placement": "Built on creatinine; it turns kidney function into the number nurses use to check drug doses.",
+        "x": 1002,
+        "y": 661
+      },
+      {
+        "id": "bun-cr-ratio",
+        "label": "BUN-to-creatinine ratio",
+        "group": "kidney",
+        "notes": "The ratio of BUN to creatinine is normally about 10–20 to 1.\n- Over 20 to 1 suggests a prerenal cause (dehydration, low blood flow to the kidneys) or GI bleeding\n- Both rising together suggests the kidneys themselves are failing",
+        "placement": "Needs both BUN and creatinine, and it distinguishes dehydration from kidney failure.",
+        "x": 998,
+        "y": 714
+      },
+      {
+        "id": "kidney-protection",
+        "label": "Protecting the kidneys",
+        "group": "kidney",
+        "notes": "- Accurate intake and output and daily weights\n- Report urine output under about 0.5 mL/kg/h\n- Watch for nephrotoxins: NSAIDs, IV contrast, aminoglycosides such as gentamicin, vancomycin\n- Confirm renal dose adjustments and follow policy for metformin around contrast",
+        "placement": "Closes the section by turning the kidney values into nursing action.",
+        "x": 1251,
+        "y": 688
+      },
+      {
+        "id": "bicarbonate",
+        "label": "Bicarbonate (CO2)",
+        "group": "acid-base",
+        "notes": "The CO2 on a BMP is total carbon dioxide, mostly bicarbonate: typically about 22–29 mEq/L. It is not the PaCO2 on an arterial blood gas.\n- Low bicarbonate suggests metabolic acidosis\n- High bicarbonate suggests metabolic alkalosis\n- An arterial blood gas (ABG) with pH is needed to confirm",
+        "placement": "Opens acid–base with the one value on the panel that reflects it, and clarifies that the BMP's CO2 isn't the blood-gas PaCO2.",
+        "x": 1013,
+        "y": 815
+      },
+      {
+        "id": "anion-gap",
+        "label": "Anion gap",
+        "group": "acid-base",
+        "notes": "Anion gap = sodium − (chloride + bicarbonate); normal is about 8–12 mEq/L, varying by lab.\n- A high gap means unmeasured acids are present\n- A normal gap with low bicarbonate usually means bicarbonate was lost (diarrhea) or chloride was added (large volumes of saline)",
+        "placement": "Needs bicarbonate and chloride (and sodium), and turns three values into one that points to a cause.",
+        "x": 1290,
+        "y": 815
+      },
+      {
+        "id": "acid-base-patterns",
+        "label": "Metabolic acidosis & alkalosis",
+        "group": "acid-base",
+        "notes": "- High-gap acidosis: ketoacidosis, lactic acidosis, kidney failure, toxic ingestions (methanol, ethylene glycol, salicylates)\n- Normal-gap acidosis: diarrhea, large saline volumes\n- Metabolic alkalosis: vomiting, NG suction, diuretics, often with low potassium and chloride\nNursing: assess breathing (Kussmaul respirations compensate for acidosis), mental status and the cause.",
+        "placement": "Applies the anion gap and kidney function to name the causes of acidosis and alkalosis.",
+        "x": 1487,
+        "y": 815
+      },
+      {
+        "id": "glucose",
+        "label": "Blood glucose",
+        "group": "glucose-calcium",
+        "notes": "Typical fasting glucose: about 70–99 mg/dL.\n- A random value depends on meals, stress, infection, corticosteroids and dextrose in IV fluids\n- Match the BMP glucose with bedside fingerstick checks and the timing of insulin",
+        "placement": "Opens the section with the familiar value and the factors that change it.",
+        "x": 780,
+        "y": 103
+      },
+      {
+        "id": "sweet-urine",
+        "label": "Why it's called diabetes mellitus",
+        "kind": "digression",
+        "group": "glucose-calcium",
+        "notes": "Diabetes comes from a Greek word for a siphon, for the heavy urine output; mellitus is Latin for honey-sweet. Physicians once diagnosed it by tasting the urine.",
+        "placement": "Optional history right after glucose.",
+        "x": 997,
+        "y": 76
+      },
+      {
+        "id": "hypoglycemia",
+        "label": "Responding to low glucose",
+        "group": "glucose-calcium",
+        "notes": "Glucose under 70 mg/dL is hypoglycemia; under 54 mg/dL is clinically significant.\n- Signs: shakiness, sweating, tachycardia, hunger, confusion, seizures\n- If the patient can swallow: 15 g fast-acting carbohydrate, recheck in 15 minutes, repeat if still low, then a snack or meal\n- If not: IV dextrose or glucagon per protocol\n- Find the cause: insulin timing, missed meals, sulfonylureas, kidney impairment",
+        "placement": "Taught first among glucose problems because it's the most immediate danger and has a simple, standard nursing response.",
+        "x": 987,
+        "y": 146
+      },
+      {
+        "id": "hyperglycemia",
+        "label": "High glucose: DKA & HHS",
+        "group": "glucose-calcium",
+        "notes": "- Diabetic ketoacidosis (DKA): glucose usually over 250 mg/dL, high anion gap acidosis and ketones\n- Hyperosmolar hyperglycemic state (HHS): glucose often over 600 mg/dL, severe dehydration, few ketones\nInsulin drives potassium into cells, so check potassium before and during an insulin infusion; insulin is usually held until potassium is at least 3.3 mEq/L. Monitor glucose, potassium, the anion gap and fluid status closely.",
+        "placement": "Comes after hypoglycemia and needs the anion gap and potassium, because DKA is a high-gap acidosis and insulin shifts potassium.",
+        "x": 1703,
+        "y": 199
+      },
+      {
+        "id": "calcium",
+        "label": "Calcium",
+        "group": "glucose-calcium",
+        "notes": "Typical total calcium: about 8.5–10.5 mg/dL. About half is bound to albumin, so a low albumin lowers total calcium without changing the active (ionized) calcium.\n- Albumin is on the comprehensive panel (CMP), not the BMP\n- When in doubt, an ionized calcium measures the active form directly",
+        "placement": "Placed late by choice: it doesn't need earlier sections, but the albumin correction is easier once learners are comfortable reading the panel.",
+        "x": 799,
+        "y": 156
+      },
+      {
+        "id": "calcium-imbalances",
+        "label": "Low & high calcium",
+        "group": "glucose-calcium",
+        "notes": "- Hypocalcemia: tingling around the mouth and fingers, muscle cramps, Chvostek's sign and Trousseau's sign, tetany, seizures, prolonged QT. Watch closely after thyroid or parathyroid surgery and after massive transfusion\n- Hypercalcemia: fatigue, weakness, constipation, kidney stones, confusion, shortened QT. Common causes are cancer and hyperparathyroidism; encourage fluids and mobility as ordered",
+        "placement": "Right after calcium, pairing low and high calcium by their contrasting signs.",
+        "x": 1011,
+        "y": 199
+      },
+      {
+        "id": "critical-values",
+        "label": "Reporting critical BMP values",
+        "group": "integration",
+        "notes": "Each lab sets critical limits, typically for potassium, sodium, glucose and calcium.\n- Assess the patient first: for potassium, place on a cardiac monitor or get an ECG per protocol\n- Check for a hemolysis comment and ask about a redraw if the result doesn't fit the patient\n- Report promptly using SBAR, read back the value and document",
+        "placement": "Opens the final section with reporting, drawing on the most dangerous values from potassium, sodium and glucose.",
+        "x": 1714,
+        "y": 300
+      },
+      {
+        "id": "meds-bmp",
+        "label": "Medications that change the BMP",
+        "group": "integration",
+        "notes": "- Loop and thiazide diuretics: low potassium and magnesium; thiazides also low sodium\n- Potassium-sparing diuretics, ACE inhibitors, ARBs and trimethoprim: high potassium\n- Insulin: lowers glucose and potassium; corticosteroids raise glucose\n- NSAIDs and IV contrast can injure the kidneys\n- Lithium levels rise when sodium is low or the patient is dehydrated; digoxin toxicity rises with low potassium",
+        "placement": "After the electrolyte, kidney and glucose sections, because each drug effect is explained by a value already learned.",
+        "x": 1954,
+        "y": 343
+      },
+      {
+        "id": "iv-fluids",
+        "label": "IV fluids and the BMP",
+        "group": "integration",
+        "notes": "- Isotonic: 0.9% sodium chloride (normal saline) and lactated Ringer's expand the extracellular fluid\n- Hypotonic: 0.45% saline and D5W (once the dextrose is used, it acts as free water) can lower sodium, especially after surgery or with SIADH\n- Large volumes of normal saline can cause high chloride and normal-gap acidosis\n- Lactated Ringer's contains a small amount of potassium (4 mEq/L)\nRecheck the BMP as ordered while fluids run.",
+        "placement": "Needs both sodium imbalances and acid–base patterns, because fluid choice can cause hyponatremia or hyperchloremic acidosis.",
+        "x": 1717,
+        "y": 370
+      },
+      {
+        "id": "dehydration",
+        "label": "Recognizing dehydration on the BMP",
+        "group": "integration",
+        "notes": "- Sodium may be high when more water than sodium is lost\n- BUN rises more than creatinine (ratio over 20 to 1)\n- Glucose and other values are concentrated\nConfirm at the bedside: orthostatic vital signs, mucous membranes, urine output and color, daily weight.",
+        "placement": "Combines high sodium and the BUN-to-creatinine ratio into one recognizable pattern, confirmed at the bedside.",
+        "x": 1696,
+        "y": 423
+      },
+      {
+        "id": "patient-education",
+        "label": "Teaching patients about BMP results",
+        "group": "integration",
+        "notes": "- Potassium-rich foods include bananas, oranges, potatoes and tomatoes; salt substitutes contain potassium chloride, a risk with kidney disease or ACE inhibitors\n- Recognize low blood sugar and treat with 15 g of fast carbohydrate\n- Sick days: ask the prescriber which medicines (such as diuretics or metformin) to pause if vomiting or unable to drink\n- Avoid NSAIDs with kidney disease, and keep follow-up lab appointments",
+        "placement": "Gathers the teaching from medications and low glucose into one conversation with the patient.",
+        "x": 2192,
+        "y": 300
+      },
+      {
+        "id": "prioritizing",
+        "label": "Prioritizing abnormal BMP findings",
+        "group": "integration",
+        "notes": "- First: findings that threaten life now, such as high potassium with ECG changes, low glucose with confusion, sodium changes with seizures or new confusion, or low calcium with tetany\n- Next: abnormal values without symptoms: trend, report and act on the cause\n- Always weigh the number against the patient's baseline, how fast it changed and how they look",
+        "placement": "The capstone: deciding which abnormal finding to act on first draws on every section and on critical-value reporting.",
+        "x": 1950,
+        "y": 413
+      }
+    ],
+    "edges": [
+      {
+        "from": "bmp-purpose",
+        "to": "body-fluids"
+      },
+      {
+        "from": "bmp-purpose",
+        "to": "specimen"
+      },
+      {
+        "from": "body-fluids",
+        "to": "faraday"
+      },
+      {
+        "from": "specimen",
+        "to": "reading-report"
+      },
+      {
+        "from": "reading-report",
+        "to": "sodium-basics"
+      },
+      {
+        "from": "body-fluids",
+        "to": "sodium-basics"
+      },
+      {
+        "from": "sodium-basics",
+        "to": "hyponatremia"
+      },
+      {
+        "from": "sodium-basics",
+        "to": "hypernatremia"
+      },
+      {
+        "from": "sodium-basics",
+        "to": "chloride"
+      },
+      {
+        "from": "chloride",
+        "to": "sweat-chloride"
+      },
+      {
+        "from": "hyponatremia",
+        "to": "sodium-speed"
+      },
+      {
+        "from": "hypernatremia",
+        "to": "sodium-speed"
+      },
+      {
+        "from": "reading-report",
+        "to": "potassium-basics"
+      },
+      {
+        "from": "body-fluids",
+        "to": "potassium-basics"
+      },
+      {
+        "from": "potassium-basics",
+        "to": "hypokalemia"
+      },
+      {
+        "from": "hypokalemia",
+        "to": "k-replacement"
+      },
+      {
+        "from": "potassium-basics",
+        "to": "hyperkalemia"
+      },
+      {
+        "from": "reading-report",
+        "to": "bun"
+      },
+      {
+        "from": "reading-report",
+        "to": "creatinine"
+      },
+      {
+        "from": "creatinine",
+        "to": "egfr"
+      },
+      {
+        "from": "bun",
+        "to": "bun-cr-ratio"
+      },
+      {
+        "from": "creatinine",
+        "to": "bun-cr-ratio"
+      },
+      {
+        "from": "egfr",
+        "to": "kidney-protection"
+      },
+      {
+        "from": "bun-cr-ratio",
+        "to": "kidney-protection"
+      },
+      {
+        "from": "reading-report",
+        "to": "bicarbonate"
+      },
+      {
+        "from": "bicarbonate",
+        "to": "anion-gap"
+      },
+      {
+        "from": "chloride",
+        "to": "anion-gap"
+      },
+      {
+        "from": "anion-gap",
+        "to": "acid-base-patterns"
+      },
+      {
+        "from": "egfr",
+        "to": "acid-base-patterns"
+      },
+      {
+        "from": "reading-report",
+        "to": "glucose"
+      },
+      {
+        "from": "glucose",
+        "to": "sweet-urine"
+      },
+      {
+        "from": "glucose",
+        "to": "hypoglycemia"
+      },
+      {
+        "from": "glucose",
+        "to": "hyperglycemia"
+      },
+      {
+        "from": "acid-base-patterns",
+        "to": "hyperglycemia"
+      },
+      {
+        "from": "hypokalemia",
+        "to": "hyperglycemia"
+      },
+      {
+        "from": "reading-report",
+        "to": "calcium"
+      },
+      {
+        "from": "calcium",
+        "to": "calcium-imbalances"
+      },
+      {
+        "from": "hyperkalemia",
+        "to": "critical-values"
+      },
+      {
+        "from": "hyponatremia",
+        "to": "critical-values"
+      },
+      {
+        "from": "hypoglycemia",
+        "to": "critical-values"
+      },
+      {
+        "from": "hyperkalemia",
+        "to": "meds-bmp"
+      },
+      {
+        "from": "k-replacement",
+        "to": "meds-bmp"
+      },
+      {
+        "from": "hyponatremia",
+        "to": "meds-bmp"
+      },
+      {
+        "from": "kidney-protection",
+        "to": "meds-bmp"
+      },
+      {
+        "from": "hyperglycemia",
+        "to": "meds-bmp"
+      },
+      {
+        "from": "hyponatremia",
+        "to": "iv-fluids"
+      },
+      {
+        "from": "hypernatremia",
+        "to": "iv-fluids"
+      },
+      {
+        "from": "acid-base-patterns",
+        "to": "iv-fluids"
+      },
+      {
+        "from": "hypernatremia",
+        "to": "dehydration"
+      },
+      {
+        "from": "bun-cr-ratio",
+        "to": "dehydration"
+      },
+      {
+        "from": "meds-bmp",
+        "to": "patient-education"
+      },
+      {
+        "from": "hypoglycemia",
+        "to": "patient-education"
+      },
+      {
+        "from": "critical-values",
+        "to": "prioritizing"
+      },
+      {
+        "from": "iv-fluids",
+        "to": "prioritizing"
+      },
+      {
+        "from": "dehydration",
+        "to": "prioritizing"
+      },
+      {
+        "from": "calcium-imbalances",
+        "to": "prioritizing"
+      },
+      {
+        "from": "hyperglycemia",
+        "to": "prioritizing"
+      }
+    ],
+    "sequence": [
+      "bmp-purpose",
+      "body-fluids",
+      "faraday",
+      "specimen",
+      "reading-report",
+      "sodium-basics",
+      "hyponatremia",
+      "hypernatremia",
+      "sodium-speed",
+      "chloride",
+      "sweat-chloride",
+      "potassium-basics",
+      "hypokalemia",
+      "k-replacement",
+      "hyperkalemia",
+      "bun",
+      "creatinine",
+      "egfr",
+      "bun-cr-ratio",
+      "kidney-protection",
+      "bicarbonate",
+      "anion-gap",
+      "acid-base-patterns",
+      "glucose",
+      "sweet-urine",
+      "hypoglycemia",
+      "hyperglycemia",
+      "calcium",
+      "calcium-imbalances",
+      "critical-values",
+      "meds-bmp",
+      "iv-fluids",
+      "dehydration",
+      "patient-education",
+      "prioritizing"
+    ],
+    "glossary": [
+      {
+        "id": "t-basic-metabolic-panel",
+        "term": "Basic metabolic panel",
+        "definition": "A blood test of sodium, potassium, chloride, bicarbonate (CO2), BUN, creatinine, glucose and calcium.",
+        "aliases": [
+          "BMP"
+        ]
+      },
+      {
+        "id": "t-intracellular",
+        "term": "Intracellular",
+        "definition": "Inside cells. About two-thirds of body water is intracellular."
+      },
+      {
+        "id": "t-extracellular",
+        "term": "Extracellular",
+        "definition": "Outside cells: interstitial fluid and plasma."
+      },
+      {
+        "id": "t-interstitial-fluid",
+        "term": "Interstitial fluid",
+        "definition": "Fluid in the spaces between cells, outside blood vessels."
+      },
+      {
+        "id": "t-cation",
+        "term": "Cation",
+        "definition": "A positively charged ion, such as sodium or potassium."
+      },
+      {
+        "id": "t-osmolality",
+        "term": "Osmolality",
+        "definition": "The concentration of dissolved particles in a fluid; water moves toward higher osmolality."
+      },
+      {
+        "id": "t-hemolyzed",
+        "term": "Hemolyzed",
+        "definition": "Describes a sample in which red cells have broken open, releasing potassium and making results unreliable."
+      },
+      {
+        "id": "t-hyponatremia",
+        "term": "Hyponatremia",
+        "definition": "A serum sodium below about 135 mEq/L."
+      },
+      {
+        "id": "t-hypernatremia",
+        "term": "Hypernatremia",
+        "definition": "A serum sodium above about 145 mEq/L."
+      },
+      {
+        "id": "t-siadh",
+        "term": "SIADH",
+        "definition": "Syndrome of inappropriate antidiuretic hormone: the body retains water, diluting sodium."
+      },
+      {
+        "id": "t-osmotic-demyelination",
+        "term": "Osmotic demyelination",
+        "definition": "Brain damage (loss of myelin, often in the pons) that can follow correcting chronic low sodium too quickly.",
+        "aliases": [
+          "osmotic demyelination syndrome"
+        ]
+      },
+      {
+        "id": "t-osmolytes",
+        "term": "Osmolytes",
+        "definition": "Small particles (such as amino acids and sugars) that brain cells add or remove to keep their water content steady."
+      },
+      {
+        "id": "t-myelin",
+        "term": "Myelin",
+        "definition": "The fatty sheath around nerve fibers that lets signals travel quickly."
+      },
+      {
+        "id": "t-pons",
+        "term": "Pons",
+        "definition": "Part of the brainstem; it's the area most often damaged by osmotic demyelination."
+      },
+      {
+        "id": "t-cerebral-edema",
+        "term": "Cerebral edema",
+        "definition": "Swelling of the brain, a risk when high sodium is corrected too quickly."
+      },
+      {
+        "id": "t-diabetes-insipidus",
+        "term": "Diabetes insipidus",
+        "definition": "A condition in which the body can't concentrate urine, causing large losses of water."
+      },
+      {
+        "id": "t-osmotic-diuresis",
+        "term": "Osmotic diuresis",
+        "definition": "Increased urine output caused by high concentrations of a substance, such as glucose, in the urine."
+      },
+      {
+        "id": "t-ng-suction",
+        "term": "NG suction",
+        "definition": "Removal of stomach contents through a nasogastric tube, which loses acid, chloride and potassium."
+      },
+      {
+        "id": "t-hypokalemia",
+        "term": "Hypokalemia",
+        "definition": "A serum potassium below about 3.5 mEq/L."
+      },
+      {
+        "id": "t-hyperkalemia",
+        "term": "Hyperkalemia",
+        "definition": "A serum potassium above about 5.0 mEq/L."
+      },
+      {
+        "id": "t-u-waves",
+        "term": "U waves",
+        "definition": "Small waves after the T wave on an ECG, typical of low potassium."
+      },
+      {
+        "id": "t-ileus",
+        "term": "Ileus",
+        "definition": "Slowing or stopping of the normal movement of the intestines."
+      },
+      {
+        "id": "t-digoxin",
+        "term": "Digoxin",
+        "definition": "A heart medication whose toxicity is more likely when potassium is low."
+      },
+      {
+        "id": "t-peaked-t-waves",
+        "term": "Peaked T waves",
+        "definition": "Tall, narrow T waves on an ECG, an early sign of high potassium."
+      },
+      {
+        "id": "t-ace-inhibitors",
+        "term": "ACE inhibitors",
+        "definition": "Blood pressure and heart failure drugs (such as lisinopril) that can raise potassium."
+      },
+      {
+        "id": "t-arbs",
+        "term": "ARBs",
+        "definition": "Angiotensin II receptor blockers (such as losartan); like ACE inhibitors, they can raise potassium."
+      },
+      {
+        "id": "t-albuterol",
+        "term": "Albuterol",
+        "definition": "An inhaled bronchodilator (a beta-agonist) that also shifts potassium into cells."
+      },
+      {
+        "id": "t-beta-agonists",
+        "term": "Beta-agonists",
+        "definition": "Drugs such as albuterol that stimulate beta receptors; they shift potassium into cells."
+      },
+      {
+        "id": "t-blood-urea-nitrogen",
+        "term": "Blood urea nitrogen",
+        "definition": "A measure of urea, a waste product of protein breakdown that the kidneys remove.",
+        "aliases": [
+          "BUN"
+        ]
+      },
+      {
+        "id": "t-creatinine",
+        "term": "Creatinine",
+        "definition": "A waste product of muscle that the kidneys clear; used to judge kidney function."
+      },
+      {
+        "id": "t-acute-kidney-injury",
+        "term": "Acute kidney injury",
+        "definition": "A sudden fall in kidney function, defined by a rise in creatinine or a drop in urine output.",
+        "aliases": [
+          "AKI"
+        ]
+      },
+      {
+        "id": "t-egfr",
+        "term": "eGFR",
+        "definition": "Estimated glomerular filtration rate: a calculated measure of how well the kidneys filter."
+      },
+      {
+        "id": "t-chronic-kidney-disease",
+        "term": "Chronic kidney disease",
+        "definition": "Kidney damage or reduced function (eGFR under 60) lasting 3 months or more.",
+        "aliases": [
+          "CKD"
+        ]
+      },
+      {
+        "id": "t-prerenal",
+        "term": "Prerenal",
+        "definition": "Describes kidney problems caused by poor blood flow to the kidneys, such as dehydration."
+      },
+      {
+        "id": "t-nephrotoxins",
+        "term": "Nephrotoxins",
+        "definition": "Substances that can damage the kidneys, such as NSAIDs, IV contrast and some antibiotics."
+      },
+      {
+        "id": "t-nsaids",
+        "term": "NSAIDs",
+        "definition": "Nonsteroidal anti-inflammatory drugs, such as ibuprofen; they can injure the kidneys and raise potassium."
+      },
+      {
+        "id": "t-aminoglycosides",
+        "term": "Aminoglycosides",
+        "definition": "A class of antibiotics, such as gentamicin, that can damage the kidneys and hearing."
+      },
+      {
+        "id": "t-bicarbonate",
+        "term": "Bicarbonate",
+        "definition": "The main base in blood; on a BMP it's reported as CO2."
+      },
+      {
+        "id": "t-paco2",
+        "term": "PaCO2",
+        "definition": "The partial pressure of carbon dioxide in arterial blood, measured on a blood gas; it reflects breathing."
+      },
+      {
+        "id": "t-arterial-blood-gas",
+        "term": "Arterial blood gas",
+        "definition": "A test of arterial blood measuring pH, PaCO2, PaO2 and bicarbonate.",
+        "aliases": [
+          "ABG"
+        ]
+      },
+      {
+        "id": "t-metabolic-acidosis",
+        "term": "Metabolic acidosis",
+        "definition": "A low blood pH caused by too much acid or too little bicarbonate."
+      },
+      {
+        "id": "t-metabolic-alkalosis",
+        "term": "Metabolic alkalosis",
+        "definition": "A high blood pH caused by loss of acid or too much bicarbonate."
+      },
+      {
+        "id": "t-anion-gap",
+        "term": "Anion gap",
+        "definition": "Sodium minus chloride and bicarbonate; a high gap suggests unmeasured acids."
+      },
+      {
+        "id": "t-ketoacidosis",
+        "term": "Ketoacidosis",
+        "definition": "Acidosis caused by ketones, as in diabetic ketoacidosis."
+      },
+      {
+        "id": "t-lactic-acidosis",
+        "term": "Lactic acidosis",
+        "definition": "Acidosis caused by lactate buildup when tissues lack oxygen."
+      },
+      {
+        "id": "t-kussmaul-respirations",
+        "term": "Kussmaul respirations",
+        "definition": "Deep, rapid breathing that blows off carbon dioxide to compensate for metabolic acidosis."
+      },
+      {
+        "id": "t-hypoglycemia",
+        "term": "Hypoglycemia",
+        "definition": "Blood glucose below 70 mg/dL."
+      },
+      {
+        "id": "t-glucagon",
+        "term": "Glucagon",
+        "definition": "A hormone given by injection or nasal spray to raise glucose when a patient can't swallow."
+      },
+      {
+        "id": "t-sulfonylureas",
+        "term": "Sulfonylureas",
+        "definition": "Oral diabetes drugs (such as glipizide) that can cause hypoglycemia."
+      },
+      {
+        "id": "t-diabetic-ketoacidosis",
+        "term": "Diabetic ketoacidosis",
+        "definition": "A diabetes emergency with high glucose, ketones and high-anion-gap acidosis.",
+        "aliases": [
+          "DKA"
+        ]
+      },
+      {
+        "id": "t-hyperosmolar-hyperglycemic-state",
+        "term": "Hyperosmolar hyperglycemic state",
+        "definition": "A diabetes emergency with very high glucose and severe dehydration but few ketones.",
+        "aliases": [
+          "HHS"
+        ]
+      },
+      {
+        "id": "t-albumin",
+        "term": "Albumin",
+        "definition": "The main protein in plasma; about half of blood calcium is bound to it."
+      },
+      {
+        "id": "t-ionized-calcium",
+        "term": "Ionized calcium",
+        "definition": "The free, active form of calcium in the blood."
+      },
+      {
+        "id": "t-hypocalcemia",
+        "term": "Hypocalcemia",
+        "definition": "A low blood calcium."
+      },
+      {
+        "id": "t-hypercalcemia",
+        "term": "Hypercalcemia",
+        "definition": "A high blood calcium."
+      },
+      {
+        "id": "t-chvostek-s-sign",
+        "term": "Chvostek's sign",
+        "definition": "Twitching of the face when the facial nerve is tapped, a sign of low calcium."
+      },
+      {
+        "id": "t-trousseau-s-sign",
+        "term": "Trousseau's sign",
+        "definition": "Spasm of the hand when a blood pressure cuff is inflated, a sign of low calcium."
+      },
+      {
+        "id": "t-tetany",
+        "term": "Tetany",
+        "definition": "Involuntary muscle spasms and cramps, a sign of low calcium."
+      },
+      {
+        "id": "t-hyperparathyroidism",
+        "term": "Hyperparathyroidism",
+        "definition": "Overactivity of the parathyroid glands, which raises blood calcium."
+      },
+      {
+        "id": "t-sbar",
+        "term": "SBAR",
+        "definition": "Situation, Background, Assessment, Recommendation: a structured way to report to a provider."
+      },
+      {
+        "id": "t-trimethoprim",
+        "term": "Trimethoprim",
+        "definition": "An antibiotic (often combined with sulfamethoxazole) that can raise potassium."
+      },
+      {
+        "id": "t-lithium",
+        "term": "Lithium",
+        "definition": "A mood stabilizer with a narrow safe range; its level rises with low sodium or dehydration."
+      },
+      {
+        "id": "t-isotonic",
+        "term": "Isotonic",
+        "definition": "Having about the same concentration of particles as blood plasma."
+      },
+      {
+        "id": "t-hypotonic",
+        "term": "Hypotonic",
+        "definition": "Having a lower concentration of particles than blood plasma; it moves water into cells."
+      },
+      {
+        "id": "t-lactated-ringer-s",
+        "term": "Lactated Ringer's",
+        "definition": "An isotonic IV fluid containing sodium, chloride, potassium, calcium and lactate."
+      },
+      {
+        "id": "t-d5w",
+        "term": "D5W",
+        "definition": "5% dextrose in water: once the dextrose is used, it acts as free water."
+      },
+      {
+        "id": "t-orthostatic",
+        "term": "Orthostatic",
+        "definition": "Related to standing up; orthostatic vital signs compare lying and standing readings."
+      }
+    ]
+  }
+}

@@ -58,8 +58,11 @@ src/
       glossary.ts         glossary matching, usage, suggestions, bulk-add parsing, AI prompt
       glossary-view.ts    Glossary mode table editor
       sample.ts           sample domain shown on first run
+      library.ts          bundled Library (library/knowledge-spaces/), local folders, content fingerprint
       knowledge-space.css
 ```
+
+Outside `src/`, `library/knowledge-spaces/` holds the Knowledge Spaces maps bundled into the Library. It mirrors the `knowledge-spaces/` folder of the claude.ai Project; add or update maps in both.
 
 **Rule:** files in `src/apps/<app>/` may import types from `src/shell/types.ts` and helpers from `src/shell/icons.ts`, and nothing else from the shell. Apps never import from each other.
 

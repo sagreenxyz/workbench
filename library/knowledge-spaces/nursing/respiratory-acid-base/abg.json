@@ -1,0 +1,834 @@
+{
+  "format": "workbench-knowledge-space",
+  "version": 1,
+  "space": {
+    "id": "kst-abg-nursing",
+    "title": "Nursing Care and the ABG",
+    "description": "How nurses collect, interpret and act on arterial blood gases: oxygenation, acid–base interpretation, the four disorders, oxygen and ventilator care, and prioritizing. For nursing students.",
+    "rationale": "An ABG answers two questions: is the patient oxygenating, and is their acid–base balance normal? The map teaches them in that order. After the foundations (acid–base basics, collection and reading the report), oxygenation comes first because it's the more immediate threat and builds on the familiar SpO2. Acid–base follows as a reasoning skill: read pH, PaCO2 and HCO3, find the primary problem, then judge compensation. The four disorders apply that skill, each paired with its causes and nursing actions. Oxygen and ventilation care draws on both halves, and the last section integrates them: lactate, critical values, matching patterns to patients, teaching and prioritizing.",
+    "groups": [
+      {
+        "id": "foundations",
+        "label": "ABG foundations",
+        "rationale": "Everything on an ABG depends on these ideas: what the test measures, how the body keeps pH in range (buffers, lungs, kidneys), how a sample can be spoiled, and the normal values. Taught as one unit, they give learners the frame every later value fits into.",
+        "placement": "First, because no result can be trusted without a good sample and no value interpreted without knowing what's normal and which organ controls it. Both later halves, oxygenation and acid–base, build on reading the report."
+      },
+      {
+        "id": "oxygenation",
+        "label": "Oxygenation",
+        "rationale": "These concepts answer one question: is enough oxygen getting into the blood? PaO2, SaO2, the oxyhemoglobin curve, pulse oximetry and FiO2 together explain what a number means and when it's dangerous, leading to the nursing response to hypoxemia.",
+        "placement": "Before acid–base, by choice rather than necessity: the two halves depend only on the foundations. Oxygenation comes first because hypoxemia is the more immediate threat (airway and breathing come first) and because SpO2 gives learners a familiar starting point."
+      },
+      {
+        "id": "interpretation",
+        "label": "Interpreting acid–base",
+        "rationale": "pH, PaCO2, HCO3, the step-by-step method, compensation and mixed disorders form one reasoning chain: from three numbers to a named acid–base problem. Teaching the method as a unit, before any specific disorder, lets learners apply the same steps to every ABG.",
+        "placement": "After oxygenation and the foundations, because it needs the normal values and the roles of the lungs and kidneys. It must come before the four disorders, which apply this method."
+      },
+      {
+        "id": "disorders",
+        "label": "The four acid–base disorders",
+        "rationale": "The four primary disorders share one structure: a cause, a characteristic ABG, signs and nursing actions. Taught side by side, they form two contrast pairs (respiratory acidosis versus alkalosis, metabolic acidosis versus alkalosis), which sharpens recognition.",
+        "placement": "Right after the interpretation method, so each disorder is recognized with the steps just learned. It comes before oxygen and ventilation care, which depends on respiratory acidosis and alkalosis."
+      },
+      {
+        "id": "o2-care",
+        "label": "Oxygen & ventilation care",
+        "rationale": "Titrating oxygen, caring for patients who retain CO2 and responding to ventilator changes are one nursing skill: adjusting support based on the blood gas. They belong together because each one uses both oxygenation and PaCO2.",
+        "placement": "After both halves of the map, because each concept needs oxygenation (hypoxemia, SpO2) and the respiratory disorders. It comes before the last section, where ventilator management feeds into prioritizing."
+      },
+      {
+        "id": "integration",
+        "label": "Putting it together",
+        "rationale": "These concepts combine oxygenation and acid–base: lactate links poor oxygen delivery to metabolic acidosis, and reporting critical values, matching ABGs to patients, teaching and prioritizing all need several earlier sections.",
+        "placement": "Last, as the capstone. Prioritizing ABG findings draws on every section, so the map closes with the clinical judgment that is its goal."
+      }
+    ],
+    "items": [
+      {
+        "id": "abg-purpose",
+        "label": "Purpose of the ABG",
+        "group": "foundations",
+        "notes": "An arterial blood gas (ABG) measures how well the lungs move oxygen in and carbon dioxide out, and the blood's acid–base balance.\n- Results: pH, PaCO2, bicarbonate (HCO3), PaO2, SaO2 and base excess\n- Nurses use it to judge breathing, oxygen therapy, ventilator settings and response to treatment",
+        "placement": "Opens the map as an advance organizer: the two questions an ABG answers and the values on the report.",
+        "x": 40,
+        "y": 524
+      },
+      {
+        "id": "acid-base-basics",
+        "label": "Acid–base balance basics",
+        "group": "foundations",
+        "notes": "pH reflects hydrogen ion concentration; normal blood pH is 7.35–7.45. Lower is acidemia, higher is alkalemia.\n- Buffers act within seconds\n- The lungs adjust CO2 (an acid) within minutes\n- The kidneys adjust bicarbonate (a base) over hours to days",
+        "placement": "Comes before any value, because pH and the roles of the lungs and kidneys are needed to understand every acid–base result.",
+        "x": 243,
+        "y": 577
+      },
+      {
+        "id": "abg-collection",
+        "label": "Collecting an ABG",
+        "group": "foundations",
+        "notes": "Usually drawn from the radial artery into a heparinized syringe, often by a respiratory therapist or provider.\n- Wait about 20–30 minutes after an oxygen or ventilator change, and record the oxygen device or FiO2\n- Remove air bubbles, cap the syringe and send it right away; bubbles and delays change the results\n- Hold firm pressure at least 5 minutes (longer with anticoagulants), then check the site and the hand's circulation",
+        "placement": "Before reading results, because bubbles, delays and wrong timing after an oxygen change make results misleading, and post-puncture care is a nursing task.",
+        "x": 268,
+        "y": 524
+      },
+      {
+        "id": "allen-test",
+        "label": "The Allen test",
+        "kind": "digression",
+        "group": "foundations",
+        "notes": "Edgar Allen described the test in 1929 to check blood flow to the hand. The modified version, pressing both wrist arteries and releasing the ulnar one, is still used before radial punctures, though studies question how well it predicts problems. Follow your facility's policy.",
+        "placement": "Optional history right after collection, where the test is used.",
+        "x": 513,
+        "y": 524
+      },
+      {
+        "id": "reading-report",
+        "label": "Reading an ABG report",
+        "group": "foundations",
+        "notes": "Typical adult values:\n- pH 7.35–7.45; PaCO2 35–45 mmHg; HCO3 22–26 mEq/L\n- PaO2 80–100 mmHg on room air; SaO2 95–100%; base excess −2 to +2\nAlways read results with the oxygen the patient was on, the patient's baseline and how they look.",
+        "placement": "Closes the foundations with the normal values every later concept refers to.",
+        "x": 485,
+        "y": 577
+      },
+      {
+        "id": "electrodes",
+        "label": "Who invented the blood gas electrodes",
+        "kind": "digression",
+        "group": "foundations",
+        "notes": "In the 1950s Leland Clark developed the oxygen electrode and John Severinghaus the carbon dioxide electrode, making bedside-era blood gas analysis possible.",
+        "placement": "Optional history right after the report, answering how the values are measured.",
+        "x": 707,
+        "y": 524
+      },
+      {
+        "id": "vbg",
+        "label": "Venous blood gases",
+        "kind": "digression",
+        "group": "foundations",
+        "notes": "A venous blood gas (VBG) avoids an arterial stick. Its pH and bicarbonate track arterial values fairly well, but its PO2 doesn't reflect oxygenation; use SpO2 or an ABG for that.",
+        "placement": "Optional aside after the report, contrasting the ABG with a test learners will also see.",
+        "x": 731,
+        "y": 594
+      },
+      {
+        "id": "pao2-sao2",
+        "label": "PaO2 and SaO2",
+        "group": "oxygenation",
+        "notes": "PaO2 is the pressure of oxygen dissolved in arterial blood; SaO2 is the percentage of hemoglobin carrying oxygen.\n- Most oxygen travels on hemoglobin, so SaO2 and hemoglobin determine oxygen content\n- PaO2 normally falls with age",
+        "placement": "Opens oxygenation with the two oxygen values on the report and how they differ.",
+        "x": 745,
+        "y": 695
+      },
+      {
+        "id": "oxyhgb-curve",
+        "label": "The oxyhemoglobin curve",
+        "group": "oxygenation",
+        "notes": "The curve links PaO2 to SaO2. It's flat at the top and steep below a PaO2 of about 60 mmHg (SaO2 about 90%).\n- Below that point, a small drop in PaO2 means a large drop in saturation\n- Acidosis, fever and high CO2 shift the curve right (oxygen released more easily); alkalosis, hypothermia and carbon monoxide shift it left",
+        "placement": "Follows the two values because it explains how they're linked and why a PaO2 under 60 is dangerous.",
+        "x": 961,
+        "y": 695
+      },
+      {
+        "id": "spo2-vs-sao2",
+        "label": "SpO2 versus SaO2",
+        "group": "oxygenation",
+        "notes": "Pulse oximetry (SpO2) estimates SaO2 without a needle, but it can mislead:\n- Poor perfusion, cold hands, motion, nail polish\n- Carbon monoxide poisoning gives a falsely normal reading\n- It can overestimate saturation in people with darker skin\nWhen SpO2 doesn't fit the patient, assess and get an ABG.",
+        "placement": "Comes after the curve so learners can see what pulse oximetry estimates, and when it misleads.",
+        "x": 1231,
+        "y": 695
+      },
+      {
+        "id": "fio2-pf",
+        "label": "FiO2 and the P/F ratio",
+        "group": "oxygenation",
+        "notes": "FiO2 is the fraction of inspired oxygen: room air is 21%. A PaO2 of 90 means much less on 80% oxygen than on room air.\n- P/F ratio = PaO2 ÷ FiO2 (as a decimal); normal is about 400–500\n- Under 300 suggests significant lung injury; it's used to grade ARDS",
+        "placement": "Adds the oxygen the patient is breathing, because a PaO2 means little without it.",
+        "x": 975,
+        "y": 748
+      },
+      {
+        "id": "hypoxemia",
+        "label": "Hypoxemia",
+        "group": "oxygenation",
+        "notes": "A low PaO2: under 80 mmHg is low, and under 60 mmHg (SpO2 about 90%) signals hypoxemic respiratory failure.\n- Early signs: restlessness, anxiety, tachycardia, tachypnea; late signs: confusion, cyanosis, bradycardia\n- Nursing: raise the head of the bed, give oxygen as ordered, assess the airway and breath sounds, and escalate early",
+        "placement": "Closes the section by combining the curve and FiO2 into recognizing and responding to low oxygen.",
+        "x": 1254,
+        "y": 748
+      },
+      {
+        "id": "ph",
+        "label": "pH: acidemia or alkalemia",
+        "group": "interpretation",
+        "notes": "Start every interpretation with pH.\n- Under 7.35: acidemia\n- Over 7.45: alkalemia\n- 7.35–7.45: normal, or a fully compensated or mixed disorder; look at PaCO2 and HCO3 before calling it normal",
+        "placement": "Opens interpretation with the first step of every ABG.",
+        "x": 714,
+        "y": 423
+      },
+      {
+        "id": "paco2",
+        "label": "PaCO2: the respiratory component",
+        "group": "interpretation",
+        "notes": "PaCO2 (normal 35–45 mmHg) reflects ventilation. CO2 acts as an acid.\n- Over 45: hypoventilation, so CO2 builds up (respiratory acidosis)\n- Under 35: hyperventilation, so CO2 is blown off (respiratory alkalosis)",
+        "placement": "Follows pH with the respiratory component, the one that changes fastest.",
+        "x": 971,
+        "y": 336
+      },
+      {
+        "id": "hco3",
+        "label": "HCO3: the metabolic component",
+        "group": "interpretation",
+        "notes": "Bicarbonate (normal 22–26 mEq/L) is the main base, regulated by the kidneys.\n- Under 22: metabolic acidosis (acid gained or bicarbonate lost)\n- Over 26: metabolic alkalosis (acid lost or bicarbonate gained)\n- Base excess points the same way: negative in metabolic acidosis, positive in alkalosis",
+        "placement": "Paired with PaCO2 as the metabolic component; learners need both before they can find the primary problem.",
+        "x": 977,
+        "y": 406
+      },
+      {
+        "id": "step-by-step",
+        "label": "Interpreting an ABG step by step",
+        "group": "interpretation",
+        "notes": "- 1. pH: acidemia or alkalemia?\n- 2. PaCO2: does it explain the pH? Respiratory: pH and PaCO2 move in opposite directions\n- 3. HCO3: does it explain the pH? Metabolic: pH and HCO3 move in the same direction\n- 4. The value that matches the pH is the primary problem (the ROME memory aid: Respiratory Opposite, Metabolic Equal)\n- 5. Then check compensation and oxygenation",
+        "placement": "Combines pH, PaCO2 and HCO3 into one method, so it needs all three.",
+        "x": 1203,
+        "y": 371
+      },
+      {
+        "id": "compensation",
+        "label": "Compensation",
+        "group": "interpretation",
+        "notes": "The system not causing the problem pushes pH back toward normal: the lungs within minutes, the kidneys over 2–3 days.\n- Uncompensated: pH abnormal, the other value normal\n- Partly compensated: pH abnormal, both values abnormal in compensating directions\n- Fully compensated: pH normal, both values abnormal\nThe body doesn't overcompensate: the pH stays on the side of the primary problem.",
+        "placement": "Builds on the method: once the primary problem is found, learners judge how the other system responded.",
+        "x": 1455,
+        "y": 380
+      },
+      {
+        "id": "mixed-disorders",
+        "label": "Mixed disorders",
+        "group": "interpretation",
+        "notes": "Two problems can occur at once.\n- If PaCO2 and HCO3 both push pH the same way (for example, high CO2 and low bicarbonate), it's a mixed acidosis, often with a very low pH, as in cardiac arrest\n- A normal pH with very abnormal values can hide opposing disorders\nReport patterns that don't fit a single cause.",
+        "placement": "Last in the section, as the exception to the method: patterns that compensation alone doesn't explain.",
+        "x": 1641,
+        "y": 380
+      },
+      {
+        "id": "resp-acidosis",
+        "label": "Respiratory acidosis",
+        "group": "disorders",
+        "notes": "High PaCO2 from hypoventilation.\n- Causes: COPD exacerbation, opioid or sedative overdose, neuromuscular weakness\n- Signs: drowsiness, headache, confusion, slow or shallow breathing\n- Nursing: sit upright, hold sedatives, naloxone as ordered, prepare for BiPAP or intubation\n- Acute hypercapnic respiratory failure: PaCO2 over 50 with pH under 7.35",
+        "placement": "Opens the disorders with the one most often met in nursing (sedation, COPD, opioids), and it's needed for CO2 retainers and ventilator care.",
+        "x": 1627,
+        "y": 129
+      },
+      {
+        "id": "resp-alkalosis",
+        "label": "Respiratory alkalosis",
+        "group": "disorders",
+        "notes": "Low PaCO2 from hyperventilation.\n- Causes: anxiety, pain, fever, early sepsis, pulmonary embolism, hypoxemia, high altitude, ventilator rate set too high\n- Signs: lightheadedness, tingling around the mouth and fingers, palpitations\n- Nursing: find and treat the cause (rule out hypoxemia and PE before blaming anxiety), coach slow breathing; don't use paper-bag rebreathing",
+        "placement": "Paired with respiratory acidosis as its opposite, so learners contrast hypoventilation with hyperventilation.",
+        "x": 1626,
+        "y": 182
+      },
+      {
+        "id": "met-acidosis",
+        "label": "Metabolic acidosis",
+        "group": "disorders",
+        "notes": "Low HCO3 from gained acid or lost bicarbonate.\n- Causes: diabetic ketoacidosis, lactic acidosis (shock, sepsis), kidney failure, diarrhea, toxic ingestions\n- Signs: Kussmaul respirations (the lungs compensating), headache, confusion, hypotension, dysrhythmias\n- Acidosis shifts potassium out of cells; potassium falls again as acidosis is corrected\n- Nursing: treat the cause, give fluids and insulin as ordered, monitor potassium and the ECG",
+        "placement": "Turns to the metabolic side with its most dangerous disorder, which links to DKA, sepsis and potassium.",
+        "x": 1632,
+        "y": 76
+      },
+      {
+        "id": "fruity-breath",
+        "label": "Fruity breath in DKA",
+        "kind": "digression",
+        "group": "disorders",
+        "notes": "In diabetic ketoacidosis, one of the ketones, acetone, is breathed out, giving a fruity or nail-polish smell. Not everyone can smell it, so never rely on it.",
+        "placement": "Optional aside right after metabolic acidosis, about a classic DKA sign.",
+        "x": 1856,
+        "y": 76
+      },
+      {
+        "id": "met-alkalosis",
+        "label": "Metabolic alkalosis",
+        "group": "disorders",
+        "notes": "High HCO3 from lost acid or gained base.\n- Causes: vomiting, NG suction, loop and thiazide diuretics, excess antacids or bicarbonate\n- Often comes with low potassium and chloride\n- Signs: muscle cramps, weakness, dysrhythmias; slower, shallower breathing as compensation\n- Nursing: replace fluid, potassium and chloride as ordered; monitor the ECG",
+        "placement": "Paired with metabolic acidosis as its opposite, closing the four disorders.",
+        "x": 1631,
+        "y": 235
+      },
+      {
+        "id": "o2-therapy",
+        "label": "Titrating oxygen",
+        "group": "o2-care",
+        "notes": "Give oxygen to a target saturation, not a fixed flow.\n- Common target SpO2: about 92–96%, or as ordered\n- Devices: nasal cannula, simple mask, non-rebreather, high-flow nasal cannula, noninvasive ventilation\n- Reassess SpO2, work of breathing and mental status after each change; recheck an ABG if ordered",
+        "placement": "Opens the care section with the everyday task, built on hypoxemia and SpO2.",
+        "x": 1640,
+        "y": 647
+      },
+      {
+        "id": "co2-retainers",
+        "label": "Oxygen in patients who retain CO2",
+        "group": "o2-care",
+        "notes": "In some patients with COPD, high oxygen levels raise PaCO2, mainly by worsening ventilation–perfusion matching.\n- Usual target SpO2: 88–92%, as ordered\n- Never withhold oxygen from a hypoxemic patient\n- Watch for drowsiness or confusion and check an ABG when CO2 retention is suspected",
+        "placement": "Follows oxygen titration with its key exception, which needs respiratory acidosis.",
+        "x": 1845,
+        "y": 560
+      },
+      {
+        "id": "ventilator",
+        "label": "ABGs and ventilator changes",
+        "group": "o2-care",
+        "notes": "- PaCO2 is controlled by minute ventilation: respiratory rate × tidal volume. Raising either lowers PaCO2\n- Oxygenation is controlled by FiO2 and PEEP\n- After a change, an ABG is usually repeated in about 20–30 minutes\nNurses work with respiratory therapy and the provider, and assess the patient's response.",
+        "placement": "Uses both oxygenation and PaCO2 control, and both respiratory disorders, so it comes last in the section.",
+        "x": 1857,
+        "y": 630
+      },
+      {
+        "id": "lactate",
+        "label": "Lactate on the blood gas",
+        "group": "integration",
+        "notes": "Lactate is often measured with the ABG. It rises when tissues lack oxygen, as in shock or sepsis.\n- Over 2 mmol/L is elevated; 4 or more signals severe hypoperfusion\n- Repeat lactate as the sepsis protocol directs; a falling value suggests treatment is working",
+        "placement": "Opens the final section by linking poor oxygen delivery (hypoxemia) to metabolic acidosis.",
+        "x": 1842,
+        "y": 336
+      },
+      {
+        "id": "critical-values",
+        "label": "Reporting critical ABG values",
+        "group": "integration",
+        "notes": "Each lab sets critical limits for pH, PaCO2 and PaO2.\n- Assess the patient first: airway, breathing, level of consciousness\n- Report promptly with SBAR, including the oxygen device or ventilator settings at the time of the draw\n- Read back the values and document",
+        "placement": "Draws on the most dangerous findings from both halves; reporting is the first action once one is found.",
+        "x": 1850,
+        "y": 389
+      },
+      {
+        "id": "matching",
+        "label": "Matching ABGs to patients",
+        "group": "integration",
+        "notes": "- COPD exacerbation: respiratory acidosis, often with a high HCO3 from chronic compensation\n- Opioid overdose: acute respiratory acidosis\n- Anxiety or early pulmonary embolism: respiratory alkalosis\n- DKA or sepsis: metabolic acidosis with a low PaCO2 from compensation\n- Prolonged vomiting or NG suction: metabolic alkalosis",
+        "placement": "Applies all four disorders and mixed patterns to real patients, so it needs every disorder.",
+        "x": 1835,
+        "y": 459
+      },
+      {
+        "id": "patient-education",
+        "label": "Teaching patients about ABGs and breathing",
+        "group": "integration",
+        "notes": "- Explain the arterial stick: it hurts more than a routine blood draw; hold still, and pressure will be held afterward\n- Pursed-lip breathing and incentive spirometry for patients with lung disease\n- Home oxygen: use the prescribed flow, and no smoking or open flames nearby\n- Report increasing shortness of breath, drowsiness or confusion",
+        "placement": "Gathers teaching from CO2 retention and breathing control into one conversation with the patient.",
+        "x": 2082,
+        "y": 389
+      },
+      {
+        "id": "prioritizing",
+        "label": "Prioritizing ABG findings",
+        "group": "integration",
+        "notes": "- First: threats to airway and breathing, such as a falling PaO2, a rising PaCO2 with drowsiness, or a pH under about 7.20\n- Next: treat the cause behind a metabolic disorder and watch potassium\n- Always trend results against the patient's breathing, mental status and oxygen settings, not the numbers alone",
+        "placement": "The capstone: deciding what to act on first draws on every section, including ventilator management and lactate.",
+        "x": 2081,
+        "y": 459
+      }
+    ],
+    "edges": [
+      {
+        "from": "abg-purpose",
+        "to": "acid-base-basics"
+      },
+      {
+        "from": "abg-purpose",
+        "to": "abg-collection"
+      },
+      {
+        "from": "abg-collection",
+        "to": "allen-test"
+      },
+      {
+        "from": "abg-collection",
+        "to": "reading-report"
+      },
+      {
+        "from": "acid-base-basics",
+        "to": "reading-report"
+      },
+      {
+        "from": "reading-report",
+        "to": "electrodes"
+      },
+      {
+        "from": "reading-report",
+        "to": "vbg"
+      },
+      {
+        "from": "reading-report",
+        "to": "pao2-sao2"
+      },
+      {
+        "from": "pao2-sao2",
+        "to": "oxyhgb-curve"
+      },
+      {
+        "from": "oxyhgb-curve",
+        "to": "spo2-vs-sao2"
+      },
+      {
+        "from": "pao2-sao2",
+        "to": "fio2-pf"
+      },
+      {
+        "from": "oxyhgb-curve",
+        "to": "hypoxemia"
+      },
+      {
+        "from": "fio2-pf",
+        "to": "hypoxemia"
+      },
+      {
+        "from": "reading-report",
+        "to": "ph"
+      },
+      {
+        "from": "ph",
+        "to": "paco2"
+      },
+      {
+        "from": "ph",
+        "to": "hco3"
+      },
+      {
+        "from": "paco2",
+        "to": "step-by-step"
+      },
+      {
+        "from": "hco3",
+        "to": "step-by-step"
+      },
+      {
+        "from": "step-by-step",
+        "to": "compensation"
+      },
+      {
+        "from": "compensation",
+        "to": "mixed-disorders"
+      },
+      {
+        "from": "compensation",
+        "to": "resp-acidosis"
+      },
+      {
+        "from": "compensation",
+        "to": "resp-alkalosis"
+      },
+      {
+        "from": "compensation",
+        "to": "met-acidosis"
+      },
+      {
+        "from": "compensation",
+        "to": "met-alkalosis"
+      },
+      {
+        "from": "met-acidosis",
+        "to": "fruity-breath"
+      },
+      {
+        "from": "hypoxemia",
+        "to": "o2-therapy"
+      },
+      {
+        "from": "spo2-vs-sao2",
+        "to": "o2-therapy"
+      },
+      {
+        "from": "o2-therapy",
+        "to": "co2-retainers"
+      },
+      {
+        "from": "resp-acidosis",
+        "to": "co2-retainers"
+      },
+      {
+        "from": "o2-therapy",
+        "to": "ventilator"
+      },
+      {
+        "from": "resp-acidosis",
+        "to": "ventilator"
+      },
+      {
+        "from": "resp-alkalosis",
+        "to": "ventilator"
+      },
+      {
+        "from": "met-acidosis",
+        "to": "lactate"
+      },
+      {
+        "from": "hypoxemia",
+        "to": "lactate"
+      },
+      {
+        "from": "resp-acidosis",
+        "to": "critical-values"
+      },
+      {
+        "from": "met-acidosis",
+        "to": "critical-values"
+      },
+      {
+        "from": "hypoxemia",
+        "to": "critical-values"
+      },
+      {
+        "from": "resp-acidosis",
+        "to": "matching"
+      },
+      {
+        "from": "resp-alkalosis",
+        "to": "matching"
+      },
+      {
+        "from": "met-acidosis",
+        "to": "matching"
+      },
+      {
+        "from": "met-alkalosis",
+        "to": "matching"
+      },
+      {
+        "from": "mixed-disorders",
+        "to": "matching"
+      },
+      {
+        "from": "co2-retainers",
+        "to": "patient-education"
+      },
+      {
+        "from": "resp-alkalosis",
+        "to": "patient-education"
+      },
+      {
+        "from": "critical-values",
+        "to": "prioritizing"
+      },
+      {
+        "from": "matching",
+        "to": "prioritizing"
+      },
+      {
+        "from": "ventilator",
+        "to": "prioritizing"
+      },
+      {
+        "from": "lactate",
+        "to": "prioritizing"
+      }
+    ],
+    "sequence": [
+      "abg-purpose",
+      "acid-base-basics",
+      "abg-collection",
+      "allen-test",
+      "reading-report",
+      "electrodes",
+      "vbg",
+      "pao2-sao2",
+      "oxyhgb-curve",
+      "spo2-vs-sao2",
+      "fio2-pf",
+      "hypoxemia",
+      "ph",
+      "paco2",
+      "hco3",
+      "step-by-step",
+      "compensation",
+      "mixed-disorders",
+      "resp-acidosis",
+      "resp-alkalosis",
+      "met-acidosis",
+      "fruity-breath",
+      "met-alkalosis",
+      "o2-therapy",
+      "co2-retainers",
+      "ventilator",
+      "lactate",
+      "critical-values",
+      "matching",
+      "patient-education",
+      "prioritizing"
+    ],
+    "glossary": [
+      {
+        "id": "t-arterial-blood-gas",
+        "term": "Arterial blood gas",
+        "definition": "A test of arterial blood that measures pH, PaCO2, PaO2, bicarbonate and oxygen saturation.",
+        "aliases": [
+          "ABG"
+        ]
+      },
+      {
+        "id": "t-ph",
+        "term": "pH",
+        "definition": "A measure of how acidic or basic the blood is; normal arterial pH is 7.35–7.45."
+      },
+      {
+        "id": "t-paco2",
+        "term": "PaCO2",
+        "definition": "The partial pressure of carbon dioxide in arterial blood; it reflects ventilation."
+      },
+      {
+        "id": "t-hco3",
+        "term": "HCO3",
+        "definition": "Bicarbonate: the main base in blood, regulated by the kidneys.",
+        "aliases": [
+          "bicarbonate"
+        ]
+      },
+      {
+        "id": "t-pao2",
+        "term": "PaO2",
+        "definition": "The partial pressure of oxygen dissolved in arterial blood."
+      },
+      {
+        "id": "t-sao2",
+        "term": "SaO2",
+        "definition": "Arterial oxygen saturation: the percentage of hemoglobin carrying oxygen, measured on the ABG."
+      },
+      {
+        "id": "t-spo2",
+        "term": "SpO2",
+        "definition": "Oxygen saturation estimated by pulse oximetry."
+      },
+      {
+        "id": "t-base-excess",
+        "term": "Base excess",
+        "definition": "How much base is above or below normal; negative in metabolic acidosis, positive in metabolic alkalosis."
+      },
+      {
+        "id": "t-acidemia",
+        "term": "Acidemia",
+        "definition": "A blood pH below 7.35."
+      },
+      {
+        "id": "t-alkalemia",
+        "term": "Alkalemia",
+        "definition": "A blood pH above 7.45."
+      },
+      {
+        "id": "t-buffers",
+        "term": "Buffers",
+        "definition": "Chemicals in the blood, such as bicarbonate, that absorb acids or bases within seconds."
+      },
+      {
+        "id": "t-heparinized",
+        "term": "Heparinized",
+        "definition": "Containing heparin, which keeps the blood sample from clotting."
+      },
+      {
+        "id": "t-fio2",
+        "term": "FiO2",
+        "definition": "Fraction of inspired oxygen: the share of oxygen in the air breathed in; room air is 21%."
+      },
+      {
+        "id": "t-radial-artery",
+        "term": "Radial artery",
+        "definition": "The artery at the thumb side of the wrist, the usual site for an ABG."
+      },
+      {
+        "id": "t-ulnar",
+        "term": "Ulnar",
+        "definition": "Describes the artery on the little-finger side of the wrist."
+      },
+      {
+        "id": "t-hemoglobin",
+        "term": "Hemoglobin",
+        "definition": "The protein in red blood cells that carries oxygen."
+      },
+      {
+        "id": "t-oxyhemoglobin-curve",
+        "term": "Oxyhemoglobin curve",
+        "definition": "The S-shaped curve linking PaO2 to oxygen saturation."
+      },
+      {
+        "id": "t-pulse-oximetry",
+        "term": "Pulse oximetry",
+        "definition": "A noninvasive light sensor, usually on a finger, that estimates oxygen saturation."
+      },
+      {
+        "id": "t-carbon-monoxide",
+        "term": "Carbon monoxide",
+        "definition": "A poisonous gas that binds hemoglobin; pulse oximeters can't tell it from oxygen."
+      },
+      {
+        "id": "t-p-f-ratio",
+        "term": "P/F ratio",
+        "definition": "PaO2 divided by FiO2; a measure of how well the lungs transfer oxygen."
+      },
+      {
+        "id": "t-ards",
+        "term": "ARDS",
+        "definition": "Acute respiratory distress syndrome: severe lung inflammation causing hypoxemia."
+      },
+      {
+        "id": "t-hypoxemia",
+        "term": "Hypoxemia",
+        "definition": "A low level of oxygen in arterial blood."
+      },
+      {
+        "id": "t-cyanosis",
+        "term": "Cyanosis",
+        "definition": "A bluish color of skin or lips from low oxygen, usually a late sign."
+      },
+      {
+        "id": "t-hypoventilation",
+        "term": "Hypoventilation",
+        "definition": "Breathing too slowly or shallowly to remove CO2, so it builds up."
+      },
+      {
+        "id": "t-hyperventilation",
+        "term": "Hyperventilation",
+        "definition": "Breathing faster or deeper than needed, blowing off CO2."
+      },
+      {
+        "id": "t-respiratory-acidosis",
+        "term": "Respiratory acidosis",
+        "definition": "Acidosis caused by CO2 buildup from hypoventilation."
+      },
+      {
+        "id": "t-respiratory-alkalosis",
+        "term": "Respiratory alkalosis",
+        "definition": "Alkalosis caused by low CO2 from hyperventilation."
+      },
+      {
+        "id": "t-metabolic-acidosis",
+        "term": "Metabolic acidosis",
+        "definition": "Acidosis caused by gained acid or lost bicarbonate."
+      },
+      {
+        "id": "t-metabolic-alkalosis",
+        "term": "Metabolic alkalosis",
+        "definition": "Alkalosis caused by lost acid or gained bicarbonate."
+      },
+      {
+        "id": "t-rome",
+        "term": "ROME",
+        "definition": "A memory aid for ABGs: Respiratory Opposite, Metabolic Equal."
+      },
+      {
+        "id": "t-compensation",
+        "term": "Compensation",
+        "definition": "The response of the lungs or kidneys that moves pH back toward normal."
+      },
+      {
+        "id": "t-copd",
+        "term": "COPD",
+        "definition": "Chronic obstructive pulmonary disease, which can cause chronic CO2 retention."
+      },
+      {
+        "id": "t-naloxone",
+        "term": "Naloxone",
+        "definition": "A drug that reverses opioid effects, including slowed breathing."
+      },
+      {
+        "id": "t-bipap",
+        "term": "BiPAP",
+        "definition": "Bilevel positive airway pressure: noninvasive ventilation through a tight-fitting mask."
+      },
+      {
+        "id": "t-hypercapnic",
+        "term": "Hypercapnic",
+        "definition": "Describes respiratory failure with a high PaCO2."
+      },
+      {
+        "id": "t-pulmonary-embolism",
+        "term": "Pulmonary embolism",
+        "definition": "A blood clot blocking an artery in the lungs.",
+        "aliases": [
+          "PE"
+        ]
+      },
+      {
+        "id": "t-diabetic-ketoacidosis",
+        "term": "Diabetic ketoacidosis",
+        "definition": "A diabetes emergency with high glucose, ketones and metabolic acidosis.",
+        "aliases": [
+          "DKA"
+        ]
+      },
+      {
+        "id": "t-lactic-acidosis",
+        "term": "Lactic acidosis",
+        "definition": "Acidosis from lactate buildup when tissues lack oxygen."
+      },
+      {
+        "id": "t-kussmaul-respirations",
+        "term": "Kussmaul respirations",
+        "definition": "Deep, rapid breathing that blows off CO2 to compensate for metabolic acidosis."
+      },
+      {
+        "id": "t-ketones",
+        "term": "Ketones",
+        "definition": "Acids made when the body burns fat for fuel, as in DKA."
+      },
+      {
+        "id": "t-ng-suction",
+        "term": "NG suction",
+        "definition": "Removal of stomach contents through a nasogastric tube, which loses acid."
+      },
+      {
+        "id": "t-high-flow-nasal-cannula",
+        "term": "High-flow nasal cannula",
+        "definition": "Heated, humidified oxygen delivered at high flow rates through the nose."
+      },
+      {
+        "id": "t-non-rebreather",
+        "term": "Non-rebreather",
+        "definition": "An oxygen mask with a reservoir bag that delivers high concentrations of oxygen."
+      },
+      {
+        "id": "t-ventilation-perfusion-matching",
+        "term": "Ventilation–perfusion matching",
+        "definition": "How well airflow and blood flow are matched in the lungs."
+      },
+      {
+        "id": "t-minute-ventilation",
+        "term": "Minute ventilation",
+        "definition": "The volume of air breathed per minute: respiratory rate times tidal volume."
+      },
+      {
+        "id": "t-tidal-volume",
+        "term": "Tidal volume",
+        "definition": "The volume of air moved in one breath."
+      },
+      {
+        "id": "t-peep",
+        "term": "PEEP",
+        "definition": "Positive end-expiratory pressure: pressure kept in the lungs at the end of each breath to keep alveoli open."
+      },
+      {
+        "id": "t-lactate",
+        "term": "Lactate",
+        "definition": "A blood marker that rises when tissues aren't getting enough oxygen."
+      },
+      {
+        "id": "t-hypoperfusion",
+        "term": "Hypoperfusion",
+        "definition": "Too little blood flow to the tissues."
+      },
+      {
+        "id": "t-sbar",
+        "term": "SBAR",
+        "definition": "Situation, Background, Assessment, Recommendation: a structured way to report to a provider."
+      },
+      {
+        "id": "t-pursed-lip-breathing",
+        "term": "Pursed-lip breathing",
+        "definition": "Breathing out slowly through pursed lips to keep airways open and ease breathlessness."
+      },
+      {
+        "id": "t-incentive-spirometry",
+        "term": "Incentive spirometry",
+        "definition": "A device that encourages slow, deep breaths to expand the lungs."
+      }
+    ]
+  }
+}

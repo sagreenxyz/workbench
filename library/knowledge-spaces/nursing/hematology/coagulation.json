@@ -1,0 +1,969 @@
+{
+  "format": "workbench-knowledge-space",
+  "version": 1,
+  "space": {
+    "id": "kst-human-coagulation",
+    "title": "Human Coagulation System",
+    "description": "From vascular injury to clot breakdown: hemostasis physiology, coagulation labs, antithrombotic drugs and key disorders. For nursing and health-science students.",
+    "rationale": "The map follows the order in which the body stops bleeding, then turns to how clinicians measure it, change it with drugs and recognize when it fails. Normal physiology comes first (platelet plug, then fibrin clot, then the brakes and clean-up), because every later test, drug and disorder is explained as a change to one of those steps. Labs come before drugs and disorders so learners can read the numbers used to monitor drugs and diagnose disease. Within the applied sections, topics follow the same path as the physiology (platelets, cascade, fibrinolysis), so each new idea attaches to a step learners already know.",
+    "groups": [
+      {
+        "id": "primary",
+        "label": "Primary hemostasis",
+        "rationale": "These concepts tell one story: how the vessel wall and platelets seal an injury within minutes, before any clotting factor is involved. Taught as one unit, they give learners a complete, concrete first model of hemostasis (a temporary plug) that the cascade later reinforces.",
+        "placement": "First, because it is the first thing that happens after injury and the most concrete part of the system. It needs no other section, and it supplies the exposed tissue factor and activated platelet surface that the cascade builds on."
+      },
+      {
+        "id": "cascade",
+        "label": "Coagulation cascade",
+        "rationale": "Every concept here leads to one outcome: generating thrombin and turning fibrinogen into a stable fibrin mesh. Grouping the factors, vitamin K, the pathways, thrombin and fibrin lets learners hold the cascade as a single mechanism instead of a list of numbered proteins. It closes with the cell-based model, which ties the cascade back to platelets.",
+        "placement": "Follows primary hemostasis because secondary hemostasis reinforces the platelet plug, and the extrinsic pathway starts with tissue factor from the injured vessel. It must come before regulation, labs and drugs, since each of those acts on, measures or blocks a step of the cascade."
+      },
+      {
+        "id": "regulation",
+        "label": "Regulation & fibrinolysis",
+        "rationale": "These are the system's brakes and clean-up: natural anticoagulants that keep clotting at the injury site, and fibrinolysis that removes the clot once it has done its job. Together they frame hemostasis as a balance between clotting and anticlotting forces, the model needed to reason about both bleeding and thrombosis.",
+        "placement": "After the cascade, because each regulator acts on a cascade product (antithrombin on thrombin and factor Xa, protein C and S on factors Va and VIIIa, plasmin on fibrin): the brake makes sense only once the engine is known. Before drugs and disorders, because heparin works through antithrombin, warfarin lowers protein C, and thrombophilias are failures of these brakes."
+      },
+      {
+        "id": "labs",
+        "label": "Lab assessment",
+        "rationale": "Each test is a window onto one part of the system: platelet count for primary hemostasis, PT/INR and aPTT for the cascade, D-dimer and fibrinogen for clot formation and breakdown. Grouping them lets learners tie each result to the step it measures, so results are interpreted rather than memorized as normal ranges. The tests follow the same order as the physiology.",
+        "placement": "After all of the physiology, because a test means something only once the step it measures is understood. Before drugs and disorders, because heparin is monitored with aPTT, warfarin with PT/INR, HIT shows up as a falling platelet count, and DIC is recognized from the whole panel."
+      },
+      {
+        "id": "drugs",
+        "label": "Antithrombotic drugs",
+        "rationale": "Each drug class targets a step learners already know: antiplatelets act on aggregation, heparins, warfarin and DOACs on the cascade, and thrombolytics on fibrinolysis. Taught as one unit, in the same order as the physiology, pharmacology becomes an application of mechanism, and each class's bleeding risk and monitoring test follow from its target.",
+        "placement": "After the labs, because anticoagulant dosing is adjusted by aPTT and PT/INR. Before the disorders by choice rather than necessity: no disorder concept requires a drug concept, but learners meet the disorders already knowing the drugs used to treat them."
+      },
+      {
+        "id": "disorders",
+        "label": "Bleeding & clotting disorders",
+        "rationale": "Each disorder is a failure at a specific point in the system: defective adhesion (von Willebrand disease), a missing factor (hemophilia), weakened brakes (thrombophilia) or system-wide consumption (DIC). Studying them together lets learners contrast bleeding with clotting and practice reasoning from a lab pattern back to the broken step.",
+        "placement": "Last, because it is the most integrative section: DIC alone draws on four lab tests and on the balance between clotting and fibrinolysis. Ending here turns the physiology, labs and drugs into clinical reasoning, which is the goal of the map."
+      }
+    ],
+    "items": [
+      {
+        "id": "hemostasis-purpose",
+        "label": "Purpose of hemostasis",
+        "group": "primary",
+        "notes": "Hemostasis stops bleeding at an injury while keeping blood fluid everywhere else.\n- Phases: vascular spasm, platelet plug, coagulation (fibrin clot), then fibrinolysis\n- Healthy hemostasis is a balance between clotting and anticlotting forces",
+        "placement": "Opens the map as an advance organizer: the goal (stop bleeding at the injury, keep blood fluid everywhere else) that every later concept serves.",
+        "x": 40,
+        "y": 76
+      },
+      {
+        "id": "vascular-spasm",
+        "label": "Vascular spasm",
+        "group": "primary",
+        "notes": "Injured vessels constrict right away (local reflexes and endothelin), slowing blood loss.\n- Effective alone only for small vessels\n- Buys time for the platelet plug to form",
+        "placement": "The first and simplest response to injury. It needs only the purpose of hemostasis, and it buys time for everything that follows.",
+        "x": 280,
+        "y": 76
+      },
+      {
+        "id": "endothelium",
+        "label": "Endothelium: anti- vs procoagulant",
+        "group": "primary",
+        "notes": "Healthy endothelium keeps blood fluid: prostacyclin, nitric oxide, thrombomodulin, heparan sulfate and tPA.\n\nInjury exposes subendothelial collagen and tissue factor, switching the site to procoagulant.",
+        "placement": "Comes before the platelet steps, because the switch from an anticoagulant to a procoagulant surface explains why platelets stick only where the vessel is damaged.",
+        "x": 263,
+        "y": 129
+      },
+      {
+        "id": "platelets",
+        "label": "Platelet basics",
+        "group": "primary",
+        "notes": "Platelets are anucleate fragments of bone-marrow megakaryocytes; thrombopoietin (made in the liver) drives production.\n- Lifespan about 7–10 days; about a third are held in the spleen\n- Granules store ADP, serotonin, calcium, fibrinogen and vWF",
+        "placement": "Learners need to know what platelets are and what they carry before following what they do in adhesion, activation and aggregation.",
+        "x": 284,
+        "y": 199
+      },
+      {
+        "id": "platelet-adhesion",
+        "label": "Platelet adhesion",
+        "group": "primary",
+        "notes": "von Willebrand factor (vWF) bridges exposed collagen to the platelet receptor GPIb, especially under high shear.\n- Platelets also bind collagen directly (GPVI)\n- Adhesion is the first step of the platelet plug",
+        "placement": "The first platelet step. It joins two earlier ideas: the exposed collagen and von Willebrand factor of the injured wall, and the platelet's receptors.",
+        "x": 497,
+        "y": 168
+      },
+      {
+        "id": "platelet-activation",
+        "label": "Platelet activation & secretion",
+        "group": "primary",
+        "notes": "Adherent platelets change shape, release granule contents (ADP, serotonin) and make thromboxane A2 via COX-1.\n- ADP and thromboxane A2 recruit and activate more platelets\n- Activated platelets expose phospholipid surfaces for clotting factors",
+        "placement": "Follows adhesion because binding is what triggers activation, and the ADP and thromboxane A2 released here are what recruit more platelets.",
+        "x": 729,
+        "y": 160
+      },
+      {
+        "id": "platelet-aggregation",
+        "label": "Platelet aggregation",
+        "group": "primary",
+        "notes": "Activated GPIIb/IIIa receptors bind fibrinogen, linking platelets into a primary platelet plug.\n- The plug is fragile until fibrin reinforces it\n- GPIIb/IIIa is the final common step of aggregation",
+        "placement": "Closes the section with the finished platelet plug, the outcome the platelet steps build toward and the target of antiplatelet drugs later.",
+        "x": 955,
+        "y": 168
+      },
+      {
+        "id": "platelet-count",
+        "label": "Platelet count",
+        "group": "labs",
+        "notes": "Typical adult reference range is about 150,000–400,000/µL; ranges vary by lab.\n- Thrombocytopenia raises bleeding risk; spontaneous bleeding becomes more likely at very low counts\n- A normal count says nothing about platelet function",
+        "placement": "Opens the labs with the test for primary hemostasis, following the same order as the physiology sections.",
+        "x": 1187,
+        "y": 577
+      },
+      {
+        "id": "coag-factors",
+        "label": "Coagulation factors",
+        "group": "cascade",
+        "notes": "Most factors are made in the liver and circulate as inactive zymogens; \"a\" marks the active form (Xa).\n- Roman numerals reflect order of discovery, not order in the cascade\n- Many are serine proteases; V and VIII are cofactors; fibrinogen is factor I",
+        "placement": "Opens the cascade by introducing the players (numbered factors, inactive precursors, enzymes), so the pathways read as interactions between known players.",
+        "x": 268,
+        "y": 353
+      },
+      {
+        "id": "vitamin-k",
+        "label": "Vitamin K & calcium",
+        "group": "cascade",
+        "notes": "Vitamin K lets the liver gamma-carboxylate factors II, VII, IX and X and proteins C and S.\n- Carboxylation lets them bind calcium and anchor to phospholipid surfaces\n- VKORC1 recycles vitamin K; this is the enzyme warfarin blocks",
+        "placement": "Comes before the pathways because the vitamin K–dependent factors and calcium are needed for them to work. It also lays the groundwork for warfarin.",
+        "x": 489,
+        "y": 459
+      },
+      {
+        "id": "extrinsic-pathway",
+        "label": "Extrinsic (tissue factor) pathway",
+        "group": "cascade",
+        "notes": "Tissue factor exposed by injury binds factor VIIa; the TF–VIIa complex activates factor X (and IX).\n- This is how coagulation starts in the body\n- Assessed by the PT/INR",
+        "placement": "The first pathway taught because it is how clotting actually starts in the body: tissue factor from the injured vessel meets factor VII.",
+        "x": 718,
+        "y": 353
+      },
+      {
+        "id": "intrinsic-pathway",
+        "label": "Intrinsic (contact) pathway",
+        "group": "cascade",
+        "notes": "XIIa activates XI; XIa activates IX; IXa with cofactor VIIIa (the \"tenase\" complex) activates X.\n- Factor XII deficiency prolongs the aPTT but doesn't cause bleeding\n- VIII and IX are the factors missing in hemophilia A and B",
+        "placement": "Taught second: in the body it mainly amplifies thrombin generation, and following the extrinsic pathway lets learners contrast the two triggers before they converge.",
+        "x": 707,
+        "y": 423
+      },
+      {
+        "id": "common-pathway",
+        "label": "Common pathway",
+        "group": "cascade",
+        "notes": "Xa with cofactor Va (the prothrombinase complex) converts prothrombin (II) to thrombin (IIa).\n- Assembles on phospholipid surfaces, with calcium\n- Both the extrinsic and intrinsic pathways feed into it",
+        "placement": "Comes after both pathways because it is where they converge on factor X; the classic Y-shaped model is complete only here.",
+        "x": 961,
+        "y": 392
+      },
+      {
+        "id": "thrombin",
+        "label": "Thrombin's actions",
+        "group": "cascade",
+        "notes": "Thrombin converts fibrinogen to fibrin and activates factors V, VIII, XI and XIII and platelets (PAR receptors).\n- This positive feedback produces a thrombin burst\n- Bound to thrombomodulin it turns anticoagulant, activating protein C",
+        "placement": "The central product of the cascade, placed right after the pathway that makes it. Its several actions explain amplification and set up the regulators.",
+        "x": 1170,
+        "y": 392
+      },
+      {
+        "id": "fibrin",
+        "label": "Fibrin formation & stabilization",
+        "group": "cascade",
+        "notes": "Fibrin strands polymerize through the platelet plug; factor XIIIa cross-links them into a stable clot.\n- The result is the secondary hemostatic plug\n- Clot retraction by platelets pulls wound edges together",
+        "placement": "The end point of the cascade: thrombin turns fibrinogen into fibrin, and factor XIII stabilizes the mesh.",
+        "x": 1395,
+        "y": 423
+      },
+      {
+        "id": "cell-based-model",
+        "label": "Cell-based model of coagulation",
+        "group": "cascade",
+        "notes": "Today coagulation is described on cell surfaces, not as separate pathways:\n- Initiation: TF-bearing cells make a little thrombin\n- Amplification: thrombin activates platelets and factors V, VIII and XI\n- Propagation: tenase and prothrombinase on platelets make a thrombin burst",
+        "placement": "Placed last on purpose: learners master the simpler classic pathways first, then refine them into the more accurate cell-based model, which ties platelets and the cascade together.",
+        "x": 1387,
+        "y": 353
+      },
+      {
+        "id": "antithrombin",
+        "label": "Antithrombin",
+        "group": "regulation",
+        "notes": "Antithrombin inactivates thrombin and factor Xa (and IXa, XIa).\n- Heparin accelerates it dramatically; this is how heparins work\n- Inherited deficiency increases clot risk",
+        "placement": "The first brake, right after thrombin because it inactivates thrombin and factor Xa. It is also how heparin works, which comes later.",
+        "x": 1410,
+        "y": 955
+      },
+      {
+        "id": "protein-c-s",
+        "label": "Protein C and protein S",
+        "group": "regulation",
+        "notes": "Thrombin bound to endothelial thrombomodulin activates protein C; with cofactor protein S it inactivates Va and VIIIa.\n- Both are vitamin K–dependent\n- Factor V Leiden resists this inactivation",
+        "placement": "The second brake. It needs thrombin (bound to thrombomodulin) to switch on, and it explains warfarin's early clotting risk and some thrombophilias.",
+        "x": 1379,
+        "y": 1008
+      },
+      {
+        "id": "tfpi",
+        "label": "Tissue factor pathway inhibitor",
+        "group": "regulation",
+        "notes": "TFPI shuts down the TF–VIIa complex once some factor Xa has formed.\n- It limits initiation, which is why amplification on platelets is needed to sustain clotting",
+        "placement": "Completes the brakes by shutting down the trigger (tissue factor with factor VIIa), so learners see regulation at the start of the cascade as well as the end.",
+        "x": 1160,
+        "y": 955
+      },
+      {
+        "id": "fibrinolysis",
+        "label": "Fibrinolysis",
+        "group": "regulation",
+        "notes": "tPA from endothelium converts plasminogen to plasmin, which breaks fibrin into fibrin degradation products.\n- PAI-1 inhibits tPA; alpha-2-antiplasmin inhibits plasmin\n- Keeps clots local and temporary",
+        "placement": "Ends the physiology with clot breakdown. It needs fibrin, and it leads to D-dimer and to thrombolytic drugs.",
+        "x": 1654,
+        "y": 955
+      },
+      {
+        "id": "d-dimer-fibrinogen",
+        "label": "D-dimer and fibrinogen",
+        "group": "labs",
+        "notes": "D-dimer is made when plasmin breaks down cross-linked fibrin: it shows clot formation and breakdown.\n- Sensitive but not specific; a normal result helps rule out VTE when clinical probability is low\n- Fibrinogen (factor I) falls when clotting consumes it, as in DIC",
+        "placement": "Closes the labs with tests of clot formation and breakdown, mirroring fibrinolysis as the last physiology step. Both are needed to recognize DIC.",
+        "x": 1866,
+        "y": 683
+      },
+      {
+        "id": "pt-inr",
+        "label": "PT/INR",
+        "group": "labs",
+        "notes": "Prothrombin time tests the extrinsic and common pathways (VII, X, V, II, fibrinogen).\n- The INR standardizes PT across labs\n- Used to monitor warfarin; many indications target INR 2–3",
+        "placement": "Tests the extrinsic and common pathways. It comes before aPTT to match the order the pathways were taught, and it is needed for warfarin.",
+        "x": 1208,
+        "y": 630
+      },
+      {
+        "id": "aptt",
+        "label": "aPTT",
+        "group": "labs",
+        "notes": "Activated partial thromboplastin time tests the intrinsic and common pathways (XII, XI, IX, VIII, X, V, II, fibrinogen).\n- Used to monitor unfractionated heparin (some protocols use anti-Xa levels instead)\n- Prolonged in hemophilia A and B",
+        "placement": "Tests the intrinsic and common pathways. Contrasting it with PT/INR lets learners locate a defect, and it sets up heparin monitoring and hemophilia.",
+        "x": 1212,
+        "y": 683
+      },
+      {
+        "id": "antiplatelets",
+        "label": "Antiplatelet drugs",
+        "group": "drugs",
+        "notes": "- Aspirin irreversibly blocks COX-1, cutting thromboxane A2 for the platelet's lifespan\n- P2Y12 inhibitors (such as clopidogrel) block ADP signaling\n- IV GPIIb/IIIa inhibitors block aggregation directly\nUsed mainly to prevent arterial clots.",
+        "placement": "First, because they act on the earliest step (platelet aggregation), so the drugs follow the same path as the physiology.",
+        "x": 1174,
+        "y": 168
+      },
+      {
+        "id": "heparins",
+        "label": "Heparins",
+        "group": "drugs",
+        "notes": "Unfractionated heparin (UFH) and low-molecular-weight heparin (LMWH) work through antithrombin.\n- UFH inhibits thrombin and Xa, has a short half-life, and is monitored by aPTT or anti-Xa\n- LMWH acts mainly on Xa and usually needs no routine monitoring\n- Protamine fully reverses UFH and only partly reverses LMWH",
+        "placement": "The first anticoagulant, because its mechanism is antithrombin, just learned, and unfractionated heparin is monitored with aPTT.",
+        "x": 1661,
+        "y": 199
+      },
+      {
+        "id": "hit",
+        "label": "Heparin-induced thrombocytopenia",
+        "group": "drugs",
+        "notes": "An immune reaction: antibodies to PF4–heparin complexes activate platelets.\n- Platelet count typically falls by more than 50% about 5–10 days after starting heparin\n- Paradoxically causes clots; stop all heparin and use a non-heparin anticoagulant per protocol",
+        "placement": "Right after heparins: a heparin complication recognized by a falling platelet count, so both prerequisites are fresh.",
+        "x": 1882,
+        "y": 129
+      },
+      {
+        "id": "warfarin",
+        "label": "Warfarin",
+        "group": "drugs",
+        "notes": "Blocks VKORC1, lowering functional II, VII, IX and X; monitored with the INR.\n- Full effect takes days; protein C also falls early, so acute clots are bridged with heparin\n- Many drug and dietary vitamin K interactions; consistency matters\n- Reversed with vitamin K; prothrombin complex concentrate for serious bleeding",
+        "placement": "Follows heparin to contrast a fast injected drug with a slow oral one. It builds on vitamin K, PT/INR monitoring and protein C, the reason for bridging with heparin.",
+        "x": 1663,
+        "y": 252
+      },
+      {
+        "id": "doacs",
+        "label": "Direct oral anticoagulants",
+        "group": "drugs",
+        "notes": "- Dabigatran directly inhibits thrombin\n- Apixaban, rivaroxaban and edoxaban inhibit factor Xa\nFixed doses with no routine INR monitoring; kidney function and interactions still matter. Dabigatran can be reversed with idarucizumab; check current guidance for Xa-inhibitor reversal.",
+        "placement": "After warfarin because DOACs are easiest to understand by contrast: fixed dosing, no routine INR monitoring, and a single direct target.",
+        "x": 1859,
+        "y": 252
+      },
+      {
+        "id": "thrombolytics",
+        "label": "Thrombolytics",
+        "group": "drugs",
+        "notes": "Recombinant tPA (such as alteplase) converts plasminogen to plasmin to dissolve an existing clot.\n- Used for selected strokes, MIs and massive PE under strict criteria\n- The main risk is serious bleeding, including intracranial",
+        "placement": "The last drug class, matching fibrinolysis as the last physiology step. It is the only class that dissolves an existing clot rather than preventing one.",
+        "x": 1894,
+        "y": 76
+      },
+      {
+        "id": "hemophilia",
+        "label": "Hemophilia A and B",
+        "group": "disorders",
+        "notes": "X-linked deficiencies of factor VIII (A) or IX (B), so mostly affecting males.\n- Prolonged aPTT with normal PT and platelet count\n- Bleeding into joints and muscles is typical\n- Treated with factor replacement or newer agents (such as emicizumab for A)",
+        "placement": "A missing cascade factor, recognized by a prolonged aPTT. Placed after von Willebrand disease so learners can contrast skin and mucosal bleeding with deep joint and muscle bleeding.",
+        "x": 1390,
+        "y": 784
+      },
+      {
+        "id": "vwd",
+        "label": "von Willebrand disease",
+        "group": "disorders",
+        "notes": "The most common inherited bleeding disorder: too little or faulty vWF impairs platelet adhesion.\n- vWF also protects factor VIII, which may be low too\n- Mucocutaneous bleeding: nosebleeds, easy bruising, heavy menstrual bleeding\n- Desmopressin helps many people with type 1",
+        "placement": "The first disorder because it is a defect of primary hemostasis (platelet adhesion), matching the physiology order. It also sets up the contrast with hemophilia.",
+        "x": 718,
+        "y": 784
+      },
+      {
+        "id": "thrombophilia",
+        "label": "Thrombosis & thrombophilia",
+        "group": "disorders",
+        "notes": "Virchow's triad: stasis, endothelial injury and hypercoagulability.\n- Inherited: factor V Leiden, prothrombin G20210A, and protein C, protein S or antithrombin deficiency\n- Acquired: immobility, surgery, cancer, estrogen, antiphospholipid syndrome",
+        "placement": "Turns from bleeding to clotting: failures of the brakes (antithrombin, protein C and S) learned in the regulation section.",
+        "x": 1602,
+        "y": 784
+      },
+      {
+        "id": "dic",
+        "label": "Disseminated intravascular coagulation",
+        "group": "disorders",
+        "notes": "Widespread clotting consumes platelets and factors, causing small-vessel clots and bleeding at the same time.\n- Triggers include sepsis, trauma, obstetric complications and cancer\n- Labs: low platelets and fibrinogen, prolonged PT/aPTT, high D-dimer\n- Treat the underlying cause and support as needed",
+        "placement": "The capstone: clotting and bleeding at the same time, recognized only by combining the whole lab panel, so it comes last.",
+        "x": 2100,
+        "y": 784
+      },
+      {
+        "id": "no-factor-vi",
+        "label": "Why there's no factor VI",
+        "kind": "digression",
+        "group": "cascade",
+        "notes": "Factor VI was named, then found to be activated factor V (Va), so the number was retired.",
+        "placement": "An optional aside placed right after the factor list, where the gap in the numbering is most likely to prompt the question.",
+        "x": 475,
+        "y": 353
+      },
+      {
+        "id": "horseshoe-crab",
+        "label": "Horseshoe crab clotting",
+        "kind": "digression",
+        "group": "cascade",
+        "notes": "Horseshoe crab blood cells clot in response to bacterial endotoxin.\n- Their extract (the LAL test) is used to check injectable drugs and devices for endotoxin",
+        "placement": "Optional comparative biology, placed with the factors because it shows the same cascade logic in another animal.",
+        "x": 476,
+        "y": 406
+      },
+      {
+        "id": "vitamin-k-name",
+        "label": "How vitamin K got its name",
+        "kind": "digression",
+        "group": "cascade",
+        "notes": "Henrik Dam named it for \"Koagulation\" in the 1930s, after chicks fed a fat-free diet developed bleeding.",
+        "placement": "Optional history, placed right after vitamin K while the term is fresh.",
+        "x": 706,
+        "y": 476
+      },
+      {
+        "id": "sweet-clover",
+        "label": "Warfarin and sweet clover",
+        "kind": "digression",
+        "group": "drugs",
+        "notes": "Cattle bled to death after eating spoiled sweet clover hay containing dicoumarol.\n- Research at the University of Wisconsin led to warfarin, named for the Wisconsin Alumni Research Foundation (WARF)",
+        "placement": "Optional history right after warfarin; the story of its discovery reinforces the vitamin K mechanism.",
+        "x": 1857,
+        "y": 199
+      },
+      {
+        "id": "royal-disease",
+        "label": "Hemophilia in European royalty",
+        "kind": "digression",
+        "group": "disorders",
+        "notes": "Queen Victoria passed hemophilia to royal families across Europe.\n- DNA from the Romanov family's remains later showed it was hemophilia B",
+        "placement": "Optional history right after hemophilia, illustrating X-linked inheritance.",
+        "x": 1616,
+        "y": 837
+      }
+    ],
+    "edges": [
+      {
+        "from": "hemostasis-purpose",
+        "to": "vascular-spasm"
+      },
+      {
+        "from": "hemostasis-purpose",
+        "to": "endothelium"
+      },
+      {
+        "from": "hemostasis-purpose",
+        "to": "platelets"
+      },
+      {
+        "from": "hemostasis-purpose",
+        "to": "coag-factors"
+      },
+      {
+        "from": "endothelium",
+        "to": "platelet-adhesion"
+      },
+      {
+        "from": "platelets",
+        "to": "platelet-adhesion"
+      },
+      {
+        "from": "platelet-adhesion",
+        "to": "platelet-activation"
+      },
+      {
+        "from": "platelet-activation",
+        "to": "platelet-aggregation"
+      },
+      {
+        "from": "platelets",
+        "to": "platelet-count"
+      },
+      {
+        "from": "coag-factors",
+        "to": "vitamin-k"
+      },
+      {
+        "from": "vitamin-k",
+        "to": "extrinsic-pathway"
+      },
+      {
+        "from": "endothelium",
+        "to": "extrinsic-pathway"
+      },
+      {
+        "from": "vitamin-k",
+        "to": "intrinsic-pathway"
+      },
+      {
+        "from": "extrinsic-pathway",
+        "to": "common-pathway"
+      },
+      {
+        "from": "intrinsic-pathway",
+        "to": "common-pathway"
+      },
+      {
+        "from": "common-pathway",
+        "to": "thrombin"
+      },
+      {
+        "from": "thrombin",
+        "to": "fibrin"
+      },
+      {
+        "from": "thrombin",
+        "to": "cell-based-model"
+      },
+      {
+        "from": "platelet-aggregation",
+        "to": "cell-based-model"
+      },
+      {
+        "from": "thrombin",
+        "to": "antithrombin"
+      },
+      {
+        "from": "thrombin",
+        "to": "protein-c-s"
+      },
+      {
+        "from": "common-pathway",
+        "to": "tfpi"
+      },
+      {
+        "from": "fibrin",
+        "to": "fibrinolysis"
+      },
+      {
+        "from": "fibrinolysis",
+        "to": "d-dimer-fibrinogen"
+      },
+      {
+        "from": "common-pathway",
+        "to": "pt-inr"
+      },
+      {
+        "from": "common-pathway",
+        "to": "aptt"
+      },
+      {
+        "from": "platelet-aggregation",
+        "to": "antiplatelets"
+      },
+      {
+        "from": "antithrombin",
+        "to": "heparins"
+      },
+      {
+        "from": "aptt",
+        "to": "heparins"
+      },
+      {
+        "from": "heparins",
+        "to": "hit"
+      },
+      {
+        "from": "platelet-count",
+        "to": "hit"
+      },
+      {
+        "from": "pt-inr",
+        "to": "warfarin"
+      },
+      {
+        "from": "protein-c-s",
+        "to": "warfarin"
+      },
+      {
+        "from": "warfarin",
+        "to": "doacs"
+      },
+      {
+        "from": "fibrinolysis",
+        "to": "thrombolytics"
+      },
+      {
+        "from": "aptt",
+        "to": "hemophilia"
+      },
+      {
+        "from": "platelet-adhesion",
+        "to": "vwd"
+      },
+      {
+        "from": "protein-c-s",
+        "to": "thrombophilia"
+      },
+      {
+        "from": "antithrombin",
+        "to": "thrombophilia"
+      },
+      {
+        "from": "d-dimer-fibrinogen",
+        "to": "dic"
+      },
+      {
+        "from": "pt-inr",
+        "to": "dic"
+      },
+      {
+        "from": "aptt",
+        "to": "dic"
+      },
+      {
+        "from": "platelet-count",
+        "to": "dic"
+      },
+      {
+        "from": "coag-factors",
+        "to": "no-factor-vi"
+      },
+      {
+        "from": "coag-factors",
+        "to": "horseshoe-crab"
+      },
+      {
+        "from": "vitamin-k",
+        "to": "vitamin-k-name"
+      },
+      {
+        "from": "warfarin",
+        "to": "sweet-clover"
+      },
+      {
+        "from": "hemophilia",
+        "to": "royal-disease"
+      }
+    ],
+    "sequence": [
+      "hemostasis-purpose",
+      "vascular-spasm",
+      "endothelium",
+      "platelets",
+      "platelet-adhesion",
+      "platelet-activation",
+      "platelet-aggregation",
+      "coag-factors",
+      "no-factor-vi",
+      "horseshoe-crab",
+      "vitamin-k",
+      "vitamin-k-name",
+      "extrinsic-pathway",
+      "intrinsic-pathway",
+      "common-pathway",
+      "thrombin",
+      "fibrin",
+      "cell-based-model",
+      "antithrombin",
+      "protein-c-s",
+      "tfpi",
+      "fibrinolysis",
+      "platelet-count",
+      "pt-inr",
+      "aptt",
+      "d-dimer-fibrinogen",
+      "antiplatelets",
+      "heparins",
+      "hit",
+      "warfarin",
+      "sweet-clover",
+      "doacs",
+      "thrombolytics",
+      "vwd",
+      "hemophilia",
+      "royal-disease",
+      "thrombophilia",
+      "dic"
+    ],
+    "glossary": [
+      {
+        "id": "t-hemostasis",
+        "term": "Hemostasis",
+        "definition": "The body's process of stopping bleeding at an injury while keeping blood fluid everywhere else."
+      },
+      {
+        "id": "t-endothelium",
+        "term": "Endothelium",
+        "definition": "The single layer of cells lining the inside of blood vessels."
+      },
+      {
+        "id": "t-endothelin",
+        "term": "Endothelin",
+        "definition": "A peptide released by endothelial cells that causes strong vasoconstriction."
+      },
+      {
+        "id": "t-prostacyclin",
+        "term": "Prostacyclin",
+        "definition": "A substance made by healthy endothelium that widens vessels and stops platelets from activating."
+      },
+      {
+        "id": "t-thrombomodulin",
+        "term": "Thrombomodulin",
+        "definition": "An endothelial surface protein that binds thrombin and switches it from clotting to activating protein C."
+      },
+      {
+        "id": "t-heparan-sulfate",
+        "term": "Heparan sulfate",
+        "definition": "A molecule on the endothelial surface that helps antithrombin inactivate clotting enzymes."
+      },
+      {
+        "id": "t-tissue-factor",
+        "term": "Tissue factor",
+        "definition": "A membrane protein exposed when a vessel is injured; it binds factor VIIa and starts coagulation.",
+        "aliases": [
+          "TF"
+        ]
+      },
+      {
+        "id": "t-megakaryocytes",
+        "term": "Megakaryocytes",
+        "definition": "Large bone-marrow cells that produce platelets by shedding fragments of their cytoplasm.",
+        "aliases": [
+          "megakaryocyte"
+        ]
+      },
+      {
+        "id": "t-thrombopoietin",
+        "term": "Thrombopoietin",
+        "definition": "A hormone, made mainly by the liver, that stimulates platelet production."
+      },
+      {
+        "id": "t-von-willebrand-factor",
+        "term": "von Willebrand factor",
+        "definition": "A large plasma protein that anchors platelets to exposed collagen and carries factor VIII in the blood.",
+        "aliases": [
+          "vWF"
+        ]
+      },
+      {
+        "id": "t-gpib",
+        "term": "GPIb",
+        "definition": "Glycoprotein Ib: a platelet receptor that binds von Willebrand factor, starting adhesion."
+      },
+      {
+        "id": "t-gpvi",
+        "term": "GPVI",
+        "definition": "Glycoprotein VI: a platelet receptor that binds collagen directly."
+      },
+      {
+        "id": "t-gpiib-iiia",
+        "term": "GPIIb/IIIa",
+        "definition": "Glycoprotein IIb/IIIa: a platelet receptor that, once activated, binds fibrinogen to link platelets together."
+      },
+      {
+        "id": "t-thromboxane-a2",
+        "term": "thromboxane A2",
+        "definition": "A short-lived lipid made by activated platelets through COX-1; it recruits more platelets and constricts vessels."
+      },
+      {
+        "id": "t-cox-1",
+        "term": "COX-1",
+        "definition": "Cyclooxygenase-1: the enzyme platelets use to make thromboxane A2. Aspirin blocks it permanently."
+      },
+      {
+        "id": "t-adp",
+        "term": "ADP",
+        "definition": "Adenosine diphosphate: released from platelet granules, it activates nearby platelets."
+      },
+      {
+        "id": "t-zymogens",
+        "term": "Zymogens",
+        "definition": "Inactive precursor forms of enzymes that must be cut (activated) before they work.",
+        "aliases": [
+          "zymogen"
+        ]
+      },
+      {
+        "id": "t-serine-proteases",
+        "term": "Serine proteases",
+        "definition": "Enzymes that cut other proteins using a serine in their active site; most activated clotting factors are serine proteases.",
+        "aliases": [
+          "serine protease"
+        ]
+      },
+      {
+        "id": "t-gamma-carboxylation",
+        "term": "Gamma-carboxylation",
+        "definition": "A vitamin K–dependent change the liver makes to factors II, VII, IX and X (and proteins C and S) so they can bind calcium.",
+        "aliases": [
+          "gamma-carboxylate",
+          "carboxylation"
+        ]
+      },
+      {
+        "id": "t-vkorc1",
+        "term": "VKORC1",
+        "definition": "Vitamin K epoxide reductase complex subunit 1: the enzyme that recycles vitamin K. Warfarin inhibits it."
+      },
+      {
+        "id": "t-tenase",
+        "term": "Tenase",
+        "definition": "The complex of factor IXa and its cofactor VIIIa (the intrinsic tenase) that activates factor X."
+      },
+      {
+        "id": "t-prothrombinase",
+        "term": "Prothrombinase",
+        "definition": "The complex of factor Xa and its cofactor Va on a phospholipid surface that converts prothrombin to thrombin."
+      },
+      {
+        "id": "t-prothrombin",
+        "term": "Prothrombin",
+        "definition": "Factor II: the inactive precursor of thrombin, made in the liver."
+      },
+      {
+        "id": "t-thrombin",
+        "term": "Thrombin",
+        "definition": "Factor IIa: the enzyme that converts fibrinogen to fibrin and amplifies clotting by activating other factors and platelets."
+      },
+      {
+        "id": "t-fibrinogen",
+        "term": "Fibrinogen",
+        "definition": "Factor I: a soluble plasma protein that thrombin converts into fibrin."
+      },
+      {
+        "id": "t-fibrin",
+        "term": "Fibrin",
+        "definition": "Insoluble protein strands that form the mesh of a blood clot."
+      },
+      {
+        "id": "t-par-receptors",
+        "term": "PAR receptors",
+        "definition": "Protease-activated receptors: receptors on platelets and other cells that switch on when thrombin cuts them."
+      },
+      {
+        "id": "t-antithrombin",
+        "term": "Antithrombin",
+        "definition": "A natural anticoagulant protein that inactivates thrombin and factor Xa; heparin speeds it up greatly."
+      },
+      {
+        "id": "t-protein-c",
+        "term": "Protein C",
+        "definition": "A vitamin K–dependent anticoagulant protein. Once activated, it works with protein S to inactivate factors Va and VIIIa."
+      },
+      {
+        "id": "t-factor-v-leiden",
+        "term": "Factor V Leiden",
+        "definition": "A common inherited variant of factor V that resists inactivation by activated protein C, raising the risk of clots."
+      },
+      {
+        "id": "t-plasminogen",
+        "term": "Plasminogen",
+        "definition": "The inactive precursor of plasmin; it's built into clots as they form."
+      },
+      {
+        "id": "t-plasmin",
+        "term": "Plasmin",
+        "definition": "The enzyme that breaks down fibrin, dissolving clots."
+      },
+      {
+        "id": "t-tpa",
+        "term": "tPA",
+        "definition": "Tissue plasminogen activator: released by endothelium, it converts plasminogen to plasmin."
+      },
+      {
+        "id": "t-pai-1",
+        "term": "PAI-1",
+        "definition": "Plasminogen activator inhibitor-1: the main inhibitor of tPA."
+      },
+      {
+        "id": "t-alpha-2-antiplasmin",
+        "term": "alpha-2-antiplasmin",
+        "definition": "The main circulating inhibitor of plasmin."
+      },
+      {
+        "id": "t-fibrin-degradation-products",
+        "term": "Fibrin degradation products",
+        "definition": "Fragments left when plasmin breaks down fibrin; D-dimer is one of them."
+      },
+      {
+        "id": "t-d-dimer",
+        "term": "D-dimer",
+        "definition": "A fragment of cross-linked fibrin released when a clot is broken down. High levels mean clots are forming and breaking down."
+      },
+      {
+        "id": "t-vte",
+        "term": "VTE",
+        "definition": "Venous thromboembolism: deep vein thrombosis, pulmonary embolism, or both."
+      },
+      {
+        "id": "t-dic",
+        "term": "DIC",
+        "definition": "Disseminated intravascular coagulation: widespread inappropriate clotting that uses up platelets and clotting factors, causing both clots and bleeding."
+      },
+      {
+        "id": "t-thrombocytopenia",
+        "term": "Thrombocytopenia",
+        "definition": "A platelet count below the normal range."
+      },
+      {
+        "id": "t-prothrombin-time",
+        "term": "Prothrombin time",
+        "definition": "A blood test of the extrinsic and common pathways; reported together with the INR.",
+        "aliases": [
+          "PT"
+        ]
+      },
+      {
+        "id": "t-inr",
+        "term": "INR",
+        "definition": "International normalized ratio: the PT result standardized so it can be compared between labs; used to monitor warfarin."
+      },
+      {
+        "id": "t-activated-partial-thromboplastin-time",
+        "term": "Activated partial thromboplastin time",
+        "definition": "A blood test of the intrinsic and common pathways; used to monitor unfractionated heparin.",
+        "aliases": [
+          "aPTT"
+        ]
+      },
+      {
+        "id": "t-anti-xa",
+        "term": "anti-Xa",
+        "definition": "A test of heparin's effect that measures how strongly a blood sample inhibits factor Xa."
+      },
+      {
+        "id": "t-p2y12",
+        "term": "P2Y12",
+        "definition": "A platelet receptor for ADP; drugs such as clopidogrel block it."
+      },
+      {
+        "id": "t-unfractionated-heparin",
+        "term": "Unfractionated heparin",
+        "definition": "Standard heparin: an injectable anticoagulant that works through antithrombin to inhibit thrombin and factor Xa.",
+        "aliases": [
+          "UFH"
+        ]
+      },
+      {
+        "id": "t-low-molecular-weight-heparin",
+        "term": "Low-molecular-weight heparin",
+        "definition": "Smaller heparin fragments (such as enoxaparin) that act mainly on factor Xa and have a more predictable effect.",
+        "aliases": [
+          "LMWH"
+        ]
+      },
+      {
+        "id": "t-protamine",
+        "term": "Protamine",
+        "definition": "A drug that binds and neutralizes heparin."
+      },
+      {
+        "id": "t-pf4",
+        "term": "PF4",
+        "definition": "Platelet factor 4: a platelet protein. In HIT, antibodies target PF4 bound to heparin."
+      },
+      {
+        "id": "t-prothrombin-complex-concentrate",
+        "term": "Prothrombin complex concentrate",
+        "definition": "A concentrate of vitamin K–dependent clotting factors used to reverse warfarin quickly in serious bleeding."
+      },
+      {
+        "id": "t-idarucizumab",
+        "term": "Idarucizumab",
+        "definition": "An antibody fragment that binds dabigatran and reverses its effect."
+      },
+      {
+        "id": "t-alteplase",
+        "term": "Alteplase",
+        "definition": "Recombinant tissue plasminogen activator, given to dissolve clots in selected strokes, heart attacks and pulmonary emboli."
+      },
+      {
+        "id": "t-emicizumab",
+        "term": "Emicizumab",
+        "definition": "An antibody that mimics activated factor VIII; used to prevent bleeding in hemophilia A."
+      },
+      {
+        "id": "t-desmopressin",
+        "term": "Desmopressin",
+        "definition": "A synthetic hormone that releases stored von Willebrand factor and factor VIII into the blood."
+      },
+      {
+        "id": "t-mucocutaneous",
+        "term": "Mucocutaneous",
+        "definition": "Involving the skin and mucous membranes, such as the nose, gums and the lining of the uterus."
+      },
+      {
+        "id": "t-virchow-s-triad",
+        "term": "Virchow's triad",
+        "definition": "The three factors that promote thrombosis: slow or stagnant blood flow, vessel wall injury and hypercoagulability."
+      },
+      {
+        "id": "t-hypercoagulability",
+        "term": "Hypercoagulability",
+        "definition": "An increased tendency of the blood to clot."
+      },
+      {
+        "id": "t-antiphospholipid-syndrome",
+        "term": "Antiphospholipid syndrome",
+        "definition": "An autoimmune condition in which antibodies against phospholipid-binding proteins raise the risk of clots and pregnancy loss."
+      },
+      {
+        "id": "t-endotoxin",
+        "term": "Endotoxin",
+        "definition": "A toxic molecule (lipopolysaccharide) from the outer membrane of gram-negative bacteria."
+      },
+      {
+        "id": "t-lal-test",
+        "term": "LAL test",
+        "definition": "Limulus amebocyte lysate test: uses horseshoe crab blood cells to detect bacterial endotoxin."
+      },
+      {
+        "id": "t-dicoumarol",
+        "term": "Dicoumarol",
+        "definition": "An anticoagulant compound that forms in spoiled sweet clover; it blocks vitamin K recycling."
+      }
+    ]
+  }
+}
