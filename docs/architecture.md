@@ -1,0 +1,99 @@
+# Architecture
+
+## Layout
+
+```
+┌──┬────────────┬──────────────────────────────────────┐
+│A │ Sidebar    │ Tab strip                            │
+│c │ (active    ├──────────────────────────────────────┤
+│t │  app's     │ Editor area (tab bodies)             │
+│i │  view)     │                                      │
+│v │            ├──────────────────────────────────────┤
+│i │            │ Panel (Output)                       │
+│t │            │                                      │
+│y │            │                                      │
+├──┴────────────┴──────────────────────────────────────┤
+│ Status bar                                           │
+└──────────────────────────────────────────────────────┘
+```
+
+- **Activity bar**: one icon per sub-app, plus Welcome and Command Palette at the bottom. Clicking the active app's icon toggles the sidebar.
+- **Sidebar**: each app gets one persistent sidebar view, and only the active app's view is shown.
+- **Editor area**: one shared tab strip. Tabs from different apps can sit side by side.
+- **Panel**: an Output log that every app can write to.
+- **Status bar**: items belong to an app and show only while that app's tab is active, unless an item is marked `global`.
+- **Overlays**: the command palette and quick pick, dialogs, prompts and toasts. These are owned by the shell and offered to apps through the API.
+
+## Code layout
+
+```
+src/
+  main.ts                 app registry: the only place apps are listed
+  shell/
+    types.ts              THE PLUGIN CONTRACT (SubApp, AppContext, ShellAPI…)
+    shell.ts              layout, tabs, commands, status bar, panel, theme
+    overlays.ts           quick pick, dialog, prompt, toasts
+    keys.ts               keybinding parsing and formatting
+    storage.ts            namespaced localStorage with in-memory fallback
+    icons.ts              shared SVG icon set
+    shell.css             layout and theme variables
+  apps/
+    text-editor/
+      index.ts            SubApp definition and app logic
+      fs.ts               in-browser virtual file system
+      explorer.ts         file tree UI
+      editor.ts           CodeMirror 6 setup
+      text-editor.css
+```
+
+**Rule:** files in `src/apps/<app>/` may import types from `src/shell/types.ts` and helpers from `src/shell/icons.ts`, and nothing else from the shell. Apps never import from each other.
+
+## The plugin contract (summary)
+
+A sub-app is an object:
+
+```ts
+export const myApp: SubApp = {
+  id: "my-app",
+  title: "My App",
+  description: "One line for the Welcome tab.",
+  icon: icons.presentation,
+  activate(ctx) {
+    ctx.shell.setSidebarView({ title: "…", render: (el) => { … } });
+    ctx.shell.registerCommand({ id: "my-app.new", title: "New…", keybinding: "Alt+N", run: … });
+    ctx.shell.openTab({ id: "my-app:thing", title: "Thing", render: (el, tab) => ({ onShow, onHide, canClose, dispose }) });
+  },
+};
+```
+
+`ctx.shell` provides:
+- Sidebar: `setSidebarView`, `revealApp`
+- Tabs: `openTab`, `getTab`, `listTabs`
+- Commands: `registerCommand`, `executeCommand`
+- Status bar: `createStatusItem`
+- Output and toasts: `log`, `notify`
+- Modals: `dialog`, `prompt`, `quickPick`
+- Theme: `theme`, `onThemeChange`
+
+`ctx.storage` is key/value storage namespaced to the app (`workbench:<app-id>:<key>`).
+
+See `src/shell/types.ts` for the full, commented contract.
+
+### Conventions
+
+- Command ids are `<app-id>.<verb>`, and tab ids are `<app-id>:<something>`.
+- Keybindings use `Mod` for Ctrl/Cmd. Avoid combos the browser reserves (Ctrl+N, Ctrl+T, Ctrl+W, Ctrl+Tab). Use `whenAppActive` or `when` to scope keys like `Delete` and `F2`.
+- Style with the shell's CSS variables (`--bg`, `--fg`, `--accent`, `--border`…) so light and dark themes work automatically. Prefix CSS classes with a short app prefix (`te-` for the text editor).
+- Tabs with unsaved state set `tab.dirty = true` and implement `canClose` to ask before closing.
+
+## Adding a sub-app
+
+1. Create `src/apps/<id>/index.ts` that exports a `SubApp`.
+2. Add it to the `apps` array in `src/main.ts`.
+3. Record any contract changes in `docs/decisions.md`.
+
+## Build and deploy
+
+- `npm run dev` runs a local dev server. `npm run build` typechecks and builds into `dist/`.
+- The build is a single self-contained `dist/index.html`, using `vite-plugin-singlefile` with `base: "./"`.
+- `.github/workflows/deploy.yml` builds and deploys to GitHub Pages on every push to `main`.

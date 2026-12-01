@@ -1,0 +1,38 @@
+/* Text Editor app. Uses only the shell's theme variables. */
+
+.te-explorer { height: 100%; display: flex; flex-direction: column; }
+.te-explorer.drop-target { outline: 1px dashed var(--accent); outline-offset: -4px; background: var(--bg-hover); }
+
+.te-tree { flex: 1; padding: 2px 0 24px; outline: none; }
+.te-tree:focus-visible .te-row.selected,
+.te-tree:focus .te-row.selected { background: var(--bg-selected-focus); outline: 1px solid var(--focus); outline-offset: -1px; }
+
+.te-row {
+  --depth: 0;
+  display: flex;
+  align-items: center;
+  height: 22px;
+  padding-left: calc(8px + var(--depth) * 12px);
+  padding-right: 4px;
+  cursor: pointer;
+  color: var(--fg);
+  white-space: nowrap;
+}
+.te-row:hover { background: var(--bg-hover); }
+.te-row.selected { background: var(--bg-selected); }
+.te-row.active-file .te-label { color: var(--fg-strong); }
+
+.te-twisty { width: 16px; height: 16px; flex: none; color: var(--fg-muted); }
+.te-kind { width: 16px; height: 16px; flex: none; margin: 0 6px 0 2px; color: var(--fg-muted); }
+.te-row.folder .te-kind { color: #dcb67a; }
+.te-label { flex: 1; overflow: hidden; text-overflow: ellipsis; }
+
+.te-row-actions { display: none; gap: 1px; }
+.te-row:hover .te-row-actions { display: flex; }
+.te-row-actions .wb-icon-btn { width: 20px; height: 20px; padding: 2px; }
+
+.te-empty { padding: 16px 20px; color: var(--fg-muted); }
+.te-empty p { margin: 0 0 12px; }
+
+.te-editor-host { overflow: hidden !important; }
+.te-editor-host .cm-editor { height: 100%; }
