@@ -5,7 +5,7 @@ A knowledge space records *what* depends on *what*. It doesn't say *why* the des
 - learners see the shape of what they're learning, since Present mode shows the rationale as an advance organizer;
 - an AI model that extends the map keeps to the same reasoning.
 
-The worked example is the **Human Coagulation System** map (`knowledge-spaces/nursing/physiology/coagulation.json` in the Project). Review it first.
+The worked example is the **Human Coagulation System** map (`knowledge-spaces/nursing/hematology/coagulation.json` in the Project). Review it first.
 
 ## The three levels
 
