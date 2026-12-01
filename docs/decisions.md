@@ -2,6 +2,9 @@
 
 Newest first. Each entry records what we chose, the alternatives, and why.
 
+## 2026-11-30 · A first import keeps the file's space id
+**Bug fixed:** importing a file for the first time gave the space a new random id, so importing a later version of the same file never matched it. **Replace** wasn't offered, and a duplicate was created. Now a first import keeps the file's `space.id`, and **Import as Copy** still gets a fresh id. Spaces imported before this fix keep their random ids: import the file once more, delete the older copy, and later versions will offer Replace.
+
 ## 2026-11-30 · Present shows the Design view of the map; AI builds the glossary
 **Map on slides:** Present mode now shows the map as it looks in Design mode by default. Nothing is dimmed, and groups are folded only as they're folded in Design. The current concept is highlighted, and a section slide outlines its concepts. On large maps, the view frames the current concept's section so labels stay readable, with the rest of the map around it; wheel-zoom and drag still work. **M**, or the footer toggle, switches to the earlier focused view: other groups folded, unrelated concepts dimmed, mastered concepts colored, zoomed to the concept and its neighbors.
 **Glossary with AI:** Glossary mode has a **Copy prompt to generate the glossary…** button (**…to find more terms** once a glossary exists). The prompt contains every concept's name and notes in teaching order, plus the terms already defined, and asks any AI model to return a JSON list of new terms using the text's exact wording, with aliases for abbreviations and plurals. The reply pastes into Bulk add. After merging, any term that doesn't appear word-for-word in the notes is reported in Output, because it would never be underlined. The rationale text is left out of the prompt: glossary usage, underlining checks and the glossary slides count concept names and notes only.

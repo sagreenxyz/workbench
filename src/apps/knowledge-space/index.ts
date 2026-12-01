@@ -313,6 +313,8 @@ class KnowledgeSpaceApp {
           }
         }
         if (!replaced) {
+          // A first import keeps the file's id, so importing a later version of the same file offers Replace.
+          if (!existing && sourceId) space.id = sourceId;
           this.store.add(space);
           this.ctx.shell.revealApp();
           this.open(space.id);
