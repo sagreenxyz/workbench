@@ -1,5 +1,7 @@
 import type {
+  AIExportProvider,
   AppContext,
+  ShareTextOptions,
   Command,
   ShellAPI,
   SidebarView,
@@ -164,6 +166,7 @@ export class Shell {
   private tabHistory: string[] = [];
   private statusItems: StatusItemImpl[] = [];
   private themeListeners: ((t: Theme) => void)[] = [];
+  private aiExporters: { appId: string; provider: AIExportProvider }[] = [];
   private storage = createScopedStorage(SHELL_ID);
   private overlays: Overlays;
   private layout: LayoutState;
@@ -418,6 +421,8 @@ export class Shell {
       dialog: (opts) => shell.overlays.dialog(opts),
       prompt: (opts) => shell.overlays.prompt(opts),
       quickPick: (opts) => shell.overlays.quickPick(opts),
+      shareText: (opts) => shell.shareText(opts),
+      registerAIExport: (provider) => shell.aiExporters.push({ appId, provider }),
       get theme() {
         return shell.theme;
       },
@@ -581,7 +586,14 @@ export class Shell {
         const tips = document.createElement("p");
         tips.className = "wb-welcome-tips";
         tips.innerHTML = `Press <kbd>${formatBinding("Mod+Shift+P")}</kbd> or <kbd>F1</kbd> to see every command.`;
-        el.append(h1, sub, grid, tips);
+        const exportBtn = document.createElement("button");
+        exportBtn.className = "wb-button";
+        exportBtn.textContent = "Export workspace for an AI session…";
+        exportBtn.addEventListener("click", () => this.executeCommand("shell.exportForAI"));
+        const exportRow = document.createElement("p");
+        exportRow.className = "wb-welcome-tips";
+        exportRow.append(exportBtn);
+        el.append(h1, sub, grid, tips, exportRow);
       },
     });
   }
@@ -654,6 +666,7 @@ export class Shell {
     reg({ id: "shell.closeAllTabs", title: "Close All Tabs", category: "View", run: () => this.closeAllTabs() });
     reg({ id: "shell.nextTab", title: "Next Tab", category: "View", keybinding: "Alt+PageDown", run: () => this.cycleTab(1) });
     reg({ id: "shell.prevTab", title: "Previous Tab", category: "View", keybinding: "Alt+PageUp", run: () => this.cycleTab(-1) });
+    reg({ id: "shell.exportForAI", title: "Export Workspace for AI Session…", category: "File", run: () => this.exportWorkspaceForAI() });
     reg({ id: "shell.welcome", title: "Show Welcome", category: "Help", run: () => this.showWelcome() });
     reg({ id: "shell.clearOutput", title: "Clear Output", category: "View", run: () => { this.outputEl.innerHTML = ""; } });
     for (let i = 1; i <= 9; i++) {
@@ -662,6 +675,69 @@ export class Shell {
         if (id) this.apps.get(id)!.ctx.shell.revealApp();
       } });
     }
+  }
+
+  // ---------------------------------------------------------------- sharing & AI export
+
+  async shareText(opts: ShareTextOptions): Promise<"copied" | "downloaded" | null> {
+    const kb = Math.max(1, Math.round(new Blob([opts.text]).size / 1024));
+    const choice = await this.overlays.dialog({
+      title: opts.title,
+      message: (opts.message ? opts.message + " " : "") + `(${kb} KB)`,
+      buttons: [
+        { id: "copy", label: "Copy to Clipboard", primary: true },
+        { id: "download", label: `Download ${opts.filename}` },
+        { id: "cancel", label: "Cancel" },
+      ],
+    });
+    if (choice === "copy") {
+      try {
+        await navigator.clipboard.writeText(opts.text);
+        this.overlays.toast("Copied to the clipboard.");
+        return "copied";
+      } catch {
+        this.overlays.toast("Couldn't use the clipboard, so the file was downloaded instead.", "error");
+        downloadText(opts.text, opts.filename, opts.mimeType);
+        return "downloaded";
+      }
+    }
+    if (choice === "download") {
+      downloadText(opts.text, opts.filename, opts.mimeType);
+      return "downloaded";
+    }
+    return null;
+  }
+
+  private async exportWorkspaceForAI(): Promise<void> {
+    const sections: string[] = [];
+    for (const { appId, provider } of this.aiExporters) {
+      const title = this.apps.get(appId)?.app.title ?? appId;
+      try {
+        const body = (await provider.exportForAI()).trim();
+        if (body) sections.push(`# ${title}\n\n${body}`);
+      } catch (err) {
+        this.log(appId, `AI export failed: ${String(err)}`);
+      }
+    }
+    if (!sections.length) {
+      this.overlays.toast("There's nothing to export yet.");
+      return;
+    }
+    const date = new Date().toLocaleDateString("en-CA");
+    const text = [
+      "# Workbench export for an AI session",
+      "",
+      `Exported ${date}. Workbench is my browser-based workspace (a VS Code–style shell with sub-apps). Below is my work from each app, with instructions for how to help me continue it. Read everything first, then wait for my request. When you change something, return it in the format that section asks for, so I can import it back into Workbench.`,
+      "",
+      ...sections.flatMap((s) => ["---", "", s, ""]),
+    ].join("\n");
+    await this.shareText({
+      title: "Export workspace for an AI session",
+      message: "Paste this into any AI chat, then tell it what you'd like to do next.",
+      text,
+      filename: `workbench-ai-export-${date}.md`,
+      mimeType: "text/markdown",
+    });
   }
 
   // ---------------------------------------------------------------- panel, status, theme
@@ -709,6 +785,17 @@ export class Shell {
     this.root.dataset.theme = this.theme;
     document.documentElement.style.colorScheme = this.theme;
   }
+}
+
+function downloadText(text: string, filename: string, mimeType = "text/plain"): void {
+  const url = URL.createObjectURL(new Blob([text], { type: `${mimeType};charset=utf-8` }));
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 function clamp(v: number, min: number, max: number): number {

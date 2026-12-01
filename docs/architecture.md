@@ -51,6 +51,7 @@ src/
       designer.ts         one open space: toolbar, canvas, inspector, explore mode, undo
       canvas.ts           SVG map (pan, zoom, drag, connect); also used read-only in slides
       presenter.ts        Present mode (full-screen slides)
+      ai-export.ts        AI packages (outline + JSON) and the bundled prompts from docs/
       sample.ts           sample domain shown on first run
       knowledge-space.css
 ```
@@ -82,6 +83,7 @@ export const myApp: SubApp = {
 - Status bar: `createStatusItem`
 - Output and toasts: `log`, `notify`
 - Modals: `dialog`, `prompt`, `quickPick`
+- Sharing: `shareText` (copy or download), `registerAIExport` (contribute to the workspace AI export)
 - Theme: `theme`, `onThemeChange`
 
 `ctx.storage` is key/value storage namespaced to the app (`workbench:<app-id>:<key>`).

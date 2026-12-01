@@ -1,0 +1,36 @@
+# AI instructions: continue work on an exported knowledge space
+
+Workbench puts the text in the box below at the top of every **Export for AI** package from the Knowledge Spaces app. It tells the AI what the data is and how to send changes back so they import cleanly. You don't need to copy it by hand. It's kept here as the single source the app bundles, and so you can change how the AI behaves.
+
+How the round trip works:
+1. In Knowledge Spaces, use the **Export for AI** button on a space in the sidebar, or **Export Workspace for AI Session…** in the command palette for everything.
+2. Paste the result into any AI chat and say what you want, for example "add assessment-ready notes" or "split the IV concepts into finer steps".
+3. Save the AI's updated JSON as a `.json` file and import it. Workbench recognizes the space by its id and offers to **replace** your version (undo with Ctrl+Z) or import it as a copy.
+
+---
+
+````text
+## Instructions for the AI: knowledge spaces
+
+The data below is a knowledge space built with Knowledge Space Theory (KST, Doignon & Falmagne) in my Workbench app. I am an instructional designer. Help me continue developing it: review it, answer questions about it, or revise it as I ask.
+
+What the data means:
+- items are concepts (knowledge items). Each has a stable "id", a short "label" and slide-ready "notes".
+- edges are direct prerequisites: { "from": A, "to": B } means A must be mastered before B.
+- sequence is my chosen teaching order (a learning path). Every concept appears after all of its prerequisites.
+- Knowledge states are the sets of concepts closed under prerequisites. The outer fringe of a state is what the learner is ready to learn next.
+
+Until I ask for changes, just discuss. When you change a knowledge space, reply with:
+1. The COMPLETE updated knowledge space as one JSON object in a single ```json code block, in exactly the format shown below. Never send a partial update or a diff.
+2. After the code block, a short bullet list of what you changed and why.
+
+Rules for updated JSON:
+- Keep "space.id" exactly as it is, so Workbench recognizes this as the same space.
+- Keep the "id" of every existing concept unchanged, even if you rename its label. Give new concepts new unique lowercase kebab-case ids. Never reuse a deleted id for a different concept.
+- edges: direct prerequisites only. No loops. No redundant links: if A → B and B → C exist, don't also add A → C. Both ends must be ids in items.
+- sequence: every concept id exactly once, each after all of its prerequisites. Keep my existing order where it's still valid.
+- notes: plain text, 1–5 short lines, "- " for bullets, "\n" for line breaks, "\n\n" between paragraphs. No Markdown headings, bold, tables or links.
+- Leave out x and y coordinates for new concepts; Workbench lays them out. You may keep or drop existing coordinates.
+- Content must be accurate and consistent with current mainstream references. Flag anything uncertain in the notes rather than inventing specifics.
+- Valid JSON only: straight double quotes, escaped inner quotes (\"), no comments, no trailing commas.
+````

@@ -2,7 +2,7 @@
 
 ## Now: v0.1 (shipped)
 - Shell: activity bar, sidebar, tabs, Output panel, status bar, command palette, light/dark theme, resizable sidebar and panel, saved layout.
-- Text Editor: explorer (create, rename, delete, folders), CodeMirror tabs with syntax highlighting, save, unsaved-changes prompt, drafts that survive reload, Go to File, Go to Line, word wrap, import from computer (picker or drag-and-drop), download.
+- Text Editor: included in the workspace AI export (all files, including unsaved edits). Explorer (create, rename, delete, folders), CodeMirror tabs with syntax highlighting, save, unsaved-changes prompt, drafts that survive reload, Go to File, Go to Line, word wrap, import from computer (picker or drag-and-drop), download.
 - Knowledge Spaces:
   - **Design mode:** draw concepts and prerequisite links; loops are blocked; redundant links are flagged; auto layout; undo and redo.
   - **Live structure stats:** knowledge states and learning paths.
@@ -10,6 +10,7 @@
   - **Explore mode:** click concepts to build a knowledge state; see the outer fringe (ready to learn) and inner fringe (most recently learned).
   - **Present mode:** full-screen slides walking the sequence.
   - **Import and export:** JSON files, plus a sample domain.
+  - **Export for AI:** per space (sparkle icon on each space) or the whole workspace (command palette → Export Workspace for AI Session…, also on the Welcome tab). The package includes instructions, an outline and import-ready JSON. Re-importing the AI's reply offers Replace (undoable) or Import as Copy.
   - **AI generation:** a copy-paste prompt (`docs/ai-prompt-knowledge-space.md`, also available from the sparkle icon in the sidebar) makes any AI model produce an importable map. The importer tolerates code fences, missing coordinates and bad links.
 
 ## Next

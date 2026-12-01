@@ -171,6 +171,13 @@ export class Designer {
     this.restore(next);
   }
 
+  /** Replace the whole space with imported content (one undo step). */
+  replaceContent(data: KsSpace): void {
+    this.snapshot();
+    this.restore(JSON.stringify({ ...data, id: this.space.id }));
+    requestAnimationFrame(() => this.canvas.fit());
+  }
+
   private restore(json: string): void {
     this.store.replace(this.space, JSON.parse(json));
     this.tab.title = this.space.title;

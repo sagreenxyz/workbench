@@ -24,6 +24,7 @@ Pushing to `main` deploys to GitHub Pages automatically.
 - [Decision log](docs/decisions.md): why things are the way they are
 - [Roadmap](docs/roadmap.md)
 - [AI prompt for generating knowledge spaces](docs/ai-prompt-knowledge-space.md)
+- [AI instructions included when exporting for an AI session](docs/ai-prompt-continue-knowledge-space.md)
 
 ## Keyboard
 

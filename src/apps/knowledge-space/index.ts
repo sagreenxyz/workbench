@@ -4,11 +4,7 @@ import { uid, type KsSpace } from "./model";
 import { SpaceStore, parseSpace } from "./store";
 import { Designer } from "./designer";
 import "./knowledge-space.css";
-// Single source of truth: the prompt lives in the docs and is bundled at build time.
-import promptDoc from "../../../docs/ai-prompt-knowledge-space.md?raw";
-
-/** The copy-paste prompt: the text inside the ````text fence of the doc. */
-const AI_PROMPT = /````text\n([\s\S]*?)\n````/.exec(promptDoc)?.[1] ?? promptDoc;
+import { GENERATE_PROMPT, spaceJson, spacePackage, workspaceSection } from "./ai-export";
 
 const APP_ID = "knowledge-space";
 
@@ -61,6 +57,7 @@ class KnowledgeSpaceApp {
     };
 
     this.registerCommands();
+    shell.registerAIExport({ exportForAI: () => workspaceSection(this.store.list()) });
     this.restoreTabs();
   }
 
@@ -118,6 +115,7 @@ class KnowledgeSpaceApp {
       };
       actions.append(
         act(icons.edit, "Rename", () => void this.renameSpace(s.id)),
+        act(icons.sparkle, "Export for AI", () => void this.exportForAI(s)),
         act(icons.download, "Export to JSON", () => this.exportSpace(s)),
         act(icons.trash, "Delete", () => void this.deleteSpace(s.id)),
       );
@@ -238,7 +236,7 @@ class KnowledgeSpaceApp {
   }
 
   private exportSpace(s: KsSpace): void {
-    const json = JSON.stringify({ format: "workbench-knowledge-space", version: 1, space: s }, null, 2);
+    const json = spaceJson(s);
     const url = URL.createObjectURL(new Blob([json], { type: "application/json" }));
     const a = document.createElement("a");
     a.href = url;
@@ -249,13 +247,24 @@ class KnowledgeSpaceApp {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
+  private async exportForAI(s: KsSpace): Promise<void> {
+    this.store.flush();
+    await this.ctx.shell.shareText({
+      title: `Export "${s.title}" for an AI session`,
+      message: "Paste it into any AI chat and say what you want to change. Import the JSON it returns to update this space.",
+      text: spacePackage(s),
+      filename: `${(s.title || "knowledge-space").replace(/[\\/:*?"<>|]+/g, "-")} (for AI).md`,
+      mimeType: "text/markdown",
+    });
+  }
+
   private async copyPrompt(): Promise<void> {
     try {
-      await navigator.clipboard.writeText(AI_PROMPT);
+      await navigator.clipboard.writeText(GENERATE_PROMPT);
       this.ctx.shell.notify("AI prompt copied. Fill in the Brief, paste it into any AI model, save the reply as .json, then import it.");
     } catch {
       // Clipboard can be blocked (permissions, insecure context): offer a download instead.
-      const url = URL.createObjectURL(new Blob([AI_PROMPT], { type: "text/plain;charset=utf-8" }));
+      const url = URL.createObjectURL(new Blob([GENERATE_PROMPT], { type: "text/plain;charset=utf-8" }));
       const a = document.createElement("a");
       a.href = url;
       a.download = "knowledge-space-ai-prompt.txt";
@@ -275,11 +284,35 @@ class KnowledgeSpaceApp {
       const file = input.files?.[0];
       if (!file) return;
       try {
-        const { space, warnings } = parseSpace(await file.text(), uid("s"));
-        this.store.add(space);
-        this.ctx.shell.revealApp();
-        this.open(space.id);
-        this.ctx.shell.notify(`Imported "${space.title}" (${space.items.length} concepts, ${space.edges.length} links).`);
+        const { space, warnings, sourceId } = parseSpace(await file.text(), uid("s"));
+        const existing = sourceId ? this.store.get(sourceId) : undefined;
+        let replaced = false;
+        if (existing) {
+          const choice = await this.ctx.shell.dialog({
+            title: `Update "${existing.title}"?`,
+            message: `This file is a version of a knowledge space you already have (${existing.items.length} concepts now, ${space.items.length} in the file). Replace it with the file's version, or keep both?`,
+            buttons: [
+              { id: "replace", label: "Replace (undoable)", primary: true },
+              { id: "copy", label: "Import as Copy" },
+              { id: "cancel", label: "Cancel" },
+            ],
+          });
+          if (choice === null || choice === "cancel") return;
+          if (choice === "replace") {
+            this.ctx.shell.revealApp();
+            this.open(existing.id);
+            this.designers.get(existing.id)?.replaceContent(space);
+            replaced = true;
+          } else {
+            space.title = `${space.title} (copy)`;
+          }
+        }
+        if (!replaced) {
+          this.store.add(space);
+          this.ctx.shell.revealApp();
+          this.open(space.id);
+        }
+        this.ctx.shell.notify(`${replaced ? "Updated" : "Imported"} "${space.title}" (${space.items.length} concepts, ${space.edges.length} links).${replaced ? " Press Ctrl+Z to undo." : ""}`);
         for (const w of warnings) this.ctx.shell.log(`Import: ${w}`);
         if (warnings.length) this.ctx.shell.notify(`${warnings.length} import note${warnings.length === 1 ? "" : "s"}; see the Output panel (Ctrl+J).`);
       } catch (err) {
@@ -304,6 +337,7 @@ class KnowledgeSpaceApp {
     shell.registerCommand({ id: `${APP_ID}.newSpace`, title: "New Knowledge Space…", category: cat, run: () => this.newSpace() });
     shell.registerCommand({ id: `${APP_ID}.import`, title: "Import from JSON…", category: cat, run: () => this.importSpace() });
     shell.registerCommand({ id: `${APP_ID}.copyPrompt`, title: "Copy AI Prompt for Generating a Space", category: cat, run: () => this.copyPrompt() });
+    shell.registerCommand({ id: `${APP_ID}.exportForAI`, title: "Export for AI Session…", category: cat, run: withActive((d) => void this.exportForAI(d.space)) });
     shell.registerCommand({ id: `${APP_ID}.export`, title: "Export to JSON", category: cat, run: withActive((d) => this.exportSpace(d.space)) });
     shell.registerCommand({ id: `${APP_ID}.addConcept`, title: "Add Concept", category: cat, keybinding: "Alt+A", whenAppActive: true, run: withActive((d) => d.addItem()) });
     shell.registerCommand({

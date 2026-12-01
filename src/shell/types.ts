@@ -61,6 +61,17 @@ export interface ShellAPI {
   /** Filterable picker (the same UI as the command palette). Resolves to the chosen value, or null. */
   quickPick<T>(options: QuickPickOptions<T>): Promise<T | null>;
 
+  /**
+   * Offer text to the user to copy to the clipboard or download as a file.
+   * Resolves to what happened.
+   */
+  shareText(options: ShareTextOptions): Promise<"copied" | "downloaded" | null>;
+  /**
+   * Contribute this app's section to "Export Workspace for AI Session".
+   * The shell adds a heading with the app's title; return "" to skip.
+   */
+  registerAIExport(provider: AIExportProvider): void;
+
   readonly theme: Theme;
   onThemeChange(listener: (theme: Theme) => void): void;
 }
@@ -162,6 +173,20 @@ export interface PromptOptions {
 export interface QuickPickOptions<T> {
   placeholder?: string;
   items: { label: string; description?: string; detail?: string; value: T }[];
+}
+
+export interface ShareTextOptions {
+  title: string;
+  message?: string;
+  text: string;
+  /** File name used for the download option, e.g. "notes.md". */
+  filename: string;
+  mimeType?: string;
+}
+
+export interface AIExportProvider {
+  /** Markdown describing this app's work, including any instructions an AI needs to continue it. */
+  exportForAI(): string | Promise<string>;
 }
 
 export interface ScopedStorage {

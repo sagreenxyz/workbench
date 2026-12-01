@@ -87,6 +87,8 @@ export interface ParseResult {
   space: KsSpace;
   /** Non-fatal problems that were fixed or skipped during import. */
   warnings: string[];
+  /** The space id recorded in the file, if any (used to recognise a round-tripped space). */
+  sourceId: string | null;
 }
 
 /**
@@ -98,13 +100,18 @@ export function extractJson(text: string): unknown {
   try {
     return JSON.parse(trimmed);
   } catch {
-    const fence = /```(?:json)?\s*([\s\S]*?)```/i.exec(trimmed);
-    const candidate = fence ? fence[1] : trimmed.slice(trimmed.indexOf("{"), trimmed.lastIndexOf("}") + 1);
-    try {
-      return JSON.parse(candidate);
-    } catch (err) {
-      throw new Error(`The file isn't valid JSON (${(err as Error).message}).`);
+    // Try every fenced block that starts on its own line (prefer ones containing "items").
+    const blocks = [...trimmed.matchAll(/(?:^|\n)[ \t]*```(?:json)?[ \t]*\n([\s\S]*?)\n[ \t]*```/gi)].map((m) => m[1]);
+    blocks.sort((a, b) => Number(b.includes('"items"')) - Number(a.includes('"items"')));
+    let lastError: unknown = null;
+    for (const block of [...blocks, trimmed.slice(trimmed.indexOf("{"), trimmed.lastIndexOf("}") + 1)]) {
+      try {
+        return JSON.parse(block);
+      } catch (err) {
+        lastError = err;
+      }
     }
+    throw new Error(`The file isn't valid JSON (${(lastError as Error)?.message ?? "no JSON found"}).`);
   }
 }
 
@@ -181,5 +188,6 @@ export function parseSpace(text: string, newId: string): ParseResult {
   const redundant = redundantEdges(space).length;
   if (redundant) warnings.push(`${redundant} link${redundant === 1 ? " is" : "s are"} implied by other paths (shown dashed).`);
   if (missingPos) autoLayout(space);
-  return { space, warnings };
+  const sourceId = typeof data.id === "string" && data.id.trim() ? data.id.trim() : null;
+  return { space, warnings, sourceId };
 }

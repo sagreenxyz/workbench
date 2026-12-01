@@ -1,0 +1,86 @@
+import { analyzeStructure, Relations, type KsSpace } from "./model";
+import generateDoc from "../../../docs/ai-prompt-knowledge-space.md?raw";
+import continueDoc from "../../../docs/ai-prompt-continue-knowledge-space.md?raw";
+
+/** The text inside the ````text fence of a prompt doc (the docs are the single source of truth). */
+const fenced = (doc: string) => /````text\n([\s\S]*?)\n````/.exec(doc)?.[1] ?? doc;
+
+/** Prompt for generating a brand-new space with any AI model. */
+export const GENERATE_PROMPT = fenced(generateDoc);
+/** Instructions placed at the top of an "Export for AI" package. */
+export const CONTINUE_INSTRUCTIONS = fenced(continueDoc);
+
+/** The JSON Workbench exports and imports. */
+export function spaceJson(space: KsSpace): string {
+  const { id, title, description, items, edges, sequence } = space;
+  return JSON.stringify(
+    {
+      format: "workbench-knowledge-space",
+      version: 1,
+      space: {
+        id,
+        title,
+        description,
+        items: items.map(({ id, label, notes, x, y }) => ({ id, label, notes, x: Math.round(x), y: Math.round(y) })),
+        edges,
+        sequence,
+      },
+    },
+    null,
+    2,
+  );
+}
+
+/** A readable outline plus the importable JSON, for pasting into an AI chat. */
+export function spaceToMarkdown(space: KsSpace): string {
+  const rel = new Relations(space);
+  const label = new Map(space.items.map((i) => [i.id, i.label || "Untitled"]));
+  const stats = analyzeStructure(space);
+  const states = stats.capped ? `${stats.states.toLocaleString()}+` : stats.states.toLocaleString();
+  const paths = stats.paths === null ? "too many to count" : stats.paths.toLocaleString();
+  const lines: string[] = [
+    `## Knowledge space: ${space.title || "Untitled"}`,
+    "",
+    `- Space id: \`${space.id}\``,
+  ];
+  if (space.description.trim()) lines.push(`- Description: ${space.description.trim().replace(/\s*\n\s*/g, " ")}`);
+  lines.push(
+    `- ${space.items.length} concepts · ${space.edges.length} prerequisite links · ${states} knowledge states · ${paths} learning paths`,
+    "",
+    "### Concepts in teaching order",
+    "",
+  );
+  space.sequence.forEach((id, i) => {
+    const pre = rel.prereqs.get(id) ?? [];
+    lines.push(`${i + 1}. **${label.get(id)}** (\`${id}\`)`);
+    lines.push(`   - Requires: ${pre.length ? pre.map((p) => label.get(p)).join(", ") : "nothing (starting point)"}`);
+    const notes = space.items.find((it) => it.id === id)?.notes.trim();
+    if (notes) {
+      lines.push("   - Notes:");
+      for (const n of notes.split("\n")) lines.push(n.trim() ? `     ${n.trim()}` : "");
+    }
+  });
+  lines.push("", "### Data (Workbench import format)", "", "```json", spaceJson(space), "```");
+  return lines.join("\n");
+}
+
+/** A complete package for one space: instructions, then the space. */
+export function spacePackage(space: KsSpace): string {
+  return [
+    `# Knowledge space for an AI session: ${space.title || "Untitled"}`,
+    "",
+    `Exported from Workbench on ${new Date().toLocaleDateString("en-CA")}. Read everything, then wait for my request.`,
+    "",
+    CONTINUE_INSTRUCTIONS,
+    "",
+    "---",
+    "",
+    spaceToMarkdown(space),
+  ].join("\n");
+}
+
+/** Section for the whole-workspace export: instructions once, then every space. */
+export function workspaceSection(spaces: KsSpace[]): string {
+  if (!spaces.length) return "";
+  return [CONTINUE_INSTRUCTIONS, "", ...spaces.flatMap((s) => [spaceToMarkdown(s), ""])].join("\n");
+}

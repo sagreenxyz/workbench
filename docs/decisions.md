@@ -2,6 +2,16 @@
 
 Newest first. Each entry records what we chose, the alternatives, and why.
 
+## 2026-11-30 · Shell contract: `shareText` and `registerAIExport`
+**Chose:** two additions to `ShellAPI`.
+- `shareText({ title, text, filename })` offers Copy to Clipboard or Download in one standard dialog. It falls back to a download if the clipboard is blocked.
+- `registerAIExport({ exportForAI })` lets each app contribute a Markdown section to **Export Workspace for AI Session…** (command palette and Welcome tab). The shell adds a header telling the AI to read first, wait for a request, and return changes in each section's format.
+**Why:** taking work back into an AI session is a cross-app need. Every app should describe its own data and how changes come back, and the shell assembles the package.
+
+## 2026-11-30 · Round trip for knowledge spaces goes through the same JSON
+**Chose:** Export for AI packages the continuation instructions (`docs/ai-prompt-continue-knowledge-space.md`, bundled at build time), a readable outline and the import-format JSON with the space id. On import, a matching `space.id` offers **Replace** (one undo step) or **Import as Copy**. The importer picks the first fenced JSON block that contains `items`, so an AI reply, or the exported package itself, can be imported directly.
+**Why:** one format for export, AI generation and import keeps things simple. Stable ids let revisions replace the original instead of piling up copies.
+
 ## 2026-11-30 · AI-generated maps come in through the JSON importer
 **Chose:** a written prompt (`docs/ai-prompt-knowledge-space.md`) tells any model to output the same JSON format as Workbench's export. The app bundles the prompt from that file for its Copy AI Prompt command. The importer is forgiving: it strips code fences and chat text, lays out maps without coordinates, skips bad links with notes in Output, and names the concepts in any loop.
 **Alternatives:** calling an AI API from the app.

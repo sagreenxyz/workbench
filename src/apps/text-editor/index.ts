@@ -70,6 +70,7 @@ class TextEditor {
     };
 
     this.registerCommands();
+    shell.registerAIExport({ exportForAI: () => this.exportForAI() });
     shell.onThemeChange((t) => this.sessions.forEach((s) => s.editor.setTheme(t)));
 
     // Flush drafts when the page is hidden or closed so nothing typed is lost.
@@ -370,6 +371,33 @@ class TextEditor {
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  /** All files as Markdown for an AI session. Unsaved edits are included as the current content. */
+  private exportForAI(): string {
+    const files = this.fs.allFiles();
+    if (!files.length) return "";
+    const fenceLang: Record<string, string> = { md: "markdown", js: "javascript", ts: "typescript", jsx: "jsx", tsx: "tsx", html: "html", css: "css", json: "json" };
+    const out = [
+      "These are the text files in my Workbench Text Editor. When you change or create a file, give me its complete new content in one code block, with the file path on the line just before it, so I can paste it in.",
+      "",
+      "Files: " + files.map((f) => `\`${f}\``).join(", "),
+      "",
+    ];
+    for (const path of files) {
+      const s = this.sessions.get(path);
+      const text = s ? s.editor.view.state.doc.toString() : this.drafts[path] ?? this.fs.read(path) ?? "";
+      const unsaved = s ? s.tab.dirty : path in this.drafts;
+      out.push(`## ${path}${unsaved ? " (unsaved changes included)" : ""}`, "");
+      if (text.length > 100_000) {
+        out.push(`_Skipped: ${Math.round(text.length / 1024)} KB is too large to include._`, "");
+        continue;
+      }
+      const ext = path.slice(path.lastIndexOf(".") + 1).toLowerCase();
+      const fence = text.includes("```") ? "````" : "```";
+      out.push(fence + (fenceLang[ext] ?? ""), text.replace(/\n$/, ""), fence, "");
+    }
+    return out.join("\n");
   }
 
   /** The item a rename/delete command should act on. */
