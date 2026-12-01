@@ -36,3 +36,4 @@ Files are grouped first by discipline (`nursing/`), then by body system. A map g
 1. Put the file in the folder for its discipline and body system.
 2. Add a row to the table above.
 3. Keep the map's `space.id` unchanged when you revise it, so re-importing replaces the old version.
+4. Copy the file (and this README) to the same path under `library/knowledge-spaces/` in the Workbench repo, so it appears in the app's Library after the next deploy.
