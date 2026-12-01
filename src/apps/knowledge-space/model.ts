@@ -25,7 +25,20 @@ export interface KsItem {
   y: number;
   /** Defaults to "core". Digressions are optional enrichment outside the goal. */
   kind?: ItemKind;
+  /** Id of the group (section) this item belongs to, if any. */
+  group?: string;
 }
+
+/** A named section of the map. Groups are for structure and folding; they don't change the KST structure. */
+export interface KsGroup {
+  id: string;
+  label: string;
+  /** Folded: shown as one summary node. */
+  collapsed?: boolean;
+}
+
+/** "lr": prerequisites flow left to right. "tb": top to bottom. */
+export type Orientation = "lr" | "tb";
 
 export const isDigression = (it: KsItem | undefined) => it?.kind === "digression";
 
@@ -45,6 +58,55 @@ export interface KsSpace {
   /** Instruction sequence: a learning path (topological order) of every item id. */
   sequence: string[];
   updated: number;
+  groups?: KsGroup[];
+  orientation?: Orientation;
+}
+
+export const orientationOf = (space: KsSpace): Orientation => space.orientation ?? "lr";
+
+/** Groups that have at least one member, in the order they first appear in the sequence. */
+export function orderedGroups(space: KsSpace): KsGroup[] {
+  const groups = space.groups ?? [];
+  const byId = new Map(space.items.map((i) => [i.id, i]));
+  const first = new Map<string, number>();
+  space.sequence.forEach((id, i) => {
+    const g = byId.get(id)?.group;
+    if (g && !first.has(g)) first.set(g, i);
+  });
+  return groups.filter((g) => first.has(g.id)).sort((a, b) => first.get(a.id)! - first.get(b.id)!);
+}
+
+/** Drop group references to groups that no longer exist, and groups with no members. */
+export function tidyGroups(space: KsSpace): void {
+  const ids = new Set((space.groups ?? []).map((g) => g.id));
+  for (const it of space.items) if (it.group && !ids.has(it.group)) delete it.group;
+  const used = new Set(space.items.map((i) => i.group).filter(Boolean));
+  if (space.groups) space.groups = space.groups.filter((g) => used.has(g.id));
+}
+
+// Layout spacing: layer = step along the prerequisite direction, slot = position across it.
+const LR = { layer: 240, slot: 76, laneGap: 52 };
+const TB = { layer: 120, slot: 232, laneGap: 64 };
+
+/** Switch direction, transposing positions so manual arrangements are kept. */
+export function setOrientation(space: KsSpace, next: Orientation): void {
+  if (orientationOf(space) === next) return;
+  const from = next === "tb" ? LR : TB;
+  const to = next === "tb" ? TB : LR;
+  for (const it of space.items) {
+    const layer = (next === "tb" ? it.x : it.y) - 40;
+    const slot = (next === "tb" ? it.y : it.x) - 40;
+    const L = (layer / from.layer) * to.layer + 40;
+    const S = (slot / from.slot) * to.slot + 40;
+    if (next === "tb") {
+      it.x = Math.round(S);
+      it.y = Math.round(L);
+    } else {
+      it.x = Math.round(L);
+      it.y = Math.round(S);
+    }
+  }
+  space.orientation = next;
 }
 
 export const NODE_HEIGHT = 44;
@@ -304,41 +366,63 @@ export function canSwap(space: KsSpace, seq: string[], i: number): boolean {
   return !hasEdge(space, seq[i], seq[i + 1]);
 }
 
-/** Longest-path layering, then order each layer by the average position of its prerequisites. */
+/**
+ * Longest-path layering along the prerequisite direction. Without groups, each layer is
+ * ordered by the average position of its prerequisites. With groups, each group gets its
+ * own lane (a band across the layers) so sections never overlap; lanes follow the order
+ * groups first appear in the sequence, with ungrouped concepts in a lane of their own.
+ */
 export function autoLayout(space: KsSpace): void {
   const rel = new Relations(space);
+  const seq = normalizeSequence(space);
   const layer = new Map<string, number>();
-  for (const id of normalizeSequence(space)) {
+  for (const id of seq) {
     const ps = rel.prereqs.get(id)!;
     layer.set(id, ps.length ? 1 + Math.max(...ps.map((p) => layer.get(p)!)) : 0);
   }
-  const layers: string[][] = [];
-  for (const [id, l] of layer) (layers[l] ??= []).push(id);
   const byId = new Map(space.items.map((it) => [it.id, it]));
-  const COL = 240;
-  const ROW = 76;
-  const yOf = new Map<string, number>();
-  layers.forEach((ids, l) => {
-    if (l > 0) {
+  const tb = orientationOf(space) === "tb";
+  const sp = tb ? TB : LR;
+  const groupIds = new Set((space.groups ?? []).map((g) => g.id));
+  const laneOf = (id: string) => {
+    const g = byId.get(id)!.group;
+    return g && groupIds.has(g) ? g : "";
+  };
+  // Lane order: by first appearance in the sequence.
+  const lanes: string[] = [];
+  for (const id of seq) if (!lanes.includes(laneOf(id))) lanes.push(laneOf(id));
+
+  const slotOf = new Map<string, number>(); // absolute slot position (in slot units, plus lane gaps)
+  let base = 0;
+  const maxLayer = Math.max(0, ...layer.values());
+  for (const lane of lanes) {
+    const members = seq.filter((id) => laneOf(id) === lane);
+    let laneSlots = 1;
+    for (let l = 0; l <= maxLayer; l++) {
+      const ids = members.filter((id) => layer.get(id) === l);
+      if (!ids.length) continue;
       const bary = (id: string) => {
-        const ps = rel.prereqs.get(id)!;
-        return ps.reduce((s, p) => s + yOf.get(p)!, 0) / ps.length;
+        const ps = rel.prereqs.get(id)!.filter((p) => slotOf.has(p));
+        return ps.length ? ps.reduce((s, p) => s + slotOf.get(p)!, 0) / ps.length : Infinity;
       };
-      ids.sort((a, b) => bary(a) - bary(b));
-    } else {
-      ids.sort((a, b) => byId.get(a)!.y - byId.get(b)!.y);
+      ids.sort((a, b) => bary(a) - bary(b) || seq.indexOf(a) - seq.indexOf(b));
+      ids.forEach((id, i) => slotOf.set(id, base + i));
+      laneSlots = Math.max(laneSlots, ids.length);
     }
-    const height = (ids.length - 1) * ROW;
-    ids.forEach((id, i) => {
-      const it = byId.get(id)!;
-      it.x = 40 + l * COL;
-      it.y = 40 + i * ROW - height / 2 + 240;
-      yOf.set(id, it.y);
-    });
-  });
-  // Shift so the topmost node sits at y = 40.
-  const minY = Math.min(...space.items.map((it) => it.y));
-  if (Number.isFinite(minY)) for (const it of space.items) it.y += 40 - minY;
+    base += laneSlots + (lanes.length > 1 ? sp.laneGap / sp.slot : 0);
+  }
+  for (const id of seq) {
+    const it = byId.get(id)!;
+    const L = 40 + layer.get(id)! * sp.layer;
+    const S = 40 + slotOf.get(id)! * sp.slot + (lanes.length > 1 ? 24 : 0);
+    if (tb) {
+      it.x = Math.round(S);
+      it.y = Math.round(L);
+    } else {
+      it.x = Math.round(L);
+      it.y = Math.round(S);
+    }
+  }
 }
 
 export function emptySpace(title: string): KsSpace {

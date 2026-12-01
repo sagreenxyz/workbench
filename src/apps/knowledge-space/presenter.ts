@@ -1,10 +1,11 @@
 import { icons, iconEl } from "../../shell/icons";
 import { GraphCanvas } from "./canvas";
-import { isDigression, Relations, type KsSpace } from "./model";
+import { isDigression, orderedGroups, Relations, type KsSpace } from "./model";
 
 type Slide =
   | { kind: "title" }
   | { kind: "overview" }
+  | { kind: "section"; groupId: string; number: number; revisit: boolean }
   | { kind: "item"; id: string; step: number; digression: boolean }
   | { kind: "summary" };
 
@@ -121,11 +122,23 @@ export class Presenter {
 
   private buildSlides(): void {
     const byId = new Map(this.space.items.map((i) => [i.id, i]));
+    const groupIds = new Set((this.space.groups ?? []).map((g) => g.id));
+    const sectionNo = new Map(orderedGroups(this.space).map((g, i) => [g.id, i + 1]));
+    const seen = new Set<string>();
     let step = 0;
+    let lastGroup: string | undefined;
     const items: Slide[] = [];
     for (const id of this.space.sequence) {
-      const digression = isDigression(byId.get(id));
+      const it = byId.get(id);
+      const digression = isDigression(it);
       if (digression && !this.includeDigressions) continue;
+      // A section slide opens each group (again, if the sequence comes back to it).
+      const g = it?.group && groupIds.has(it.group) ? it.group : undefined;
+      if (g && g !== lastGroup) {
+        items.push({ kind: "section", groupId: g, number: sectionNo.get(g) ?? 0, revisit: seen.has(g) });
+        seen.add(g);
+      }
+      lastGroup = g;
       items.push({ kind: "item", id, step: digression ? step : ++step, digression });
     }
     this.slides = [{ kind: "title" }, { kind: "overview" }, ...items, { kind: "summary" }];
@@ -148,7 +161,11 @@ export class Presenter {
       this.index = Math.max(1, i);
     } else if (current.kind === "summary") {
       this.index = this.slides.length - 1;
+    } else if (current.kind === "section") {
+      const i = this.slides.findIndex((s) => s.kind === "section" && s.groupId === current.groupId);
+      if (i >= 0) this.index = i;
     }
+    this.index = Math.min(this.index, this.slides.length - 1);
     this.render();
   }
 
@@ -192,6 +209,11 @@ export class Presenter {
     const el = h("div", `ks-slide ks-slide-${slide.kind}`);
 
     if (slide.kind !== "item") this.canvas.setFocus(null);
+    // Folding: overview and summary show every group folded; a concept or section slide
+    // unfolds only its own group, so large maps stay readable.
+    const allGroups = (s.groups ?? []).map((g) => g.id);
+    const ownGroup = slide.kind === "item" ? s.items.find((i) => i.id === slide.id)?.group : slide.kind === "section" ? slide.groupId : undefined;
+    this.canvas.setFold(allGroups.length ? allGroups.filter((g) => g !== ownGroup) : null);
     if (slide.kind === "title") {
       el.append(h("p", "ks-kicker", "Knowledge map"), h("h1", "", s.title || "Untitled"));
       if (s.description) el.append(h("p", "ks-lede", s.description));
@@ -207,6 +229,31 @@ export class Presenter {
       this.canvas.setData(s, { highlight: {} });
       map.append(this.canvas.el);
       el.append(head, map);
+    } else if (slide.kind === "section") {
+      const g = s.groups?.find((x) => x.id === slide.groupId);
+      const shown = new Set(this.slides.flatMap((x) => (x.kind === "item" ? [x.id] : [])));
+      const members = s.sequence.filter((id) => shown.has(id) && s.items.find((i) => i.id === id)?.group === slide.groupId);
+      const first = this.slides.findIndex((x) => x === slide);
+      const before = new Set(this.slides.slice(0, first).flatMap((x) => (x.kind === "item" ? [x.id] : [])));
+      const text = h("div", "ks-slide-text");
+      const nSections = orderedGroups(s).length;
+      text.append(
+        h("p", "ks-kicker", slide.revisit ? "Continuing section" : `Section ${slide.number} of ${nSections}`),
+        h("h2", "", g?.label ?? "Section"),
+        h("p", "ks-builds-label", `${members.length} concept${members.length === 1 ? "" : "s"} in this section`),
+      );
+      const ol = h("ol", "ks-section-list");
+      for (const id of members) {
+        const li = h("li", isDigression(s.items.find((i) => i.id === id)) ? "digression" : "", this.label(id));
+        ol.append(li);
+      }
+      text.append(ol);
+      const map = h("div", "ks-slide-map");
+      this.canvas.setFocus(s.items.length > 14 ? members : null);
+      this.canvas.setData(s, { highlight: { mastered: before, ready: new Set(members), dimOthers: true } });
+      map.append(this.canvas.el);
+      el.classList.add("ks-slide-item");
+      el.append(text, map);
     } else if (slide.kind === "item") {
       const rel = new Relations(s);
       const shown = new Set(this.slides.flatMap((x) => (x.kind === "item" ? [x.id] : [])));

@@ -12,7 +12,7 @@ export const CONTINUE_INSTRUCTIONS = fenced(continueDoc);
 
 /** The JSON Workbench exports and imports. */
 export function spaceJson(space: KsSpace): string {
-  const { id, title, description, items, edges, sequence } = space;
+  const { id, title, description, items, edges, sequence, groups, orientation } = space;
   return JSON.stringify(
     {
       format: "workbench-knowledge-space",
@@ -21,10 +21,13 @@ export function spaceJson(space: KsSpace): string {
         id,
         title,
         description,
-        items: items.map(({ id, label, notes, x, y, kind }) => ({
+        ...(orientation === "tb" ? { orientation } : {}),
+        ...(groups?.length ? { groups: groups.map(({ id, label, collapsed }) => ({ id, label, ...(collapsed ? { collapsed } : {}) })) } : {}),
+        items: items.map(({ id, label, notes, x, y, kind, group }) => ({
           id,
           label,
           ...(kind === "digression" ? { kind } : {}),
+          ...(group ? { group } : {}),
           notes,
           x: Math.round(x),
           y: Math.round(y),
@@ -60,7 +63,14 @@ export function spaceToMarkdown(space: KsSpace): string {
     "### Concepts in teaching order (digressions are optional enrichment)",
     "",
   );
+  const groupLabel = new Map((space.groups ?? []).map((g) => [g.id, g.label]));
+  let lastGroup: string | undefined = "\u0000";
   space.sequence.forEach((id, i) => {
+    const g = byId.get(id)?.group;
+    if (space.groups?.length && g !== lastGroup) {
+      lines.push("", `#### ${g ? `Group: ${groupLabel.get(g) ?? g} (\`${g}\`)` : "Ungrouped"}`, "");
+      lastGroup = g;
+    }
     const pre = rel.prereqs.get(id) ?? [];
     lines.push(`${i + 1}. **${label.get(id)}** (\`${id}\`)${isDigression(byId.get(id)) ? " · digression (optional)" : ""}`);
     lines.push(`   - Requires: ${pre.length ? pre.map((p) => label.get(p)).join(", ") : "nothing (starting point)"}`);

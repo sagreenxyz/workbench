@@ -12,7 +12,11 @@ import {
   isDigression,
   innerFringe,
   normalizeSequence,
+  orderedGroups,
+  orientationOf,
   outerFringe,
+  setOrientation,
+  tidyGroups,
   redundantEdges,
   Relations,
   removeWithDependents,
@@ -48,6 +52,7 @@ export class Designer {
   private undoBtn!: HTMLButtonElement;
   private redoBtn!: HTMLButtonElement;
   private presenter: Presenter | null = null;
+  private dirBtn!: HTMLButtonElement;
 
   constructor(
     private ctx: AppContext,
@@ -79,6 +84,9 @@ export class Designer {
       this.toolButton("Auto layout", icons.collapse, () => this.autoLayout()),
       this.toolButton("Fit", null, () => this.canvas.fit()),
     );
+    this.dirBtn = this.toolButton("", null, () => this.toggleOrientation());
+    this.dirBtn.title = "Switch between left-to-right and top-to-bottom";
+    left.append(this.dirBtn);
     this.undoBtn = this.toolButton("Undo", null, () => this.undo());
     this.redoBtn = this.toolButton("Redo", null, () => this.redo());
     left.append(this.undoBtn, this.redoBtn);
@@ -93,6 +101,8 @@ export class Designer {
       showSequence: true,
       callbacks: {
         onSelect: (sel) => this.select(sel),
+        onToggleSelect: (id) => this.toggleInSelection(id),
+        onGroupToggle: (gid) => this.toggleFold(gid),
         onNodeClick: (id) => {
           if (this.mode !== "explore") return false;
           this.toggleMastered(id);
@@ -111,10 +121,43 @@ export class Designer {
     });
     this.inspector = h("aside", "ks-inspector");
     this.inspector.setAttribute("aria-label", "Inspector");
-    body.append(this.canvas.el, this.inspector);
+    const sash = h("div", "ks-inspector-sash");
+    sash.title = "Drag to resize; double-click to reset";
+    this.setupInspectorSash(sash);
+    body.append(this.canvas.el, sash, this.inspector);
     host.append(toolbar, body);
 
     this.setMode("design");
+  }
+
+  /** The side panel can be dragged wider or narrower; the width is remembered. */
+  private setupInspectorSash(sash: HTMLElement): void {
+    const apply = (w: number) => {
+      const avail = this.host.clientWidth;
+      const max = avail > 500 ? Math.max(260, Math.min(900, avail - 240)) : 900;
+      const width = Math.round(Math.max(220, Math.min(max, w)));
+      this.inspector.style.width = `${width}px`;
+      return width;
+    };
+    apply(this.ctx.storage.get("inspectorWidth", 300));
+    sash.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      sash.setPointerCapture(e.pointerId);
+      sash.classList.add("active");
+      const startX = e.clientX;
+      const startW = this.inspector.getBoundingClientRect().width;
+      let last = startW;
+      const move = (ev: PointerEvent) => (last = apply(startW - (ev.clientX - startX)));
+      const up = () => {
+        sash.classList.remove("active");
+        sash.removeEventListener("pointermove", move);
+        sash.removeEventListener("pointerup", up);
+        this.ctx.storage.set("inspectorWidth", last);
+      };
+      sash.addEventListener("pointermove", move);
+      sash.addEventListener("pointerup", up);
+    });
+    sash.addEventListener("dblclick", () => this.ctx.storage.set("inspectorWidth", apply(300)));
   }
 
   private toolButton(label: string, icon: string | null, onClick: () => void): HTMLButtonElement {
@@ -215,6 +258,7 @@ export class Designer {
       selection: this.mode === "design" ? this.selection : { kind: "none" },
     });
     if (inspector) this.renderInspector();
+    this.dirBtn.textContent = orientationOf(this.space) === "tb" ? "↓ Top to bottom" : "→ Left to right";
     this.onStatsChange();
   }
 
@@ -222,6 +266,111 @@ export class Designer {
     const s = this.selection;
     if (s.kind === "item" && !this.space.items.some((i) => i.id === s.id)) this.selection = { kind: "none" };
     if (s.kind === "edge" && !this.space.edges.some((e) => e.from === s.from && e.to === s.to)) this.selection = { kind: "none" };
+    if (s.kind === "group" && !this.space.groups?.some((g) => g.id === s.id)) this.selection = { kind: "none" };
+    if (s.kind === "items") {
+      const ids = s.ids.filter((id) => this.space.items.some((i) => i.id === id));
+      this.selection = ids.length > 1 ? { kind: "items", ids } : ids.length ? { kind: "item", id: ids[0] } : { kind: "none" };
+    }
+  }
+
+  /** Shift+click: add a concept to, or remove it from, a multi-selection. */
+  private toggleInSelection(id: string): void {
+    if (this.mode !== "design") return;
+    const s = this.selection;
+    const current = s.kind === "item" ? [s.id] : s.kind === "items" ? s.ids : [];
+    const ids = current.includes(id) ? current.filter((x) => x !== id) : [...current, id];
+    this.selection = ids.length > 1 ? { kind: "items", ids } : ids.length ? { kind: "item", id: ids[0] } : { kind: "none" };
+    this.refresh();
+  }
+
+  /** Ids of the selected concepts (one or many). */
+  get selectedIds(): string[] {
+    const s = this.selection;
+    return s.kind === "item" ? [s.id] : s.kind === "items" ? s.ids : [];
+  }
+
+  // ------------------------------------------------------------ direction, groups, folding
+
+  toggleOrientation(): void {
+    this.snapshot();
+    setOrientation(this.space, orientationOf(this.space) === "tb" ? "lr" : "tb");
+    this.commit({ structural: false });
+    requestAnimationFrame(() => this.canvas.fit());
+  }
+
+  /** Fold state is a view preference: saved, but not an undo step. */
+  toggleFold(groupId: string, value?: boolean): void {
+    const g = this.space.groups?.find((x) => x.id === groupId);
+    if (!g) return;
+    const collapsed = value ?? !g.collapsed;
+    if (collapsed) g.collapsed = true;
+    else delete g.collapsed;
+    this.store.save(this.space);
+    this.refresh();
+  }
+
+  foldAll(collapsed: boolean): void {
+    if (!this.space.groups?.length) {
+      this.ctx.shell.notify("This map has no groups yet. Select concepts with Shift+click, then group them.");
+      return;
+    }
+    for (const g of this.space.groups) {
+      if (collapsed) g.collapsed = true;
+      else delete g.collapsed;
+    }
+    this.store.save(this.space);
+    this.refresh();
+    requestAnimationFrame(() => this.canvas.fit());
+  }
+
+  /** Put concepts into a new group (prompting for its name). */
+  async groupSelection(ids = this.selectedIds): Promise<void> {
+    if (!ids.length) {
+      this.ctx.shell.notify("Select one or more concepts first (Shift+click to select several).");
+      return;
+    }
+    const label = await this.ctx.shell.prompt({
+      title: `Group ${ids.length} concept${ids.length === 1 ? "" : "s"}`,
+      value: "New group",
+      validate: (v) => (v.trim() ? null : "A name is required."),
+    });
+    if (label == null) return;
+    this.snapshot();
+    const id = uid("g");
+    (this.space.groups ??= []).push({ id, label: label.trim() });
+    for (const it of this.space.items) if (ids.includes(it.id)) it.group = id;
+    tidyGroups(this.space);
+    this.selection = { kind: "group", id };
+    this.commit({ structural: false });
+  }
+
+  private setGroup(ids: string[], groupId: string | null): void {
+    this.snapshot();
+    for (const it of this.space.items) {
+      if (!ids.includes(it.id)) continue;
+      if (groupId) it.group = groupId;
+      else delete it.group;
+    }
+    tidyGroups(this.space);
+    this.commit({ structural: false });
+  }
+
+  private ungroup(groupId: string): void {
+    this.snapshot();
+    for (const it of this.space.items) if (it.group === groupId) delete it.group;
+    tidyGroups(this.space);
+    this.selection = { kind: "none" };
+    this.commit({ structural: false });
+  }
+
+  private deleteItems(ids: string[]): void {
+    this.snapshot();
+    this.space.items = this.space.items.filter((i) => !ids.includes(i.id));
+    this.space.edges = this.space.edges.filter((e) => !ids.includes(e.from) && !ids.includes(e.to));
+    for (const id of ids) this.mastered.delete(id);
+    tidyGroups(this.space);
+    this.selection = { kind: "none" };
+    this.commit();
   }
 
   setMode(mode: Mode): void {
@@ -256,6 +405,8 @@ export class Designer {
       x: Math.round(anchor ? c.x : c.x - 50),
       y: Math.round(anchor ? c.y : c.y - 22),
       ...(kind === "digression" ? { kind } : {}),
+      // A digression joins the group of the concept it extends.
+      ...(anchor?.group ? { group: anchor.group } : {}),
     };
     this.space.items.push(item);
     if (anchor) this.space.edges.push({ from: anchor.id, to: item.id });
@@ -271,7 +422,9 @@ export class Designer {
   deleteSelection(): void {
     const s = this.selection;
     if (s.kind === "item") this.deleteItem(s.id);
+    else if (s.kind === "items") this.deleteItems(s.ids);
     else if (s.kind === "edge") this.deleteEdge(s.from, s.to);
+    else if (s.kind === "group") this.ungroup(s.id);
   }
 
   private deleteItem(id: string): void {
@@ -279,6 +432,7 @@ export class Designer {
     this.space.items = this.space.items.filter((i) => i.id !== id);
     this.space.edges = this.space.edges.filter((e) => e.from !== id && e.to !== id);
     this.mastered.delete(id);
+    tidyGroups(this.space);
     this.selection = { kind: "none" };
     this.commit();
   }
@@ -379,6 +533,8 @@ export class Designer {
     this.inspector.replaceChildren();
     if (this.mode === "explore") this.renderExplore();
     else if (this.selection.kind === "item") this.renderItem(this.selection.id);
+    else if (this.selection.kind === "items") this.renderMulti(this.selection.ids);
+    else if (this.selection.kind === "group") this.renderGroup(this.selection.id);
     else if (this.selection.kind === "edge") this.renderEdge(this.selection.from, this.selection.to);
     else this.renderOverview();
     this.inspector.scrollTop = scroll;
@@ -488,6 +644,33 @@ export class Designer {
       sum.append(warn);
     }
 
+    const grpSec = this.section("Groups");
+    const groups = orderedGroups(s);
+    if (groups.length) {
+      const list = h("ul", "ks-group-list");
+      for (const g of groups) {
+        const count = s.items.filter((i) => i.group === g.id).length;
+        const li = h("li");
+        const fold = h("button", "wb-icon-btn ks-fold-btn", g.collapsed ? "▸" : "▾");
+        fold.title = g.collapsed ? "Unfold" : "Fold";
+        fold.setAttribute("aria-label", `${g.collapsed ? "Unfold" : "Fold"} ${g.label}`);
+        fold.addEventListener("click", () => this.toggleFold(g.id));
+        const name = h("button", "ks-seq-name", g.label);
+        name.addEventListener("click", () => this.select({ kind: "group", id: g.id }));
+        li.append(fold, name, h("span", "ks-count", String(count)));
+        list.append(li);
+      }
+      const row = h("div", "ks-row");
+      const fa = h("button", "wb-button", "Fold all");
+      fa.addEventListener("click", () => this.foldAll(true));
+      const ua = h("button", "wb-button", "Unfold all");
+      ua.addEventListener("click", () => this.foldAll(false));
+      row.append(fa, ua);
+      grpSec.append(list, row);
+    } else {
+      grpSec.append(h("p", "ks-help", "Group concepts into sections to structure the map and fold them away. Shift+click several concepts, then choose Group."));
+    }
+
     const seqSec = this.section("Instruction sequence");
     seqSec.append(h("p", "ks-help", "The order Present mode teaches in. Every step comes after its prerequisites. Digressions (italic) are optional."));
     const ol = h("ol", "ks-seq-list");
@@ -516,6 +699,7 @@ export class Designer {
     tips.lastElementChild!.innerHTML = `
       <li>Double-click the canvas to add a concept.</li>
       <li>Select a concept and click <em>Add digression</em> to attach optional enrichment to it.</li>
+      <li>Shift+click several concepts, then group them. Fold a group with its ▾ button.</li>
       <li>Drag from the dot on a concept's right edge to a concept that <em>requires</em> it.</li>
       <li>Click a concept or link to edit it; press Delete to remove it.</li>
       <li>Drag the background to pan; scroll to zoom.</li>`;
@@ -537,6 +721,7 @@ export class Designer {
         this.store.save(this.space);
       }, { multiline: true, placeholder: "What should a learner know or be able to do? Shown on this concept's slide.\n\nStart lines with - for bullets." }),
     );
+    sec.append(this.groupPicker([item.id], item.group ?? ""));
     const typeWrap = h("div", "ks-field");
     typeWrap.append(h("span", "ks-field-label", "Type"));
     const seg = h("div", "ks-segmented ks-kind");
@@ -592,6 +777,69 @@ export class Designer {
     const del = h("button", "wb-button ks-danger", isDigression(item) ? "Delete digression" : "Delete concept");
     del.addEventListener("click", () => this.deleteItem(id));
     danger.append(del);
+  }
+
+  /** A "Group" dropdown: no group, an existing group, or a new one. */
+  private groupPicker(ids: string[], current: string): HTMLElement {
+    const wrap = h("label", "ks-field");
+    wrap.append(h("span", "ks-field-label", "Group"));
+    const select = h("select", "wb-input");
+    select.append(new Option("No group", ""));
+    for (const g of this.space.groups ?? []) select.append(new Option(g.label, g.id));
+    select.append(new Option("New group…", "__new__"));
+    select.value = current;
+    select.addEventListener("change", () => {
+      if (select.value === "__new__") void this.groupSelection(ids);
+      else this.setGroup(ids, select.value || null);
+    });
+    wrap.append(select);
+    return wrap;
+  }
+
+  private renderMulti(ids: string[]): void {
+    const sec = this.section(`${ids.length} concepts selected`);
+    const chips = h("div", "ks-chips");
+    for (const id of ids) chips.append(this.chip(id));
+    sec.append(chips, h("p", "ks-help", "Shift+click concepts to add or remove them from the selection."));
+    const groups = new Set(ids.map((id) => this.space.items.find((i) => i.id === id)?.group ?? ""));
+    sec.append(this.groupPicker(ids, groups.size === 1 ? [...groups][0] : ""));
+    const row = h("div", "ks-row");
+    const grp = h("button", "wb-button primary", "Group these…");
+    grp.addEventListener("click", () => void this.groupSelection(ids));
+    const del = h("button", "wb-button ks-danger", `Delete ${ids.length} concepts`);
+    del.addEventListener("click", () => this.deleteItems(ids));
+    row.append(grp, del);
+    sec.append(row);
+  }
+
+  private renderGroup(id: string): void {
+    const g = this.space.groups?.find((x) => x.id === id);
+    if (!g) return this.renderOverview();
+    const members = this.space.sequence.filter((sid) => this.space.items.find((i) => i.id === sid)?.group === id);
+    const sec = this.section("Group");
+    sec.append(this.field("Name", g.label, (v) => {
+      g.label = v;
+      this.store.save(this.space);
+      this.canvas.render();
+    }, { className: "ks-label-input" }));
+    const row = h("div", "ks-row");
+    const fold = h("button", "wb-button primary", g.collapsed ? "Unfold" : "Fold");
+    fold.addEventListener("click", () => this.toggleFold(id));
+    const ungroup = h("button", "wb-button", "Ungroup");
+    ungroup.title = "Remove the group; its concepts stay on the map";
+    ungroup.addEventListener("click", () => this.ungroup(id));
+    row.append(fold, ungroup);
+    sec.append(row);
+    const mem = this.section(`Concepts (${members.length})`);
+    const ol = h("ol", "ks-seq-list");
+    for (const mid of members) {
+      const li = h("li", isDigression(this.space.items.find((i) => i.id === mid)) ? "digression" : "");
+      const name = h("button", "ks-seq-name", this.label(mid));
+      name.addEventListener("click", () => this.select({ kind: "item", id: mid }));
+      li.append(name);
+      ol.append(li);
+    }
+    mem.append(ol, h("p", "ks-help", "Drag the group's header to move all of its concepts. Folding a group shows it as one node; links to it are combined."));
   }
 
   private renderEdge(from: string, to: string): void {

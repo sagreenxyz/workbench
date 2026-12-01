@@ -1,5 +1,5 @@
 import type { ScopedStorage } from "../../shell/types";
-import { autoLayout, emptySpace, normalizeSequence, redundantEdges, type KsSpace } from "./model";
+import { autoLayout, emptySpace, normalizeSequence, redundantEdges, tidyGroups, type KsGroup, type KsSpace } from "./model";
 import { sampleSpace } from "./sample";
 
 /** All knowledge spaces, persisted as one list in the app's storage. */
@@ -73,6 +73,8 @@ export class SpaceStore {
 
   /** Replace a space's content wholesale (used by undo/redo). */
   replace(space: KsSpace, data: KsSpace): void {
+    // Remove optional fields the new data doesn't have (e.g. groups added after the snapshot).
+    for (const key of Object.keys(space) as (keyof KsSpace)[]) if (!(key in data)) delete space[key];
     Object.assign(space, data, { id: space.id });
     this.save(space, { notify: true });
   }
@@ -146,6 +148,7 @@ export function parseSpace(text: string, newId: string): ParseResult {
       x: Number.isFinite(x) ? x : 0,
       y: Number.isFinite(y) ? y : 0,
       ...(/^(digression|enrichment|optional)$/i.test(String(i.kind ?? "")) ? { kind: "digression" as const } : {}),
+      ...(i.group != null && String(i.group).trim() ? { group: String(i.group).trim() } : {}),
     }];
   });
   if (items.length === 0) throw new Error("The file doesn't contain any concepts.");
@@ -182,12 +185,32 @@ export function parseSpace(text: string, newId: string): ParseResult {
     }
   }
 
+  // Groups: accept declared groups, and create any that items refer to but weren't declared.
+  const groups: KsGroup[] = [];
+  const groupIds = new Set<string>();
+  for (const g of Array.isArray(data.groups) ? (data.groups as unknown[]) : []) {
+    const x = (g ?? {}) as Record<string, unknown>;
+    const id = x.id == null ? "" : String(x.id).trim();
+    if (!id || groupIds.has(id)) continue;
+    groupIds.add(id);
+    groups.push({ id, label: String(x.label ?? x.name ?? id).trim() || id, ...(x.collapsed === true ? { collapsed: true } : {}) });
+  }
+  for (const it of items) {
+    if (it.group && !groupIds.has(it.group)) {
+      groupIds.add(it.group);
+      groups.push({ id: it.group, label: it.group });
+      warnings.push(`Group "${it.group}" wasn't declared in "groups", so it was created with that name.`);
+    }
+  }
+
   const space: KsSpace = {
     id: newId,
     title: String(data.title ?? "Imported space").trim() || "Imported space",
     description: String(data.description ?? ""),
     items,
     edges,
+    ...(groups.length ? { groups } : {}),
+    ...(/^(tb|top-?bottom|vertical)$/i.test(String(data.orientation ?? "")) ? { orientation: "tb" as const } : {}),
     sequence: Array.isArray(data.sequence) ? data.sequence.map(String).filter((id) => ids.has(id)) : [],
     updated: Date.now(),
   };
@@ -202,6 +225,7 @@ export function parseSpace(text: string, newId: string): ParseResult {
   space.sequence = seq;
   const redundant = redundantEdges(space).length;
   if (redundant) warnings.push(`${redundant} link${redundant === 1 ? " is" : "s are"} implied by other paths (shown dashed).`);
+  tidyGroups(space);
   if (missingPos) autoLayout(space);
   const sourceId = typeof data.id === "string" && data.id.trim() ? data.id.trim() : null;
   return { space, warnings, sourceId };

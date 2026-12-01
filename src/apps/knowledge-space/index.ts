@@ -358,6 +358,10 @@ class KnowledgeSpaceApp {
       id: `${APP_ID}.toggleMode`, title: "Toggle Design / Explore Mode", category: cat, keybinding: "Alt+E", whenAppActive: true,
       run: withActive((d) => d.setMode(d.mode === "design" ? "explore" : "design")),
     });
+    shell.registerCommand({ id: `${APP_ID}.toggleDirection`, title: "Switch Direction (Left→Right / Top→Bottom)", category: cat, keybinding: "Alt+R", whenAppActive: true, run: withActive((d) => d.toggleOrientation()) });
+    shell.registerCommand({ id: `${APP_ID}.groupSelected`, title: "Group Selected Concepts…", category: cat, keybinding: "Mod+G", whenAppActive: true, when: notTyping, run: withActive((d) => void d.groupSelection()) });
+    shell.registerCommand({ id: `${APP_ID}.foldAll`, title: "Fold All Groups", category: cat, run: withActive((d) => d.foldAll(true)) });
+    shell.registerCommand({ id: `${APP_ID}.unfoldAll`, title: "Unfold All Groups", category: cat, run: withActive((d) => d.foldAll(false)) });
     shell.registerCommand({ id: `${APP_ID}.present`, title: "Present", category: cat, keybinding: "F5", whenAppActive: true, run: withActive((d) => d.present()) });
     shell.registerCommand({ id: `${APP_ID}.rename`, title: "Rename Knowledge Space…", category: cat, run: withActive((d) => void this.renameSpace(d.space.id)) });
     shell.registerCommand({ id: `${APP_ID}.delete`, title: "Delete Knowledge Space…", category: cat, run: withActive((d) => void this.deleteSpace(d.space.id)) });

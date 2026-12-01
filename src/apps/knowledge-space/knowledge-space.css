@@ -284,3 +284,52 @@ p.ks-builds-label { margin: 0 0 18px; }
 .ks-present-toggle:hover { color: var(--fg-strong); }
 .ks-present-toggle.off { border-style: dashed; }
 .ks-present-toggle[hidden] { display: none; }
+
+/* ---------- groups & folding ---------- */
+.ks-group-box {
+  fill: color-mix(in srgb, var(--accent) 5%, transparent);
+  stroke: color-mix(in srgb, var(--accent) 35%, var(--border-strong));
+  stroke-width: 1.2;
+}
+.ks-group.selected .ks-group-box { stroke: var(--focus); stroke-width: 2; }
+.ks-group.dim { opacity: 0.35; }
+.ks-group-header { cursor: grab; }
+.ks-canvas:not(.editable) .ks-group-header { cursor: default; }
+.ks-group-header-hit { fill: transparent; }
+.ks-group-header:hover .ks-group-header-hit { fill: var(--bg-hover); }
+.ks-group-label { fill: var(--fg-muted); font: 600 12px var(--font-ui); letter-spacing: 0.02em; pointer-events: none; }
+.ks-group-toggle { cursor: pointer; }
+.ks-group-toggle circle { fill: var(--bg-elevated); stroke: var(--border-strong); }
+.ks-group-toggle path { fill: none; stroke: var(--fg-muted); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.ks-group-toggle:hover circle { stroke: var(--accent); }
+.ks-group-toggle:hover path { stroke: var(--fg-strong); }
+
+.ks-group-node .ks-node-box { stroke: color-mix(in srgb, var(--accent) 50%, var(--border-strong)); stroke-width: 1.5; }
+.ks-group-node .ks-group-stack { fill: var(--bg-elevated); opacity: 0.7; }
+.ks-group-node-label { font-weight: 600 !important; }
+.ks-group-node-sub { fill: var(--fg-muted); font: 11px var(--font-ui); pointer-events: none; }
+.ks-node.partial .ks-node-box { stroke: var(--success); stroke-dasharray: 6 3; stroke-width: 2; }
+.ks-node.current .ks-group-node-sub { fill: var(--accent-fg); }
+.ks-edge.merged .ks-edge-line { stroke-width: 2.2; }
+
+.ks-group-list { list-style: none; margin: 0 0 6px; padding: 0; }
+.ks-group-list li { display: flex; align-items: center; gap: 4px; border-radius: 4px; }
+.ks-group-list li:hover { background: var(--bg-hover); }
+.ks-fold-btn { width: 22px; height: 22px; font-size: 11px; padding: 0; }
+.ks-count { color: var(--fg-faint); font-size: 11px; padding-right: 8px; font-variant-numeric: tabular-nums; }
+
+/* ---------- resizable inspector ---------- */
+.ks-inspector-sash {
+  width: 5px; margin: 0 -2px; flex: none; cursor: ew-resize; position: relative; z-index: 5;
+  transition: background 0.1s 0.15s;
+}
+.ks-inspector-sash:hover, .ks-inspector-sash.active { background: var(--accent); }
+.ks-inspector { min-width: 220px; }
+@media (max-width: 760px) { .ks-inspector-sash { display: none; } }
+
+/* ---------- section slides ---------- */
+.ks-slide-section { flex-direction: column; justify-content: center; padding: 6vh 8vw; }
+.ks-section-list { columns: 2; column-gap: 3vw; padding-left: 1.2em; margin: 10px 0 0; font-size: clamp(15px, 1.6vw, 21px); color: var(--fg); }
+.ks-section-list li { margin-bottom: 0.35em; break-inside: avoid; }
+.ks-section-list li.digression { font-style: italic; color: var(--fg-muted); }
+.ks-group-header.dim { opacity: 0.35; }

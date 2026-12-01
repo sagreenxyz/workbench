@@ -2,6 +2,13 @@
 
 Newest first. Each entry records what we chose, the alternatives, and why.
 
+## 2026-11-30 · Map direction, groups and folding
+**Direction:** `space.orientation` is `"lr"` (default) or `"tb"`. Switching transposes positions with scaled spacing instead of re-running layout, so manual arrangements survive. Edges, ports, layout and slides all follow the direction.
+**Groups:** `space.groups` (`{ id, label, collapsed? }`) and `item.group` divide the domain into sections. They're for structure and presentation only. They don't change the surmise relation, states or paths, and links may cross groups. Auto layout gives each group its own lane (a band across the prerequisite layers), so sections never overlap.
+**Folding:** a folded group is drawn as one summary node. Edges to its members are merged, and in Explore it shows progress ("3/7 mastered"). Fold state is saved as a view preference and isn't an undo step. In Present, the overview and summary show every group folded; each section or concept slide unfolds only its own group. A section slide opens each group ("Section 2 of 6", or "Continuing section" when the sequence returns to one).
+**Alternatives:** grouping as a separate outline view, or groups that constrain the sequence. Rejected for now: groups on the map keep one source of truth, and the sequence still follows prerequisites first.
+**Also:** the inspector can be resized by dragging its left edge; the width is saved per browser.
+
 ## 2026-11-30 · Digressions are items outside the goal domain
 **Chose:** concepts can be marked `kind: "digression"` (optional enrichment). A digression may have prerequisites (usually the concept it extends), but no core concept may depend on it. This is enforced when linking, when changing an item's type, and on import, where an offending "digression" becomes core.
 **KST basis:** with that rule the core concepts are closed downward, so the trace (projection) of the full knowledge structure onto the core domain is exactly the structure of the core items alone. Knowledge states, learning-path counts, Explore progress ("goal reached") and Present step numbers use that trace. Digressions sit around it as optional branches.
