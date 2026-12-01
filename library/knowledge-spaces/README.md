@@ -1,6 +1,6 @@
 # Knowledge spaces
 
-Maps for the Workbench **Knowledge Spaces** app. Each file is one complete map: concepts, prerequisite links, teaching order, sections, teaching rationale and glossary. These maps are also bundled with the app: they appear under **Library** in the Knowledge Spaces sidebar (or **Open from Library…**, Alt+O), so you can open them without downloading anything. The repo copy lives at `library/knowledge-spaces/` and mirrors this folder. You can also use **Import from JSON…**, or open a folder of maps from your computer under **Local folder**. Because each map keeps its id, opening a newer version of a file offers **Replace**.
+Maps for the Workbench **Knowledge Spaces** app. Each file is one complete map: concepts, prerequisite links, teaching order, sections, teaching rationale and glossary. These maps also appear under **Library** in the Knowledge Spaces sidebar (or **Open from Library…**, Alt+O); the app downloads a map from the site when you open it. The repo copy lives at `library/knowledge-spaces/` and mirrors this folder. You can also use **Import from JSON…**, or open a folder of maps from your computer under **Local folder**. Because each map keeps its id, opening a newer version of a file offers **Replace**.
 
 ## Layout
 

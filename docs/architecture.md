@@ -58,11 +58,13 @@ src/
       glossary.ts         glossary matching, usage, suggestions, bulk-add parsing, AI prompt
       glossary-view.ts    Glossary mode table editor
       sample.ts           sample domain shown on first run
-      library.ts          bundled Library (library/knowledge-spaces/), local folders, content fingerprint
+      library.ts          Library (downloads files on demand) and local folders
+      library-index.ts    index entry for a map file (no browser APIs; also used by vite.config.ts)
+      fingerprint.ts      contentKey: a short hash of a space's content, ignoring layout
       knowledge-space.css
 ```
 
-Outside `src/`, `library/knowledge-spaces/` holds the Knowledge Spaces maps bundled into the Library. It mirrors the `knowledge-spaces/` folder of the claude.ai Project; add or update maps in both.
+Outside `src/`, `library/knowledge-spaces/` holds the Knowledge Spaces Library maps. It mirrors the `knowledge-spaces/` folder of the claude.ai Project; add or update maps in both. The build copies these files to `dist/library/knowledge-spaces/` and gives the app only an index (`virtual:ks-library`, declared in `src/virtual-modules.d.ts`); the app downloads a map when it's opened.
 
 **Rule:** files in `src/apps/<app>/` may import types from `src/shell/types.ts` and helpers from `src/shell/icons.ts`, and nothing else from the shell. Apps never import from each other.
 
@@ -114,5 +116,5 @@ See `src/shell/types.ts` for the full, commented contract.
 ## Build and deploy
 
 - `npm run dev` runs a local dev server. `npm run build` typechecks and builds into `dist/`.
-- The build is a single self-contained `dist/index.html`, using `vite-plugin-singlefile` with `base: "./"`.
+- The build is a self-contained `dist/index.html` (`vite-plugin-singlefile`, `base: "./"`) plus the Library's map files under `dist/library/`, which the app downloads on demand.
 - `.github/workflows/deploy.yml` builds and deploys to GitHub Pages on every push to `main`.

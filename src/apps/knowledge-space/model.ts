@@ -29,6 +29,39 @@ export interface KsItem {
   group?: string;
   /** Pedagogical rationale: why this concept is taught at this point in the sequence. */
   placement?: string;
+  /** Questions that check a learner has mastered this concept. */
+  challenges?: KsChallenge[];
+}
+
+/**
+ * Challenge formats:
+ * - "mcq": multiple choice, exactly one correct option.
+ * - "sata": select all that apply, one or more correct options.
+ * - "case": a short scenario and a question; the learner compares their answer with a model answer.
+ * - "recall": a flashcard; the learner recalls the answer, reveals it and rates themselves.
+ */
+export type ChallengeType = "mcq" | "sata" | "case" | "recall";
+
+export interface KsChallengeOption {
+  text: string;
+  correct?: boolean;
+  /** Why this option is right or wrong; shown after answering. */
+  why?: string;
+}
+
+export interface KsChallenge {
+  id: string;
+  type: ChallengeType;
+  /** The question, or the front of a flashcard. */
+  prompt: string;
+  /** A patient vignette or situation (required for "case", optional for the others). */
+  scenario?: string;
+  /** Answer choices ("mcq" and "sata"). */
+  options?: KsChallengeOption[];
+  /** The model answer ("case") or the back of the card ("recall"). */
+  answer?: string;
+  /** The teaching point shown after answering. */
+  explanation?: string;
 }
 
 /** A named section of the map. Groups are for structure and folding; they don't change the KST structure. */

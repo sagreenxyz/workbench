@@ -16,7 +16,7 @@
   - **Resizable side panel:** drag its left edge; double-click to reset.
   - **Digressions:** optional enrichment items that core concepts never depend on. They're drawn dashed and left out of goal statistics, and their slides can be shown or skipped while presenting (D). See `decisions.md`.
   - **Import and export:** JSON files, plus a sample domain.
-  - **Library:** the maps kept in the Project are bundled with the app and listed by body system in the sidebar (Open from Library…, Alt+O). Badges show whether a map is already added or differs from your copy.
+  - **Library:** the maps kept in the Project (mirrored in the repo) are listed by body system in the sidebar (Open from Library…, Alt+O). A map is downloaded from the site only when you open it. Badges show whether a map is already added or differs from your copy.
   - **Local folder:** open a folder of map files from your computer (remembered in Chrome and Edge).
   - **Export for AI:** per space (sparkle icon on each space) or the whole workspace (command palette → Export Workspace for AI Session…, also on the Welcome tab). The package includes instructions, an outline and import-ready JSON. Re-importing the AI's reply offers Replace (undoable) or Import as Copy.
   - **AI generation:** a copy-paste prompt (`docs/ai-prompt-knowledge-space.md`, also available from the sparkle icon in the sidebar) makes any AI model produce an importable map. The importer tolerates code fences, missing coordinates and bad links.

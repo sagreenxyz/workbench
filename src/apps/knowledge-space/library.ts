@@ -1,72 +1,31 @@
-import type { KsSpace } from "./model";
-import { parseSpace } from "./store";
+import { contentKey } from "./fingerprint";
+import { indexEntry, type LibraryIndexEntry } from "./library-index";
+import libraryIndex from "virtual:ks-library";
+
+export { contentKey };
 
 /**
  * Sources of knowledge-space files other than a one-off import:
  * - the Library: files in the repo's library/knowledge-spaces/ folder (a copy of the claude.ai
- *   Project's folder), bundled into the app at build time;
+ *   Project's folder). Only a small index (titles and fingerprints) is built into the app; each
+ *   file is downloaded from the site, which is deployed from the repo, when it's opened;
  * - a local folder the user opens from their computer.
  */
 
-export interface LibraryEntry {
-  /** Path inside the source, e.g. "nursing/endocrine/thyroid.json". */
-  path: string;
+export interface LibraryEntry extends LibraryIndexEntry {
   /** Folder names leading to the file, e.g. ["nursing", "endocrine"]. */
   folders: string[];
   fileName: string;
-  title: string;
-  description: string;
-  id: string | null;
-  concepts: number;
-  /** Content fingerprint (see contentKey), to compare with the user's copy. */
-  contentKey: string;
   /** Loads the file's text. */
   read: () => Promise<string>;
 }
 
-/** Summary fields read from a file's JSON, or null if it isn't a knowledge space. */
-function summarize(text: string): Pick<LibraryEntry, "title" | "description" | "id" | "concepts"> | null {
-  let data: unknown;
-  try {
-    data = JSON.parse(text);
-  } catch {
-    return null;
-  }
-  const root = (data ?? {}) as Record<string, unknown>;
-  const s = (root.space ?? root) as Record<string, unknown>;
-  if (!Array.isArray(s.items)) return null;
-  return {
-    title: String(s.title ?? "Untitled"),
-    description: String(s.description ?? ""),
-    id: typeof s.id === "string" ? s.id : null,
-    concepts: (s.items as unknown[]).length,
-  };
-}
-
-function entryFor(path: string, text: string | null, read: () => Promise<string>): LibraryEntry | null {
+function entryFor(path: string, text: string, read: () => Promise<string>): LibraryEntry | null {
+  const x = indexEntry(path, text);
+  if (!x) return null;
   const parts = path.split("/").filter(Boolean);
   const fileName = parts.pop() ?? path;
-  const sum = text === null ? null : summarize(text);
-  if (text !== null && !sum) return null;
-  let key = "";
-  if (text !== null) {
-    try {
-      key = contentKey(parseSpace(text, "_").space);
-    } catch {
-      return null;
-    }
-  }
-  return {
-    contentKey: key,
-    path,
-    folders: parts,
-    fileName,
-    title: sum?.title ?? fileName.replace(/\.json$/i, ""),
-    description: sum?.description ?? "",
-    id: sum?.id ?? null,
-    concepts: sum?.concepts ?? 0,
-    read,
-  };
+  return { ...x, folders: parts, fileName, read };
 }
 
 /** Explorer order: within each folder, subfolders first, then files, each alphabetically. */
@@ -81,17 +40,31 @@ function byPath(a: LibraryEntry, b: LibraryEntry): number {
   return pa.length - pb.length;
 }
 
-// ------------------------------------------------------------ bundled library
+// ------------------------------------------------------------ library (downloaded on demand)
 
-const bundled = import.meta.glob("../../../library/knowledge-spaces/**/*.json", { eager: true, query: "?raw", import: "default" }) as Record<string, string>;
+/** Where the deployed site serves the library files (copied there from the repo at build time). */
+export const LIBRARY_BASE = "./library/knowledge-spaces/";
 
-/** Every knowledge space in the bundled Library, sorted by path. */
-export const LIBRARY: LibraryEntry[] = Object.entries(bundled)
-  .map(([key, text]) => {
-    const path = key.replace(/^.*\/library\/knowledge-spaces\//, "");
-    return entryFor(path, text, async () => text);
+async function download(path: string): Promise<string> {
+  const url = new URL(LIBRARY_BASE + path.split("/").map(encodeURIComponent).join("/"), document.baseURI);
+  if (url.protocol === "file:") throw new Error("library files are downloaded from the website, so open Workbench from its web address (not a saved copy) to use the Library.");
+  let res: Response;
+  try {
+    res = await fetch(url, { cache: "no-cache" });
+  } catch {
+    throw new Error("the download failed. Check your internet connection and try again.");
+  }
+  if (!res.ok) throw new Error(`the server answered ${res.status} ${res.statusText}.`.replace(" .", "."));
+  return res.text();
+}
+
+/** Every knowledge space in the Library, sorted by path. The content is fetched by read(). */
+export const LIBRARY: LibraryEntry[] = libraryIndex
+  .map((x) => {
+    const parts = x.path.split("/");
+    const fileName = parts.pop()!;
+    return { ...x, folders: parts, fileName, read: () => download(x.path) };
   })
-  .filter((e): e is LibraryEntry => !!e)
   .sort(byPath);
 
 // ------------------------------------------------------------ local folder
@@ -263,24 +236,4 @@ async function loadHandle(): Promise<DirHandle | null> {
   });
   db.close();
   return handle;
-}
-
-// ------------------------------------------------------------ comparing versions
-
-/**
- * A fingerprint of a space's content, ignoring layout and view state (positions, folding,
- * timestamps), so a library file can be compared with the copy the user already has.
- */
-export function contentKey(s: KsSpace): string {
-  return JSON.stringify({
-    t: s.title,
-    d: s.description,
-    r: s.rationale ?? "",
-    o: s.orientation ?? "lr",
-    g: (s.groups ?? []).map(({ id, label, rationale, placement }) => [id, label, rationale ?? "", placement ?? ""]),
-    i: s.items.map(({ id, label, notes, kind, group, placement }) => [id, label, notes, kind ?? "", group ?? "", placement ?? ""]),
-    e: s.edges.map((e) => [e.from, e.to]),
-    q: s.sequence,
-    l: (s.glossary ?? []).map(({ term, definition, aliases }) => [term, definition, aliases ?? []]),
-  });
 }
