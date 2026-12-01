@@ -12,6 +12,7 @@
   - **Direction and groups:** switch between left-to-right and top-to-bottom (Alt+R). Group concepts into sections (Shift+click, then Ctrl+G, or set Group in the side panel). Fold or unfold groups, or all at once. Auto layout gives each group its own lane. Present adds section slides and folds the other groups on each slide.
   - **Matrix (DSM) mode** (Alt+M): a concept and section dependency structure matrix with gap shading. It reports sequence-quality metrics (average and longest gap, section switches, split sections, backward section links, minimum stages). An optimizer with three goals previews changes. Apply is undoable and, by default, rearranges the map to follow the new order. A session roadmap can be copied as Markdown.
   - **Glossary** (Alt+G): terms with definitions stored in the space JSON. In Present mode, defined terms in notes are underlined, with a definition popup on hover, tap or Tab, plus closing glossary slides. Glossary mode is a table editor with issue flags, suggested terms, bulk add, an AI prompt for definitions and export. In Design, each concept lists its terms, and *Define selected text* adds one.
+  - **Pedagogical rationale:** write why the map is organized as it is, why each section's concepts belong together and where the section sits, and why each concept comes when it does. It shows on slides (toggle with W), travels with exports and the AI round trip, and missing pieces are flagged. Guide and worked example (coagulation) in `docs/pedagogical-rationale.md`.
   - **Resizable side panel:** drag its left edge; double-click to reset.
   - **Digressions:** optional enrichment items that core concepts never depend on. They're drawn dashed and left out of goal statistics, and their slides can be shown or skipped while presenting (D). See `decisions.md`.
   - **Import and export:** JSON files, plus a sample domain.
@@ -25,6 +26,7 @@
   - Assessment: questions per concept, with adaptive placement into a knowledge state.
   - Export slides to PDF.
   - DSM: suggest sections by clustering; session breaks as slides in Present mode.
+  - Rationale check: flag "why here" text that names a concept no longer before or after it, after reordering.
   - An inspector on small screens (currently hidden below 760px wide).
 - **Presentation app:** general slide decks. It could reuse Knowledge Spaces' Present mode and accept a map as a slide.
 - Decide on storage for images (probably IndexedDB). See `decisions.md`.

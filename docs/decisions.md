@@ -2,6 +2,16 @@
 
 Newest first. Each entry records what we chose, the alternatives, and why.
 
+## 2026-11-30 · Pedagogical rationale is part of the map
+**Chose:** optional text fields for the designer's reasoning, at three levels:
+- `space.rationale`: the organizing principle behind the sections and their order.
+- `groups[].rationale` and `groups[].placement`: why a section's concepts belong together, and why the section comes where it does.
+- `items[].placement`: why a concept is taught at its point in the sequence.
+
+They're edited in the Design side panel. A section's panel shows its context (position, which sections it builds on and leads into), and a concept's panel shows the concepts before and after it, so the rationale is written against the real structure. The Groups panel lists missing rationale. Present mode shows the rationale as labeled callouts: "How it's organized" on the overview slide, "Why these belong together" and "Why it comes here" on section slides, and "Why now" on concept slides. **W** toggles them. The fields go through JSON export, import and the AI round trip. Both AI prompts ask models to write the rationale and keep it current, grounded in actual prerequisites, and to say when an order is a choice rather than forced. Applying an optimized sequence logs a reminder to review the placement notes. The guide and worked example are in `docs/pedagogical-rationale.md`, starting with the coagulation map.
+**Why:** prerequisites say what's *possible*, but grouping and most ordering decisions are design choices. Writing them down makes the design reviewable, helps an AI extend it consistently, and gives learners an advance organizer.
+**Alternatives:** putting the rationale in concept notes (rejected: it mixes design commentary into slide content and can't be hidden); a separate design document (rejected: it drifts from the map); generating rationale automatically from the structure (possible later as a draft aid, but the reasons are pedagogical judgments the structure alone can't supply).
+
 ## 2026-11-30 · Concept boxes fit their full label; auto layout packs tightly
 **Chose:** a concept box is sized from its measured label: text wraps at about 176px, words that are too long are hyphenated, and the box grows in height to fit every line. Labels are never truncated. `measure.ts` does the measuring (canvas text metrics, cached), and the map and auto layout both use it. Auto layout is now size-aware and compact:
 - Layers come from the longest prerequisite path, and each layer is only as deep as its largest box.

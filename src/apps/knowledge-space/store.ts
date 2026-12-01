@@ -119,6 +119,9 @@ export function extractJson(text: string): unknown {
 }
 
 /** Validate and tidy a space read from a JSON file. Throws on unusable input. */
+/** A trimmed string, or "" for anything that isn't text. */
+const optText = (v: unknown): string => (typeof v === "string" ? v.trim() : "");
+
 export function parseSpace(text: string, newId: string): ParseResult {
   const raw = extractJson(text) as Record<string, unknown> | null;
   const data = ((raw && typeof raw === "object" && "space" in raw ? raw.space : raw) ?? {}) as Record<string, unknown>;
@@ -150,6 +153,7 @@ export function parseSpace(text: string, newId: string): ParseResult {
       y: Number.isFinite(y) ? y : 0,
       ...(/^(digression|enrichment|optional)$/i.test(String(i.kind ?? "")) ? { kind: "digression" as const } : {}),
       ...(i.group != null && String(i.group).trim() ? { group: String(i.group).trim() } : {}),
+      ...(optText(i.placement ?? i.whyHere) ? { placement: optText(i.placement ?? i.whyHere) } : {}),
     }];
   });
   if (items.length === 0) throw new Error("The file doesn't contain any concepts.");
@@ -194,7 +198,13 @@ export function parseSpace(text: string, newId: string): ParseResult {
     const id = x.id == null ? "" : String(x.id).trim();
     if (!id || groupIds.has(id)) continue;
     groupIds.add(id);
-    groups.push({ id, label: String(x.label ?? x.name ?? id).trim() || id, ...(x.collapsed === true ? { collapsed: true } : {}) });
+    groups.push({
+      id,
+      label: String(x.label ?? x.name ?? id).trim() || id,
+      ...(x.collapsed === true ? { collapsed: true } : {}),
+      ...(optText(x.rationale) ? { rationale: optText(x.rationale) } : {}),
+      ...(optText(x.placement ?? x.whyHere) ? { placement: optText(x.placement ?? x.whyHere) } : {}),
+    });
   }
   for (const it of items) {
     if (it.group && !groupIds.has(it.group)) {
@@ -231,6 +241,7 @@ export function parseSpace(text: string, newId: string): ParseResult {
     items,
     edges,
     ...(groups.length ? { groups } : {}),
+    ...(optText(data.rationale) ? { rationale: optText(data.rationale) } : {}),
     ...(glossary.length ? { glossary } : {}),
     ...(/^(tb|top-?bottom|vertical)$/i.test(String(data.orientation ?? "")) ? { orientation: "tb" as const } : {}),
     sequence: Array.isArray(data.sequence) ? data.sequence.map(String).filter((id) => ids.has(id)) : [],

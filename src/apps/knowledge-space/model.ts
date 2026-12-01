@@ -27,6 +27,8 @@ export interface KsItem {
   kind?: ItemKind;
   /** Id of the group (section) this item belongs to, if any. */
   group?: string;
+  /** Pedagogical rationale: why this concept is taught at this point in the sequence. */
+  placement?: string;
 }
 
 /** A named section of the map. Groups are for structure and folding; they don't change the KST structure. */
@@ -35,6 +37,10 @@ export interface KsGroup {
   label: string;
   /** Folded: shown as one summary node. */
   collapsed?: boolean;
+  /** Pedagogical rationale: why these concepts belong together as one section. */
+  rationale?: string;
+  /** Pedagogical rationale: why this section comes where it does in the sequence. */
+  placement?: string;
 }
 
 /** A defined term. Present mode shows its definition when the term appears in notes. */
@@ -70,6 +76,8 @@ export interface KsSpace {
   groups?: KsGroup[];
   orientation?: Orientation;
   glossary?: KsGlossaryEntry[];
+  /** Pedagogical rationale: the organizing principle behind the sections and their order. */
+  rationale?: string;
 }
 
 export const orientationOf = (space: KsSpace): Orientation => space.orientation ?? "lr";
@@ -578,4 +586,30 @@ export function autoLayout(space: KsSpace, opts: LayoutOptions = {}): void {
 
 export function emptySpace(title: string): KsSpace {
   return { id: uid("s"), title, description: "", items: [], edges: [], sequence: [], updated: Date.now() };
+}
+
+
+/** Gaps in the written pedagogical rationale, for prompting the designer. */
+export function rationaleGaps(space: KsSpace): { overall: boolean; groupsNoWhy: KsGroup[]; groupsNoPlace: KsGroup[]; itemsNoPlace: KsItem[] } {
+  const used = new Set(space.items.map((i) => i.group).filter(Boolean));
+  const groups = (space.groups ?? []).filter((g) => used.has(g.id));
+  return {
+    overall: !!groups.length && !space.rationale?.trim(),
+    groupsNoWhy: groups.filter((g) => !g.rationale?.trim()),
+    groupsNoPlace: groups.filter((g) => !g.placement?.trim()),
+    itemsNoPlace: space.items.filter((i) => !i.placement?.trim()),
+  };
+}
+
+/** Sections whose concepts this section's concepts require (before) and that require it (after). */
+export function sectionLinks(space: KsSpace, groupId: string): { buildsOn: KsGroup[]; feeds: KsGroup[] } {
+  const groupOf = new Map(space.items.map((i) => [i.id, i.group]));
+  const on = new Set<string>(), feeds = new Set<string>();
+  for (const e of space.edges) {
+    const a = groupOf.get(e.from), b = groupOf.get(e.to);
+    if (b === groupId && a && a !== groupId) on.add(a);
+    if (a === groupId && b && b !== groupId) feeds.add(b);
+  }
+  const pick = (set: Set<string>) => orderedGroups(space).filter((g) => set.has(g.id));
+  return { buildsOn: pick(on), feeds: pick(feeds) };
 }

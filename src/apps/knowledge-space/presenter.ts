@@ -55,6 +55,9 @@ export function renderNotes(notes: string, matcher?: GlossaryMatcher, seen = new
   return box;
 }
 
+const hasRationale = (s: KsSpace) =>
+  !!s.rationale?.trim() || !!s.groups?.some((g) => g.rationale?.trim() || g.placement?.trim()) || s.items.some((i) => i.placement?.trim());
+
 /**
  * Present mode: a full-screen walk through the instruction sequence.
  * Each concept gets a slide with its notes and the map, showing what came before.
@@ -69,6 +72,8 @@ export class Presenter {
   private index = 0;
   private includeDigressions = true;
   private digToggle!: HTMLButtonElement;
+  private includeRationale = true;
+  private whyToggle!: HTMLButtonElement;
   private matcher: GlossaryMatcher;
   private termPop: HTMLDivElement;
   private termAnchor: HTMLElement | null = null;
@@ -112,7 +117,11 @@ export class Presenter {
     this.digToggle.title = "Show or skip optional digression slides (D)";
     this.digToggle.addEventListener("click", (e) => { e.stopPropagation(); this.toggleDigressions(); });
     this.digToggle.hidden = !space.items.some(isDigression);
-    footer.append(prev, this.counter, next, this.digToggle, h("span", "ks-present-title", space.title), exit);
+    this.whyToggle = h("button", "ks-present-toggle");
+    this.whyToggle.title = "Show or hide the pedagogical rationale (W)";
+    this.whyToggle.addEventListener("click", (e) => { e.stopPropagation(); this.toggleRationale(); });
+    this.whyToggle.hidden = !hasRationale(space);
+    footer.append(prev, this.counter, next, this.digToggle, this.whyToggle, h("span", "ks-present-title", space.title), exit);
     this.termPop = h("div", "ks-term-pop");
     this.termPop.setAttribute("role", "tooltip");
     this.termPop.id = `ks-term-pop-${space.id}`;
@@ -137,6 +146,7 @@ export class Presenter {
         this.toggleTerm(e.target as HTMLElement);
       }
       else if (k === "d" || k === "D") this.toggleDigressions();
+      else if (k === "w" || k === "W") this.toggleRationale();
       else return;
       e.preventDefault();
       e.stopPropagation();
@@ -250,6 +260,20 @@ export class Presenter {
     this.slides = [{ kind: "title" }, { kind: "overview" }, ...items, { kind: "summary" }, ...glossarySlide];
   }
 
+  private toggleRationale(): void {
+    if (!hasRationale(this.space)) return;
+    this.includeRationale = !this.includeRationale;
+    this.render();
+  }
+
+  /** A labeled rationale block ("Why these belong together", "Why now"…), or nothing. */
+  private why(label: string, text: string | undefined, seen: Set<string>): HTMLElement[] {
+    if (!this.includeRationale || !text?.trim()) return [];
+    const box = h("div", "ks-why");
+    box.append(h("span", "ks-why-label", label), renderNotes(text, this.matcher, seen));
+    return [box];
+  }
+
   private toggleDigressions(): void {
     if (!this.space.items.some(isDigression)) return;
     const current = this.slides[this.index];
@@ -310,6 +334,8 @@ export class Presenter {
     this.counter.textContent = `${this.index + 1} / ${this.slides.length}`;
     this.digToggle.textContent = this.includeDigressions ? "Digressions: shown" : "Digressions: skipped";
     this.digToggle.classList.toggle("off", !this.includeDigressions);
+    this.whyToggle.textContent = this.includeRationale ? "Rationale: shown" : "Rationale: hidden";
+    this.whyToggle.classList.toggle("off", !this.includeRationale);
     this.progress.style.width = `${((this.index + 1) / this.slides.length) * 100}%`;
     const s = this.space;
     const nDig = s.items.filter(isDigression).length;
@@ -337,6 +363,7 @@ export class Presenter {
       head.append(h("p", "ks-lede", nDig
         ? "Arrows point from a concept to the ones that build on it. Dashed boxes are optional digressions."
         : "Arrows point from a concept to the ones that build on it."));
+      head.append(...this.why("How it's organized", s.rationale, seen));
       const map = h("div", "ks-slide-map");
       this.canvas.setData(s, { highlight: {} });
       map.append(this.canvas.el);
@@ -352,6 +379,10 @@ export class Presenter {
       text.append(
         h("p", "ks-kicker", slide.revisit ? "Continuing section" : `Section ${slide.number} of ${nSections}`),
         h("h2", "", g?.label ?? "Section"),
+      );
+      text.append(
+        ...this.why("Why these belong together", g?.rationale, seen),
+        ...this.why(slide.revisit ? "Why we return to it here" : "Why it comes here", g?.placement, seen),
         h("p", "ks-builds-label", `${members.length} concept${members.length === 1 ? "" : "s"} in this section`),
       );
       const ol = h("ol", "ks-section-list");
@@ -387,6 +418,7 @@ export class Presenter {
       }
       const notes = s.items.find((i) => i.id === slide.id)?.notes ?? "";
       if (notes.trim()) text.append(renderNotes(notes, this.matcher, seen));
+      text.append(...this.why("Why now", s.items.find((i) => i.id === slide.id)?.placement, seen));
       const unlocks = (rel.dependents.get(slide.id) ?? []).filter((d) => !before.has(d) && shown.has(d));
       if (unlocks.length) {
         const u = h("div", "ks-builds ks-unlocks");

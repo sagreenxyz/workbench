@@ -13,6 +13,8 @@ import {
   innerFringe,
   normalizeSequence,
   orderedGroups,
+  rationaleGaps,
+  sectionLinks,
   orientationOf,
   outerFringe,
   setOrientation,
@@ -437,6 +439,9 @@ export class Designer {
     this.commit({ structural: false });
     requestAnimationFrame(() => this.canvas.fit());
     this.ctx.shell.notify(`Instruction sequence updated${rearrange ? " and the map rearranged to follow it" : ""}. Press Ctrl+Z to undo.`);
+    if (this.space.rationale || this.space.items.some((i) => i.placement) || this.space.groups?.some((g) => g.placement)) {
+      this.ctx.shell.log(`${this.space.title}: the teaching order changed. Review the "Why it comes here" notes on sections and concepts so they match the new order.`);
+    }
   }
 
   private renderMatrixPanel(): void {
@@ -897,7 +902,7 @@ export class Designer {
     labelText: string,
     value: string,
     onInput: (v: string) => void,
-    opts: { multiline?: boolean; className?: string; placeholder?: string } = {},
+    opts: { multiline?: boolean; className?: string; placeholder?: string; rows?: number } = {},
   ): HTMLElement {
     const wrap = h("label", "ks-field");
     wrap.append(h("span", "ks-field-label", labelText));
@@ -905,7 +910,7 @@ export class Designer {
     input.className = "wb-input " + (opts.className ?? "");
     input.value = value;
     if (opts.placeholder) input.placeholder = opts.placeholder;
-    if (input instanceof HTMLTextAreaElement) input.rows = 7;
+    if (input instanceof HTMLTextAreaElement) input.rows = opts.rows ?? 7;
     input.addEventListener("focus", () => (this.textSnapshotTaken = false));
     input.addEventListener("input", () => {
       if (!this.textSnapshotTaken) {
@@ -956,6 +961,11 @@ export class Designer {
         s.description = v;
         this.store.save(s);
       }, { multiline: true, placeholder: "What is this map for? Shown on the title slide." }),
+      this.field("Organizing rationale", s.rationale ?? "", (v) => {
+        if (v.trim()) s.rationale = v;
+        else delete s.rationale;
+        this.store.save(s);
+      }, { multiline: true, rows: 4, placeholder: "The principle behind the sections and their order, e.g. structure before function, or simple to complex. Shown on the overview slide." }),
     );
 
     const stats = this.stats();
@@ -1008,6 +1018,24 @@ export class Designer {
       ua.addEventListener("click", () => this.foldAll(false));
       row.append(fa, ua);
       grpSec.append(list, row);
+      const gaps = rationaleGaps(s);
+      const missing: string[] = [];
+      if (gaps.overall) missing.push("the organizing rationale (above)");
+      if (gaps.groupsNoWhy.length) missing.push(`${gaps.groupsNoWhy.length} section${gaps.groupsNoWhy.length === 1 ? "" : "s"} without "why together"`);
+      if (gaps.groupsNoPlace.length) missing.push(`${gaps.groupsNoPlace.length} section${gaps.groupsNoPlace.length === 1 ? "" : "s"} without "why here"`);
+      if (gaps.itemsNoPlace.length) missing.push(`${gaps.itemsNoPlace.length} concept${gaps.itemsNoPlace.length === 1 ? "" : "s"} without "why here"`);
+      if (missing.length) {
+        const warn = h("div", "ks-note ks-rationale-gaps");
+        warn.append(h("span", "", `Pedagogical rationale missing: ${missing.join("; ")}. `));
+        const first = gaps.groupsNoWhy[0] ?? gaps.groupsNoPlace[0];
+        const firstItem = s.sequence.map((id) => gaps.itemsNoPlace.find((i) => i.id === id)).find(Boolean);
+        if (first || firstItem) {
+          const btn = h("button", "ks-link-btn", "Write the next one");
+          btn.addEventListener("click", () => this.select(first ? { kind: "group", id: first.id } : { kind: "item", id: firstItem!.id }));
+          warn.append(btn);
+        }
+        grpSec.append(warn);
+      }
     } else {
       grpSec.append(h("p", "ks-help", "Group concepts into sections to structure the map and fold them away. Shift+click several concepts, then choose Group."));
     }
@@ -1114,6 +1142,18 @@ export class Designer {
     const step = coreSeq.indexOf(id);
     if (step >= 0) sec.append(h("p", "ks-help", `Step ${step + 1} of ${coreSeq.length} in the instruction sequence.`));
 
+    const whySec = this.section("Why it comes here");
+    const seqPos = this.space.sequence.indexOf(id);
+    const prevId = this.space.sequence[seqPos - 1], nextId = this.space.sequence[seqPos + 1];
+    whySec.append(
+      h("p", "ks-help", [prevId ? `After ${this.label(prevId)}` : "First in the sequence", nextId ? `before ${this.label(nextId)}.` : "and last in the sequence."].join(prevId ? ", " : " ")),
+      this.field("Pedagogical rationale", item.placement ?? "", (v) => {
+        if (v.trim()) item.placement = v;
+        else delete item.placement;
+        this.store.save(this.space);
+      }, { multiline: true, rows: 3, placeholder: "Why learners are ready for this now, and what it sets up. Shown on this concept's slide." }),
+    );
+
     const req = this.section("Requires (prerequisites)");
     const prereqs = rel.prereqs.get(id) ?? [];
     const chips = h("div", "ks-chips");
@@ -1204,6 +1244,29 @@ export class Designer {
     ungroup.addEventListener("click", () => this.ungroup(id));
     row.append(fold, ungroup);
     sec.append(row);
+
+    const why = this.section("Pedagogical rationale");
+    const all = orderedGroups(this.space);
+    const pos = all.findIndex((x) => x.id === id);
+    const links = sectionLinks(this.space, id);
+    const ctxLine = [
+      `Section ${pos + 1} of ${all.length}.`,
+      links.buildsOn.length ? `Builds on: ${links.buildsOn.map((x) => x.label).join(", ")}.` : "Needs no other section first.",
+      links.feeds.length ? `Leads into: ${links.feeds.map((x) => x.label).join(", ")}.` : "No later section depends on it.",
+    ].join(" ");
+    why.append(
+      h("p", "ks-help", ctxLine),
+      this.field("Why these belong together", g.rationale ?? "", (v) => {
+        if (v.trim()) g.rationale = v;
+        else delete g.rationale;
+        this.store.save(this.space);
+      }, { multiline: true, rows: 4, placeholder: "The idea, question or skill that unifies these concepts and why learning them as one unit helps (shared schema, one mechanism, one clinical decision…). Shown on the section slide." }),
+      this.field("Why it comes here", g.placement ?? "", (v) => {
+        if (v.trim()) g.placement = v;
+        else delete g.placement;
+        this.store.save(this.space);
+      }, { multiline: true, rows: 4, placeholder: "What earlier sections make it possible, and what it prepares learners for next. Shown on the section slide." }),
+    );
     const mem = this.section(`Concepts (${members.length})`);
     const ol = h("ol", "ks-seq-list");
     for (const mid of members) {

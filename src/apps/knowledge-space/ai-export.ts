@@ -12,7 +12,7 @@ export const CONTINUE_INSTRUCTIONS = fenced(continueDoc);
 
 /** The JSON Workbench exports and imports. */
 export function spaceJson(space: KsSpace): string {
-  const { id, title, description, items, edges, sequence, groups, orientation, glossary } = space;
+  const { id, title, description, items, edges, sequence, groups, orientation, glossary, rationale } = space;
   return JSON.stringify(
     {
       format: "workbench-knowledge-space",
@@ -22,13 +22,23 @@ export function spaceJson(space: KsSpace): string {
         title,
         description,
         ...(orientation === "tb" ? { orientation } : {}),
-        ...(groups?.length ? { groups: groups.map(({ id, label, collapsed }) => ({ id, label, ...(collapsed ? { collapsed } : {}) })) } : {}),
-        items: items.map(({ id, label, notes, x, y, kind, group }) => ({
+        ...(rationale?.trim() ? { rationale } : {}),
+        ...(groups?.length
+          ? { groups: groups.map(({ id, label, collapsed, rationale, placement }) => ({
+              id,
+              label,
+              ...(rationale?.trim() ? { rationale } : {}),
+              ...(placement?.trim() ? { placement } : {}),
+              ...(collapsed ? { collapsed } : {}),
+            })) }
+          : {}),
+        items: items.map(({ id, label, notes, x, y, kind, group, placement }) => ({
           id,
           label,
           ...(kind === "digression" ? { kind } : {}),
           ...(group ? { group } : {}),
           notes,
+          ...(placement?.trim() ? { placement } : {}),
           x: Math.round(x),
           y: Math.round(y),
         })),
@@ -57,6 +67,7 @@ export function spaceToMarkdown(space: KsSpace): string {
     `- Space id: \`${space.id}\``,
   ];
   if (space.description.trim()) lines.push(`- Description: ${space.description.trim().replace(/\s*\n\s*/g, " ")}`);
+  if (space.rationale?.trim()) lines.push(`- Organizing rationale: ${space.rationale.trim().replace(/\s*\n\s*/g, " ")}`);
   lines.push(
     `- ${space.items.length - digressions} core concepts · ${digressions} digressions · ${space.edges.length} prerequisite links`,
     `- Core structure (digressions excluded): ${states} knowledge states · ${paths} learning paths`,
@@ -64,17 +75,23 @@ export function spaceToMarkdown(space: KsSpace): string {
     "### Concepts in teaching order (digressions are optional enrichment)",
     "",
   );
-  const groupLabel = new Map((space.groups ?? []).map((g) => [g.id, g.label]));
+  const groupById = new Map((space.groups ?? []).map((g) => [g.id, g]));
+  const flat = (t?: string) => t?.trim().replace(/\s*\n\s*/g, " ") ?? "";
   let lastGroup: string | undefined = "\u0000";
   space.sequence.forEach((id, i) => {
     const g = byId.get(id)?.group;
     if (space.groups?.length && g !== lastGroup) {
-      lines.push("", `#### ${g ? `Group: ${groupLabel.get(g) ?? g} (\`${g}\`)` : "Ungrouped"}`, "");
+      const grp = g ? groupById.get(g) : undefined;
+      lines.push("", `#### ${g ? `Group: ${grp?.label ?? g} (\`${g}\`)` : "Ungrouped"}`, "");
+      if (grp?.rationale?.trim()) lines.push(`Why these belong together: ${flat(grp.rationale)}`, "");
+      if (grp?.placement?.trim()) lines.push(`Why this section comes here: ${flat(grp.placement)}`, "");
       lastGroup = g;
     }
     const pre = rel.prereqs.get(id) ?? [];
     lines.push(`${i + 1}. **${label.get(id)}** (\`${id}\`)${isDigression(byId.get(id)) ? " · digression (optional)" : ""}`);
     lines.push(`   - Requires: ${pre.length ? pre.map((p) => label.get(p)).join(", ") : "nothing (starting point)"}`);
+    const place = byId.get(id)?.placement?.trim();
+    if (place) lines.push(`   - Why here: ${flat(place)}`);
     const notes = space.items.find((it) => it.id === id)?.notes.trim();
     if (notes) {
       lines.push("   - Notes:");

@@ -34,10 +34,15 @@ You are an expert instructional designer who uses Knowledge Space Theory (KST, D
    - Every concept should require all of its listed prerequisites. If a concept could be reached by alternative routes ("A or B"), choose the most typical route.
 3. Notes. For each concept, write slide-ready notes a teacher can present: what the learner should know or be able to do, key facts, and a common misconception or tip where useful. Keep notes to 1–5 short lines. Use "- " at the start of a line for bullet points, and a blank line ("\n\n") between paragraphs. Plain text only: no Markdown headings, bold, tables, links or LaTeX.
 4. Digressions. If the brief asks for them, add a few optional enrichment items: interesting asides, history, real-world context or extensions that are NOT needed to reach the goal. Mark each with "kind": "digression". A digression usually has the core concept it extends as its prerequisite. A digression must NEVER be a prerequisite of a core concept; if something is needed for the goal, it's core, not a digression. Don't count digressions toward the number of concepts.
-5. Groups. Unless the brief says "none", organize the concepts into sections (groups) that a teacher would present as units, such as "Foundations" or "Lab assessment". Every concept, including digressions, belongs to exactly one group. Groups are for structure only: they don't change prerequisites, and links can cross groups freely.
+5. Groups. Unless the brief says "none", organize the concepts into sections (groups) that a teacher would present as units, such as "Foundations" or "Lab assessment". Every concept, including digressions, belongs to exactly one group. Groups are for structure only: they don't change prerequisites, and links can cross groups freely. Form each group around one idea a learner can hold: one mechanism or process, one mental model, one practical task, or a set of ideas best learned by contrast. Don't group by surface similarity of names.
 6. Glossary. Unless the brief says "none", define the technical terms and abbreviations a learner might not know, as they're written in your notes and labels. Each entry is { "term", "definition", "aliases"? }. The term must appear in at least one concept's notes or label exactly as written; whole words are matched, and case is ignored except for abbreviations with two or more capitals. Use "aliases" for other forms that also appear, such as an abbreviation for a spelled-out term or a plural. Keep definitions to one or two plain sentences, and start an abbreviation's definition with its expansion.
 7. Sequence. Give one recommended teaching order (a learning path) that lists every concept exactly once, where each concept appears after all of its prerequisites. Among valid orders, prefer one that finishes related ideas together and builds steadily in difficulty.
-8. Accuracy. Content must be factually correct and consistent with current mainstream references for the field. If something is uncertain or varies by guideline or institution, say so briefly in the notes rather than inventing specifics.
+8. Pedagogical rationale. Explain the design so a reviewer can evaluate it and learners can see its shape:
+   - "rationale" on the space: the organizing principle behind the sections and their order (a short paragraph).
+   - For each group, "rationale": why these concepts belong together as one unit (the unifying idea, and what learners gain from meeting them together); and "placement": why the section comes where it does (which earlier sections make it possible and what it prepares for).
+   - For each item, "placement": one or two sentences on why it's taught at that point in the sequence.
+   Ground every claim in the map: name the actual prerequisites or later concepts involved. Name the sequencing principle where it helps: prerequisite readiness, advance organizer (big picture first), follow the order of the process, normal before abnormal, simple to complex, concrete to abstract, contrast pairs, mirroring an earlier section's order, just in time, capstone last, or a digression placed where curiosity arises. When an order is a design choice rather than forced by prerequisites, say so ("by choice rather than necessity") and give the reason. Avoid vague phrases such as "logical flow" or "builds on prior knowledge" that don't say which knowledge.
+9. Accuracy. Content must be factually correct and consistent with current mainstream references for the field. If something is uncertain or varies by guideline or institution, say so briefly in the notes rather than inventing specifics.
 
 ## Output format
 Return ONLY the JSON object: no explanation before or after, no comments, no trailing commas. Use straight double quotes. Escape any double quotes inside text as \". Use \n for line breaks inside "notes".
@@ -49,12 +54,13 @@ Return ONLY the JSON object: no explanation before or after, no comments, no tra
     "title": "Short title for the whole map",
     "description": "One or two sentences on what the map covers and for whom. Shown on the title slide.",
     "orientation": "lr",
+    "rationale": "The organizing principle behind the sections and their order.",
     "groups": [
-      { "id": "foundations", "label": "Foundations" }
+      { "id": "foundations", "label": "Foundations", "rationale": "Why these concepts belong together.", "placement": "Why this section comes here." }
     ],
     "items": [
-      { "id": "short-kebab-id", "label": "Concept label", "group": "foundations", "notes": "Line one.\n- Bullet one\n- Bullet two" },
-      { "id": "an-optional-aside", "label": "Optional aside", "kind": "digression", "group": "foundations", "notes": "Why this is interesting." }
+      { "id": "short-kebab-id", "label": "Concept label", "group": "foundations", "notes": "Line one.\n- Bullet one\n- Bullet two", "placement": "Why this concept is taught at this point." },
+      { "id": "an-optional-aside", "label": "Optional aside", "kind": "digression", "group": "foundations", "notes": "Why this is interesting.", "placement": "Why the aside goes here." }
     ],
     "edges": [
       { "from": "prerequisite-id", "to": "dependent-id" }
@@ -71,7 +77,8 @@ Field rules:
 - items[].label: unique, human-readable, 2–6 words.
 - items[].notes: a string (may be empty), formatted as described above.
 - items[].kind: leave it out for core concepts; use "digression" for optional enrichment.
-- groups[]: { "id": short kebab-case id, "label": section name }. items[].group: the id of the item's group. Leave both out if the brief says no sections.
+- groups[]: { "id": short kebab-case id, "label": section name, "rationale", "placement" }. items[].group: the id of the item's group. Leave both out if the brief says no sections.
+- rationale (space), groups[].rationale, groups[].placement, items[].placement: plain text as described in step 8. Always include items[].placement. Include the space and group rationale whenever there are groups.
 - orientation: "lr" (left to right) or "tb" (top to bottom), as the brief asks; default "lr".
 - glossary[]: { "term", "definition", "aliases" (optional array) }. Each term unique (ignoring case). Leave it out if the brief says no glossary.
 - edges[]: each object means "from" must be mastered before "to". Both must be ids from items. "from" and "to" must differ.
@@ -85,6 +92,7 @@ Field rules:
 - Every items[].group refers to an id in groups.
 - Every glossary term (or one of its aliases) appears word-for-word in at least one concept's notes or label.
 - The sequence contains every id exactly once, and every concept appears after all of its prerequisites.
+- Every item has a "placement", every group has "rationale" and "placement", and each one names real concepts or sections from the map instead of generic phrases.
 - The JSON parses: balanced braces and brackets, commas between elements, none after the last.
 
 Now produce the JSON.
@@ -99,8 +107,9 @@ Now produce the JSON.
 | `space.title` | yes | Map title |
 | `space.description` | no | Shown on the title slide |
 | `space.orientation` | no | `"lr"` (default) or `"tb"` |
-| `space.groups[]` | no | `{ "id", "label" }`; optional `"collapsed": true` |
-| `space.items[]` | yes | `id` (unique string), `label`, `notes`; optional `kind: "digression"`, `group`, `x`, `y` |
+| `space.rationale` | no | Organizing principle for the sections and their order; shown on the overview slide |
+| `space.groups[]` | no | `{ "id", "label" }`; optional `"rationale"` (why together), `"placement"` (why here), `"collapsed": true` |
+| `space.items[]` | yes | `id` (unique string), `label`, `notes`; optional `kind: "digression"`, `group`, `placement` (why here), `x`, `y` |
 | `space.edges[]` | no | `{ "from": prerequisite, "to": dependent }` |
 | `space.sequence[]` | no | Teaching order; fixed automatically if invalid or incomplete |
 | `space.glossary[]` | no | `{ "term", "definition", "aliases"? }`; shown as hover definitions in Present mode |
@@ -115,3 +124,5 @@ Workbench also accepts the object without the `format`/`version`/`space` wrapper
 - keeps only the first of any duplicate glossary terms (ignoring case), with a note in Output.
 
 Files exported from Workbench (sidebar → download icon) use the same format, so you can also give an existing map to a model and ask it to extend or revise it.
+
+For how to write good rationale, with a worked example, see `docs/pedagogical-rationale.md`.

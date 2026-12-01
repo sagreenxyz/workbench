@@ -224,7 +224,7 @@ button.ks-chip:hover { border-color: var(--fg-muted); }
 .ks-slide-map .ks-canvas { cursor: default; }
 
 .ks-slide-item { padding: 5vh 3vw 3vh 5vw; gap: 3vw; }
-.ks-slide-text { flex: 0 0 42%; min-width: 0; overflow-y: auto; display: flex; flex-direction: column; justify-content: center; }
+.ks-slide-text { flex: 0 0 42%; min-width: 0; overflow-y: auto; display: flex; flex-direction: column; justify-content: safe center; }
 .ks-slide-item .ks-slide-map { flex: 1; }
 .ks-builds { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 18px; }
 .ks-builds-label { color: var(--fg-muted); font-size: clamp(12px, 1.1vw, 15px); margin: 0 8px 0 0; }
@@ -285,6 +285,22 @@ p.ks-builds-label { margin: 0 0 18px; }
 .ks-present-toggle.off { border-style: dashed; }
 .ks-present-toggle[hidden] { display: none; }
 
+/* Pedagogical rationale on slides: set apart from the content so it reads as the "why". */
+.ks-why {
+  margin: 0 0 16px; padding: 8px 12px; max-width: 62ch;
+  border-left: 3px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 7%, transparent);
+  border-radius: 0 4px 4px 0;
+}
+.ks-why-label {
+  display: block; margin-bottom: 2px;
+  font-size: clamp(11px, 0.95vw, 13px); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
+  color: var(--accent);
+}
+.ks-why .ks-notes { font-size: clamp(13px, 1.25vw, 17px); color: var(--fg); }
+.ks-why .ks-notes p { margin: 0 0 4px; }
+.ks-why .ks-notes p:last-child { margin-bottom: 0; }
+
 /* ---------- groups & folding ---------- */
 .ks-group-box {
   fill: color-mix(in srgb, var(--accent) 5%, transparent);
@@ -329,6 +345,9 @@ p.ks-builds-label { margin: 0 0 18px; }
 
 /* ---------- section slides ---------- */
 .ks-slide-section { flex-direction: column; justify-content: center; padding: 6vh 8vw; }
+/* Section opener: text beside the map, like a concept slide (the rationale needs the height). */
+.ks-slide-section.ks-slide-item { flex-direction: row; justify-content: flex-start; padding: 5vh 3vw 3vh 5vw; }
+@media (max-width: 760px) { .ks-slide-section.ks-slide-item { flex-direction: column; padding: 4vh 5vw 2vh; } }
 .ks-section-list { columns: 2; column-gap: 3vw; padding-left: 1.2em; margin: 10px 0 0; font-size: clamp(15px, 1.6vw, 21px); color: var(--fg); }
 .ks-section-list li { margin-bottom: 0.35em; break-inside: avoid; }
 .ks-section-list li.digression { font-style: italic; color: var(--fg-muted); }
