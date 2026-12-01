@@ -192,7 +192,7 @@ class KnowledgeSpaceApp {
     this.status.size.text = sizeText(s);
     const st = d.stats();
     this.status.states.text = `${st.capped ? st.states.toLocaleString() + "+" : st.states.toLocaleString()} states`;
-    this.status.mode.text = d.mode === "design" ? "Design" : "Explore";
+    this.status.mode.text = d.mode === "design" ? "Design" : d.mode === "explore" ? "Explore" : "Matrix";
   }
 
   // ------------------------------------------------------------ space operations
@@ -362,6 +362,10 @@ class KnowledgeSpaceApp {
     shell.registerCommand({ id: `${APP_ID}.groupSelected`, title: "Group Selected Concepts…", category: cat, keybinding: "Mod+G", whenAppActive: true, when: notTyping, run: withActive((d) => void d.groupSelection()) });
     shell.registerCommand({ id: `${APP_ID}.foldAll`, title: "Fold All Groups", category: cat, run: withActive((d) => d.foldAll(true)) });
     shell.registerCommand({ id: `${APP_ID}.unfoldAll`, title: "Unfold All Groups", category: cat, run: withActive((d) => d.foldAll(false)) });
+    shell.registerCommand({ id: `${APP_ID}.matrix`, title: "Open Dependency Structure Matrix", category: cat, keybinding: "Alt+M", whenAppActive: true, run: withActive((d) => d.setMode("matrix")) });
+    shell.registerCommand({ id: `${APP_ID}.optimizeSections`, title: "Optimize Sequence: Keep Sections Together", category: cat, run: withActive((d) => d.optimize("sections")) });
+    shell.registerCommand({ id: `${APP_ID}.optimizeGaps`, title: "Optimize Sequence: Shortest Gaps", category: cat, run: withActive((d) => d.optimize("gaps")) });
+    shell.registerCommand({ id: `${APP_ID}.optimizeBalanced`, title: "Optimize Sequence: Balanced", category: cat, run: withActive((d) => d.optimize("balanced")) });
     shell.registerCommand({ id: `${APP_ID}.present`, title: "Present", category: cat, keybinding: "F5", whenAppActive: true, run: withActive((d) => d.present()) });
     shell.registerCommand({ id: `${APP_ID}.rename`, title: "Rename Knowledge Space…", category: cat, run: withActive((d) => void this.renameSpace(d.space.id)) });
     shell.registerCommand({ id: `${APP_ID}.delete`, title: "Delete Knowledge Space…", category: cat, run: withActive((d) => void this.deleteSpace(d.space.id)) });

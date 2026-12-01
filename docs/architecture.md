@@ -52,6 +52,8 @@ src/
       canvas.ts           SVG map (pan, zoom, drag, connect); also used read-only in slides
       presenter.ts        Present mode (full-screen slides)
       ai-export.ts        AI packages (outline + JSON) and the bundled prompts from docs/
+      dsm.ts              dependency structure matrix: sequence metrics, optimizer, section matrix, sessions
+      matrix-view.ts      Matrix (DSM) mode rendering
       sample.ts           sample domain shown on first run
       knowledge-space.css
 ```

@@ -2,6 +2,16 @@
 
 Newest first. Each entry records what we chose, the alternatives, and why.
 
+## 2026-11-30 · Dependency structure matrix for planning the sequence
+**Chose:** a Matrix (DSM) mode beside Design and Explore. Rows and columns are concepts in teaching order, and a mark at (row, column) means "row requires column" (the row-reads-inputs convention). Section blocks are shaded on the diagonal. A Sections view aggregates links between sections and flags backward ones (a section relying on a later section).
+**Why it optimizes secondary goals:** the prerequisite relation is acyclic and the sequence is a topological order, so the concept matrix is always lower-triangular, with no feedback marks to remove. The optimizer instead scores valid orders on:
+- **span:** the sum of prerequisite-to-use distances, which favors short gaps;
+- **section switches:** which favor contiguous sections.
+
+There are three weightings: *Keep sections together*, *Shortest gaps* and *Balanced*. The search is greedy list scheduling plus local search: single-concept moves within each concept's feasible window, and whole-section block moves for the section-aware goals. Several starting orders run within a time budget of about 0.4 seconds. Results are previewed with current-versus-proposed metrics, and **Apply** is one undo step.
+**Also:** "Minimum stages" (the longest prerequisite chain) is shown as a lower bound on depth. A session roadmap splits the order by concepts per session, optionally at section boundaries, and can be copied as Markdown. Session settings are per-browser preferences, not part of the space data.
+**Alternatives:** an exact solver (the constrained linear arrangement problem is NP-hard); automatic clustering to suggest sections (possible later).
+
 ## 2026-11-30 · Map direction, groups and folding
 **Direction:** `space.orientation` is `"lr"` (default) or `"tb"`. Switching transposes positions with scaled spacing instead of re-running layout, so manual arrangements survive. Edges, ports, layout and slides all follow the direction.
 **Groups:** `space.groups` (`{ id, label, collapsed? }`) and `item.group` divide the domain into sections. They're for structure and presentation only. They don't change the surmise relation, states or paths, and links may cross groups. Auto layout gives each group its own lane (a band across the prerequisite layers), so sections never overlap.

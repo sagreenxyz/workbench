@@ -26,8 +26,10 @@ import {
 } from "./model";
 import type { SpaceStore } from "./store";
 import { Presenter } from "./presenter";
+import { MatrixView, type MatrixLevel } from "./matrix-view";
+import { GOALS, optimizeSequence, planSessions, sectionMatrix, sequenceMetrics, type Goal, type SequenceMetrics } from "./dsm";
 
-export type Mode = "design" | "explore";
+export type Mode = "design" | "explore" | "matrix";
 
 const h = <K extends keyof HTMLElementTagNameMap>(tag: K, className = "", text?: string): HTMLElementTagNameMap[K] => {
   const e = document.createElement(tag);
@@ -53,6 +55,10 @@ export class Designer {
   private redoBtn!: HTMLButtonElement;
   private presenter: Presenter | null = null;
   private dirBtn!: HTMLButtonElement;
+  private matrix: MatrixView;
+  private matrixLevel: MatrixLevel = "concepts";
+  /** An optimized order waiting to be applied (previewed in the matrix). */
+  private proposal: { goal: Goal; order: string[] } | null = null;
 
   constructor(
     private ctx: AppContext,
@@ -72,8 +78,9 @@ export class Designer {
     this.modeButtons = {
       design: this.toolButton("Design", null, () => this.setMode("design")),
       explore: this.toolButton("Explore states", null, () => this.setMode("explore")),
+      matrix: this.toolButton("Matrix (DSM)", null, () => this.setMode("matrix")),
     };
-    seg.append(this.modeButtons.design, this.modeButtons.explore);
+    seg.append(this.modeButtons.design, this.modeButtons.explore, this.modeButtons.matrix);
 
     const left = h("div", "ks-toolbar-group");
     left.append(
@@ -124,7 +131,11 @@ export class Designer {
     const sash = h("div", "ks-inspector-sash");
     sash.title = "Drag to resize; double-click to reset";
     this.setupInspectorSash(sash);
-    body.append(this.canvas.el, sash, this.inspector);
+    this.matrix = new MatrixView((id) => {
+      this.setMode("design");
+      this.select({ kind: "item", id });
+    });
+    body.append(this.canvas.el, this.matrix.el, sash, this.inspector);
     host.append(toolbar, body);
 
     this.setMode("design");
@@ -227,6 +238,7 @@ export class Designer {
   }
 
   private restore(json: string): void {
+    this.proposal = null;
     this.store.replace(this.space, JSON.parse(json));
     this.tab.title = this.space.title;
     this.validateSelection();
@@ -237,6 +249,7 @@ export class Designer {
 
   /** Save, re-derive the sequence and redraw. Call after mutating `this.space`. */
   private commit({ structural = true, inspector = true } = {}): void {
+    if (structural) this.proposal = null;
     if (structural) this.space.sequence = normalizeSequence(this.space);
     this.store.save(this.space, { notify: structural });
     this.refresh(inspector);
@@ -257,6 +270,7 @@ export class Designer {
       highlight,
       selection: this.mode === "design" ? this.selection : { kind: "none" },
     });
+    if (this.mode === "matrix") this.matrix.render(this.space, this.proposal?.order ?? this.space.sequence, this.matrixLevel, !!this.proposal);
     if (inspector) this.renderInspector();
     this.dirBtn.textContent = orientationOf(this.space) === "tb" ? "↓ Top to bottom" : "→ Left to right";
     this.onStatsChange();
@@ -373,7 +387,169 @@ export class Designer {
     this.commit();
   }
 
+  // ------------------------------------------------------------ dependency structure matrix
+
+  /** Run the optimizer for a goal and preview the result. */
+  optimize(goal: Goal): void {
+    if (this.mode !== "matrix") this.setMode("matrix");
+    const order = optimizeSequence(this.space, goal);
+    const same = order.every((id, i) => id === this.space.sequence[i]);
+    this.proposal = same ? null : { goal, order };
+    if (same) this.ctx.shell.notify("The current sequence is already the best found for that goal.");
+    this.refresh();
+  }
+
+  private applyProposal(): void {
+    if (!this.proposal) return;
+    this.snapshot();
+    this.space.sequence = this.proposal.order;
+    this.proposal = null;
+    this.commit({ structural: false });
+    this.ctx.shell.notify("Instruction sequence updated. Press Ctrl+Z to undo.");
+  }
+
+  private renderMatrixPanel(): void {
+    const s = this.space;
+    const intro = this.section("Dependency structure matrix");
+    intro.append(h("p", "ks-help", "Rows and columns are concepts in teaching order. A mark means the row requires the column. Every mark sits below the diagonal because each concept comes after its prerequisites; marks far from the diagonal are prerequisites taught long before they're used. Shaded blocks are sections."));
+    const seg = h("div", "ks-segmented ks-kind");
+    for (const [lvl, text] of [["concepts", "Concepts"], ["sections", "Sections"]] as const) {
+      const b = h("button", "ks-tool" + (this.matrixLevel === lvl ? " active" : ""), text);
+      b.addEventListener("click", () => {
+        this.matrixLevel = lvl;
+        this.refresh();
+      });
+      seg.append(b);
+    }
+    intro.append(seg);
+    intro.append(h("ul", "ks-legend ks-dsm-legend"));
+    intro.lastElementChild!.innerHTML = this.matrixLevel === "concepts"
+      ? `<li><span class="sw dsm-near"></span>Prerequisite taught just before</li><li><span class="sw dsm-far"></span>Taught long before (bigger gap)</li><li><span class="sw dsm-block"></span>Section block</li>`
+      : `<li><span class="sw dsm-count"></span>Links from one section to another</li><li><span class="sw dsm-feedback"></span>Backward: relies on a later section</li>`;
+
+    // Metrics: current vs proposed.
+    const cur = sequenceMetrics(s, s.sequence);
+    const prop = this.proposal ? sequenceMetrics(s, this.proposal.order) : null;
+    const secCur = sectionMatrix(s, s.sequence).feedback;
+    const secProp = this.proposal ? sectionMatrix(s, this.proposal.order).feedback : null;
+    const q = this.section("Sequence quality");
+    const table = h("table", "ks-metrics");
+    const head = h("tr");
+    head.append(h("th", "", ""), h("th", "", "Current"));
+    if (prop) head.append(h("th", "", "Proposed"));
+    table.append(head);
+    const row = (label: string, tip: string, a: number | string, b?: number | string, lowerIsBetter = true) => {
+      const tr = h("tr");
+      const th = h("th", "", label);
+      th.title = tip;
+      tr.append(th, h("td", "", String(a)));
+      if (b !== undefined) {
+        const td = h("td", "", String(b));
+        const na = Number(a), nb = Number(b);
+        if (!Number.isNaN(na) && !Number.isNaN(nb) && na !== nb) td.classList.add((nb < na) === lowerIsBetter ? "better" : "worse");
+        tr.append(td);
+      }
+      table.append(tr);
+    };
+    const fmt = (m: SequenceMetrics) => m.avgGap.toFixed(1);
+    row("Average gap", "Mean number of steps between teaching a prerequisite and using it", fmt(cur), prop ? fmt(prop) : undefined);
+    row("Longest gap", "The prerequisite taught longest before it's needed", cur.maxGap, prop?.maxGap);
+    row("Section switches", "How often the sequence moves to a different section", cur.switches, prop?.switches);
+    row("Split sections", "Sections taught in more than one block", cur.splitSections, prop?.splitSections);
+    row("Backward section links", "Links where a section relies on a section taught later", secCur, secProp ?? undefined);
+    row("Minimum stages", "The longest chain of prerequisites: no order can use fewer steps of depth", cur.stages, prop ? prop.stages : undefined);
+    q.append(table);
+    const worst = (prop ?? cur).maxGapEdge;
+    if (worst) {
+      const lab = (id: string) => s.items.find((i) => i.id === id)?.label ?? id;
+      q.append(h("p", "ks-help", `Longest gap${prop ? " (proposed)" : ""}: "${lab(worst.from)}" is taught ${(prop ?? cur).maxGap} steps before "${lab(worst.to)}" uses it.`));
+    }
+
+    // Optimizer.
+    const opt = this.section("Optimize the sequence");
+    opt.append(h("p", "ks-help", "Finds a teaching order that respects every prerequisite and scores better for the goal you choose. Nothing changes until you apply it."));
+    const list = h("div", "ks-goal-list");
+    for (const g of Object.keys(GOALS) as Goal[]) {
+      const b = h("button", "ks-goal" + (this.proposal?.goal === g ? " active" : ""));
+      b.append(h("strong", "", GOALS[g].label), h("span", "", GOALS[g].help));
+      b.addEventListener("click", () => this.optimize(g));
+      list.append(b);
+    }
+    opt.append(list);
+    if (this.proposal) {
+      const moved = this.proposal.order.filter((id, i) => s.sequence[i] !== id).length;
+      opt.append(h("p", "ks-note", `Previewing "${GOALS[this.proposal.goal].label}": ${moved} of ${s.sequence.length} positions change. The matrix shows the proposed order.`));
+      const r = h("div", "ks-row");
+      const apply = h("button", "wb-button primary", "Apply to instruction sequence");
+      apply.addEventListener("click", () => this.applyProposal());
+      const discard = h("button", "wb-button", "Discard");
+      discard.addEventListener("click", () => {
+        this.proposal = null;
+        this.refresh();
+      });
+      r.append(apply, discard);
+      opt.append(r);
+    }
+
+    // Session roadmap.
+    const order = this.proposal?.order ?? s.sequence;
+    const size = this.ctx.storage.get<number>("sessionSize", 6);
+    const breakAt = this.ctx.storage.get<boolean>("sessionBreakAtSections", true);
+    const sess = this.section(`Session roadmap${this.proposal ? " (proposed order)" : ""}`);
+    const controls = h("div", "ks-session-controls");
+    const sizeLabel = h("label", "ks-inline");
+    const sizeInput = h("input", "wb-input");
+    sizeInput.type = "number";
+    sizeInput.min = "1";
+    sizeInput.max = "50";
+    sizeInput.value = String(size);
+    sizeInput.addEventListener("change", () => {
+      this.ctx.storage.set("sessionSize", Math.max(1, Math.min(50, Number(sizeInput.value) || 6)));
+      this.renderInspector();
+    });
+    sizeLabel.append(h("span", "", "Concepts per session"), sizeInput);
+    const breakLabel = h("label", "ks-inline");
+    const cb = h("input");
+    cb.type = "checkbox";
+    cb.checked = breakAt;
+    cb.addEventListener("change", () => {
+      this.ctx.storage.set("sessionBreakAtSections", cb.checked);
+      this.renderInspector();
+    });
+    breakLabel.append(cb, h("span", "", "New session at each section"));
+    controls.append(sizeLabel, breakLabel);
+    sess.append(controls);
+    const sessions = planSessions(s, order, size, breakAt);
+    const labelOf = (id: string) => s.items.find((i) => i.id === id)?.label ?? id;
+    const groupOf = (id: string) => s.groups?.find((g) => g.id === s.items.find((i) => i.id === id)?.group)?.label;
+    const ol = h("ol", "ks-sessions");
+    sessions.forEach((se) => {
+      const li = h("li");
+      const sections = [...new Set(se.items.map(groupOf).filter(Boolean))];
+      li.append(h("strong", "", `${se.items.length} concept${se.items.length === 1 ? "" : "s"}${sections.length ? ` · ${sections.join(", ")}` : ""}`));
+      li.append(h("span", "", se.items.map((id) => labelOf(id) + (isDigression(s.items.find((i) => i.id === id)) ? " (optional)" : "")).join(" → ")));
+      ol.append(li);
+    });
+    sess.append(ol);
+    const copy = h("button", "wb-button", "Copy roadmap…");
+    copy.addEventListener("click", () => {
+      const md = [
+        `# Roadmap: ${s.title}`,
+        "",
+        `${sessions.length} sessions, up to ${size} concepts each${breakAt ? ", starting a new session at each section" : ""}.`,
+        "",
+        ...sessions.flatMap((se, i) => {
+          const sections = [...new Set(se.items.map(groupOf).filter(Boolean))];
+          return [`## Session ${i + 1}${sections.length ? `: ${sections.join(", ")}` : ""}`, "", ...se.items.map((id) => `- ${labelOf(id)}${isDigression(s.items.find((x) => x.id === id)) ? " (optional digression)" : ""}`), ""];
+        }),
+      ].join("\n");
+      void this.ctx.shell.shareText({ title: "Copy session roadmap", text: md, filename: `${s.title || "roadmap"} - roadmap.md`, mimeType: "text/markdown" });
+    });
+    sess.append(copy);
+  }
+
   setMode(mode: Mode): void {
+    if (mode !== "matrix") this.proposal = null;
     this.mode = mode;
     this.host.dataset.mode = mode;
     for (const [m, b] of Object.entries(this.modeButtons)) {
@@ -532,6 +708,7 @@ export class Designer {
     const scroll = this.inspector.scrollTop;
     this.inspector.replaceChildren();
     if (this.mode === "explore") this.renderExplore();
+    else if (this.mode === "matrix") this.renderMatrixPanel();
     else if (this.selection.kind === "item") this.renderItem(this.selection.id);
     else if (this.selection.kind === "items") this.renderMulti(this.selection.ids);
     else if (this.selection.kind === "group") this.renderGroup(this.selection.id);

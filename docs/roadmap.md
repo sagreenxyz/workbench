@@ -10,6 +10,7 @@
   - **Explore mode:** click concepts to build a knowledge state; see the outer fringe (ready to learn) and inner fringe (most recently learned).
   - **Present mode:** full-screen slides walking the sequence. On maps with more than 14 concepts, each concept slide zooms to that concept and its neighbors.
   - **Direction and groups:** switch between left-to-right and top-to-bottom (Alt+R). Group concepts into sections (Shift+click, then Ctrl+G, or set Group in the side panel). Fold or unfold groups, or all at once. Auto layout gives each group its own lane. Present adds section slides and folds the other groups on each slide.
+  - **Matrix (DSM) mode** (Alt+M): a concept and section dependency structure matrix with gap shading. It reports sequence-quality metrics (average and longest gap, section switches, split sections, backward section links, minimum stages). An optimizer with three goals previews changes, and Apply is undoable. A session roadmap can be copied as Markdown.
   - **Resizable side panel:** drag its left edge; double-click to reset.
   - **Digressions:** optional enrichment items that core concepts never depend on. They're drawn dashed and left out of goal statistics, and their slides can be shown or skipped while presenting (D). See `decisions.md`.
   - **Import and export:** JSON files, plus a sample domain.
@@ -22,6 +23,7 @@
   - Alternative prerequisites ("A or B").
   - Assessment: questions per concept, with adaptive placement into a knowledge state.
   - Export slides to PDF.
+  - DSM: suggest sections by clustering; session breaks as slides in Present mode.
   - An inspector on small screens (currently hidden below 760px wide).
 - **Presentation app:** general slide decks. It could reuse Knowledge Spaces' Present mode and accept a map as a slide.
 - Decide on storage for images (probably IndexedDB). See `decisions.md`.
