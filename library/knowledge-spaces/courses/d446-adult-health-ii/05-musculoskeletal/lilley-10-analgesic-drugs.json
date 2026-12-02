@@ -1,0 +1,604 @@
+{
+  "format": "workbench-knowledge-space",
+  "version": 1,
+  "space": {
+    "id": "kst-d446-lilley-10",
+    "title": "Lilley Ch 10: Analgesic Drugs",
+    "description": "D446 Adult Health II, Section 5: Musculoskeletal. The knowledge units for Lilley chapter 10, Analgesic Drugs, in 9 lectures (the sections of this map, in the order of the Lilley Study Notes). Each concept's notes give the unit's full wording.",
+    "groups": [
+      {
+        "id": "l1",
+        "label": "What Pain Is and How It's Classified"
+      },
+      {
+        "id": "l2",
+        "label": "How Pain Is Transmitted and Modulated"
+      },
+      {
+        "id": "l3",
+        "label": "Pain in Special Situations and Multimodal Treatment"
+      },
+      {
+        "id": "l4",
+        "label": "Opioid Analgesics: Classes, Actions and Uses"
+      },
+      {
+        "id": "l5",
+        "label": "Opioid Adverse Effects, Overdose and Interactions"
+      },
+      {
+        "id": "l6",
+        "label": "Opioid Agonist Drug Profiles"
+      },
+      {
+        "id": "l7",
+        "label": "Opioid Agonist-Antagonists and Opioid Antagonists"
+      },
+      {
+        "id": "l8",
+        "label": "Non-Opioid and Miscellaneous Analgesics"
+      },
+      {
+        "id": "l9",
+        "label": "Nursing Process for Analgesic Therapy"
+      }
+    ],
+    "items": [
+      {
+        "id": "l1-1",
+        "label": "Pain terminology",
+        "group": "l1",
+        "notes": "Pain threshold vs tolerance; analgesic, adjuvant, breakthrough pain, ceiling effect\n\nFocus: Terms",
+        "x": 40,
+        "y": 365
+      },
+      {
+        "id": "l1-2",
+        "label": "Pain tolerance factors",
+        "group": "l1",
+        "notes": "Factors that lower or raise pain tolerance\n\nFocus: Factors",
+        "x": 238,
+        "y": 365
+      },
+      {
+        "id": "l1-3",
+        "label": "Acute versus chronic pain",
+        "group": "l1",
+        "notes": "Acute (SNS signs, < 6 weeks) vs chronic (> 3–6 months, vital signs may be normal): believe the report\n\nFocus: Types",
+        "x": 225,
+        "y": 418
+      },
+      {
+        "id": "l1-4",
+        "label": "Types of pain",
+        "group": "l1",
+        "notes": "Somatic, visceral, superficial, deep, vascular, referred, neuropathic, phantom, cancer pain\n\nFocus: Sources",
+        "x": 485,
+        "y": 418
+      },
+      {
+        "id": "l1-5",
+        "label": "Culture and pain",
+        "group": "l1",
+        "notes": "Culture shapes pain expression and reporting\n\nFocus: Culture",
+        "x": 476,
+        "y": 365
+      },
+      {
+        "id": "l2-1",
+        "label": "Phases of nociception",
+        "group": "l2",
+        "notes": "Transduction, transmission, perception, modulation\n\nFocus: Nociception",
+        "x": 237,
+        "y": 519
+      },
+      {
+        "id": "l2-2",
+        "label": "Gate control theory",
+        "group": "l2",
+        "notes": "Large A fibers close the gate, small C fibers open it; massage works via A fibers\n\nFocus: Gate theory",
+        "x": 467,
+        "y": 519
+      },
+      {
+        "id": "l2-3",
+        "label": "A and C nerve fibers",
+        "group": "l2",
+        "notes": "A (myelinated, fast, sharp) vs C (unmyelinated, slow, dull) fibers\n\nFocus: Fibers",
+        "x": 673,
+        "y": 519
+      },
+      {
+        "id": "l2-4",
+        "label": "Endorphins and opioid receptors",
+        "group": "l2",
+        "notes": "Endorphins and opioid receptors: mu (most important), kappa, delta\n\nFocus: Receptors",
+        "x": 667,
+        "y": 572
+      },
+      {
+        "id": "l3-1",
+        "label": "Patient-controlled analgesia",
+        "group": "l3",
+        "notes": "PCA lowers total opioid use; PCA by proxy is dangerous\n\nFocus: PCA",
+        "x": 887,
+        "y": 365
+      },
+      {
+        "id": "l3-2",
+        "label": "Tolerance, dependence, addiction",
+        "group": "l3",
+        "notes": "Tolerance and physical dependence (normal) vs addiction; opioid naive vs tolerant\n\nFocus: Terms",
+        "x": 1148,
+        "y": 365
+      },
+      {
+        "id": "l3-3",
+        "label": "Cancer pain management",
+        "group": "l3",
+        "notes": "Cancer pain: comfort first; opioid-tolerant patients need usual dose plus more for acute pain; CYP450 differences\n\nFocus: Special",
+        "x": 1388,
+        "y": 374
+      },
+      {
+        "id": "l3-4",
+        "label": "Breakthrough dosing with ER opioids",
+        "group": "l3",
+        "notes": "Breakthrough doses with ER opioids; never crush ER opioids\n\nFocus: Safety",
+        "x": 1632,
+        "y": 365
+      },
+      {
+        "id": "l3-5",
+        "label": "Adjuvant analgesics",
+        "group": "l3",
+        "notes": "Adjuvants (NSAIDs, antidepressants, antiepileptics, steroids); neuropathic pain responds poorly to opioids\n\nFocus: Adjuvants",
+        "x": 674,
+        "y": 418
+      },
+      {
+        "id": "l3-6",
+        "label": "WHO analgesic ladder",
+        "group": "l3",
+        "notes": "WHO three-step ladder; non-drug options\n\nFocus: Ladder",
+        "x": 905,
+        "y": 418
+      },
+      {
+        "id": "l4-1",
+        "label": "Opioid chemical classes",
+        "group": "l4",
+        "notes": "Morphine-like, meperidine-like, methadone-like, other; class matters for true allergy\n\nFocus: Classes",
+        "x": 899,
+        "y": 637
+      },
+      {
+        "id": "l4-2",
+        "label": "Agonists, partial agonists, antagonists",
+        "group": "l4",
+        "notes": "Agonist, agonist-antagonist (ceiling), antagonist; mu/kappa/delta effects\n\nFocus: Mechanism",
+        "x": 1142,
+        "y": 637
+      },
+      {
+        "id": "l4-3",
+        "label": "Opioid indications",
+        "group": "l4",
+        "notes": "Moderate–severe pain, anesthesia, cough (codeine), diarrhea; ER forms with REMS\n\nFocus: Uses",
+        "x": 1412,
+        "y": 646
+      },
+      {
+        "id": "l4-4",
+        "label": "Equianalgesic dosing",
+        "group": "l4",
+        "notes": "Equianalgesia: oral morphine ~3× IV; hydromorphone ~7× morphine\n\nFocus: Safety",
+        "x": 1646,
+        "y": 690
+      },
+      {
+        "id": "l4-5",
+        "label": "Opioid contraindications",
+        "group": "l4",
+        "notes": "Contraindications (allergy, severe asthma); clarify allergy vs side effect\n\nFocus: Cautions",
+        "x": 1636,
+        "y": 637
+      },
+      {
+        "id": "l5-1",
+        "label": "Opioid effects by system",
+        "group": "l5",
+        "notes": "Effects by system: CV, CNS, GI, GU, skin, respiratory\n\nFocus: Adverse",
+        "x": 1391,
+        "y": 791
+      },
+      {
+        "id": "l5-2",
+        "label": "Opioid respiratory depression",
+        "group": "l5",
+        "notes": "Respiratory depression follows sedation; higher risk with COPD, OSA; subacute overdose\n\nFocus: Safety",
+        "x": 1656,
+        "y": 914
+      },
+      {
+        "id": "l5-3",
+        "label": "Constipation, nausea and itching",
+        "group": "l5",
+        "notes": "Constipation (softener + stimulant), nausea, histamine itching\n\nFocus: Adverse",
+        "x": 1633,
+        "y": 791
+      },
+      {
+        "id": "l5-4",
+        "label": "Naloxone for overdose",
+        "group": "l5",
+        "notes": "Naloxone titrated to breathing; lasts ~1 h so monitor for recurrence\n\nFocus: Reversal",
+        "x": 1887,
+        "y": 931
+      },
+      {
+        "id": "l5-5",
+        "label": "Opioid withdrawal",
+        "group": "l5",
+        "notes": "Withdrawal timing short- vs long-acting; taper\n\nFocus: Withdrawal",
+        "x": 1656,
+        "y": 861
+      },
+      {
+        "id": "l5-6",
+        "label": "Opioid interactions",
+        "group": "l5",
+        "notes": "CNS depressants add respiratory depression; meperidine + MAOIs\n\nFocus: Interactions",
+        "x": 1899,
+        "y": 878
+      },
+      {
+        "id": "l6-1",
+        "label": "Morphine, hydromorphone, codeine",
+        "group": "l6",
+        "notes": "Morphine, hydromorphone (7× potent), fentanyl, codeine (ceiling, ~10% to morphine), oxycodone, hydrocodone\n\nFocus: Profiles",
+        "x": 1872,
+        "y": 1032
+      },
+      {
+        "id": "l6-2",
+        "label": "Meperidine and methadone",
+        "group": "l6",
+        "notes": "Meperidine (normeperidine seizures) and methadone (detox, QT)\n\nFocus: Profiles",
+        "x": 2123,
+        "y": 1032
+      },
+      {
+        "id": "l6-3",
+        "label": "Transdermal fentanyl",
+        "group": "l6",
+        "notes": "Transdermal fentanyl: opioid-tolerant only, 12–24 h onset, no heat, remove old patch, dispose safely\n\nFocus: Safety",
+        "x": 2143,
+        "y": 1085
+      },
+      {
+        "id": "l7-1",
+        "label": "Opioid agonist-antagonists",
+        "group": "l7",
+        "notes": "Buprenorphine, butorphanol, nalbuphine: ceiling, short-term pain\n\nFocus: Drugs",
+        "x": 1384,
+        "y": 536
+      },
+      {
+        "id": "l7-2",
+        "label": "Agonist-antagonist withdrawal risk",
+        "group": "l7",
+        "notes": "Never give agonist-antagonist with or right after a full agonist: withdrawal\n\nFocus: Safety",
+        "x": 1653,
+        "y": 519
+      },
+      {
+        "id": "l7-3",
+        "label": "Naloxone use",
+        "group": "l7",
+        "notes": "Naloxone: dosing, repeat, over-reversal, community nasal spray\n\nFocus: Naloxone",
+        "x": 2166,
+        "y": 536
+      },
+      {
+        "id": "l7-4",
+        "label": "Naltrexone",
+        "group": "l7",
+        "notes": "Naltrexone for addiction, not overdose; keep naloxone at bedside with opioids\n\nFocus: Naltrexone",
+        "x": 2374,
+        "y": 536
+      },
+      {
+        "id": "l8-1",
+        "label": "Acetaminophen",
+        "group": "l8",
+        "notes": "Central prostaglandin inhibition, no anti-inflammatory; maximums 4 g (3 g older/liver), alcohol interaction\n\nFocus: Acetaminophen",
+        "x": 44,
+        "y": 194
+      },
+      {
+        "id": "l8-2",
+        "label": "Acetaminophen overdose",
+        "group": "l8",
+        "notes": "Acetaminophen overdose: hepatic necrosis; level ≥ 4 h; acetylcysteine within 10 h\n\nFocus: Overdose",
+        "x": 226,
+        "y": 194
+      },
+      {
+        "id": "l8-3",
+        "label": "Tramadol and tapentadol",
+        "group": "l8",
+        "notes": "Tramadol (seizures, serotonin) and tapentadol\n\nFocus: Tramadol",
+        "x": 1391,
+        "y": 264
+      },
+      {
+        "id": "l8-4",
+        "label": "Topical and other analgesics",
+        "group": "l8",
+        "notes": "Lidocaine patch (12 h on/off), capsaicin, milnacipran, feverfew bleeding risk\n\nFocus: Other",
+        "x": 252,
+        "y": 247
+      },
+      {
+        "id": "l9-1",
+        "label": "Pain assessment",
+        "group": "l9",
+        "notes": "History, pain characteristics, sedation, respiration, bowel, urine; acute vs chronic vital signs\n\nFocus: Assessment",
+        "x": 475,
+        "y": 93
+      },
+      {
+        "id": "l9-2",
+        "label": "Pain rating scales",
+        "group": "l9",
+        "notes": "Numeric, verbal, faces, FLACC, Brief Pain Inventory\n\nFocus: Tools",
+        "x": 682,
+        "y": 93
+      },
+      {
+        "id": "l9-3",
+        "label": "Pain at the extremes of age",
+        "group": "l9",
+        "notes": "Children undermedicated; older adults stoic, higher peaks\n\nFocus: Lifespan",
+        "x": 890,
+        "y": 93
+      },
+      {
+        "id": "l9-4",
+        "label": "Giving analgesics safely",
+        "group": "l9",
+        "notes": "Give before pain peaks, ATC dosing; hold for RR < 10 or rising sedation; naloxone ready; fall safety; controlled substance counts\n\nFocus: Implementation",
+        "x": 1882,
+        "y": 93
+      },
+      {
+        "id": "l9-5",
+        "label": "Analgesics to avoid in cancer pain",
+        "group": "l9",
+        "notes": "Not for cancer pain: meperidine, agonist-antagonists; case Mrs. D (ATC + breakthrough, oversedation)\n\nFocus: Cancer",
+        "x": 1644,
+        "y": 76
+      },
+      {
+        "id": "l9-6",
+        "label": "Analgesic teaching",
+        "group": "l9",
+        "notes": "No alcohol or driving when drowsy, constipation prevention, count acetaminophen, don't change doses\n\nFocus: Teaching",
+        "x": 2149,
+        "y": 93
+      }
+    ],
+    "edges": [
+      {
+        "from": "l1-1",
+        "to": "l1-2"
+      },
+      {
+        "from": "l1-1",
+        "to": "l1-3"
+      },
+      {
+        "from": "l1-1",
+        "to": "l2-1"
+      },
+      {
+        "from": "l1-2",
+        "to": "l1-5"
+      },
+      {
+        "from": "l1-3",
+        "to": "l1-4"
+      },
+      {
+        "from": "l1-3",
+        "to": "l9-1"
+      },
+      {
+        "from": "l1-4",
+        "to": "l3-5"
+      },
+      {
+        "from": "l2-1",
+        "to": "l2-2"
+      },
+      {
+        "from": "l2-2",
+        "to": "l2-3"
+      },
+      {
+        "from": "l2-2",
+        "to": "l2-4"
+      },
+      {
+        "from": "l2-4",
+        "to": "l3-1"
+      },
+      {
+        "from": "l2-4",
+        "to": "l4-1"
+      },
+      {
+        "from": "l3-1",
+        "to": "l3-2"
+      },
+      {
+        "from": "l3-2",
+        "to": "l3-3"
+      },
+      {
+        "from": "l3-3",
+        "to": "l3-4"
+      },
+      {
+        "from": "l3-3",
+        "to": "l9-5"
+      },
+      {
+        "from": "l3-5",
+        "to": "l3-6"
+      },
+      {
+        "from": "l4-1",
+        "to": "l4-2"
+      },
+      {
+        "from": "l4-2",
+        "to": "l4-3"
+      },
+      {
+        "from": "l4-2",
+        "to": "l5-1"
+      },
+      {
+        "from": "l4-2",
+        "to": "l7-1"
+      },
+      {
+        "from": "l4-2",
+        "to": "l8-3"
+      },
+      {
+        "from": "l4-3",
+        "to": "l4-4"
+      },
+      {
+        "from": "l4-3",
+        "to": "l4-5"
+      },
+      {
+        "from": "l4-4",
+        "to": "l6-1"
+      },
+      {
+        "from": "l5-1",
+        "to": "l5-2"
+      },
+      {
+        "from": "l5-1",
+        "to": "l5-3"
+      },
+      {
+        "from": "l5-1",
+        "to": "l5-5"
+      },
+      {
+        "from": "l5-2",
+        "to": "l5-4"
+      },
+      {
+        "from": "l5-2",
+        "to": "l5-6"
+      },
+      {
+        "from": "l5-2",
+        "to": "l9-4"
+      },
+      {
+        "from": "l5-4",
+        "to": "l7-3"
+      },
+      {
+        "from": "l6-1",
+        "to": "l6-2"
+      },
+      {
+        "from": "l6-1",
+        "to": "l6-3"
+      },
+      {
+        "from": "l7-1",
+        "to": "l7-2"
+      },
+      {
+        "from": "l7-3",
+        "to": "l7-4"
+      },
+      {
+        "from": "l8-1",
+        "to": "l8-2"
+      },
+      {
+        "from": "l8-1",
+        "to": "l8-4"
+      },
+      {
+        "from": "l9-1",
+        "to": "l9-2"
+      },
+      {
+        "from": "l9-2",
+        "to": "l9-3"
+      },
+      {
+        "from": "l9-4",
+        "to": "l9-6"
+      }
+    ],
+    "sequence": [
+      "l1-1",
+      "l1-2",
+      "l1-3",
+      "l1-4",
+      "l1-5",
+      "l2-1",
+      "l2-2",
+      "l2-3",
+      "l2-4",
+      "l3-1",
+      "l3-2",
+      "l3-3",
+      "l3-4",
+      "l3-5",
+      "l3-6",
+      "l4-1",
+      "l4-2",
+      "l4-3",
+      "l4-4",
+      "l4-5",
+      "l5-1",
+      "l5-2",
+      "l5-3",
+      "l5-4",
+      "l5-5",
+      "l5-6",
+      "l6-1",
+      "l6-2",
+      "l6-3",
+      "l7-1",
+      "l7-2",
+      "l7-3",
+      "l7-4",
+      "l8-1",
+      "l8-2",
+      "l8-3",
+      "l8-4",
+      "l9-1",
+      "l9-2",
+      "l9-3",
+      "l9-4",
+      "l9-5",
+      "l9-6"
+    ]
+  }
+}

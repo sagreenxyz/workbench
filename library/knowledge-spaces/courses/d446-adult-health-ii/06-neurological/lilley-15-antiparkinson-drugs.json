@@ -1,0 +1,603 @@
+{
+  "format": "workbench-knowledge-space",
+  "version": 1,
+  "space": {
+    "id": "kst-d446-lilley-15",
+    "title": "Lilley Ch 15: Antiparkinson Drugs",
+    "description": "D446 Adult Health II, Section 6: Neurological. The knowledge units for Lilley chapter 15, Antiparkinson Drugs, in 8 lectures (the sections of this map, in the order of the Lilley Study Notes). Each concept's notes give the unit's full wording.",
+    "groups": [
+      {
+        "id": "l1",
+        "label": "Pathophysiology of Parkinson's Disease"
+      },
+      {
+        "id": "l2",
+        "label": "Treating Parkinson's Disease: The Big Picture"
+      },
+      {
+        "id": "l3",
+        "label": "Monoamine Oxidase Type B Inhibitors"
+      },
+      {
+        "id": "l4",
+        "label": "Amantadine and COMT Inhibitors"
+      },
+      {
+        "id": "l5",
+        "label": "Direct-Acting Dopamine Receptor Agonists"
+      },
+      {
+        "id": "l6",
+        "label": "Dopamine Replacement: Carbidopa-Levodopa"
+      },
+      {
+        "id": "l7",
+        "label": "Anticholinergic Drugs in Parkinson's Disease"
+      },
+      {
+        "id": "l8",
+        "label": "Nursing Process for Anti-Parkinson Drug Therapy"
+      }
+    ],
+    "items": [
+      {
+        "id": "l1-1",
+        "label": "Dopamine-acetylcholine imbalance",
+        "group": "l1",
+        "notes": "Substantia nigra dopamine neurons die; dopamine (inhibitory) vs ACh (excitatory) imbalance in the extrapyramidal system\n\nFocus: Pathophysiology",
+        "x": 40,
+        "y": 507
+      },
+      {
+        "id": "l1-2",
+        "label": "PD onset and diagnosis",
+        "group": "l1",
+        "notes": "Onset 45–65, men more; mostly idiopathic; secondary parkinsonism; clinical diagnosis\n\nFocus: Epidemiology",
+        "x": 286,
+        "y": 507
+      },
+      {
+        "id": "l1-3",
+        "label": "Cardinal signs of PD",
+        "group": "l1",
+        "notes": "Tremor (pill-rolling at rest), rigidity (cogwheel), akinesia/bradykinesia, postural instability\n\nFocus: TRAP",
+        "x": 296,
+        "y": 683
+      },
+      {
+        "id": "l1-4",
+        "label": "Dopamine loss before symptoms",
+        "group": "l1",
+        "notes": "Symptoms appear after ~80% of nigral dopamine is lost\n\nFocus: Threshold",
+        "x": 291,
+        "y": 560
+      },
+      {
+        "id": "l1-5",
+        "label": "On-off and dyskinesias",
+        "group": "l1",
+        "notes": "On-off phenomenon, wearing-off, dyskinesias (chorea, dystonia) with long-term therapy\n\nFocus: Complications",
+        "x": 538,
+        "y": 569
+      },
+      {
+        "id": "l1-6",
+        "label": "PD dementia and psychosis",
+        "group": "l1",
+        "notes": "PD dementia; psychosis in up to 40%; pimavanserin (5-HT2A inverse agonist, no dopamine block)\n\nFocus: Non-motor",
+        "x": 273,
+        "y": 630
+      },
+      {
+        "id": "l2-1",
+        "label": "PD treatment overview",
+        "group": "l2",
+        "notes": "No drug slows disease; teaching, exercise, PT/OT/speech; DBS for severe\n\nFocus: Approach",
+        "x": 539,
+        "y": 832
+      },
+      {
+        "id": "l2-2",
+        "label": "Two drug strategies",
+        "group": "l2",
+        "notes": "Two strategies: more dopamine vs less acetylcholine\n\nFocus: Strategy",
+        "x": 297,
+        "y": 832
+      },
+      {
+        "id": "l2-3",
+        "label": "Antiparkinson drug classes",
+        "group": "l2",
+        "notes": "Indirect dopaminergic (MAO-B, amantadine, COMT), direct agonists (ergot, non-ergot), carbidopa-levodopa, anticholinergics, istradefylline\n\nFocus: Classes",
+        "x": 525,
+        "y": 885
+      },
+      {
+        "id": "l2-4",
+        "label": "Brand and generic switches",
+        "group": "l2",
+        "notes": "Brand/generic switches can change response in advanced PD\n\nFocus: Safety",
+        "x": 775,
+        "y": 885
+      },
+      {
+        "id": "l3-1",
+        "label": "MAO-B inhibition",
+        "group": "l3",
+        "notes": "MAO breaks down catecholamines and serotonin; selective MAO-B block raises brain dopamine\n\nFocus: Mechanism",
+        "x": 809,
+        "y": 577
+      },
+      {
+        "id": "l3-2",
+        "label": "Selective MAO-B and tyramine",
+        "group": "l3",
+        "notes": "Nonselective MAOIs + tyramine = hypertensive crisis; selegiline/rasagiline selective at usual doses\n\nFocus: Selectivity",
+        "x": 1049,
+        "y": 507
+      },
+      {
+        "id": "l3-3",
+        "label": "Selegiline and rasagiline use",
+        "group": "l3",
+        "notes": "Early monotherapy or levodopa adjunct; selegiline with breakfast and lunch (insomnia); ODT technique\n\nFocus: Use",
+        "x": 1291,
+        "y": 507
+      },
+      {
+        "id": "l3-4",
+        "label": "MAO-B interactions",
+        "group": "l3",
+        "notes": "Meperidine contraindicated (delirium, rigidity, hyperpyrexia); serotonin syndrome with tramadol, dextromethorphan, SSRIs; OK with COMT inhibitors\n\nFocus: Interactions",
+        "x": 1055,
+        "y": 577
+      },
+      {
+        "id": "l3-5",
+        "label": "MAO-B adverse effects",
+        "group": "l3",
+        "notes": "Headache, insomnia, orthostatic hypotension, dyskinesia, impulse control; selegiline vs Salagen mix-up\n\nFocus: Adverse",
+        "x": 1532,
+        "y": 516
+      },
+      {
+        "id": "l4-1",
+        "label": "Amantadine",
+        "group": "l4",
+        "notes": "Amantadine releases stored dopamine and blocks reuptake; early PD and levodopa dyskinesia; effective 6–12 months\n\nFocus: Amantadine",
+        "x": 824,
+        "y": 1174
+      },
+      {
+        "id": "l4-2",
+        "label": "Amantadine adverse effects",
+        "group": "l4",
+        "notes": "Adverse: dizziness, orthostasis, edema, hallucinations, dry mouth; added anticholinergic effects\n\nFocus: Amantadine",
+        "x": 1028,
+        "y": 1280
+      },
+      {
+        "id": "l4-3",
+        "label": "COMT inhibitors",
+        "group": "l4",
+        "notes": "COMT inhibitors block peripheral levodopa breakdown → longer doses, less wearing-off; entacapone with each dose (Stalevo)\n\nFocus: COMT",
+        "x": 811,
+        "y": 1227
+      },
+      {
+        "id": "l4-4",
+        "label": "Tolcapone hepatotoxicity",
+        "group": "l4",
+        "notes": "Tolcapone boxed hepatotoxicity: monitor ALT/AST; report jaundice, dark urine, RUQ pain\n\nFocus: Tolcapone",
+        "x": 1037,
+        "y": 1174
+      },
+      {
+        "id": "l4-5",
+        "label": "COMT adverse effects",
+        "group": "l4",
+        "notes": "COMT effects: dyskinesia, orthostasis/syncope, hallucinations, harmless brownish-orange urine; no nonselective MAOIs\n\nFocus: Adverse",
+        "x": 1046,
+        "y": 1227
+      },
+      {
+        "id": "l5-1",
+        "label": "Dopamine agonists",
+        "group": "l5",
+        "notes": "Directly stimulate D2-family receptors; early monotherapy to delay levodopa or adjunct\n\nFocus: Mechanism",
+        "x": 802,
+        "y": 986
+      },
+      {
+        "id": "l5-2",
+        "label": "Bromocriptine",
+        "group": "l5",
+        "notes": "Bromocriptine (ergot): also lowers prolactin; contraindicated in ergot allergy and severe ischemic disease; with snack\n\nFocus: Bromocriptine",
+        "x": 1072,
+        "y": 986
+      },
+      {
+        "id": "l5-3",
+        "label": "Non-ergot dopamine agonists",
+        "group": "l5",
+        "notes": "Pramipexole, ropinirole, rotigotine patch: fewer dyskinesias; also RLS\n\nFocus: Non-ergot",
+        "x": 1051,
+        "y": 1039
+      },
+      {
+        "id": "l5-4",
+        "label": "Dopamine agonist adverse effects",
+        "group": "l5",
+        "notes": "Sleep attacks, syncope, hallucinations, impulse-control disorders; move slowly, driving caution\n\nFocus: Adverse",
+        "x": 1283,
+        "y": 986
+      },
+      {
+        "id": "l5-5",
+        "label": "Dopamine agonist interactions",
+        "group": "l5",
+        "notes": "Ropinirole + ciprofloxacin (CYP1A2); antipsychotics reduce effect; avoid adrenergic drugs\n\nFocus: Interactions",
+        "x": 1310,
+        "y": 1056
+      },
+      {
+        "id": "l6-1",
+        "label": "How carbidopa-levodopa works",
+        "group": "l6",
+        "notes": "Levodopa crosses BBB → dopamine; carbidopa blocks peripheral decarboxylase so lower doses work\n\nFocus: Mechanism",
+        "x": 531,
+        "y": 235
+      },
+      {
+        "id": "l6-2",
+        "label": "Carbidopa-levodopa use",
+        "group": "l6",
+        "notes": "Drug of choice for older adults/later disease; fails 5–10 years later; Sinemet CR (may split, not crush); effect takes weeks\n\nFocus: Role",
+        "x": 784,
+        "y": 76
+      },
+      {
+        "id": "l6-3",
+        "label": "Levodopa contraindications",
+        "group": "l6",
+        "notes": "Angle-closure glaucoma; undiagnosed skin lesions (melanoma)\n\nFocus: Contraindications",
+        "x": 775,
+        "y": 129
+      },
+      {
+        "id": "l6-4",
+        "label": "Levodopa adverse effects",
+        "group": "l6",
+        "notes": "Dysrhythmias, orthostasis, dyskinesias, GI, urinary retention; overdose signs: twitching, drooling, blepharospasm\n\nFocus: Adverse",
+        "x": 781,
+        "y": 182
+      },
+      {
+        "id": "l6-5",
+        "label": "Levodopa interactions",
+        "group": "l6",
+        "notes": "Nonselective MAOIs (hypertensive), antipsychotics and benzodiazepines reduce effect; B6 with plain levodopa\n\nFocus: Interactions",
+        "x": 1297,
+        "y": 252
+      },
+      {
+        "id": "l6-6",
+        "label": "Levodopa and dietary protein",
+        "group": "l6",
+        "notes": "Protein competes for absorption: dose 30 min before or 1 h after protein meals; spread or shift protein later\n\nFocus: Protein",
+        "x": 794,
+        "y": 235
+      },
+      {
+        "id": "l7-1",
+        "label": "Anticholinergics in PD",
+        "group": "l7",
+        "notes": "Anticholinergics block excess ACh: help tremor and rigidity, not bradykinesia\n\nFocus: Mechanism",
+        "x": 542,
+        "y": 406
+      },
+      {
+        "id": "l7-2",
+        "label": "Cholinergic versus anticholinergic",
+        "group": "l7",
+        "notes": "SLUDGE cholinergic effects vs anticholinergic effects (dry mouth, retention, constipation, blurred vision, tachycardia, hyperthermia, confusion)\n\nFocus: Effects",
+        "x": 803,
+        "y": 389
+      },
+      {
+        "id": "l7-3",
+        "label": "Benztropine",
+        "group": "l7",
+        "notes": "Benztropine for PD and antipsychotic EPS; anticholinergic syndrome with other anticholinergics; no alcohol\n\nFocus: Benztropine",
+        "x": 1078,
+        "y": 353
+      },
+      {
+        "id": "l7-4",
+        "label": "Anticholinergic cautions",
+        "group": "l7",
+        "notes": "Caution in older adults (confusion, retention, IOP); avoid heat and strenuous exercise\n\nFocus: Older adults",
+        "x": 1040,
+        "y": 406
+      },
+      {
+        "id": "l7-5",
+        "label": "Giving anticholinergics",
+        "group": "l7",
+        "notes": "Give after meals or at bedtime; dry mouth measures; tremor improves over days–weeks\n\nFocus: Administration",
+        "x": 1295,
+        "y": 353
+      },
+      {
+        "id": "l8-1",
+        "label": "Antiparkinson assessment",
+        "group": "l8",
+        "notes": "Supine and standing BP, weight, motor signs, ADLs, mental status, swallowing, GU/GI, renal/hepatic labs, glaucoma with anticholinergics\n\nFocus: Assessment",
+        "x": 779,
+        "y": 731
+      },
+      {
+        "id": "l8-2",
+        "label": "Exact dose timing",
+        "group": "l8",
+        "notes": "Exact around-the-clock timing (30-min miss → off period); medication diary; never stop abruptly (NMS-like syndrome)\n\nFocus: Timing",
+        "x": 1060,
+        "y": 678
+      },
+      {
+        "id": "l8-3",
+        "label": "Managing drug effects",
+        "group": "l8",
+        "notes": "Orthostasis (rise slowly, fluids, stockings); constipation (3 L fluids, fiber); falls; don't crush SR\n\nFocus: Safety",
+        "x": 1045,
+        "y": 731
+      },
+      {
+        "id": "l8-4",
+        "label": "Antiparkinson teaching",
+        "group": "l8",
+        "notes": "Avoid alcohol and unapproved OTC/herbs; report vision change, confusion, urinary trouble, irregular pulse, overdose signs; therapy referrals\n\nFocus: Teaching",
+        "x": 1294,
+        "y": 678
+      },
+      {
+        "id": "l8-5",
+        "label": "Antiparkinson outcomes",
+        "group": "l8",
+        "notes": "Improved tremor, rigidity, gait, ADLs; COMT works in days, others weeks\n\nFocus: Evaluation",
+        "x": 1529,
+        "y": 678
+      },
+      {
+        "id": "l8-6",
+        "label": "Case: on-off fluctuations",
+        "group": "l8",
+        "notes": "Case B.: on-off; meperidine + selegiline contraindicated; entacapone with each Sinemet dose\n\nFocus: Application",
+        "x": 1289,
+        "y": 731
+      }
+    ],
+    "edges": [
+      {
+        "from": "l1-1",
+        "to": "l1-2"
+      },
+      {
+        "from": "l1-1",
+        "to": "l1-3"
+      },
+      {
+        "from": "l1-1",
+        "to": "l1-4"
+      },
+      {
+        "from": "l1-1",
+        "to": "l1-6"
+      },
+      {
+        "from": "l1-1",
+        "to": "l2-2"
+      },
+      {
+        "from": "l1-3",
+        "to": "l2-1"
+      },
+      {
+        "from": "l1-4",
+        "to": "l1-5"
+      },
+      {
+        "from": "l1-5",
+        "to": "l4-3"
+      },
+      {
+        "from": "l1-5",
+        "to": "l6-2"
+      },
+      {
+        "from": "l2-2",
+        "to": "l2-3"
+      },
+      {
+        "from": "l2-2",
+        "to": "l6-1"
+      },
+      {
+        "from": "l2-2",
+        "to": "l7-1"
+      },
+      {
+        "from": "l2-3",
+        "to": "l2-4"
+      },
+      {
+        "from": "l2-3",
+        "to": "l3-1"
+      },
+      {
+        "from": "l2-3",
+        "to": "l4-1"
+      },
+      {
+        "from": "l2-3",
+        "to": "l5-1"
+      },
+      {
+        "from": "l2-3",
+        "to": "l8-1"
+      },
+      {
+        "from": "l3-1",
+        "to": "l3-2"
+      },
+      {
+        "from": "l3-1",
+        "to": "l3-4"
+      },
+      {
+        "from": "l3-2",
+        "to": "l3-3"
+      },
+      {
+        "from": "l3-2",
+        "to": "l6-5"
+      },
+      {
+        "from": "l3-3",
+        "to": "l3-5"
+      },
+      {
+        "from": "l3-4",
+        "to": "l8-6"
+      },
+      {
+        "from": "l4-1",
+        "to": "l4-2"
+      },
+      {
+        "from": "l4-3",
+        "to": "l4-4"
+      },
+      {
+        "from": "l4-3",
+        "to": "l4-5"
+      },
+      {
+        "from": "l4-3",
+        "to": "l8-6"
+      },
+      {
+        "from": "l5-1",
+        "to": "l5-2"
+      },
+      {
+        "from": "l5-1",
+        "to": "l5-3"
+      },
+      {
+        "from": "l5-3",
+        "to": "l5-4"
+      },
+      {
+        "from": "l5-3",
+        "to": "l5-5"
+      },
+      {
+        "from": "l6-1",
+        "to": "l6-2"
+      },
+      {
+        "from": "l6-1",
+        "to": "l6-3"
+      },
+      {
+        "from": "l6-1",
+        "to": "l6-4"
+      },
+      {
+        "from": "l6-1",
+        "to": "l6-5"
+      },
+      {
+        "from": "l6-1",
+        "to": "l6-6"
+      },
+      {
+        "from": "l7-1",
+        "to": "l7-2"
+      },
+      {
+        "from": "l7-2",
+        "to": "l7-3"
+      },
+      {
+        "from": "l7-2",
+        "to": "l7-4"
+      },
+      {
+        "from": "l7-3",
+        "to": "l7-5"
+      },
+      {
+        "from": "l8-1",
+        "to": "l8-2"
+      },
+      {
+        "from": "l8-1",
+        "to": "l8-3"
+      },
+      {
+        "from": "l8-2",
+        "to": "l8-4"
+      },
+      {
+        "from": "l8-4",
+        "to": "l8-5"
+      }
+    ],
+    "sequence": [
+      "l1-1",
+      "l1-2",
+      "l1-3",
+      "l1-4",
+      "l1-5",
+      "l1-6",
+      "l2-1",
+      "l2-2",
+      "l2-3",
+      "l2-4",
+      "l3-1",
+      "l3-2",
+      "l3-3",
+      "l3-4",
+      "l3-5",
+      "l4-1",
+      "l4-2",
+      "l4-3",
+      "l4-4",
+      "l4-5",
+      "l5-1",
+      "l5-2",
+      "l5-3",
+      "l5-4",
+      "l5-5",
+      "l6-1",
+      "l6-2",
+      "l6-3",
+      "l6-4",
+      "l6-5",
+      "l6-6",
+      "l7-1",
+      "l7-2",
+      "l7-3",
+      "l7-4",
+      "l7-5",
+      "l8-1",
+      "l8-2",
+      "l8-3",
+      "l8-4",
+      "l8-5",
+      "l8-6"
+    ]
+  }
+}

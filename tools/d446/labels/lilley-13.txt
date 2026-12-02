@@ -1,0 +1,35 @@
+L1.1 How CNS stimulants work
+L1.2 Stimulant drug categories
+L1.3 ADHD
+L1.4 Narcolepsy
+L2.1 Amphetamines and methylphenidate
+L2.2 Non-stimulants and wake-promoters
+L2.3 Stimulant contraindications
+L2.4 Stimulant adverse effects
+L2.5 Drug holidays
+L2.6 Stimulant dosing times
+L3.1 Weight-loss drug eligibility
+L3.2 Phentermine and combinations
+L3.3 Anorexiant cautions
+L3.4 Orlistat
+L3.5 GLP-1 agonists for weight loss
+L4.1 Migraine features
+L4.2 Triptans
+L4.3 Triptan contraindications
+L4.4 Triptan adverse effects
+L4.5 Ergot alkaloids
+L5.1 Migraine prevention drugs
+L5.2 CGRP antibodies and botulinum toxin
+L5.3 Newer acute migraine drugs
+L5.4 Migraine self-care teaching
+L6.1 Analeptics
+L6.2 Methylxanthine mechanism
+L6.3 Caffeine for neonatal apnea
+L6.4 Doxapram
+L6.5 Methylxanthine interactions
+L7.1 Stimulant assessment
+L7.2 Stimulant interactions
+L7.3 Giving stimulants
+L7.4 Stimulant teaching
+L7.5 Schedule II rules
+L7.6 Case: ADHD rebound

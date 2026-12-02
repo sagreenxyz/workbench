@@ -1,0 +1,919 @@
+{
+  "format": "workbench-knowledge-space",
+  "version": 1,
+  "space": {
+    "id": "kst-d446-lewis-36",
+    "title": "Lewis Ch 36: Hypertension",
+    "description": "D446 Adult Health II, Section 2: Cardiovascular. The knowledge units for Lewis chapter 36, Hypertension, in 8 lectures (the sections of this map, in the order of the Lewis Study Notes). Each concept's notes give the unit's full wording.",
+    "groups": [
+      {
+        "id": "l1",
+        "label": "Normal Regulation of Blood Pressure"
+      },
+      {
+        "id": "l2",
+        "label": "Classification, Etiology and Risk Factors"
+      },
+      {
+        "id": "l3",
+        "label": "Manifestations, Complications and Diagnosis"
+      },
+      {
+        "id": "l4",
+        "label": "Lifestyle Modifications"
+      },
+      {
+        "id": "l5",
+        "label": "Diuretics, First-Line Therapy and Resistant Hypertension"
+      },
+      {
+        "id": "l6",
+        "label": "Adrenergic Inhibitors, Angiotensin Inhibitors, CCBs and Vasodilators"
+      },
+      {
+        "id": "l7",
+        "label": "Nursing Management"
+      },
+      {
+        "id": "l8",
+        "label": "Hypertensive Crisis and Case Study"
+      }
+    ],
+    "items": [
+      {
+        "id": "l1-1",
+        "label": "BP equation and SVR",
+        "group": "l1",
+        "notes": "BP = CO × SVR. CO = SV × HR; SVR depends mainly on arteriolar radius, where a small change in radius makes a big change in resistance.\n\nFocus: BP basics",
+        "x": 40,
+        "y": 76
+      },
+      {
+        "id": "l1-2",
+        "label": "Short- and long-term BP control",
+        "group": "l1",
+        "notes": "Short-term control (seconds): SNS, baroreceptors, endothelium. Long-term control (days to weeks): kidneys and hormones acting on resistance and blood volume.\n\nFocus: BP basics",
+        "x": 251,
+        "y": 76
+      },
+      {
+        "id": "l1-3",
+        "label": "Sympathetic BP effects",
+        "group": "l1",
+        "notes": "The SNS raises BP by raising HR, contractility and arteriolar constriction and by triggering renin; withdrawal of SNS tone or vagal stimulation lowers BP. On standing, SNS vasoconstriction prevents dizziness.\n\nFocus: SNS",
+        "x": 493,
+        "y": 76
+      },
+      {
+        "id": "l1-4",
+        "label": "Adrenergic receptors and BP",
+        "group": "l1",
+        "notes": "Receptors: alpha1 vasoconstriction; alpha2 inhibits norepinephrine release; beta1 raises HR, contractility, conduction and renin; beta2 vasodilation and bronchodilation; dopamine renal vasodilation.\n\nFocus: SNS",
+        "x": 735,
+        "y": 269
+      },
+      {
+        "id": "l1-5",
+        "label": "Baroreceptors and BP",
+        "group": "l1",
+        "notes": "Carotid and aortic arch baroreceptors sense stretch: high BP inhibits the SNS (lower HR, vasodilation), low BP activates it. In chronic hypertension they reset to the higher BP.\n\nFocus: Baroreceptors",
+        "x": 746,
+        "y": 76
+      },
+      {
+        "id": "l1-6",
+        "label": "Endothelial vasoactive substances",
+        "group": "l1",
+        "notes": "The endothelium makes vasodilators (nitric oxide, prostacyclin) and a potent constrictor (endothelin); smoking and diabetes damage it, an early sign of CVD.\n\nFocus: Endothelium",
+        "x": 744,
+        "y": 199
+      },
+      {
+        "id": "l1-7",
+        "label": "RAAS",
+        "group": "l1",
+        "notes": "RAAS: renin (from SNS, low renal flow or low Na) → angiotensin I → ACE → angiotensin II, which constricts vessels at once and later releases aldosterone (Na and water retention), raising volume.\n\nFocus: Kidneys",
+        "x": 547,
+        "y": 129
+      },
+      {
+        "id": "l1-8",
+        "label": "Prostaglandins and natriuretic peptides",
+        "group": "l1",
+        "notes": "Renal prostaglandins (vasodilation) and natriuretic peptides (ANP, BNP; Na and water excretion) lower BP.\n\nFocus: Kidneys",
+        "x": 753,
+        "y": 129
+      },
+      {
+        "id": "l1-9",
+        "label": "Adrenal epinephrine",
+        "group": "l1",
+        "notes": "Adrenal epinephrine raises CO, dilates skeletal muscle arterioles (beta2) and constricts skin and kidney arterioles (alpha1). High serum Na and osmolality release ADH, raising water reabsorption and BP.\n\nFocus: Endocrine",
+        "x": 1006,
+        "y": 179
+      },
+      {
+        "id": "l1-10",
+        "label": "Drug classes by mechanism",
+        "group": "l1",
+        "notes": "Each antihypertensive class targets one mechanism: beta blockers (HR, contractility, renin), alpha blockers and central alpha2 agonists (SNS tone), ACE inhibitors and ARBs (angiotensin II), aldosterone antagonists, diuretics (volume), CCBs and vasodilators (smooth muscle).\n\nFocus: Drug link",
+        "x": 981,
+        "y": 232
+      },
+      {
+        "id": "l2-1",
+        "label": "BP categories",
+        "group": "l2",
+        "notes": "Normal <120 and <80; elevated 120–129 and <80; stage 1 130–139 or 80–89; stage 2 ≥140 or ≥90. If SBP and DBP fall in different categories, use the higher.\n\nFocus: Classification",
+        "x": 284,
+        "y": 1013
+      },
+      {
+        "id": "l2-2",
+        "label": "Diagnosing hypertension",
+        "group": "l2",
+        "notes": "Diagnosis needs two or more accurate readings in both arms on two separate occasions. SBP rises with age; DBP rises until about 55.\n\nFocus: Classification",
+        "x": 487,
+        "y": 1153
+      },
+      {
+        "id": "l2-3",
+        "label": "Hypertension in Black adults",
+        "group": "l2",
+        "notes": "Black adults have the highest prevalence, earlier onset, more resistant and non-dipping hypertension and the most target organ damage; Hispanic adults have the lowest awareness and control. Hypertension is more common in women after 64; oral contraceptives raise risk 2–3 times.\n\nFocus: Equity",
+        "x": 497,
+        "y": 1083
+      },
+      {
+        "id": "l2-4",
+        "label": "Primary versus secondary hypertension",
+        "group": "l2",
+        "notes": "Primary hypertension (90–95%) has no single cause and is treated with lifestyle plus drugs. Secondary (5–10%) has an identifiable, often correctable cause; clues are sudden, severe onset or findings such as a renal artery bruit.\n\nFocus: Etiology",
+        "x": 483,
+        "y": 1013
+      },
+      {
+        "id": "l2-5",
+        "label": "Secondary causes",
+        "group": "l2",
+        "notes": "Secondary causes: renal artery stenosis, glomerulonephritis, coarctation, pheochromocytoma, Cushing, hyperaldosteronism, thyroid disease, sleep apnea, cirrhosis, pregnancy, neurologic injury and drugs (estrogen, corticosteroids, NSAIDs, cocaine, MAOIs).\n\nFocus: Etiology",
+        "x": 756,
+        "y": 1066
+      },
+      {
+        "id": "l2-6",
+        "label": "Raised SVR as hallmark",
+        "group": "l2",
+        "notes": "The hallmark of hypertension is a persistently raised SVR; early on volume and CO rise, later SVR rises and CO normalizes.\n\nFocus: Pathophysiology",
+        "x": 741,
+        "y": 1013
+      },
+      {
+        "id": "l2-7",
+        "label": "Contributing mechanisms",
+        "group": "l2",
+        "notes": "Contributing mechanisms: genetic salt sensitivity, sodium and water retention, altered RAAS, stress and SNS activity, insulin resistance, and endothelial dysfunction (more endothelin, less NO).\n\nFocus: Pathophysiology",
+        "x": 989,
+        "y": 1013
+      },
+      {
+        "id": "l2-8",
+        "label": "Hypertension risk factors",
+        "group": "l2",
+        "notes": "Risk factors: age, alcohol, diabetes, Black ethnicity, sodium, family history, lipids, obesity (central), inactivity, low SES, stress, tobacco. Modifiable: alcohol, sodium, lipids, obesity, inactivity, stress, tobacco.\n\nFocus: Risk factors",
+        "x": 1245,
+        "y": 1013
+      },
+      {
+        "id": "l3-1",
+        "label": "The silent killer",
+        "group": "l3",
+        "notes": "Hypertension is the silent killer: usually no symptoms until target organ damage. Headaches and nosebleeds are not reliable signs (except in crisis), so only BP measurement detects it.\n\nFocus: Manifestations",
+        "x": 518,
+        "y": 582
+      },
+      {
+        "id": "l3-2",
+        "label": "Heart damage from hypertension",
+        "group": "l3",
+        "notes": "Heart: hypertension speeds CAD (angina, MI); higher workload causes LVH (displaced, sustained apical impulse), which eventually fails into heart failure.\n\nFocus: Target organs",
+        "x": 1008,
+        "y": 565
+      },
+      {
+        "id": "l3-3",
+        "label": "Brain damage from hypertension",
+        "group": "l3",
+        "notes": "Brain: stroke risk is 4 times higher, TIA, and hypertensive encephalopathy when BP overwhelms autoregulation (cerebral edema, high ICP).\n\nFocus: Target organs",
+        "x": 755,
+        "y": 565
+      },
+      {
+        "id": "l3-4",
+        "label": "Peripheral vascular damage",
+        "group": "l3",
+        "notes": "Peripheral vessels: PVD (intermittent claudication, weak pulses), aortic aneurysm and dissection. Kidneys: nephrosclerosis and CKD (albuminuria, proteinuria, rising BUN and creatinine).\n\nFocus: Target organs",
+        "x": 727,
+        "y": 406
+      },
+      {
+        "id": "l3-5",
+        "label": "Hypertensive retinopathy",
+        "group": "l3",
+        "notes": "Eyes: AV nicking, narrowed arterioles, hemorrhages, exudates, papilledema; retinal damage mirrors damage in heart, brain and kidneys.\n\nFocus: Target organs",
+        "x": 735,
+        "y": 512
+      },
+      {
+        "id": "l3-6",
+        "label": "Diagnostic workup",
+        "group": "l3",
+        "notes": "Labs and tests aim to find secondary causes, assess target organ disease and overall risk, and set baselines: urinalysis, BUN, creatinine, eGFR, electrolytes (low K may signal hyperaldosteronism), glucose, lipids, uric acid, ECG.\n\nFocus: Diagnosis",
+        "x": 1266,
+        "y": 582
+      },
+      {
+        "id": "l3-7",
+        "label": "Ambulatory BP monitoring",
+        "group": "l3",
+        "notes": "Ambulatory BP monitoring (24 h, arm still at side, activity diary) diagnoses white coat hypertension, drug resistance and episodic hypertension.\n\nFocus: ABPM",
+        "x": 733,
+        "y": 459
+      },
+      {
+        "id": "l3-8",
+        "label": "Diurnal BP and dipping",
+        "group": "l3",
+        "notes": "BP is highest in the early morning and lowest in sleep. Dippers drop 10% or more at night; non-dippers don't; reverse dippers (night SBP rises) have the highest CVD risk.\n\nFocus: Diurnal pattern",
+        "x": 998,
+        "y": 512
+      },
+      {
+        "id": "l4-1",
+        "label": "Lifestyle as therapy",
+        "group": "l4",
+        "notes": "Lifestyle change is part of therapy for everyone with elevated BP or hypertension, with or without drugs (AHA Life's Simple 7).\n\nFocus: Goals",
+        "x": 1517,
+        "y": 635
+      },
+      {
+        "id": "l4-2",
+        "label": "Weight loss and DASH diet",
+        "group": "l4",
+        "notes": "Each 1 kg lost lowers BP about 1 mmHg. DASH, Mediterranean or plant-based diets lower BP; get potassium and calcium from food, not calcium supplements.\n\nFocus: Weight and diet",
+        "x": 1743,
+        "y": 406
+      },
+      {
+        "id": "l4-3",
+        "label": "Sodium restriction",
+        "group": "l4",
+        "notes": "Limit sodium to ≤2300 mg/day (below 1500 lowers BP more). Teach the cook, avoid the 'salty six' (breads, cured meats, pizza, soup, sandwiches, poultry), read labels for hidden sodium. Less sodium also lowers diuretic hypokalemia.\n\nFocus: Sodium",
+        "x": 1769,
+        "y": 459
+      },
+      {
+        "id": "l4-4",
+        "label": "Alcohol limits",
+        "group": "l4",
+        "notes": "Limit alcohol to 2 drinks/day for men, 1 for women (12 oz beer, 5 oz wine, 1.5 oz spirits); 3 or more a day is a CVD and stroke risk.\n\nFocus: Alcohol",
+        "x": 1785,
+        "y": 512
+      },
+      {
+        "id": "l4-5",
+        "label": "Physical activity for BP",
+        "group": "l4",
+        "notes": "150 min/week moderate or 75 min/week vigorous aerobic activity plus strength work twice a week; lowers SBP about 4–9 mmHg. Increase gradually; people with CVD may need a stress test first.\n\nFocus: Activity",
+        "x": 1755,
+        "y": 565
+      },
+      {
+        "id": "l4-6",
+        "label": "Tobacco, stress and social factors",
+        "group": "l4",
+        "notes": "Nicotine constricts vessels; quitting gives CV benefit within a year. Screen social determinants and stress, refer for basic needs first, then add stress management.\n\nFocus: Tobacco and stress",
+        "x": 1743,
+        "y": 618
+      },
+      {
+        "id": "l5-1",
+        "label": "Diuretics for hypertension",
+        "group": "l5",
+        "notes": "Diuretics lower plasma volume and the vascular response to catecholamines; give them early in the day to avoid nocturia, and get a baseline uric acid.\n\nFocus: Diuretics",
+        "x": 1243,
+        "y": 736
+      },
+      {
+        "id": "l5-2",
+        "label": "Thiazide diuretics",
+        "group": "l5",
+        "notes": "Thiazides (HCTZ, chlorthalidone) block NaCl reabsorption in the distal tubule: watch orthostatic hypotension, hypokalemia (raises digoxin toxicity) and alkalosis; NSAIDs blunt them; teach potassium-rich foods.\n\nFocus: Diuretics",
+        "x": 1522,
+        "y": 912
+      },
+      {
+        "id": "l5-3",
+        "label": "Loop diuretics",
+        "group": "l5",
+        "notes": "Loop diuretics (furosemide, bumetanide) are more potent and shorter-acting, work in renal insufficiency, and cause electrolyte loss.\n\nFocus: Diuretics",
+        "x": 1533,
+        "y": 789
+      },
+      {
+        "id": "l5-4",
+        "label": "Potassium-sparing and aldosterone blockers",
+        "group": "l5",
+        "notes": "Potassium-sparing (amiloride, triamterene) and aldosterone blockers (spironolactone, eplerenone) risk hyperkalemia: no potassium supplements, caution with ACE inhibitors and ARBs, avoid in renal failure.\n\nFocus: Diuretics",
+        "x": 1505,
+        "y": 842
+      },
+      {
+        "id": "l5-5",
+        "label": "BP treatment goals",
+        "group": "l5",
+        "notes": "Goal BP <130/80 for most adults (SBP <130 for community-dwelling adults 65+); frail or limited-life-expectancy patients have individualized goals.\n\nFocus: Goals",
+        "x": 1519,
+        "y": 736
+      },
+      {
+        "id": "l5-6",
+        "label": "First-line drug choices",
+        "group": "l5",
+        "notes": "Stage 1: lifestyle plus one first-line drug (thiazide, CCB, ACE inhibitor or ARB). Stage 2: lifestyle plus two drugs from different classes. Follow up monthly until at goal, then every 3–6 months.\n\nFocus: First-line",
+        "x": 1756,
+        "y": 824
+      },
+      {
+        "id": "l5-7",
+        "label": "Combination pills",
+        "group": "l5",
+        "notes": "Combination pills (e.g. lisinopril/HCTZ, valsartan/amlodipine) cut pill burden and cost and improve adherence.\n\nFocus: Combinations",
+        "x": 2007,
+        "y": 798
+      },
+      {
+        "id": "l5-8",
+        "label": "Resistant hypertension",
+        "group": "l5",
+        "notes": "Resistant hypertension: not at goal on full doses of three drugs including a diuretic. Look for pseudo-resistance (cuff, technique, adherence), volume overload, interfering drugs (NSAIDs, decongestants, steroids, licorice) and sleep apnea; renal denervation is an option.\n\nFocus: Resistant HTN",
+        "x": 1989,
+        "y": 851
+      },
+      {
+        "id": "l6-1",
+        "label": "Central alpha2 agonists",
+        "group": "l6",
+        "notes": "Central alpha2 agonists (clonidine, methyldopa) cut sympathetic outflow; never stop abruptly (rebound hypertension); dry mouth and sedation (methyldopa at bedtime).\n\nFocus: Adrenergic inhibitors",
+        "x": 1251,
+        "y": 1377
+      },
+      {
+        "id": "l6-2",
+        "label": "Alpha1 blockers",
+        "group": "l6",
+        "notes": "Alpha1 blockers (doxazosin, prazosin) dilate vessels and help BPH; first-dose hypotension and syncope, so give the first dose at bedtime; severe hypotension with PDE-5 inhibitors.\n\nFocus: Adrenergic inhibitors",
+        "x": 1020,
+        "y": 1254
+      },
+      {
+        "id": "l6-3",
+        "label": "Beta blockers for hypertension",
+        "group": "l6",
+        "notes": "Beta blockers lower CO, sympathetic tone and renin: check pulse and BP; they mask hypoglycemic tachycardia; drugs of choice after MI and in HF; nonselective ones cause bronchospasm (avoid in asthma).\n\nFocus: Adrenergic inhibitors",
+        "x": 1016,
+        "y": 1360
+      },
+      {
+        "id": "l6-4",
+        "label": "Combined alpha-beta blockers",
+        "group": "l6",
+        "notes": "Labetalol and carvedilol block alpha and beta. IV labetalol treats crisis: keep the patient supine and check tolerance of sitting before getting up.\n\nFocus: Adrenergic inhibitors",
+        "x": 1257,
+        "y": 1307
+      },
+      {
+        "id": "l6-5",
+        "label": "ACE inhibitors",
+        "group": "l6",
+        "notes": "ACE inhibitors ('-pril') block angiotensin II formation: dry cough (bradykinin), angioedema, rising K and creatinine; don't combine with potassium-sparing diuretics.\n\nFocus: Angiotensin inhibitors",
+        "x": 770,
+        "y": 1254
+      },
+      {
+        "id": "l6-6",
+        "label": "ARBs",
+        "group": "l6",
+        "notes": "ARBs ('-sartan') block the angiotensin II receptor, take 3–6 weeks for full effect and cause no bradykinin cough, so they replace ACE inhibitors when cough occurs. Aliskiren inhibits renin. All three raise K and are contraindicated in pregnancy.\n\nFocus: Angiotensin inhibitors",
+        "x": 1051,
+        "y": 1307
+      },
+      {
+        "id": "l6-7",
+        "label": "Calcium channel blockers",
+        "group": "l6",
+        "notes": "Non-dihydropyridine CCBs (diltiazem, verapamil) slow HR and AV conduction (caution in HF and heart block); dihydropyridines ('-dipine') are stronger vasodilators. Avoid grapefruit juice; sublingual nifedipine is unsafe in emergencies.\n\nFocus: CCBs",
+        "x": 1244,
+        "y": 1254
+      },
+      {
+        "id": "l6-8",
+        "label": "Direct vasodilators",
+        "group": "l6",
+        "notes": "Nitroprusside is the most effective drug for hypertensive emergency: pump, arterial line, protect from light, watch thiocyanate/cyanide. IV nitroglycerin for crisis with ischemia; hydralazine causes reflex tachycardia.\n\nFocus: Vasodilators",
+        "x": 1519,
+        "y": 1254
+      },
+      {
+        "id": "l7-1",
+        "label": "Hypertension history",
+        "group": "l7",
+        "notes": "Subjective: duration, comorbidities, all drugs including OTC and herbals, family history, lifestyle, symptoms (dyspnea, chest pain, claudication, blurred vision, ED). Objective: BP readings, displaced apical pulse, bruits, edema, BMI, and labs showing target organ damage.\n\nFocus: Assessment",
+        "x": 1512,
+        "y": 1478
+      },
+      {
+        "id": "l7-2",
+        "label": "Correct BP technique",
+        "group": "l7",
+        "notes": "Correct technique: no smoking, caffeine or exercise for 30 min; seated, back supported, feet flat, arm at heart level; rest 5 min; right cuff size (too small reads high, too large reads low); both arms first, then the higher one; avoid arms with fistula, DVT or mastectomy.\n\nFocus: Measuring BP",
+        "x": 748,
+        "y": 1478
+      },
+      {
+        "id": "l7-3",
+        "label": "Orthostatic BP checks",
+        "group": "l7",
+        "notes": "Check orthostatic BP in older adults and patients on antihypertensives: supine, sitting, standing and after 3 min. Orthostatic hypotension = SBP drop ≥20 or HR rise ≥20, or symptoms.\n\nFocus: Orthostatic BP",
+        "x": 1000,
+        "y": 1478
+      },
+      {
+        "id": "l7-4",
+        "label": "Home BP monitoring",
+        "group": "l7",
+        "notes": "Home monitoring: validated upper-arm device, morning before meds and at bedtime, record every reading, a week of readings before decisions.\n\nFocus: Home monitoring",
+        "x": 1005,
+        "y": 1531
+      },
+      {
+        "id": "l7-5",
+        "label": "Managing drug side effects",
+        "group": "l7",
+        "notes": "Orthostatic precautions (rise slowly, dangle first); raise sexual dysfunction proactively, since it's a major reason patients stop drugs; nonadherence also comes from cost, side effects and feeling well.\n\nFocus: Adherence",
+        "x": 1239,
+        "y": 1531
+      },
+      {
+        "id": "l7-6",
+        "label": "Hypertension teaching",
+        "group": "l7",
+        "notes": "Teach: hypertension is lifelong and controllable but not curable; know each drug; don't stop abruptly (rebound), don't double doses; potassium-rich foods with K-wasting diuretics; check OTC drugs for sodium, NSAIDs and decongestants.\n\nFocus: Teaching",
+        "x": 1755,
+        "y": 1478
+      },
+      {
+        "id": "l7-7",
+        "label": "Hypertension in older adults",
+        "group": "l7",
+        "notes": "Older adults: stiff arteries, blunted baroreceptors and reduced renal function; orthostatic and postprandial hypotension are common; start low, go slow; NSAIDs plus ACE inhibitors/ARBs risk kidney injury and hyperkalemia.\n\nFocus: Older adults",
+        "x": 1236,
+        "y": 1478
+      },
+      {
+        "id": "l8-1",
+        "label": "Hypertensive crisis",
+        "group": "l8",
+        "notes": "Hypertensive crisis: SBP >180 and/or DBP >120, usually from nonadherence or undertreatment. Emergency = new or progressive target organ damage (ICU, IV drugs); urgency = no acute damage (oral drugs, follow-up within 24 h). Organ damage, not the number, decides.\n\nFocus: Definition",
+        "x": 1264,
+        "y": 305
+      },
+      {
+        "id": "l8-2",
+        "label": "Causes of crisis",
+        "group": "l8",
+        "notes": "Causes: exacerbation of chronic hypertension, rebound after stopping clonidine or beta blockers, stimulant drugs, MAOIs with tyramine, pheochromocytoma, preeclampsia, head injury, aortic dissection.\n\nFocus: Causes",
+        "x": 1528,
+        "y": 252
+      },
+      {
+        "id": "l8-3",
+        "label": "Hypertensive encephalopathy",
+        "group": "l8",
+        "notes": "Hypertensive encephalopathy (severe headache, vomiting, confusion, seizures, coma, without focal signs), retinal damage, renal failure, angina/MI/pulmonary edema, aortic dissection (sudden chest or back pain, unequal pulses).\n\nFocus: Manifestations",
+        "x": 1527,
+        "y": 182
+      },
+      {
+        "id": "l8-4",
+        "label": "How fast to lower BP",
+        "group": "l8",
+        "notes": "Lower MAP by no more than 20–25% in the first hour (or to 110–115), then gradually over 24 h; faster drops cause stroke, MI or renal failure. Exceptions: aortic dissection (SBP 100–120 fast) and ischemic stroke (lower only for thrombolytics).\n\nFocus: Emergency care",
+        "x": 1513,
+        "y": 76
+      },
+      {
+        "id": "l8-5",
+        "label": "IV drugs for emergency",
+        "group": "l8",
+        "notes": "IV drugs: nitroprusside, nicardipine, clevidipine, labetalol, esmolol. Monitor BP and HR every 2–3 min at first, ECG, hourly urine output, frequent neuro checks; strict bed rest.\n\nFocus: Emergency care",
+        "x": 1753,
+        "y": 305
+      },
+      {
+        "id": "l8-6",
+        "label": "Hypertensive urgency",
+        "group": "l8",
+        "notes": "Urgency: oral captopril, labetalol, clonidine or amlodipine with follow-up in 24 h; rest in a quiet room can lower BP. After any crisis, find the cause and teach prevention.\n\nFocus: Urgency",
+        "x": 1509,
+        "y": 305
+      },
+      {
+        "id": "l8-7",
+        "label": "Case: stage 2 hypertension",
+        "group": "l8",
+        "notes": "R.L.: stage 2 hypertension with risk factors (ethnicity, family history, smoking, binge drinking) and target organ damage (retinopathy, LVH, proteinuria); priorities are BP control and adherence, addressing his fear of impotence.\n\nFocus: Case study",
+        "x": 1492,
+        "y": 129
+      }
+    ],
+    "edges": [
+      {
+        "from": "l1-1",
+        "to": "l1-2"
+      },
+      {
+        "from": "l1-1",
+        "to": "l2-1"
+      },
+      {
+        "from": "l1-2",
+        "to": "l1-3"
+      },
+      {
+        "from": "l1-2",
+        "to": "l1-6"
+      },
+      {
+        "from": "l1-2",
+        "to": "l1-7"
+      },
+      {
+        "from": "l1-3",
+        "to": "l1-4"
+      },
+      {
+        "from": "l1-3",
+        "to": "l1-5"
+      },
+      {
+        "from": "l1-4",
+        "to": "l1-9"
+      },
+      {
+        "from": "l1-4",
+        "to": "l1-10"
+      },
+      {
+        "from": "l1-4",
+        "to": "l6-2"
+      },
+      {
+        "from": "l1-4",
+        "to": "l6-3"
+      },
+      {
+        "from": "l1-6",
+        "to": "l2-7"
+      },
+      {
+        "from": "l1-7",
+        "to": "l1-8"
+      },
+      {
+        "from": "l1-7",
+        "to": "l1-9"
+      },
+      {
+        "from": "l1-7",
+        "to": "l2-7"
+      },
+      {
+        "from": "l1-7",
+        "to": "l6-5"
+      },
+      {
+        "from": "l1-8",
+        "to": "l1-10"
+      },
+      {
+        "from": "l1-10",
+        "to": "l5-1"
+      },
+      {
+        "from": "l1-10",
+        "to": "l6-1"
+      },
+      {
+        "from": "l1-10",
+        "to": "l6-7"
+      },
+      {
+        "from": "l2-1",
+        "to": "l2-2"
+      },
+      {
+        "from": "l2-1",
+        "to": "l2-3"
+      },
+      {
+        "from": "l2-1",
+        "to": "l2-4"
+      },
+      {
+        "from": "l2-1",
+        "to": "l3-1"
+      },
+      {
+        "from": "l2-1",
+        "to": "l5-5"
+      },
+      {
+        "from": "l2-2",
+        "to": "l3-7"
+      },
+      {
+        "from": "l2-2",
+        "to": "l7-2"
+      },
+      {
+        "from": "l2-4",
+        "to": "l2-5"
+      },
+      {
+        "from": "l2-4",
+        "to": "l2-6"
+      },
+      {
+        "from": "l2-5",
+        "to": "l3-6"
+      },
+      {
+        "from": "l2-6",
+        "to": "l2-7"
+      },
+      {
+        "from": "l2-6",
+        "to": "l3-2"
+      },
+      {
+        "from": "l2-7",
+        "to": "l2-8"
+      },
+      {
+        "from": "l2-8",
+        "to": "l4-1"
+      },
+      {
+        "from": "l2-8",
+        "to": "l8-7"
+      },
+      {
+        "from": "l3-1",
+        "to": "l3-2"
+      },
+      {
+        "from": "l3-1",
+        "to": "l3-3"
+      },
+      {
+        "from": "l3-1",
+        "to": "l3-4"
+      },
+      {
+        "from": "l3-1",
+        "to": "l3-5"
+      },
+      {
+        "from": "l3-2",
+        "to": "l3-6"
+      },
+      {
+        "from": "l3-2",
+        "to": "l8-1"
+      },
+      {
+        "from": "l3-3",
+        "to": "l8-3"
+      },
+      {
+        "from": "l3-4",
+        "to": "l3-6"
+      },
+      {
+        "from": "l3-5",
+        "to": "l8-7"
+      },
+      {
+        "from": "l3-6",
+        "to": "l7-1"
+      },
+      {
+        "from": "l3-7",
+        "to": "l3-8"
+      },
+      {
+        "from": "l4-1",
+        "to": "l4-2"
+      },
+      {
+        "from": "l4-1",
+        "to": "l4-3"
+      },
+      {
+        "from": "l4-1",
+        "to": "l4-4"
+      },
+      {
+        "from": "l4-1",
+        "to": "l4-5"
+      },
+      {
+        "from": "l4-1",
+        "to": "l4-6"
+      },
+      {
+        "from": "l5-1",
+        "to": "l5-2"
+      },
+      {
+        "from": "l5-1",
+        "to": "l5-3"
+      },
+      {
+        "from": "l5-1",
+        "to": "l5-4"
+      },
+      {
+        "from": "l5-2",
+        "to": "l5-6"
+      },
+      {
+        "from": "l5-2",
+        "to": "l7-6"
+      },
+      {
+        "from": "l5-5",
+        "to": "l5-6"
+      },
+      {
+        "from": "l5-6",
+        "to": "l5-7"
+      },
+      {
+        "from": "l5-6",
+        "to": "l5-8"
+      },
+      {
+        "from": "l6-1",
+        "to": "l8-2"
+      },
+      {
+        "from": "l6-2",
+        "to": "l6-4"
+      },
+      {
+        "from": "l6-3",
+        "to": "l6-4"
+      },
+      {
+        "from": "l6-3",
+        "to": "l7-5"
+      },
+      {
+        "from": "l6-5",
+        "to": "l6-6"
+      },
+      {
+        "from": "l6-5",
+        "to": "l7-7"
+      },
+      {
+        "from": "l6-7",
+        "to": "l6-8"
+      },
+      {
+        "from": "l6-8",
+        "to": "l8-5"
+      },
+      {
+        "from": "l7-2",
+        "to": "l7-3"
+      },
+      {
+        "from": "l7-2",
+        "to": "l7-4"
+      },
+      {
+        "from": "l7-3",
+        "to": "l7-5"
+      },
+      {
+        "from": "l7-3",
+        "to": "l7-7"
+      },
+      {
+        "from": "l7-5",
+        "to": "l7-6"
+      },
+      {
+        "from": "l7-5",
+        "to": "l8-7"
+      },
+      {
+        "from": "l8-1",
+        "to": "l8-2"
+      },
+      {
+        "from": "l8-1",
+        "to": "l8-3"
+      },
+      {
+        "from": "l8-1",
+        "to": "l8-4"
+      },
+      {
+        "from": "l8-1",
+        "to": "l8-6"
+      },
+      {
+        "from": "l8-4",
+        "to": "l8-5"
+      }
+    ],
+    "sequence": [
+      "l1-1",
+      "l1-2",
+      "l1-3",
+      "l1-4",
+      "l1-5",
+      "l1-6",
+      "l1-7",
+      "l1-8",
+      "l1-9",
+      "l1-10",
+      "l2-1",
+      "l2-2",
+      "l2-3",
+      "l2-4",
+      "l2-5",
+      "l2-6",
+      "l2-7",
+      "l2-8",
+      "l3-1",
+      "l3-2",
+      "l3-3",
+      "l3-4",
+      "l3-5",
+      "l3-6",
+      "l3-7",
+      "l3-8",
+      "l4-1",
+      "l4-2",
+      "l4-3",
+      "l4-4",
+      "l4-5",
+      "l4-6",
+      "l5-1",
+      "l5-2",
+      "l5-3",
+      "l5-4",
+      "l5-5",
+      "l5-6",
+      "l5-7",
+      "l5-8",
+      "l6-1",
+      "l6-2",
+      "l6-3",
+      "l6-4",
+      "l6-5",
+      "l6-6",
+      "l6-7",
+      "l6-8",
+      "l7-1",
+      "l7-2",
+      "l7-3",
+      "l7-4",
+      "l7-5",
+      "l7-6",
+      "l7-7",
+      "l8-1",
+      "l8-2",
+      "l8-3",
+      "l8-4",
+      "l8-5",
+      "l8-6",
+      "l8-7"
+    ]
+  }
+}

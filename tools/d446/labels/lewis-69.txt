@@ -1,0 +1,47 @@
+L1.1 Osteoarthritis
+L1.2 OA manifestations
+L1.3 Diagnosing OA
+L1.4 OA drug therapy
+L1.5 OA self-care
+L2.1 Rheumatoid arthritis
+L2.2 RA versus OA
+L2.3 RA joint manifestations
+L2.4 Extra-articular RA
+L2.5 Diagnosing RA
+L3.1 Conventional DMARDs
+L3.2 Biologic and targeted DMARDs
+L3.3 Before starting biologics
+L3.4 Steroids, NSAIDs and surgery in RA
+L3.5 Rest and joint protection
+L3.6 Heat, cold and support in RA
+L4.1 Hyperuricemia and gout
+L4.2 Acute versus chronic gout
+L4.3 Diagnosing gout
+L4.4 Gout drug therapy
+L4.5 Gout nursing care
+L5.1 Lyme disease
+L5.2 Preventing Lyme disease
+L5.3 Septic arthritis
+L5.4 Hot joint with fever
+L6.1 Seronegative spondyloarthropathies
+L6.2 Ankylosing spondylitis
+L6.3 Ankylosing spondylitis care
+L6.4 Psoriatic arthritis
+L6.5 Reactive arthritis
+L7.1 Lupus pathophysiology
+L7.2 Lupus manifestations
+L7.3 Lupus labs
+L7.4 Lupus drug therapy
+L7.5 Lupus nursing care
+L7.6 Lupus and pregnancy
+L8.1 Scleroderma types
+L8.2 Scleroderma organ effects
+L8.3 Scleroderma care
+L8.4 Polymyositis and dermatomyositis
+L8.5 Myositis nursing care
+L8.6 Sjögren syndrome
+L9.1 Fibromyalgia
+L9.2 Diagnosing fibromyalgia
+L9.3 Fibromyalgia treatment
+L9.4 Myofascial pain
+L9.5 Systemic exertion intolerance disease

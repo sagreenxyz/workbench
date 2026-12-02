@@ -1,0 +1,38 @@
+L1.1 General versus local anesthesia
+L1.2 Anesthesia types and adjuncts
+L1.3 Parenteral and inhaled agents
+L1.4 Anesthetic potency and depth
+L1.5 Body system effects
+L1.6 Contraindications and older adults
+L1.7 Malignant hyperthermia triggers
+L1.8 Anesthetic drug interactions
+L2.1 Anesthesia adjunct classes
+L2.2 Dexmedetomidine
+L2.3 Ketamine
+L2.4 Propofol
+L2.5 Inhaled anesthetic profiles
+L3.1 Sedation staffing and safety
+L3.2 Sedation drug combinations
+L3.3 Amnesia and patient awareness
+L3.4 Dosing and reversal agents
+L3.5 Recovery criteria after sedation
+L3.6 Midazolam and patient teaching
+L4.1 Local anesthesia routes
+L4.2 Local anesthetic agents
+L4.3 Sodium channel blockade
+L4.4 Esters versus amides
+L4.5 Systemic effects and spinal headache
+L4.6 Epinephrine additive and lidocaine
+L5.1 NMBD safety rules
+L5.2 Depolarizing versus nondepolarizing
+L5.3 Order of paralysis
+L5.4 Succinylcholine risks
+L5.5 Factors affecting blockade
+L5.6 Reversing neuromuscular block
+L5.7 NMBD doses and kinetics
+L6.1 Preanesthesia assessment
+L6.2 Drug-specific assessments
+L6.3 Postanesthesia monitoring
+L6.4 NMBDs in the ICU
+L6.5 Monitoring regional block
+L6.6 Recovery teaching and evaluation

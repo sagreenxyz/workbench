@@ -1,0 +1,890 @@
+{
+  "format": "workbench-knowledge-space",
+  "version": 1,
+  "space": {
+    "id": "kst-d446-lewis-63",
+    "title": "Lewis Ch 63: Chronic Neurologic Problems",
+    "description": "D446 Adult Health II, Section 6: Neurological. The knowledge units for Lewis chapter 63, Chronic Neurologic Problems, in 9 lectures (the sections of this map, in the order of the Lewis Study Notes). Each concept's notes give the unit's full wording.",
+    "groups": [
+      {
+        "id": "l1",
+        "label": "Primary headaches"
+      },
+      {
+        "id": "l2",
+        "label": "Treating and teaching about headaches"
+      },
+      {
+        "id": "l3",
+        "label": "Seizures and seizure disorder"
+      },
+      {
+        "id": "l4",
+        "label": "Treating seizures and nursing care"
+      },
+      {
+        "id": "l5",
+        "label": "Restless legs syndrome (RLS)"
+      },
+      {
+        "id": "l6",
+        "label": "Multiple sclerosis (MS)"
+      },
+      {
+        "id": "l7",
+        "label": "Parkinson disease (PD)"
+      },
+      {
+        "id": "l8",
+        "label": "Myasthenia gravis (MG)"
+      },
+      {
+        "id": "l9",
+        "label": "Amyotrophic lateral sclerosis and Huntington disease"
+      }
+    ],
+    "items": [
+      {
+        "id": "l1-1",
+        "label": "Primary versus secondary headaches",
+        "group": "l1",
+        "notes": "Primary (tension, migraine, cluster) vs secondary headaches; history is the main diagnostic tool\n\nFocus: Concept",
+        "x": 40,
+        "y": 1078
+      },
+      {
+        "id": "l1-2",
+        "label": "Tension-type headache",
+        "group": "l1",
+        "notes": "Tension-type: bilateral band, constant, no nausea, most common\n\nFocus: Compare",
+        "x": 291,
+        "y": 1131
+      },
+      {
+        "id": "l1-3",
+        "label": "Migraine",
+        "group": "l1",
+        "notes": "Migraine: unilateral throbbing, 4–72 h, nausea and photo/phonophobia, women 3×, family history\n\nFocus: Compare",
+        "x": 338,
+        "y": 1184
+      },
+      {
+        "id": "l1-4",
+        "label": "Migraine triggers and aura",
+        "group": "l1",
+        "notes": "Migraine cause (cortical hyperexcitability), triggers, prodrome, aura (visual most common, reversible)\n\nFocus: Migraine",
+        "x": 531,
+        "y": 1193
+      },
+      {
+        "id": "l1-5",
+        "label": "Cluster headache",
+        "group": "l1",
+        "notes": "Cluster: unilateral around the eye, 15 min–3 h, nightly, seasonal clusters; ipsilateral autonomic signs; men, smokers; alcohol trigger\n\nFocus: Compare",
+        "x": 310,
+        "y": 1237
+      },
+      {
+        "id": "l1-6",
+        "label": "Headache red flags",
+        "group": "l1",
+        "notes": "Severe headache with stiff neck, vomiting, confusion, weakness, diplopia, rash or hard to wake, or change in pattern = emergency\n\nFocus: Red flags",
+        "x": 304,
+        "y": 1078
+      },
+      {
+        "id": "l1-7",
+        "label": "Medication overuse headache",
+        "group": "l1",
+        "notes": "Medication overuse headache: daily on waking; stop overused drug, use alternatives\n\nFocus: MOH",
+        "x": 552,
+        "y": 1123
+      },
+      {
+        "id": "l2-1",
+        "label": "Tension headache treatment",
+        "group": "l2",
+        "notes": "Tension-type: aspirin, acetaminophen, NSAIDs ± caffeine/butalbital; TCA prevention; GI, kidney and liver cautions\n\nFocus: Tension",
+        "x": 556,
+        "y": 1492
+      },
+      {
+        "id": "l2-2",
+        "label": "Acute migraine treatment",
+        "group": "l2",
+        "notes": "Migraine acute: NSAIDs for mild; triptans first-line for moderate–severe at first sign; SC fastest; other options (ergots, lasmiditan, gepants)\n\nFocus: Migraine",
+        "x": 534,
+        "y": 1562
+      },
+      {
+        "id": "l2-3",
+        "label": "Triptan contraindications",
+        "group": "l2",
+        "notes": "Triptans contraindicated with ischemic heart disease, stroke, PVD, uncontrolled HTN\n\nFocus: Drug alert",
+        "x": 786,
+        "y": 1545
+      },
+      {
+        "id": "l2-4",
+        "label": "Migraine prevention",
+        "group": "l2",
+        "notes": "Migraine prevention: topiramate/divalproex, beta blockers, amitriptyline, botulinum toxin, CGRP antibodies, supplements\n\nFocus: Prevention",
+        "x": 801,
+        "y": 1598
+      },
+      {
+        "id": "l2-5",
+        "label": "Cluster headache treatment",
+        "group": "l2",
+        "notes": "Cluster: SC/nasal triptan, 100% O2 7–12 L/min nonrebreather; verapamil prevention with ECG monitoring\n\nFocus: Cluster",
+        "x": 526,
+        "y": 1615
+      },
+      {
+        "id": "l2-6",
+        "label": "Nondrug headache care",
+        "group": "l2",
+        "notes": "Biofeedback, CBT, relaxation, sleep, acupuncture, heat/cold; dark quiet room for migraine\n\nFocus: Nondrug",
+        "x": 290,
+        "y": 1492
+      },
+      {
+        "id": "l2-7",
+        "label": "Headache teaching",
+        "group": "l2",
+        "notes": "Assess pattern change; headache diary; trigger avoidance (foods, alcohol, fatigue); routine; drug and self-injection teaching; when to call\n\nFocus: Teaching",
+        "x": 803,
+        "y": 1492
+      },
+      {
+        "id": "l3-1",
+        "label": "Seizures and epilepsy",
+        "group": "l3",
+        "notes": "Seizure = sudden excessive neuronal discharge; epilepsy = recurring seizures (~1 in 26)\n\nFocus: Concept",
+        "x": 54,
+        "y": 76
+      },
+      {
+        "id": "l3-2",
+        "label": "Causes of seizures",
+        "group": "l3",
+        "notes": "Idiopathic most; brain lesions; metabolic triggers (glucose, Na, Ca, Mg), withdrawal, fever, organ failure\n\nFocus: Causes",
+        "x": 306,
+        "y": 76
+      },
+      {
+        "id": "l3-3",
+        "label": "Generalized seizure types",
+        "group": "l3",
+        "notes": "Tonic-clonic phases and postictal state; tonic, clonic, atonic (helmet), myoclonic; absence (staring)\n\nFocus: Generalized",
+        "x": 284,
+        "y": 129
+      },
+      {
+        "id": "l3-4",
+        "label": "Focal seizures",
+        "group": "l3",
+        "notes": "Focal aware vs impaired awareness (automatisms, no memory); may generalize\n\nFocus: Focal",
+        "x": 320,
+        "y": 182
+      },
+      {
+        "id": "l3-5",
+        "label": "Psychogenic nonepileptic seizures",
+        "group": "l3",
+        "notes": "Psychogenic nonepileptic seizures: emotional trigger; video EEG; CBT and SSRIs\n\nFocus: PNES",
+        "x": 533,
+        "y": 129
+      },
+      {
+        "id": "l3-6",
+        "label": "Status epilepticus",
+        "group": "l3",
+        "notes": "Status epilepticus: > 5 min or no recovery between; neurologic emergency; systemic effects; nonconvulsive in sedated ICU patients\n\nFocus: Status",
+        "x": 558,
+        "y": 199
+      },
+      {
+        "id": "l3-7",
+        "label": "SUDEP and psychosocial effects",
+        "group": "l3",
+        "notes": "SUDEP (uncontrolled nocturnal tonic-clonic); psychosocial stigma, driving, depression\n\nFocus: Complications",
+        "x": 786,
+        "y": 182
+      },
+      {
+        "id": "l3-8",
+        "label": "Diagnosing seizures",
+        "group": "l3",
+        "notes": "Witness description is most useful; EEG (often normal between); labs and imaging for cause\n\nFocus: Diagnosis",
+        "x": 550,
+        "y": 76
+      },
+      {
+        "id": "l4-1",
+        "label": "Antiseizure drug principles",
+        "group": "l4",
+        "notes": "Monotherapy titrated; ~⅓ need combination; levels when indicated; drugs by seizure type; CNS side effects and toxicity signs\n\nFocus: Drug therapy",
+        "x": 529,
+        "y": 1769
+      },
+      {
+        "id": "l4-2",
+        "label": "Antiseizure drug specifics",
+        "group": "l4",
+        "notes": "Phenytoin (gingival hyperplasia, levels), carbamazepine (meals, no grapefruit), valproate (liver, bleeding), rash with lamotrigine, mood with levetiracetam, vision with topiramate, stones with zonisamide\n\nFocus: Drug specifics",
+        "x": 782,
+        "y": 1892
+      },
+      {
+        "id": "l4-3",
+        "label": "Never stopping antiseizure drugs",
+        "group": "l4",
+        "notes": "Never stop abruptly (status risk); weaning only after 2–5 seizure-free years\n\nFocus: Drug alert",
+        "x": 780,
+        "y": 1716
+      },
+      {
+        "id": "l4-4",
+        "label": "Treating status epilepticus",
+        "group": "l4",
+        "notes": "Status: IV lorazepam (or IM/intranasal midazolam) → fosphenytoin → continuous infusions; airway, O2, dextrose\n\nFocus: Status care",
+        "x": 781,
+        "y": 1786
+      },
+      {
+        "id": "l4-5",
+        "label": "Surgery and devices for epilepsy",
+        "group": "l4",
+        "notes": "Surgery, vagal nerve stimulation (magnet), responsive neurostimulation, DBS, ketogenic diet\n\nFocus: Other",
+        "x": 789,
+        "y": 1945
+      },
+      {
+        "id": "l4-6",
+        "label": "Care during a seizure",
+        "group": "l4",
+        "notes": "During seizure: side-lying, protect head, loosen clothing, time it, stay; never restrain or put anything in mouth; post-seizure suction, NPO until gag\n\nFocus: During",
+        "x": 547,
+        "y": 1716
+      },
+      {
+        "id": "l4-7",
+        "label": "Documenting a seizure",
+        "group": "l4",
+        "notes": "Document preceding events, aura, onset, phase duration, progression, pupils, breathing, incontinence, postictal state\n\nFocus: Document",
+        "x": 792,
+        "y": 1839
+      },
+      {
+        "id": "l4-8",
+        "label": "Seizure teaching",
+        "group": "l4",
+        "notes": "Adherence, medical ID, avoid alcohol and sleep loss, pregnancy planning; call EMS for > 5 min, repeated, breathing problem, injury, first seizure\n\nFocus: Teaching",
+        "x": 1035,
+        "y": 1725
+      },
+      {
+        "id": "l5-1",
+        "label": "Restless legs syndrome",
+        "group": "l5",
+        "notes": "RLS: unpleasant leg sensations with urge to move, worse at rest and at night; dopamine dysfunction; familial\n\nFocus: Concept",
+        "x": 48,
+        "y": 1338
+      },
+      {
+        "id": "l5-2",
+        "label": "Secondary causes of RLS",
+        "group": "l5",
+        "notes": "Secondary causes: iron deficiency, kidney failure, diabetes, pregnancy; worsened by caffeine, alcohol, antihistamines, some drugs\n\nFocus: Causes",
+        "x": 285,
+        "y": 1338
+      },
+      {
+        "id": "l5-3",
+        "label": "Diagnosing RLS",
+        "group": "l5",
+        "notes": "Five criteria (urge, worse at rest, relieved by movement, worse at night, not another condition); ferritin, CBC, kidney tests\n\nFocus: Diagnosis",
+        "x": 316,
+        "y": 1391
+      },
+      {
+        "id": "l5-4",
+        "label": "Treating RLS",
+        "group": "l5",
+        "notes": "Treat cause; lifestyle; gabapentin enacarbil/pregabalin first-line; dopamine agonists (impulse-control risk); others\n\nFocus: Treatment",
+        "x": 574,
+        "y": 1338
+      },
+      {
+        "id": "l6-1",
+        "label": "Multiple sclerosis",
+        "group": "l6",
+        "notes": "MS: autoimmune T-cell attack on CNS myelin → demyelination, plaques; onset 20–40, women 2–3×\n\nFocus: Pathophysiology",
+        "x": 68,
+        "y": 300
+      },
+      {
+        "id": "l6-2",
+        "label": "MS disease courses",
+        "group": "l6",
+        "notes": "Relapsing-remitting (~85%), secondary progressive, primary progressive\n\nFocus: Patterns",
+        "x": 302,
+        "y": 300
+      },
+      {
+        "id": "l6-3",
+        "label": "MS manifestations",
+        "group": "l6",
+        "notes": "Vision (optic neuritis first), motor, sensory (Lhermitte sign), spastic or flaccid bladder, bowel, fatigue, cognition, mood\n\nFocus: Manifestations",
+        "x": 307,
+        "y": 353
+      },
+      {
+        "id": "l6-4",
+        "label": "Diagnosing MS",
+        "group": "l6",
+        "notes": "Lesions disseminated in space and time; MRI plaques, CSF oligoclonal bands, evoked potentials\n\nFocus: Diagnosis",
+        "x": 566,
+        "y": 370
+      },
+      {
+        "id": "l6-5",
+        "label": "Disease-modifying therapies",
+        "group": "l6",
+        "notes": "Disease-modifying: injectables, orals (fingolimod HR/BP), infusions (natalizumab PML risk); steroids for relapse\n\nFocus: DMTs",
+        "x": 554,
+        "y": 300
+      },
+      {
+        "id": "l6-6",
+        "label": "MS symptom drugs",
+        "group": "l6",
+        "notes": "Baclofen, botulinum toxin; amantadine/modafinil; oxybutynin vs bethanechol; dalfampridine (seizure risk)\n\nFocus: Symptom drugs",
+        "x": 553,
+        "y": 423
+      },
+      {
+        "id": "l6-7",
+        "label": "Beta interferon care",
+        "group": "l6",
+        "notes": "Beta interferon: screen depression/suicide; flu-like symptoms (acetaminophen); sunscreen\n\nFocus: Drug alert",
+        "x": 802,
+        "y": 309
+      },
+      {
+        "id": "l6-8",
+        "label": "MS nursing care",
+        "group": "l6",
+        "notes": "Avoid triggers (esp. overheating); rest/exercise balance; immobility prevention; self-cath; PT; coping and relapse reporting\n\nFocus: Nursing",
+        "x": 562,
+        "y": 476
+      },
+      {
+        "id": "l7-1",
+        "label": "Parkinson disease",
+        "group": "l7",
+        "notes": "PD: loss of substantia nigra dopamine neurons, unopposed ACh; symptoms after 60–80% lost\n\nFocus: Pathophysiology",
+        "x": 65,
+        "y": 577
+      },
+      {
+        "id": "l7-2",
+        "label": "Causes of Parkinson disease",
+        "group": "l7",
+        "notes": "Genetic and environmental causes; Lewy bodies; drug-induced secondary parkinsonism (metoclopramide, haloperidol)\n\nFocus: Causes",
+        "x": 301,
+        "y": 577
+      },
+      {
+        "id": "l7-3",
+        "label": "Motor signs of PD",
+        "group": "l7",
+        "notes": "Tremor at rest (pill-rolling), rigidity (cogwheel), akinesia/bradykinesia, postural instability\n\nFocus: TRAP",
+        "x": 310,
+        "y": 647
+      },
+      {
+        "id": "l7-4",
+        "label": "Nonmotor signs of PD",
+        "group": "l7",
+        "notes": "Depression, dementia, constipation, hypophonia, REM sleep disorder; dysphagia, orthostatic falls, dyskinesia\n\nFocus: Nonmotor",
+        "x": 545,
+        "y": 577
+      },
+      {
+        "id": "l7-5",
+        "label": "Diagnosing PD",
+        "group": "l7",
+        "notes": "Clinical: 2 of 4 signs, asymmetric, confirmed by levodopa response\n\nFocus: Diagnosis",
+        "x": 567,
+        "y": 630
+      },
+      {
+        "id": "l7-6",
+        "label": "PD drug therapy",
+        "group": "l7",
+        "notes": "Carbidopa-levodopa (protein timing, dyskinesia, on-off), dopamine agonists, apomorphine (no ondansetron), anticholinergics, MAO-B, COMT, amantadine\n\nFocus: Drugs",
+        "x": 314,
+        "y": 700
+      },
+      {
+        "id": "l7-7",
+        "label": "Carbidopa-levodopa teaching",
+        "group": "l7",
+        "notes": "Carbidopa-levodopa: report dyskinesia, mental changes, palpitations; effect may take weeks\n\nFocus: Drug alert",
+        "x": 549,
+        "y": 683
+      },
+      {
+        "id": "l7-8",
+        "label": "Deep brain stimulation",
+        "group": "l7",
+        "notes": "DBS for ≥ 5 years with dyskinesia or poor control; ablation procedures\n\nFocus: Surgery",
+        "x": 543,
+        "y": 753
+      },
+      {
+        "id": "l7-9",
+        "label": "PD nursing care",
+        "group": "l7",
+        "notes": "Exercise and therapy referrals; home safety; gait teaching; small frequent meals, protein at evening; coping\n\nFocus: Nursing",
+        "x": 814,
+        "y": 577
+      },
+      {
+        "id": "l8-1",
+        "label": "Myasthenia gravis",
+        "group": "l8",
+        "notes": "MG: antibodies destroy ACh receptors at the neuromuscular junction; thymus involved\n\nFocus: Pathophysiology",
+        "x": 65,
+        "y": 854
+      },
+      {
+        "id": "l8-2",
+        "label": "MG weakness pattern",
+        "group": "l8",
+        "notes": "Fluctuating weakness (better with rest, worse by evening); ocular first (ptosis, diplopia); bulbar; proximal limbs; no sensory loss\n\nFocus: Signs",
+        "x": 297,
+        "y": 854
+      },
+      {
+        "id": "l8-3",
+        "label": "MG crisis triggers",
+        "group": "l8",
+        "notes": "Fatigue, illness, stress, hypokalemia, drugs (beta blockers, CCBs, aminoglycosides)\n\nFocus: Triggers",
+        "x": 558,
+        "y": 854
+      },
+      {
+        "id": "l8-4",
+        "label": "Diagnosing MG",
+        "group": "l8",
+        "notes": "Sustained upgaze fatigue, single-fiber EMG, AChR antibodies, edrophonium test (atropine at bedside), chest CT\n\nFocus: Diagnosis",
+        "x": 566,
+        "y": 977
+      },
+      {
+        "id": "l8-5",
+        "label": "MG treatment",
+        "group": "l8",
+        "notes": "Pyridostigmine (peak at meals), immunosuppression, thymectomy, plasmapheresis/IVIG\n\nFocus: Treatment",
+        "x": 322,
+        "y": 907
+      },
+      {
+        "id": "l8-6",
+        "label": "Myasthenic versus cholinergic crisis",
+        "group": "l8",
+        "notes": "Myasthenic (undermedicated; improves with edrophonium) vs cholinergic (overmedicated; muscarinic signs; worsens) crisis; priority airway\n\nFocus: Crisis",
+        "x": 554,
+        "y": 907
+      },
+      {
+        "id": "l8-7",
+        "label": "MG nursing care",
+        "group": "l8",
+        "notes": "Assess swallow, speech, cough, breathing; drug schedule and contraindicated drugs; soft foods; energy conservation; crisis teaching\n\nFocus: Nursing",
+        "x": 812,
+        "y": 916
+      },
+      {
+        "id": "l9-1",
+        "label": "ALS",
+        "group": "l9",
+        "notes": "ALS: UMN and LMN degeneration; death in 3–5 years from respiratory failure; cognition intact\n\nFocus: ALS",
+        "x": 1070,
+        "y": 1078
+      },
+      {
+        "id": "l9-2",
+        "label": "ALS treatment and care",
+        "group": "l9",
+        "notes": "Limb vs bulbar onset; riluzole, edaravone; nursing: aspiration, nutrition, communication, early advance directives\n\nFocus: ALS",
+        "x": 1243,
+        "y": 1078
+      },
+      {
+        "id": "l9-3",
+        "label": "Huntington disease genetics",
+        "group": "l9",
+        "notes": "Huntington: autosomal dominant CAG repeats; 50% risk to children; genetic counseling\n\nFocus: HD genetics",
+        "x": 803,
+        "y": 1078
+      },
+      {
+        "id": "l9-4",
+        "label": "Huntington disease manifestations",
+        "group": "l9",
+        "notes": "Loss of GABA and ACh → relative dopamine excess (opposite of PD); chorea, psychiatric symptoms first, dementia\n\nFocus: HD",
+        "x": 1027,
+        "y": 1131
+      },
+      {
+        "id": "l9-5",
+        "label": "Huntington disease care",
+        "group": "l9",
+        "notes": "Tetrabenazine; SSRIs; safety, 4,000–5,000 kcal/day, suicide screening, end-of-life planning\n\nFocus: HD care",
+        "x": 1240,
+        "y": 1131
+      },
+      {
+        "id": "l9-6",
+        "label": "Goals in chronic neurologic disease",
+        "group": "l9",
+        "notes": "Goals across chronic neurologic disease: function, safety, coping, caregiver support, planning ahead\n\nFocus: Chronic care",
+        "x": 1484,
+        "y": 1096
+      },
+      {
+        "id": "l9-7",
+        "label": "Case: seizures and migraine",
+        "group": "l9",
+        "notes": "Case C.A.: seizure disorder plus migraine with aura; triptan and prevention that helps both; diaries and teaching\n\nFocus: Application",
+        "x": 1228,
+        "y": 1184
+      }
+    ],
+    "edges": [
+      {
+        "from": "l1-1",
+        "to": "l1-2"
+      },
+      {
+        "from": "l1-1",
+        "to": "l1-3"
+      },
+      {
+        "from": "l1-1",
+        "to": "l1-5"
+      },
+      {
+        "from": "l1-1",
+        "to": "l1-6"
+      },
+      {
+        "from": "l1-1",
+        "to": "l2-6"
+      },
+      {
+        "from": "l1-2",
+        "to": "l1-7"
+      },
+      {
+        "from": "l1-2",
+        "to": "l2-1"
+      },
+      {
+        "from": "l1-3",
+        "to": "l1-4"
+      },
+      {
+        "from": "l1-3",
+        "to": "l2-2"
+      },
+      {
+        "from": "l1-4",
+        "to": "l2-7"
+      },
+      {
+        "from": "l1-5",
+        "to": "l2-5"
+      },
+      {
+        "from": "l2-2",
+        "to": "l2-3"
+      },
+      {
+        "from": "l2-2",
+        "to": "l2-4"
+      },
+      {
+        "from": "l2-2",
+        "to": "l2-7"
+      },
+      {
+        "from": "l2-3",
+        "to": "l9-1"
+      },
+      {
+        "from": "l2-4",
+        "to": "l9-7"
+      },
+      {
+        "from": "l3-1",
+        "to": "l3-2"
+      },
+      {
+        "from": "l3-1",
+        "to": "l3-3"
+      },
+      {
+        "from": "l3-1",
+        "to": "l3-4"
+      },
+      {
+        "from": "l3-2",
+        "to": "l3-8"
+      },
+      {
+        "from": "l3-3",
+        "to": "l3-5"
+      },
+      {
+        "from": "l3-3",
+        "to": "l3-6"
+      },
+      {
+        "from": "l3-3",
+        "to": "l4-1"
+      },
+      {
+        "from": "l3-3",
+        "to": "l4-6"
+      },
+      {
+        "from": "l3-4",
+        "to": "l4-1"
+      },
+      {
+        "from": "l3-6",
+        "to": "l3-7"
+      },
+      {
+        "from": "l3-6",
+        "to": "l4-4"
+      },
+      {
+        "from": "l4-1",
+        "to": "l4-2"
+      },
+      {
+        "from": "l4-1",
+        "to": "l4-3"
+      },
+      {
+        "from": "l4-1",
+        "to": "l4-5"
+      },
+      {
+        "from": "l4-3",
+        "to": "l4-8"
+      },
+      {
+        "from": "l4-6",
+        "to": "l4-7"
+      },
+      {
+        "from": "l4-8",
+        "to": "l9-7"
+      },
+      {
+        "from": "l5-1",
+        "to": "l5-2"
+      },
+      {
+        "from": "l5-1",
+        "to": "l5-3"
+      },
+      {
+        "from": "l5-2",
+        "to": "l5-4"
+      },
+      {
+        "from": "l6-1",
+        "to": "l6-2"
+      },
+      {
+        "from": "l6-1",
+        "to": "l6-3"
+      },
+      {
+        "from": "l6-2",
+        "to": "l6-5"
+      },
+      {
+        "from": "l6-3",
+        "to": "l6-4"
+      },
+      {
+        "from": "l6-3",
+        "to": "l6-6"
+      },
+      {
+        "from": "l6-3",
+        "to": "l6-8"
+      },
+      {
+        "from": "l6-5",
+        "to": "l6-7"
+      },
+      {
+        "from": "l7-1",
+        "to": "l7-2"
+      },
+      {
+        "from": "l7-1",
+        "to": "l7-3"
+      },
+      {
+        "from": "l7-1",
+        "to": "l7-6"
+      },
+      {
+        "from": "l7-1",
+        "to": "l9-4"
+      },
+      {
+        "from": "l7-3",
+        "to": "l7-4"
+      },
+      {
+        "from": "l7-3",
+        "to": "l7-5"
+      },
+      {
+        "from": "l7-4",
+        "to": "l7-9"
+      },
+      {
+        "from": "l7-6",
+        "to": "l7-7"
+      },
+      {
+        "from": "l7-6",
+        "to": "l7-8"
+      },
+      {
+        "from": "l8-1",
+        "to": "l8-2"
+      },
+      {
+        "from": "l8-1",
+        "to": "l8-5"
+      },
+      {
+        "from": "l8-2",
+        "to": "l8-3"
+      },
+      {
+        "from": "l8-2",
+        "to": "l8-4"
+      },
+      {
+        "from": "l8-5",
+        "to": "l8-6"
+      },
+      {
+        "from": "l8-6",
+        "to": "l8-7"
+      },
+      {
+        "from": "l9-1",
+        "to": "l9-2"
+      },
+      {
+        "from": "l9-2",
+        "to": "l9-6"
+      },
+      {
+        "from": "l9-3",
+        "to": "l9-4"
+      },
+      {
+        "from": "l9-4",
+        "to": "l9-5"
+      },
+      {
+        "from": "l9-5",
+        "to": "l9-6"
+      }
+    ],
+    "sequence": [
+      "l1-1",
+      "l1-2",
+      "l1-3",
+      "l1-4",
+      "l1-5",
+      "l1-6",
+      "l1-7",
+      "l2-1",
+      "l2-2",
+      "l2-3",
+      "l2-4",
+      "l2-5",
+      "l2-6",
+      "l2-7",
+      "l3-1",
+      "l3-2",
+      "l3-3",
+      "l3-4",
+      "l3-5",
+      "l3-6",
+      "l3-7",
+      "l3-8",
+      "l4-1",
+      "l4-2",
+      "l4-3",
+      "l4-4",
+      "l4-5",
+      "l4-6",
+      "l4-7",
+      "l4-8",
+      "l5-1",
+      "l5-2",
+      "l5-3",
+      "l5-4",
+      "l6-1",
+      "l6-2",
+      "l6-3",
+      "l6-4",
+      "l6-5",
+      "l6-6",
+      "l6-7",
+      "l6-8",
+      "l7-1",
+      "l7-2",
+      "l7-3",
+      "l7-4",
+      "l7-5",
+      "l7-6",
+      "l7-7",
+      "l7-8",
+      "l7-9",
+      "l8-1",
+      "l8-2",
+      "l8-3",
+      "l8-4",
+      "l8-5",
+      "l8-6",
+      "l8-7",
+      "l9-1",
+      "l9-2",
+      "l9-3",
+      "l9-4",
+      "l9-5",
+      "l9-6",
+      "l9-7"
+    ]
+  }
+}

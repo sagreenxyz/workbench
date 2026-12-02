@@ -1,0 +1,42 @@
+L1.1 CNS versus PNS
+L1.2 The neuron
+L1.3 Myelin and conduction
+L1.4 Glial cells
+L1.5 Nerve regeneration
+L1.6 Synapses and neurotransmitters
+L2.1 Spinal cord tracts
+L2.2 Reflex arc
+L2.3 Upper versus lower motor neuron
+L2.4 Cerebral lobe functions
+L2.5 Brainstem functions
+L2.6 Cerebrospinal fluid
+L3.1 Spinal nerves and dermatomes
+L3.2 Sympathetic versus parasympathetic
+L3.3 Cerebral blood supply
+L3.4 Blood-brain barrier
+L3.5 Meninges and lumbar puncture site
+L3.6 Nervous system aging
+L4.1 Rule out an emergency first
+L4.2 Onset, course and family history
+L4.3 Nutrition and elimination history
+L4.4 Activity, sleep and cognition history
+L4.5 Case: new seizure and headaches
+L5.1 Order of the neuro exam
+L5.2 Mental status exam
+L5.3 Cranial nerve testing
+L5.4 Gag reflex and aspiration
+L5.5 Pupil assessment
+L6.1 Motor strength and pronator drift
+L6.2 Cerebellar testing
+L6.3 Sensory testing
+L6.4 Romberg and cortical sensation
+L6.5 Reflexes and Babinski
+L6.6 Abnormal neuro findings
+L7.1 Normal CSF values
+L7.2 Before lumbar puncture
+L7.3 After lumbar puncture
+L7.4 Head CT
+L7.5 MRI safety
+L7.6 Cerebral angiography
+L7.7 Other neuro imaging
+L7.8 EEG, EMG and nerve conduction

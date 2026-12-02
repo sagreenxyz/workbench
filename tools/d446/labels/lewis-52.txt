@@ -1,0 +1,46 @@
+L1.1 Endocrine glands
+L1.2 Hormone receptors and targets
+L1.3 Lipid- versus water-soluble hormones
+L1.4 Negative feedback
+L1.5 Positive feedback and nervous control
+L1.6 Circadian hormone rhythms
+L1.7 Timing hormone labs
+L2.1 Hypothalamic hormones
+L2.2 Pituitary anatomy
+L2.3 Anterior pituitary hormones
+L2.4 Antidiuretic hormone
+L2.5 Oxytocin
+L2.6 Pineal melatonin
+L3.1 T4 and T3
+L3.2 Thyroid hormone effects
+L3.3 Thyroid feedback loop
+L3.4 Calcitonin
+L3.5 Parathyroid hormone
+L3.6 Calcium and phosphate balance
+L4.1 Adrenal medulla
+L4.2 Cortisol
+L4.3 Aldosterone
+L4.4 Adrenal androgens
+L4.5 Pancreatic islet cells
+L4.6 Insulin actions
+L5.1 Endocrine changes with aging
+L5.2 Endocrine signs mistaken for aging
+L5.3 Common presenting problems
+L5.4 Endocrine medication history
+L5.5 Past and family history
+L5.6 Functional pattern clues
+L6.1 General survey
+L6.2 Skin and hair findings
+L6.3 Chvostek and Trousseau signs
+L6.4 Eye findings
+L6.5 Thyroid palpation
+L6.6 Avoid pressing on the thyroid
+L6.7 Endocrine finding clusters
+L7.1 Endocrine test principles
+L7.2 Thyroid tests
+L7.3 Parathyroid and calcium tests
+L7.4 Cortisol and ACTH tests
+L7.5 Aldosterone and catecholamine tests
+L7.6 GH and DI tests
+L7.7 Diabetes tests
+L7.8 Endocrine imaging

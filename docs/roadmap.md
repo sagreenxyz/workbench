@@ -18,7 +18,7 @@
   - **Resizable side panel:** drag its left edge; double-click to reset.
   - **Digressions:** optional enrichment items that core concepts never depend on. They're drawn dashed and left out of goal statistics, and their slides can be shown or skipped while presenting (D). See `decisions.md`.
   - **Import and export:** JSON files, plus a sample domain.
-  - **Library:** the maps kept in the Project (mirrored in the repo) are listed by body system in the sidebar (Open from Library…, Alt+O). A map is downloaded from the site only when you open it. Badges show whether a map is already added or differs from your copy.
+  - **Library:** the maps kept in the Project (mirrored in the repo) are listed by body system in the sidebar (Open from Library…, Alt+O). A map is downloaded from the site only when you open it. Badges show whether a map is already added or differs from your copy. It includes 51 D446 Adult Health II chapter maps (one per assigned Lewis and Lilley chapter, built from the course's knowledge units), in a course folder that starts collapsed.
   - **Local folder:** open a folder of map files from your computer (remembered in Chrome and Edge).
   - **Export for AI:** per space (sparkle icon on each space) or the whole workspace (command palette → Export Workspace for AI Session…, also on the Welcome tab). The package includes instructions, an outline and import-ready JSON. Re-importing the AI's reply offers Replace (undoable) or Import as Copy.
   - **AI generation:** a copy-paste prompt (`docs/ai-prompt-knowledge-space.md`, also available from the sparkle icon in the sidebar) makes any AI model produce an importable map. The importer tolerates code fences, missing coordinates and bad links.
@@ -31,6 +31,7 @@
   - DSM: suggest sections by clustering; session breaks as slides in Present mode.
   - Rationale check: flag "why here" text that names a concept no longer before or after it, after reordering.
   - An inspector on small screens (currently hidden below 760px wide).
+  - D446 maps: add pedagogical rationale, glossaries and challenges, and links between related chapters (e.g. Lewis disease chapters and Lilley drug chapters).
 - **Present tool (production):** delivers the finished presentation built from a knowledge space. Knowledge Spaces' Present mode stays as the designer's preview.
 - **Compile tool:** generates a stand-alone presentation from a knowledge space, exportable as a web page and other formats (such as PDF).
 - Decide on storage for images (probably IndexedDB). See `decisions.md`.

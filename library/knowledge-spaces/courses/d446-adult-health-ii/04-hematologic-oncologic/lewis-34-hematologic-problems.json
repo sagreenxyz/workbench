@@ -1,0 +1,915 @@
+{
+  "format": "workbench-knowledge-space",
+  "version": 1,
+  "space": {
+    "id": "kst-d446-lewis-34",
+    "title": "Lewis Ch 34: Hematologic Problems",
+    "description": "D446 Adult Health II, Section 4: Hematologic/Oncologic. The knowledge units for Lewis chapter 34, Hematologic Problems, in 9 lectures (the sections of this map, in the order of the Lewis Study Notes). Each concept's notes give the unit's full wording.",
+    "groups": [
+      {
+        "id": "l1",
+        "label": "Anemia: overview, iron deficiency and thalassemia"
+      },
+      {
+        "id": "l2",
+        "label": "Megaloblastic, chronic disease, aplastic and blood-loss anemias"
+      },
+      {
+        "id": "l3",
+        "label": "Sickle cell disease, hemolytic disorders, hemochromatosis and polycythemia"
+      },
+      {
+        "id": "l4",
+        "label": "Thrombocytopenia"
+      },
+      {
+        "id": "l5",
+        "label": "Hemophilia, von Willebrand disease and DIC"
+      },
+      {
+        "id": "l6",
+        "label": "Neutropenia and myelodysplastic syndrome"
+      },
+      {
+        "id": "l7",
+        "label": "Leukemia"
+      },
+      {
+        "id": "l8",
+        "label": "Lymphomas, multiple myeloma and spleen disorders"
+      },
+      {
+        "id": "l9",
+        "label": "Blood component therapy and transfusion reactions"
+      }
+    ],
+    "items": [
+      {
+        "id": "l1-1",
+        "label": "Anemia as a sign",
+        "group": "l1",
+        "notes": "Anemia is a sign, not a disease: blood loss, low production, or increased destruction\n\nFocus: Concept",
+        "x": 70,
+        "y": 76
+      },
+      {
+        "id": "l1-2",
+        "label": "Morphologic classes of anemia",
+        "group": "l1",
+        "notes": "Normocytic, microcytic hypochromic (< 80 fL: iron, thalassemia), macrocytic (> 95 fL: B12, folate)\n\nFocus: Classification",
+        "x": 298,
+        "y": 76
+      },
+      {
+        "id": "l1-3",
+        "label": "Severity of anemia",
+        "group": "l1",
+        "notes": "Mild, moderate, severe (Hgb < 6: tachycardia, angina, HF, dyspnea at rest); not normal aging\n\nFocus: Severity",
+        "x": 313,
+        "y": 146
+      },
+      {
+        "id": "l1-4",
+        "label": "Anemia nursing care",
+        "group": "l1",
+        "notes": "Fatigue management, activity tolerance, fall prevention, O2, transfusion, nutrition\n\nFocus: Nursing",
+        "x": 554,
+        "y": 182
+      },
+      {
+        "id": "l1-5",
+        "label": "Iron deficiency anemia",
+        "group": "l1",
+        "notes": "Causes (intake, duodenal malabsorption, blood loss: GI source in men/postmenopausal); pallor, glossitis, spoon nails; low ferritin, high TIBC\n\nFocus: Iron deficiency",
+        "x": 548,
+        "y": 129
+      },
+      {
+        "id": "l1-6",
+        "label": "Oral iron teaching",
+        "group": "l1",
+        "notes": "Oral iron 1 h before meals with vitamin C, upright 30 min, straw, black stools, constipation\n\nFocus: Teaching",
+        "x": 793,
+        "y": 129
+      },
+      {
+        "id": "l1-7",
+        "label": "Parenteral iron",
+        "group": "l1",
+        "notes": "Parenteral iron: iron dextran test dose, watch 1 h for anaphylaxis; Z-track IM\n\nFocus: Safety",
+        "x": 1036,
+        "y": 129
+      },
+      {
+        "id": "l1-8",
+        "label": "Thalassemia",
+        "group": "l1",
+        "notes": "Too little globin; minor (no treatment) vs major (transfusions + iron chelation)\n\nFocus: Thalassemia",
+        "x": 579,
+        "y": 76
+      },
+      {
+        "id": "l2-1",
+        "label": "Pernicious anemia",
+        "group": "l2",
+        "notes": "Pernicious anemia: no intrinsic factor → no ileal B12 absorption; other causes (gastrectomy, PPIs, vegan)\n\nFocus: B12",
+        "x": 561,
+        "y": 283
+      },
+      {
+        "id": "l2-2",
+        "label": "B12 deficiency signs",
+        "group": "l2",
+        "notes": "Beefy red tongue plus neurologic signs (paresthesias, ataxia); anti-IF antibodies, high MMA; gastric cancer risk\n\nFocus: B12",
+        "x": 785,
+        "y": 283
+      },
+      {
+        "id": "l2-3",
+        "label": "B12 replacement",
+        "group": "l2",
+        "notes": "Lifelong parenteral or intranasal B12; fatal if untreated\n\nFocus: B12",
+        "x": 1030,
+        "y": 283
+      },
+      {
+        "id": "l2-4",
+        "label": "Folate deficiency",
+        "group": "l2",
+        "notes": "Folate deficiency: diet, alcohol, pregnancy, drugs; no neuro signs; oral folic acid\n\nFocus: Folate",
+        "x": 795,
+        "y": 389
+      },
+      {
+        "id": "l2-5",
+        "label": "Anemia of chronic disease",
+        "group": "l2",
+        "notes": "Anemia of chronic disease: mild normocytic, low iron with normal/high ferritin; treat cause\n\nFocus: Chronic disease",
+        "x": 536,
+        "y": 336
+      },
+      {
+        "id": "l2-6",
+        "label": "Aplastic anemia",
+        "group": "l2",
+        "notes": "Pancytopenia with empty marrow; autoimmune or toxic causes; HSCT or ATG/cyclosporine\n\nFocus: Aplastic",
+        "x": 322,
+        "y": 283
+      },
+      {
+        "id": "l2-7",
+        "label": "Acute blood loss",
+        "group": "l2",
+        "notes": "Acute loss: shock is the danger; Hgb lags 2–3 days; signs at 20/30/40/50% loss; replace volume and blood\n\nFocus: Blood loss",
+        "x": 567,
+        "y": 389
+      },
+      {
+        "id": "l2-8",
+        "label": "Chronic blood loss",
+        "group": "l2",
+        "notes": "Chronic loss is managed as iron deficiency: find the source\n\nFocus: Blood loss",
+        "x": 790,
+        "y": 336
+      },
+      {
+        "id": "l3-1",
+        "label": "Sickle cell genetics",
+        "group": "l3",
+        "notes": "Autosomal recessive HbS; trait carriers; newborn screening\n\nFocus: SCD",
+        "x": 311,
+        "y": 490
+      },
+      {
+        "id": "l3-2",
+        "label": "Sickling triggers and crisis",
+        "group": "l3",
+        "notes": "Sickling triggers (hypoxia, infection, dehydration, cold, altitude) → vaso-occlusion, organ damage, acute chest\n\nFocus: SCD",
+        "x": 536,
+        "y": 521
+      },
+      {
+        "id": "l3-3",
+        "label": "Sickle cell crisis care",
+        "group": "l3",
+        "notes": "Crisis care: O2, IV fluids, rest, aggressive scheduled opioids + PCA; fever is an emergency\n\nFocus: SCD",
+        "x": 783,
+        "y": 490
+      },
+      {
+        "id": "l3-4",
+        "label": "Long-term sickle cell care",
+        "group": "l3",
+        "notes": "Long-term: hydroxyurea, folic acid, vaccines, limit transfusions; HSCT only cure; avoid stigmatizing labels\n\nFocus: SCD",
+        "x": 1001,
+        "y": 490
+      },
+      {
+        "id": "l3-5",
+        "label": "Acquired hemolytic anemia",
+        "group": "l3",
+        "notes": "Acquired hemolytic anemia causes; free hemoglobin can injure kidneys\n\nFocus: Hemolysis",
+        "x": 286,
+        "y": 543
+      },
+      {
+        "id": "l3-6",
+        "label": "Hemochromatosis",
+        "group": "l3",
+        "notes": "Hemochromatosis (HFE): cirrhosis, DM, bronze skin, cardiomyopathy; phlebotomy, avoid iron/vitamin C/alcohol\n\nFocus: Iron overload",
+        "x": 791,
+        "y": 543
+      },
+      {
+        "id": "l3-7",
+        "label": "Polycythemia vera versus secondary",
+        "group": "l3",
+        "notes": "Vera (JAK2, low EPO, splenomegaly) vs secondary (hypoxia, high EPO); clots, itching after bath\n\nFocus: Polycythemia",
+        "x": 291,
+        "y": 596
+      },
+      {
+        "id": "l3-8",
+        "label": "Polycythemia treatment",
+        "group": "l3",
+        "notes": "Phlebotomy to Hct < 45%, hydration, aspirin, hydroxyurea, allopurinol\n\nFocus: Polycythemia",
+        "x": 545,
+        "y": 574
+      },
+      {
+        "id": "l4-1",
+        "label": "Thrombocytopenia causes",
+        "group": "l4",
+        "notes": "Platelets < 150,000 from low production, destruction or splenic pooling; skin/mucosa bleeding; serious risk < 20,000\n\nFocus: Concept",
+        "x": 40,
+        "y": 714
+      },
+      {
+        "id": "l4-2",
+        "label": "Immune thrombocytopenia",
+        "group": "l4",
+        "notes": "Antibody-coated platelets destroyed by spleen; steroids, IVIG, TPO agonists, rituximab, splenectomy\n\nFocus: ITP",
+        "x": 288,
+        "y": 714
+      },
+      {
+        "id": "l4-3",
+        "label": "Thrombotic thrombocytopenic purpura",
+        "group": "l4",
+        "notes": "ADAMTS13 deficiency → microthrombi; hemolysis, neuro changes; plasma exchange, no platelet transfusion\n\nFocus: TTP",
+        "x": 288,
+        "y": 767
+      },
+      {
+        "id": "l4-4",
+        "label": "Heparin-induced thrombocytopenia",
+        "group": "l4",
+        "notes": "5–14 days after heparin; platelets fall > 50% with clots; stop all heparin, argatroban\n\nFocus: HIT",
+        "x": 314,
+        "y": 837
+      },
+      {
+        "id": "l4-5",
+        "label": "Thrombocytopenia labs",
+        "group": "l4",
+        "notes": "PT/aPTT normal (prolonged → think DIC); PF4 antibody, ADAMTS13\n\nFocus: Diagnosis",
+        "x": 545,
+        "y": 778
+      },
+      {
+        "id": "l4-6",
+        "label": "Thrombocytopenia nursing care",
+        "group": "l4",
+        "notes": "No IM injections; pressure 5–10 min; monitor for bleeding including intracranial\n\nFocus: Nursing",
+        "x": 287,
+        "y": 907
+      },
+      {
+        "id": "l4-7",
+        "label": "Bleeding precautions teaching",
+        "group": "l4",
+        "notes": "Electric razor, soft brush, no hard nose blowing, no straining or rectal items, avoid aspirin/NSAIDs, no tampons\n\nFocus: Teaching",
+        "x": 553,
+        "y": 831
+      },
+      {
+        "id": "l5-1",
+        "label": "Hemophilia and vWD genetics",
+        "group": "l5",
+        "notes": "Hemophilia A (VIII) and B (IX) X-linked recessive; vWD autosomal dominant, most common\n\nFocus: Genetics",
+        "x": 306,
+        "y": 1025
+      },
+      {
+        "id": "l5-2",
+        "label": "Hemophilia signs and labs",
+        "group": "l5",
+        "notes": "Prolonged bleeding, hemarthrosis, muscle bleeds; prolonged aPTT, normal PT and platelets\n\nFocus: Signs",
+        "x": 537,
+        "y": 1038
+      },
+      {
+        "id": "l5-3",
+        "label": "Hemophilia treatment",
+        "group": "l5",
+        "notes": "Factor replacement (prophylaxis preferred), desmopressin, tranexamic acid; inhibitors, emicizumab\n\nFocus: Treatment",
+        "x": 781,
+        "y": 1038
+      },
+      {
+        "id": "l5-4",
+        "label": "Hemophilia nursing care",
+        "group": "l5",
+        "notes": "Pressure and ice, joint bleed RICE then ROM, no aspirin; teach home infusion and urgent signs\n\nFocus: Nursing",
+        "x": 1006,
+        "y": 1038
+      },
+      {
+        "id": "l5-5",
+        "label": "DIC triggers and process",
+        "group": "l5",
+        "notes": "Triggers (sepsis, trauma, obstetric, cancer) → widespread microclots then consumption bleeding\n\nFocus: DIC",
+        "x": 294,
+        "y": 1095
+      },
+      {
+        "id": "l5-6",
+        "label": "DIC signs and labs",
+        "group": "l5",
+        "notes": "Signs of bleeding and clotting; labs: prolonged PT/aPTT, low fibrinogen and platelets, high D-dimer\n\nFocus: DIC",
+        "x": 561,
+        "y": 1091
+      },
+      {
+        "id": "l5-7",
+        "label": "DIC treatment",
+        "group": "l5",
+        "notes": "Treat cause; platelets, cryoprecipitate, FFP for bleeding; heparin only if clotting dominates; watch oozing and urine output\n\nFocus: DIC",
+        "x": 805,
+        "y": 1091
+      },
+      {
+        "id": "l6-1",
+        "label": "Neutropenia and ANC",
+        "group": "l6",
+        "notes": "ANC = WBC × (% segs + bands); < 1,000 neutropenia, < 500 severe; chemotherapy is the most common cause\n\nFocus: Concept",
+        "x": 55,
+        "y": 1196
+      },
+      {
+        "id": "l6-2",
+        "label": "Neutropenic fever",
+        "group": "l6",
+        "notes": "Neutropenic fever (≥ 38°C with ANC < 500) is an emergency: cultures then IV broad-spectrum antibiotics at once\n\nFocus: Safety",
+        "x": 315,
+        "y": 1196
+      },
+      {
+        "id": "l6-3",
+        "label": "Muted infection signs",
+        "group": "l6",
+        "notes": "Infection signs may be muted; fever may be the only sign; own flora and fungi\n\nFocus: Signs",
+        "x": 304,
+        "y": 1249
+      },
+      {
+        "id": "l6-4",
+        "label": "Neutropenia nursing care",
+        "group": "l6",
+        "notes": "Growth factors; strict hand hygiene, private room, frequent VS, avoid invasive procedures\n\nFocus: Management",
+        "x": 540,
+        "y": 1196
+      },
+      {
+        "id": "l6-5",
+        "label": "Neutropenia teaching",
+        "group": "l6",
+        "notes": "Temperature checks, avoid crowds and raw foods, no soil or pet waste, oral care\n\nFocus: Teaching",
+        "x": 781,
+        "y": 1196
+      },
+      {
+        "id": "l6-6",
+        "label": "Myelodysplastic syndrome",
+        "group": "l6",
+        "notes": "Myelodysplastic syndrome: cytopenias, can become AML; supportive care, azacitidine, HSCT\n\nFocus: MDS",
+        "x": 287,
+        "y": 1302
+      },
+      {
+        "id": "l7-1",
+        "label": "Classifying leukemia",
+        "group": "l7",
+        "notes": "Acute (blasts, abrupt) vs chronic (mature cells, gradual); myeloid vs lymphocytic; risk factors\n\nFocus: Concept",
+        "x": 307,
+        "y": 1403
+      },
+      {
+        "id": "l7-2",
+        "label": "Types of leukemia",
+        "group": "l7",
+        "notes": "ALL (children, CNS: intrathecal), AML (adults > 60), CML (Philadelphia chromosome, blast crisis), CLL (most common adult)\n\nFocus: Types",
+        "x": 562,
+        "y": 1403
+      },
+      {
+        "id": "l7-3",
+        "label": "Diagnosing leukemia",
+        "group": "l7",
+        "notes": "Blood and marrow exam, genetics, LP, imaging\n\nFocus: Diagnosis",
+        "x": 784,
+        "y": 1403
+      },
+      {
+        "id": "l7-4",
+        "label": "Leukemia chemotherapy phases",
+        "group": "l7",
+        "notes": "Remission terms; induction, consolidation, maintenance chemotherapy; why combine drugs\n\nFocus: Treatment",
+        "x": 1005,
+        "y": 1403
+      },
+      {
+        "id": "l7-5",
+        "label": "Targeted and cellular therapy",
+        "group": "l7",
+        "notes": "Targeted drugs (imatinib, ATRA, rituximab), CAR T, leukapheresis for WBC ≥ 100,000, watchful waiting for CLL, HSCT\n\nFocus: Treatment",
+        "x": 1253,
+        "y": 1456
+      },
+      {
+        "id": "l7-6",
+        "label": "Leukemia nursing care",
+        "group": "l7",
+        "notes": "Manage marrow suppression; anticipate DIC, TLS, leukostasis; safe handling; realistic hope and fertility\n\nFocus: Nursing",
+        "x": 1248,
+        "y": 1403
+      },
+      {
+        "id": "l7-7",
+        "label": "Case: AML",
+        "group": "l7",
+        "notes": "Case A.J.: AML with pancytopenia and blasts\n\nFocus: Application",
+        "x": 1521,
+        "y": 1403
+      },
+      {
+        "id": "l8-1",
+        "label": "Hodgkin versus non-Hodgkin",
+        "group": "l8",
+        "notes": "Hodgkin (Reed-Sternberg, orderly spread, B symptoms, ~85% cured) vs NHL (many types, widespread)\n\nFocus: Lymphoma",
+        "x": 570,
+        "y": 1574
+      },
+      {
+        "id": "l8-2",
+        "label": "Lymphoma signs and staging",
+        "group": "l8",
+        "notes": "Painless movable nodes; staging I–IV with A/B; excisional biopsy, PET/CT\n\nFocus: Lymphoma",
+        "x": 782,
+        "y": 1574
+      },
+      {
+        "id": "l8-3",
+        "label": "Lymphoma treatment",
+        "group": "l8",
+        "notes": "Hodgkin ABVD, late effects need lifelong screening; NHL R-CHOP, CAR T, HSCT\n\nFocus: Treatment",
+        "x": 1016,
+        "y": 1587
+      },
+      {
+        "id": "l8-4",
+        "label": "Rituximab safety",
+        "group": "l8",
+        "notes": "Rituximab: severe first-dose infusion reactions; screen for hepatitis B\n\nFocus: Safety",
+        "x": 1267,
+        "y": 1587
+      },
+      {
+        "id": "l8-5",
+        "label": "Multiple myeloma",
+        "group": "l8",
+        "notes": "Plasma cell cancer: M protein, Bence Jones; bone lesions, fractures, hypercalcemia, kidney failure, infection\n\nFocus: Myeloma",
+        "x": 793,
+        "y": 1644
+      },
+      {
+        "id": "l8-6",
+        "label": "Myeloma treatment",
+        "group": "l8",
+        "notes": "Treatment: steroids, lenalidomide, bortezomib, daratumumab, autologous HSCT, bisphosphonates (hydrate, dental exam)\n\nFocus: Myeloma",
+        "x": 1021,
+        "y": 1640
+      },
+      {
+        "id": "l8-7",
+        "label": "Myeloma nursing care",
+        "group": "l8",
+        "notes": "Myeloma care: pain, hydration, fracture and DVT prevention, neuropathy watch\n\nFocus: Nursing",
+        "x": 1249,
+        "y": 1640
+      },
+      {
+        "id": "l8-8",
+        "label": "Spleen disorders",
+        "group": "l8",
+        "notes": "Splenomegaly causes, hypersplenism; lifelong infection risk after splenectomy: vaccines\n\nFocus: Spleen",
+        "x": 796,
+        "y": 1697
+      },
+      {
+        "id": "l9-1",
+        "label": "Blood components",
+        "group": "l9",
+        "notes": "PRBCs, platelets, FFP, cryoprecipitate; O RBCs and AB plasma universal\n\nFocus: Components",
+        "x": 790,
+        "y": 1798
+      },
+      {
+        "id": "l9-2",
+        "label": "Before transfusion",
+        "group": "l9",
+        "notes": "Two-nurse ID check, baseline VS, filter tubing, 0.9% saline only\n\nFocus: Safety",
+        "x": 1024,
+        "y": 1798
+      },
+      {
+        "id": "l9-3",
+        "label": "During transfusion",
+        "group": "l9",
+        "notes": "Start within 30 min; stay 15 min/50 mL; PRBC over ~2 h, finish in 4 h; RN assesses reactions\n\nFocus: Administration",
+        "x": 1261,
+        "y": 1798
+      },
+      {
+        "id": "l9-4",
+        "label": "Acute transfusion reactions",
+        "group": "l9",
+        "notes": "Acute hemolytic, febrile (most common), allergic, anaphylactic, overload, sepsis, TRALI: signs and prevention\n\nFocus: Reactions",
+        "x": 1469,
+        "y": 1798
+      },
+      {
+        "id": "l9-5",
+        "label": "Responding to a reaction",
+        "group": "l9",
+        "notes": "If a reaction occurs: stop, saline via new tubing, notify, recheck tags, monitor, send bag, specimens, document\n\nFocus: Reactions",
+        "x": 1721,
+        "y": 1798
+      },
+      {
+        "id": "l9-6",
+        "label": "Delayed transfusion complications",
+        "group": "l9",
+        "notes": "Delayed hemolysis, TA-GVHD (irradiated products), infection, iron overload (chelation)\n\nFocus: Delayed",
+        "x": 1736,
+        "y": 1851
+      },
+      {
+        "id": "l9-7",
+        "label": "Autotransfusion and refusal",
+        "group": "l9",
+        "notes": "Autotransfusion; competent adults may refuse blood (Jehovah's Witness)\n\nFocus: Other",
+        "x": 995,
+        "y": 1851
+      }
+    ],
+    "edges": [
+      {
+        "from": "l1-1",
+        "to": "l1-2"
+      },
+      {
+        "from": "l1-1",
+        "to": "l1-3"
+      },
+      {
+        "from": "l1-1",
+        "to": "l2-6"
+      },
+      {
+        "from": "l1-1",
+        "to": "l3-1"
+      },
+      {
+        "from": "l1-1",
+        "to": "l3-5"
+      },
+      {
+        "from": "l1-1",
+        "to": "l3-7"
+      },
+      {
+        "from": "l1-2",
+        "to": "l1-5"
+      },
+      {
+        "from": "l1-2",
+        "to": "l1-8"
+      },
+      {
+        "from": "l1-2",
+        "to": "l2-1"
+      },
+      {
+        "from": "l1-2",
+        "to": "l2-5"
+      },
+      {
+        "from": "l1-3",
+        "to": "l1-4"
+      },
+      {
+        "from": "l1-3",
+        "to": "l2-7"
+      },
+      {
+        "from": "l1-4",
+        "to": "l9-1"
+      },
+      {
+        "from": "l1-5",
+        "to": "l1-6"
+      },
+      {
+        "from": "l1-5",
+        "to": "l2-8"
+      },
+      {
+        "from": "l1-5",
+        "to": "l3-6"
+      },
+      {
+        "from": "l1-6",
+        "to": "l1-7"
+      },
+      {
+        "from": "l2-1",
+        "to": "l2-2"
+      },
+      {
+        "from": "l2-1",
+        "to": "l2-4"
+      },
+      {
+        "from": "l2-2",
+        "to": "l2-3"
+      },
+      {
+        "from": "l3-1",
+        "to": "l3-2"
+      },
+      {
+        "from": "l3-2",
+        "to": "l3-3"
+      },
+      {
+        "from": "l3-3",
+        "to": "l3-4"
+      },
+      {
+        "from": "l3-7",
+        "to": "l3-8"
+      },
+      {
+        "from": "l4-1",
+        "to": "l4-2"
+      },
+      {
+        "from": "l4-1",
+        "to": "l4-3"
+      },
+      {
+        "from": "l4-1",
+        "to": "l4-4"
+      },
+      {
+        "from": "l4-1",
+        "to": "l4-6"
+      },
+      {
+        "from": "l4-1",
+        "to": "l5-1"
+      },
+      {
+        "from": "l4-1",
+        "to": "l5-5"
+      },
+      {
+        "from": "l4-2",
+        "to": "l4-5"
+      },
+      {
+        "from": "l4-3",
+        "to": "l4-5"
+      },
+      {
+        "from": "l4-4",
+        "to": "l4-5"
+      },
+      {
+        "from": "l4-6",
+        "to": "l4-7"
+      },
+      {
+        "from": "l4-6",
+        "to": "l7-6"
+      },
+      {
+        "from": "l5-1",
+        "to": "l5-2"
+      },
+      {
+        "from": "l5-2",
+        "to": "l5-3"
+      },
+      {
+        "from": "l5-3",
+        "to": "l5-4"
+      },
+      {
+        "from": "l5-5",
+        "to": "l5-6"
+      },
+      {
+        "from": "l5-6",
+        "to": "l5-7"
+      },
+      {
+        "from": "l6-1",
+        "to": "l6-2"
+      },
+      {
+        "from": "l6-1",
+        "to": "l6-3"
+      },
+      {
+        "from": "l6-1",
+        "to": "l6-6"
+      },
+      {
+        "from": "l6-1",
+        "to": "l7-1"
+      },
+      {
+        "from": "l6-2",
+        "to": "l6-4"
+      },
+      {
+        "from": "l6-4",
+        "to": "l6-5"
+      },
+      {
+        "from": "l6-4",
+        "to": "l7-6"
+      },
+      {
+        "from": "l7-1",
+        "to": "l7-2"
+      },
+      {
+        "from": "l7-1",
+        "to": "l8-1"
+      },
+      {
+        "from": "l7-2",
+        "to": "l7-3"
+      },
+      {
+        "from": "l7-3",
+        "to": "l7-4"
+      },
+      {
+        "from": "l7-4",
+        "to": "l7-5"
+      },
+      {
+        "from": "l7-4",
+        "to": "l7-6"
+      },
+      {
+        "from": "l7-6",
+        "to": "l7-7"
+      },
+      {
+        "from": "l8-1",
+        "to": "l8-2"
+      },
+      {
+        "from": "l8-1",
+        "to": "l8-5"
+      },
+      {
+        "from": "l8-1",
+        "to": "l8-8"
+      },
+      {
+        "from": "l8-2",
+        "to": "l8-3"
+      },
+      {
+        "from": "l8-3",
+        "to": "l8-4"
+      },
+      {
+        "from": "l8-5",
+        "to": "l8-6"
+      },
+      {
+        "from": "l8-6",
+        "to": "l8-7"
+      },
+      {
+        "from": "l9-1",
+        "to": "l9-2"
+      },
+      {
+        "from": "l9-1",
+        "to": "l9-7"
+      },
+      {
+        "from": "l9-2",
+        "to": "l9-3"
+      },
+      {
+        "from": "l9-3",
+        "to": "l9-4"
+      },
+      {
+        "from": "l9-4",
+        "to": "l9-5"
+      },
+      {
+        "from": "l9-4",
+        "to": "l9-6"
+      }
+    ],
+    "sequence": [
+      "l1-1",
+      "l1-2",
+      "l1-3",
+      "l1-4",
+      "l1-5",
+      "l1-6",
+      "l1-7",
+      "l1-8",
+      "l2-1",
+      "l2-2",
+      "l2-3",
+      "l2-4",
+      "l2-5",
+      "l2-6",
+      "l2-7",
+      "l2-8",
+      "l3-1",
+      "l3-2",
+      "l3-3",
+      "l3-4",
+      "l3-5",
+      "l3-6",
+      "l3-7",
+      "l3-8",
+      "l4-1",
+      "l4-2",
+      "l4-3",
+      "l4-4",
+      "l4-5",
+      "l4-6",
+      "l4-7",
+      "l5-1",
+      "l5-2",
+      "l5-3",
+      "l5-4",
+      "l5-5",
+      "l5-6",
+      "l5-7",
+      "l6-1",
+      "l6-2",
+      "l6-3",
+      "l6-4",
+      "l6-5",
+      "l6-6",
+      "l7-1",
+      "l7-2",
+      "l7-3",
+      "l7-4",
+      "l7-5",
+      "l7-6",
+      "l7-7",
+      "l8-1",
+      "l8-2",
+      "l8-3",
+      "l8-4",
+      "l8-5",
+      "l8-6",
+      "l8-7",
+      "l8-8",
+      "l9-1",
+      "l9-2",
+      "l9-3",
+      "l9-4",
+      "l9-5",
+      "l9-6",
+      "l9-7"
+    ]
+  }
+}

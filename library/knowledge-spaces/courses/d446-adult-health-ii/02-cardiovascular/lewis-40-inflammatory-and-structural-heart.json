@@ -1,0 +1,591 @@
+{
+  "format": "workbench-knowledge-space",
+  "version": 1,
+  "space": {
+    "id": "kst-d446-lewis-40",
+    "title": "Lewis Ch 40: Inflammatory and Structural Heart Disorders",
+    "description": "D446 Adult Health II, Section 2: Cardiovascular. The knowledge units for Lewis chapter 40, Inflammatory and Structural Heart Disorders, in 7 lectures (the sections of this map, in the order of the Lewis Study Notes). Each concept's notes give the unit's full wording.",
+    "groups": [
+      {
+        "id": "l1",
+        "label": "Infective Endocarditis: Pathophysiology and Diagnosis"
+      },
+      {
+        "id": "l2",
+        "label": "Infective Endocarditis: Treatment, Prophylaxis and Nursing Care"
+      },
+      {
+        "id": "l3",
+        "label": "Pericarditis, Cardiac Tamponade and Constrictive Pericarditis"
+      },
+      {
+        "id": "l4",
+        "label": "Myocarditis and Rheumatic Fever"
+      },
+      {
+        "id": "l5",
+        "label": "Valve Disorders: Mitral, Aortic, Tricuspid and Pulmonic"
+      },
+      {
+        "id": "l6",
+        "label": "Valve Disease: Diagnosis, Procedures and Nursing Care"
+      },
+      {
+        "id": "l7",
+        "label": "Cardiomyopathy and Case Study"
+      }
+    ],
+    "items": [
+      {
+        "id": "l1-1",
+        "label": "Infective endocarditis",
+        "group": "l1",
+        "notes": "Infective endocarditis is infection of the endocardium and valves; subacute (months, damaged valves) or acute (rapid, often healthy valves). *S. aureus* causes about half; organisms hide in biofilms.\n\nFocus: IE basics",
+        "x": 52,
+        "y": 955
+      },
+      {
+        "id": "l1-2",
+        "label": "IE risk factors",
+        "group": "l1",
+        "notes": "Big five risks: prior IE, injection drug use, prosthetic valve, infected intravascular device, dialysis; also valve, rheumatic or congenital disease and invasive dental procedures.\n\nFocus: Risk",
+        "x": 568,
+        "y": 1008
+      },
+      {
+        "id": "l1-3",
+        "label": "Vegetations and emboli",
+        "group": "l1",
+        "notes": "Vegetations (fibrin, WBCs, platelets, microbes) break off as emboli: left-sided to brain, kidneys, spleen, limbs; right-sided (tricuspid, drug use) to the lungs. Local spread causes valve failure, heart block, HF, sepsis.\n\nFocus: Vegetations",
+        "x": 290,
+        "y": 955
+      },
+      {
+        "id": "l1-4",
+        "label": "IE manifestations",
+        "group": "l1",
+        "notes": "Fever (may be absent in older or immunocompromised patients), new or changed murmur, HF, and embolic signs: splinter hemorrhages, petechiae, Osler nodes (painful), Janeway lesions (painless), Roth spots.\n\nFocus: Manifestations",
+        "x": 557,
+        "y": 955
+      },
+      {
+        "id": "l1-5",
+        "label": "Diagnosing IE",
+        "group": "l1",
+        "notes": "Three sets of blood cultures from separate sites before antibiotics; echo (TEE more sensitive) for vegetations; leukocytosis, high ESR/CRP, anemia. Duke criteria: definite IE = 2 major, 1 major + 3 minor, or 5 minor.\n\nFocus: Diagnosis",
+        "x": 817,
+        "y": 955
+      },
+      {
+        "id": "l2-1",
+        "label": "IE antibiotic therapy",
+        "group": "l2",
+        "notes": "IV antibiotics chosen by culture and sensitivity for 4–6 weeks, with repeat cultures until clear; persistent positives suggest the wrong drug or an abscess. Report a resistant organism immediately.\n\nFocus: Treatment",
+        "x": 1048,
+        "y": 182
+      },
+      {
+        "id": "l2-2",
+        "label": "Surgery for IE",
+        "group": "l2",
+        "notes": "Valve replacement (about half of cases) for valve dysfunction with HF, embolic risk or uncontrolled infection; fungal and prosthetic valve IE need early surgery.\n\nFocus: Treatment",
+        "x": 1300,
+        "y": 182
+      },
+      {
+        "id": "l2-3",
+        "label": "IE prophylaxis",
+        "group": "l2",
+        "notes": "Prophylaxis only for high-risk patients (prior IE, prosthetic valve or material, unrepaired cyanotic congenital disease, transplant with valve disease) having gum or tooth-root dental work, respiratory incisions, or infected skin or musculoskeletal surgery.\n\nFocus: Prophylaxis",
+        "x": 1300,
+        "y": 76
+      },
+      {
+        "id": "l2-4",
+        "label": "IE nursing assessment",
+        "group": "l2",
+        "notes": "Assess temperature trend, new murmur or S3, skin signs, and embolic complications (neuro change, dyspnea, flank pain, hematuria, cold limb, HF); give antibiotics on schedule and protect IV/PICC lines.\n\nFocus: Nursing",
+        "x": 1273,
+        "y": 129
+      },
+      {
+        "id": "l2-5",
+        "label": "IE patient teaching",
+        "group": "l2",
+        "notes": "Teach home temperature checks, reporting stroke or HF signs, oral hygiene and dental visits, telling every provider about the IE history, and taking prophylaxis as directed; refer people who inject drugs to treatment.\n\nFocus: Teaching",
+        "x": 1493,
+        "y": 103
+      },
+      {
+        "id": "l3-1",
+        "label": "Acute pericarditis",
+        "group": "l3",
+        "notes": "Acute pericarditis is inflammation of the pericardial sac, most often idiopathic or viral; also MI (and Dressler syndrome), renal failure, autoimmune disease, cancer, radiation, surgery.\n\nFocus: Pericarditis",
+        "x": 64,
+        "y": 1109
+      },
+      {
+        "id": "l3-2",
+        "label": "Pericarditis pain and rub",
+        "group": "l3",
+        "notes": "Sharp chest pain worse with deep breathing and lying flat, relieved sitting up and leaning forward, radiating to the trapezius; the hallmark is a pericardial friction rub (persists when the breath is held).\n\nFocus: Pericarditis",
+        "x": 287,
+        "y": 1109
+      },
+      {
+        "id": "l3-3",
+        "label": "Pericarditis diagnosis and treatment",
+        "group": "l3",
+        "notes": "ECG shows diffuse ST elevation; echo checks for effusion. Treat with NSAIDs (aspirin after MI), colchicine for recurrence, steroids selectively; position upright leaning on an overbed table; watch for tamponade.\n\nFocus: Diagnosis and care",
+        "x": 530,
+        "y": 1109
+      },
+      {
+        "id": "l3-4",
+        "label": "Cardiac tamponade",
+        "group": "l3",
+        "notes": "Rate of fluid buildup matters more than amount. Tamponade: muffled heart sounds, narrowed pulse pressure, tachycardia, JVD, falling CO, confusion, and pulsus paradoxus (SBP drop >10 mmHg on inspiration).\n\nFocus: Tamponade",
+        "x": 799,
+        "y": 1118
+      },
+      {
+        "id": "l3-5",
+        "label": "Pericardiocentesis",
+        "group": "l3",
+        "notes": "Pericardiocentesis (echo-guided aspiration; risks dysrhythmias, pneumothorax, coronary laceration) or a pericardial window relieves pressure.\n\nFocus: Tamponade",
+        "x": 1052,
+        "y": 1118
+      },
+      {
+        "id": "l3-6",
+        "label": "Constrictive pericarditis",
+        "group": "l3",
+        "notes": "Constrictive pericarditis: a fibrotic, calcified pericardium prevents filling; mimics HF with prominent JVD; treated by pericardiectomy.\n\nFocus: Constrictive",
+        "x": 289,
+        "y": 1162
+      },
+      {
+        "id": "l4-1",
+        "label": "Myocarditis",
+        "group": "l4",
+        "notes": "Myocarditis is inflammation of heart muscle, most often from coxsackie virus; cardiac signs appear 7–10 days after a viral illness, often with pericarditis, and can lead to HF, dysrhythmias or sudden death.\n\nFocus: Myocarditis",
+        "x": 83,
+        "y": 613
+      },
+      {
+        "id": "l4-2",
+        "label": "Myocarditis diagnosis and treatment",
+        "group": "l4",
+        "notes": "Diagnosis: diffuse ST changes, high troponin, ESR and CRP; endomyocardial biopsy confirms. Treat HF (ACE inhibitors, beta blockers, diuretics), anticoagulate if EF is low; use digoxin cautiously (inflamed muscle is drug-sensitive).\n\nFocus: Myocarditis",
+        "x": 282,
+        "y": 613
+      },
+      {
+        "id": "l4-3",
+        "label": "Myocarditis nursing care",
+        "group": "l4",
+        "notes": "Reduce workload: semi-Fowler's, rest, O2, quiet environment; monitor drug effects; infection precautions with immunosuppressants. Some patients develop dilated cardiomyopathy.\n\nFocus: Myocarditis nursing",
+        "x": 533,
+        "y": 626
+      },
+      {
+        "id": "l4-4",
+        "label": "Rheumatic fever",
+        "group": "l4",
+        "notes": "Rheumatic fever follows group A strep pharyngitis by 2–3 weeks; an immune reaction inflames the heart (scarring mitral and aortic valves), joints, skin and CNS.\n\nFocus: Rheumatic fever",
+        "x": 68,
+        "y": 666
+      },
+      {
+        "id": "l4-5",
+        "label": "Jones criteria",
+        "group": "l4",
+        "notes": "Jones criteria: major (carditis, polyarthritis, Sydenham chorea, erythema marginatum, subcutaneous nodules) and minor (fever, high ESR/CRP, prolonged PR, arthralgia); diagnose with 2 major or 1 major + 2 minor plus evidence of strep.\n\nFocus: Rheumatic fever",
+        "x": 320,
+        "y": 683
+      },
+      {
+        "id": "l4-6",
+        "label": "Rheumatic fever treatment",
+        "group": "l4",
+        "notes": "Treat with penicillin (complete the course), salicylates or NSAIDs for joints, rest; secondary prophylaxis until age 20 and at least 5 years without carditis, lifelong with residual heart disease.\n\nFocus: Rheumatic fever",
+        "x": 528,
+        "y": 679
+      },
+      {
+        "id": "l5-1",
+        "label": "Stenosis versus regurgitation",
+        "group": "l5",
+        "notes": "A stenotic valve doesn't open fully (blocks forward flow); a regurgitant valve doesn't close fully (backward leak). In adults: aortic stenosis and mitral regurgitation are common; causes include rheumatic disease, IE, hypertension.\n\nFocus: Basics",
+        "x": 70,
+        "y": 76
+      },
+      {
+        "id": "l5-2",
+        "label": "Mitral stenosis",
+        "group": "l5",
+        "notes": "Mitral stenosis (usually rheumatic) raises LA, pulmonary and RV pressures: exertional dyspnea, low-pitched diastolic apical murmur with loud S1, hoarseness, hemoptysis, and AF with atrial clots (stroke).\n\nFocus: Mitral stenosis",
+        "x": 318,
+        "y": 76
+      },
+      {
+        "id": "l5-3",
+        "label": "Mitral regurgitation",
+        "group": "l5",
+        "notes": "Acute MR (papillary or chordae rupture after MI) causes sudden pulmonary edema and shock; chronic MR enlarges the LA and LV (fatigue, dyspnea, S3); loud holosystolic apical murmur radiating to the axilla.\n\nFocus: Mitral regurgitation",
+        "x": 304,
+        "y": 288
+      },
+      {
+        "id": "l5-4",
+        "label": "Mitral valve prolapse",
+        "group": "l5",
+        "notes": "Mitral valve prolapse: leaflets buckle into the LA; usually benign; chest pain doesn't respond to nitrates; beta blockers help. Teach: avoid caffeine and stimulants, stay hydrated, report worsening palpitations or dyspnea.\n\nFocus: MVP",
+        "x": 546,
+        "y": 288
+      },
+      {
+        "id": "l5-5",
+        "label": "Aortic stenosis",
+        "group": "l5",
+        "notes": "Aortic stenosis (calcific in older adults) causes LV hypertrophy and the triad angina, syncope, exertional dyspnea; crescendo-decrescendo systolic murmur to the carotids, S4. Use nitroglycerin cautiously (preload drop causes hypotension).\n\nFocus: Aortic stenosis",
+        "x": 317,
+        "y": 129
+      },
+      {
+        "id": "l5-6",
+        "label": "Aortic regurgitation",
+        "group": "l5",
+        "notes": "Acute AR (dissection, trauma, IE) is an emergency; chronic AR dilates the LV silently for years; water-hammer pulse, soft diastolic murmur.\n\nFocus: Aortic regurgitation",
+        "x": 303,
+        "y": 182
+      },
+      {
+        "id": "l5-7",
+        "label": "Right-sided valve disease",
+        "group": "l5",
+        "notes": "Right-sided valve disease causes systemic venous congestion (JVD, hepatomegaly, edema); tricuspid regurgitation is usually secondary to RV dilation; right-sided murmurs get louder with inspiration.\n\nFocus: Right-sided",
+        "x": 283,
+        "y": 235
+      },
+      {
+        "id": "l6-1",
+        "label": "Valve disease diagnostics",
+        "group": "l6",
+        "notes": "Echocardiogram (TEE, Doppler, 3D) shows valve structure and chamber size; chest x-ray, ECG and catheterization (pressure gradients) add detail.\n\nFocus: Diagnosis",
+        "x": 283,
+        "y": 784
+      },
+      {
+        "id": "l6-2",
+        "label": "Conservative valve care",
+        "group": "l6",
+        "notes": "Conservative care prevents HF, emboli and recurrent RF or IE: prophylactic antibiotics when indicated, HF drugs, rate control for atrial dysrhythmias, anticoagulation for AF.\n\nFocus: Medical care",
+        "x": 785,
+        "y": 784
+      },
+      {
+        "id": "l6-3",
+        "label": "Valvuloplasty and repair",
+        "group": "l6",
+        "notes": "Balloon valvuloplasty splits fused commissures (not permanent); valve repair is preferred when possible (lower mortality); TAVR and transcatheter repair for high-risk patients.\n\nFocus: Procedures",
+        "x": 536,
+        "y": 784
+      },
+      {
+        "id": "l6-4",
+        "label": "Mechanical versus biologic valves",
+        "group": "l6",
+        "notes": "Mechanical valves last longer but need lifelong anticoagulation (warfarin, INR about 2.5–3.5); biologic valves degenerate sooner but usually don't need long-term anticoagulation (older adults, planned pregnancy). Both carry IE risk.\n\nFocus: Replacement",
+        "x": 775,
+        "y": 837
+      },
+      {
+        "id": "l6-5",
+        "label": "Valve disease nursing care",
+        "group": "l6",
+        "notes": "Assess murmurs, dysrhythmias, pulses, crackles, edema, weight and activity tolerance; plan energy conservation; teach drugs, prophylaxis, reporting infection, HF or bleeding, and a medical alert ID and valve card.\n\nFocus: Nursing",
+        "x": 1026,
+        "y": 815
+      },
+      {
+        "id": "l7-1",
+        "label": "Types of cardiomyopathy",
+        "group": "l7",
+        "notes": "Cardiomyopathy directly affects heart muscle: dilated (low CO, big heart, weak contraction), hypertrophic (thick muscle, genetic), restrictive (stiff, rare). Takotsubo is a transient stress-related MI mimic with clean coronaries.\n\nFocus: Types",
+        "x": 40,
+        "y": 389
+      },
+      {
+        "id": "l7-2",
+        "label": "Dilated cardiomyopathy",
+        "group": "l7",
+        "notes": "Dilated CMP (alcohol, cocaine, doxorubicin, CAD, myocarditis, pregnancy, genetic) is the most common type: dilated ventricles, low EF, clot risk, sudden death; HF symptoms and signs; diagnosed by echo after excluding other causes.\n\nFocus: Dilated",
+        "x": 289,
+        "y": 389
+      },
+      {
+        "id": "l7-3",
+        "label": "Managing dilated cardiomyopathy",
+        "group": "l7",
+        "notes": "Manage like chronic HF: nitrates and diuretics (preload), ACE inhibitors (afterload), beta blockers and aldosterone antagonists, anticoagulation, stop alcohol; inotropes, CRT, ICD, VAD or transplant for advanced disease.\n\nFocus: Dilated",
+        "x": 557,
+        "y": 389
+      },
+      {
+        "id": "l7-4",
+        "label": "Hypertrophic cardiomyopathy",
+        "group": "l7",
+        "notes": "Hypertrophic CMP: asymmetric LV hypertrophy, forceful contraction and poor relaxation, sometimes outflow obstruction (HOCM); the leading cause of sudden death in healthy young athletes; screen first-degree relatives.\n\nFocus: Hypertrophic",
+        "x": 313,
+        "y": 442
+      },
+      {
+        "id": "l7-5",
+        "label": "Treating hypertrophic cardiomyopathy",
+        "group": "l7",
+        "notes": "Treat with beta blockers or verapamil, ICD, septal myectomy or alcohol ablation. Avoid nitrates, vasodilators, digoxin and dehydration (they worsen obstruction); avoid strenuous activity; rest with feet up for chest pain.\n\nFocus: Hypertrophic",
+        "x": 543,
+        "y": 459
+      },
+      {
+        "id": "l7-6",
+        "label": "Restrictive cardiomyopathy",
+        "group": "l7",
+        "notes": "Restrictive CMP (amyloidosis, sarcoidosis, radiation): stiff ventricle with normal systolic function; HF and dysrhythmia therapy, avoid dehydration and strenuous activity.\n\nFocus: Restrictive",
+        "x": 278,
+        "y": 512
+      },
+      {
+        "id": "l7-7",
+        "label": "Cardiomyopathy teaching",
+        "group": "l7",
+        "notes": "Teach all CMP patients: take drugs, low-sodium diet, avoid alcohol, caffeine, stimulant cold medicines and heavy lifting, report weight gain or dyspnea, prophylactic antibiotics; caregivers learn CPR.\n\nFocus: Teaching",
+        "x": 780,
+        "y": 512
+      },
+      {
+        "id": "l7-8",
+        "label": "Case: valve damage from IE",
+        "group": "l7",
+        "notes": "R.B.: ADHF from IE-damaged valves (drug use, poor dentition) plus alcohol: priorities are oxygenation, AF rate control and anticoagulation, HF care, safety (falls, bleeding, alcohol withdrawal), and social work for cost barriers.\n\nFocus: Case study",
+        "x": 773,
+        "y": 459
+      }
+    ],
+    "edges": [
+      {
+        "from": "l1-1",
+        "to": "l1-2"
+      },
+      {
+        "from": "l1-1",
+        "to": "l1-3"
+      },
+      {
+        "from": "l1-2",
+        "to": "l2-3"
+      },
+      {
+        "from": "l1-2",
+        "to": "l7-8"
+      },
+      {
+        "from": "l1-3",
+        "to": "l1-4"
+      },
+      {
+        "from": "l1-4",
+        "to": "l1-5"
+      },
+      {
+        "from": "l1-5",
+        "to": "l2-1"
+      },
+      {
+        "from": "l2-1",
+        "to": "l2-2"
+      },
+      {
+        "from": "l2-1",
+        "to": "l2-4"
+      },
+      {
+        "from": "l2-3",
+        "to": "l2-5"
+      },
+      {
+        "from": "l2-4",
+        "to": "l2-5"
+      },
+      {
+        "from": "l3-1",
+        "to": "l3-2"
+      },
+      {
+        "from": "l3-1",
+        "to": "l3-6"
+      },
+      {
+        "from": "l3-2",
+        "to": "l3-3"
+      },
+      {
+        "from": "l3-3",
+        "to": "l3-4"
+      },
+      {
+        "from": "l3-4",
+        "to": "l3-5"
+      },
+      {
+        "from": "l4-1",
+        "to": "l4-2"
+      },
+      {
+        "from": "l4-2",
+        "to": "l4-3"
+      },
+      {
+        "from": "l4-4",
+        "to": "l4-5"
+      },
+      {
+        "from": "l4-4",
+        "to": "l5-2"
+      },
+      {
+        "from": "l4-5",
+        "to": "l4-6"
+      },
+      {
+        "from": "l5-1",
+        "to": "l5-2"
+      },
+      {
+        "from": "l5-1",
+        "to": "l5-3"
+      },
+      {
+        "from": "l5-1",
+        "to": "l5-5"
+      },
+      {
+        "from": "l5-1",
+        "to": "l5-6"
+      },
+      {
+        "from": "l5-1",
+        "to": "l5-7"
+      },
+      {
+        "from": "l5-1",
+        "to": "l6-1"
+      },
+      {
+        "from": "l5-3",
+        "to": "l5-4"
+      },
+      {
+        "from": "l5-3",
+        "to": "l7-8"
+      },
+      {
+        "from": "l6-1",
+        "to": "l6-2"
+      },
+      {
+        "from": "l6-1",
+        "to": "l6-3"
+      },
+      {
+        "from": "l6-2",
+        "to": "l6-5"
+      },
+      {
+        "from": "l6-3",
+        "to": "l6-4"
+      },
+      {
+        "from": "l6-4",
+        "to": "l6-5"
+      },
+      {
+        "from": "l7-1",
+        "to": "l7-2"
+      },
+      {
+        "from": "l7-1",
+        "to": "l7-4"
+      },
+      {
+        "from": "l7-1",
+        "to": "l7-6"
+      },
+      {
+        "from": "l7-2",
+        "to": "l7-3"
+      },
+      {
+        "from": "l7-3",
+        "to": "l7-7"
+      },
+      {
+        "from": "l7-3",
+        "to": "l7-8"
+      },
+      {
+        "from": "l7-4",
+        "to": "l7-5"
+      },
+      {
+        "from": "l7-5",
+        "to": "l7-7"
+      }
+    ],
+    "sequence": [
+      "l1-1",
+      "l1-2",
+      "l1-3",
+      "l1-4",
+      "l1-5",
+      "l2-1",
+      "l2-2",
+      "l2-3",
+      "l2-4",
+      "l2-5",
+      "l3-1",
+      "l3-2",
+      "l3-3",
+      "l3-4",
+      "l3-5",
+      "l3-6",
+      "l4-1",
+      "l4-2",
+      "l4-3",
+      "l4-4",
+      "l4-5",
+      "l4-6",
+      "l5-1",
+      "l5-2",
+      "l5-3",
+      "l5-4",
+      "l5-5",
+      "l5-6",
+      "l5-7",
+      "l6-1",
+      "l6-2",
+      "l6-3",
+      "l6-4",
+      "l6-5",
+      "l7-1",
+      "l7-2",
+      "l7-3",
+      "l7-4",
+      "l7-5",
+      "l7-6",
+      "l7-7",
+      "l7-8"
+    ]
+  }
+}

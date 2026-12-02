@@ -1,0 +1,423 @@
+{
+  "format": "workbench-knowledge-space",
+  "version": 1,
+  "space": {
+    "id": "kst-d446-lilley-26",
+    "title": "Lilley Ch 26: Coagulation Modifier Drugs",
+    "description": "D446 Adult Health II, Section 2: Cardiovascular. The knowledge units for Lilley chapter 26, Coagulation Modifier Drugs, in 3 lectures (the sections of this map, in the order of the Lilley Study Notes). Each concept's notes give the unit's full wording.",
+    "groups": [
+      {
+        "id": "l1",
+        "label": "Coagulation and Anticoagulants"
+      },
+      {
+        "id": "l2",
+        "label": "Antiplatelets, Thrombolytics and Antifibrinolytics"
+      },
+      {
+        "id": "l3",
+        "label": "Coagulation Modifiers: Nursing Process and Administration"
+      }
+    ],
+    "items": [
+      {
+        "id": "l1-1",
+        "label": "Hemostasis and the cascade",
+        "group": "l1",
+        "notes": "Hemostasis: clotting factor cascade ends with fibrin stabilizing the platelet plug\n\nFocus: Concept",
+        "x": 40,
+        "y": 76
+      },
+      {
+        "id": "l1-2",
+        "label": "Extrinsic and intrinsic pathways",
+        "group": "l1",
+        "notes": "Extrinsic pathway (tissue factor, PT/INR) and intrinsic pathway (aPTT) converge on factor X → thrombin → fibrin\n\nFocus: Concept",
+        "x": 261,
+        "y": 76
+      },
+      {
+        "id": "l1-3",
+        "label": "Fibrinolysis and hemophilia",
+        "group": "l1",
+        "notes": "Fibrinolysis: plasminogen → plasmin dissolves fibrin; hemophilia = missing factor VIII or IX\n\nFocus: Concept",
+        "x": 243,
+        "y": 146
+      },
+      {
+        "id": "l1-4",
+        "label": "Coagulation modifier classes",
+        "group": "l1",
+        "notes": "Anticoagulants prevent clots; antiplatelets stop aggregation; thrombolytics dissolve; antifibrinolytics stop breakdown; reversal drugs\n\nFocus: Classes",
+        "x": 508,
+        "y": 182
+      },
+      {
+        "id": "l1-5",
+        "label": "Heparin",
+        "group": "l1",
+        "notes": "Heparin: activates antithrombin; aPTT or anti-Xa; immediate; reversed by protamine\n\nFocus: Drug",
+        "x": 548,
+        "y": 76
+      },
+      {
+        "id": "l1-6",
+        "label": "Enoxaparin and fondaparinux",
+        "group": "l1",
+        "notes": "Enoxaparin (LMWH): predictable, labs usually not needed, dose by kidney function; fondaparinux selective Xa, no HIT\n\nFocus: Drug",
+        "x": 765,
+        "y": 129
+      },
+      {
+        "id": "l1-7",
+        "label": "Warfarin",
+        "group": "l1",
+        "notes": "Warfarin: blocks vitamin K–dependent factors; INR 2–3; days to effect; reversed by vitamin K, PCC or plasma\n\nFocus: Drug",
+        "x": 546,
+        "y": 129
+      },
+      {
+        "id": "l1-8",
+        "label": "Direct oral anticoagulants",
+        "group": "l1",
+        "notes": "DOACs: rivaroxaban/apixaban (andexanet alfa); dabigatran (idarucizumab, original bottle, don't open capsules)\n\nFocus: Drug",
+        "x": 493,
+        "y": 252
+      },
+      {
+        "id": "l1-9",
+        "label": "Argatroban",
+        "group": "l1",
+        "notes": "Argatroban: IV direct thrombin inhibitor for HIT; aPTT\n\nFocus: Drug",
+        "x": 779,
+        "y": 76
+      },
+      {
+        "id": "l1-10",
+        "label": "Heparin-induced thrombocytopenia",
+        "group": "l1",
+        "notes": "HIT: platelets fall ≥ 50% at 5–10 days with paradoxical clotting; stop all heparin incl. flushes, switch to argatroban, list as allergy\n\nFocus: Safety",
+        "x": 995,
+        "y": 76
+      },
+      {
+        "id": "l1-11",
+        "label": "Warfarin interactions",
+        "group": "l1",
+        "notes": "Warfarin: antibiotics, amiodarone, NSAIDs, ginkgo, garlic, St. John's wort, vitamin K intake changes\n\nFocus: Interactions",
+        "x": 748,
+        "y": 199
+      },
+      {
+        "id": "l2-1",
+        "label": "Antiplatelet purpose",
+        "group": "l2",
+        "notes": "Antiplatelets prevent arterial clots (MI, stroke) by stopping platelet clumping\n\nFocus: Concept",
+        "x": 751,
+        "y": 353
+      },
+      {
+        "id": "l2-2",
+        "label": "Aspirin as antiplatelet",
+        "group": "l2",
+        "notes": "Aspirin: irreversible COX block (thromboxane A2) for platelet life, 7–10 days; GI bleed, tinnitus; Reye syndrome in children\n\nFocus: Drug",
+        "x": 985,
+        "y": 353
+      },
+      {
+        "id": "l2-3",
+        "label": "ADP receptor inhibitors",
+        "group": "l2",
+        "notes": "ADP inhibitors (clopidogrel, prasugrel, ticagrelor): after stents/ACS; don't stop early; omeprazole reduces clopidogrel\n\nFocus: Drug",
+        "x": 980,
+        "y": 406
+      },
+      {
+        "id": "l2-4",
+        "label": "Cilostazol and vorapaxar",
+        "group": "l2",
+        "notes": "Cilostazol/pentoxifylline for claudication (cilostazol not in HF); vorapaxar not with prior stroke/TIA/ICH\n\nFocus: Drug",
+        "x": 975,
+        "y": 459
+      },
+      {
+        "id": "l2-5",
+        "label": "GP IIb/IIIa inhibitors",
+        "group": "l2",
+        "notes": "Eptifibatide (IV GP IIb/IIIa) during PCI/ACS: high bleeding risk, monitor platelets and puncture sites\n\nFocus: Drug",
+        "x": 992,
+        "y": 512
+      },
+      {
+        "id": "l2-6",
+        "label": "Alteplase",
+        "group": "l2",
+        "notes": "Alteplase: plasminogen → plasmin; ischemic stroke, STEMI, massive PE, occluded catheter; time-sensitive\n\nFocus: Drug",
+        "x": 544,
+        "y": 353
+      },
+      {
+        "id": "l2-7",
+        "label": "Thrombolytic contraindications",
+        "group": "l2",
+        "notes": "Absolute contraindications: prior ICH, recent ischemic stroke, active bleeding, aortic dissection, recent head trauma/surgery, tumor, severe HTN\n\nFocus: Safety",
+        "x": 760,
+        "y": 406
+      },
+      {
+        "id": "l2-8",
+        "label": "Thrombolytic monitoring",
+        "group": "l2",
+        "notes": "Thrombolytic monitoring: neuro checks, all sites, avoid punctures; reperfusion dysrhythmias\n\nFocus: Safety",
+        "x": 975,
+        "y": 565
+      },
+      {
+        "id": "l2-9",
+        "label": "Antifibrinolytics",
+        "group": "l2",
+        "notes": "Tranexamic and aminocaproic acid block fibrinolysis for surgical, trauma, menstrual, postpartum bleeding; risk thrombosis\n\nFocus: Drug",
+        "x": 523,
+        "y": 406
+      },
+      {
+        "id": "l2-10",
+        "label": "Desmopressin",
+        "group": "l2",
+        "notes": "Desmopressin raises factor VIII and vWF (mild hemophilia A, vWD); watch hyponatremia\n\nFocus: Drug",
+        "x": 528,
+        "y": 459
+      },
+      {
+        "id": "l3-1",
+        "label": "Bleeding risk history",
+        "group": "l3",
+        "notes": "History: bleeding disorders, ulcers, recent surgery, stroke, liver/kidney disease, pregnancy, drugs and herbs\n\nFocus: Assessment",
+        "x": 750,
+        "y": 666
+      },
+      {
+        "id": "l3-2",
+        "label": "Baseline coagulation labs",
+        "group": "l3",
+        "notes": "Baseline CBC/platelets, PT/INR, aPTT, kidney function; VTE/PE signs\n\nFocus: Assessment",
+        "x": 494,
+        "y": 666
+      },
+      {
+        "id": "l3-3",
+        "label": "Signs of bleeding",
+        "group": "l3",
+        "notes": "Bleeding signs: gums, nose, bruising, urine, stool, hematemesis, heavy menses, severe headache\n\nFocus: Assessment",
+        "x": 998,
+        "y": 666
+      },
+      {
+        "id": "l3-4",
+        "label": "Subcutaneous anticoagulant technique",
+        "group": "l3",
+        "notes": "Subcut heparin/enoxaparin: abdomen ≥ 2 in from umbilicus, rotate, keep enoxaparin air bubble, no aspirating or rubbing\n\nFocus: Administration",
+        "x": 977,
+        "y": 719
+      },
+      {
+        "id": "l3-5",
+        "label": "IV heparin administration",
+        "group": "l3",
+        "notes": "IV heparin: pump, weight-based protocol, aPTT/anti-Xa titration; two-nurse check of concentration, units, pump\n\nFocus: Safety",
+        "x": 736,
+        "y": 719
+      },
+      {
+        "id": "l3-6",
+        "label": "Oral anticoagulant administration",
+        "group": "l3",
+        "notes": "Warfarin same time daily, overlap with heparin until INR therapeutic; dabigatran whole, original bottle\n\nFocus: Administration",
+        "x": 757,
+        "y": 772
+      },
+      {
+        "id": "l3-7",
+        "label": "Anticoagulation outcomes",
+        "group": "l3",
+        "notes": "Lab targets (aPTT per protocol, INR 2–3); no new clots, no significant bleeding\n\nFocus: Evaluation",
+        "x": 732,
+        "y": 842
+      },
+      {
+        "id": "l3-8",
+        "label": "Bleeding precautions teaching",
+        "group": "l3",
+        "notes": "Bleeding precautions: soft toothbrush, electric razor, no contact sports, report falls or head injury; medical ID\n\nFocus: Teaching",
+        "x": 1209,
+        "y": 666
+      },
+      {
+        "id": "l3-9",
+        "label": "Warfarin teaching",
+        "group": "l3",
+        "notes": "Warfarin: consistent vitamin K, limit alcohol, check before new drugs/herbs, no aspirin/NSAIDs unless prescribed, never double a dose\n\nFocus: Teaching",
+        "x": 997,
+        "y": 789
+      }
+    ],
+    "edges": [
+      {
+        "from": "l1-1",
+        "to": "l1-2"
+      },
+      {
+        "from": "l1-1",
+        "to": "l1-3"
+      },
+      {
+        "from": "l1-2",
+        "to": "l1-4"
+      },
+      {
+        "from": "l1-2",
+        "to": "l1-5"
+      },
+      {
+        "from": "l1-2",
+        "to": "l1-7"
+      },
+      {
+        "from": "l1-2",
+        "to": "l1-8"
+      },
+      {
+        "from": "l1-2",
+        "to": "l3-2"
+      },
+      {
+        "from": "l1-3",
+        "to": "l1-4"
+      },
+      {
+        "from": "l1-3",
+        "to": "l2-6"
+      },
+      {
+        "from": "l1-3",
+        "to": "l2-9"
+      },
+      {
+        "from": "l1-3",
+        "to": "l2-10"
+      },
+      {
+        "from": "l1-4",
+        "to": "l2-1"
+      },
+      {
+        "from": "l1-4",
+        "to": "l3-1"
+      },
+      {
+        "from": "l1-5",
+        "to": "l1-6"
+      },
+      {
+        "from": "l1-5",
+        "to": "l1-9"
+      },
+      {
+        "from": "l1-5",
+        "to": "l3-5"
+      },
+      {
+        "from": "l1-6",
+        "to": "l3-4"
+      },
+      {
+        "from": "l1-7",
+        "to": "l1-11"
+      },
+      {
+        "from": "l1-7",
+        "to": "l3-6"
+      },
+      {
+        "from": "l1-8",
+        "to": "l3-6"
+      },
+      {
+        "from": "l1-9",
+        "to": "l1-10"
+      },
+      {
+        "from": "l1-11",
+        "to": "l3-9"
+      },
+      {
+        "from": "l2-1",
+        "to": "l2-2"
+      },
+      {
+        "from": "l2-1",
+        "to": "l2-3"
+      },
+      {
+        "from": "l2-1",
+        "to": "l2-4"
+      },
+      {
+        "from": "l2-1",
+        "to": "l2-5"
+      },
+      {
+        "from": "l2-6",
+        "to": "l2-7"
+      },
+      {
+        "from": "l2-7",
+        "to": "l2-8"
+      },
+      {
+        "from": "l3-1",
+        "to": "l3-3"
+      },
+      {
+        "from": "l3-2",
+        "to": "l3-7"
+      },
+      {
+        "from": "l3-3",
+        "to": "l3-8"
+      }
+    ],
+    "sequence": [
+      "l1-1",
+      "l1-2",
+      "l1-3",
+      "l1-4",
+      "l1-5",
+      "l1-6",
+      "l1-7",
+      "l1-8",
+      "l1-9",
+      "l1-10",
+      "l1-11",
+      "l2-1",
+      "l2-2",
+      "l2-3",
+      "l2-4",
+      "l2-5",
+      "l2-6",
+      "l2-7",
+      "l2-8",
+      "l2-9",
+      "l2-10",
+      "l3-1",
+      "l3-2",
+      "l3-3",
+      "l3-4",
+      "l3-5",
+      "l3-6",
+      "l3-7",
+      "l3-8",
+      "l3-9"
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+L1.1 Routes of bone infection
+L1.2 Sequestrum and involucrum
+L1.3 Acute versus chronic osteomyelitis
+L1.4 Diagnosing osteomyelitis
+L2.1 Osteomyelitis treatment
+L2.2 Protecting the infected limb
+L2.3 Wound and antibiotic monitoring
+L2.4 Osteomyelitis teaching
+L3.1 Benign bone tumors
+L3.2 Primary bone cancers
+L3.3 Metastatic bone disease
+L3.4 Bone tumor nursing care
+L4.1 Types of muscular dystrophy
+L4.2 Muscular dystrophy inheritance
+L4.3 Diagnosing muscular dystrophy
+L4.4 Muscular dystrophy care
+L5.1 Low back pain risk
+L5.2 Acute low back pain care
+L5.3 Preventing back injury
+L5.4 Chronic back pain and stenosis
+L5.5 Neck pain
+L6.1 Disc herniation
+L6.2 Disc herniation signs
+L6.3 Cauda equina syndrome
+L6.4 Disc disease treatment
+L7.1 Positioning after spine surgery
+L7.2 Neuro checks after spine surgery
+L7.3 CSF leak after spine surgery
+L7.4 Bowel and bladder after spine surgery
+L7.5 Graft site and restrictions
+L8.1 Forefoot deformities
+L8.2 Heel and skin foot problems
+L8.3 Proper footwear
+L8.4 Care after foot surgery
+L8.5 At-risk foot care
+L9.1 Osteomalacia
+L9.2 Osteoporosis
+L9.3 DEXA T-scores
+L9.4 Osteoporosis prevention
+L9.5 Osteoporosis drugs
+L9.6 Paget disease

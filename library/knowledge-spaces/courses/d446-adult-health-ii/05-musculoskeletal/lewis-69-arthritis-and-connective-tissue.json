@@ -1,0 +1,616 @@
+{
+  "format": "workbench-knowledge-space",
+  "version": 1,
+  "space": {
+    "id": "kst-d446-lewis-69",
+    "title": "Lewis Ch 69: Arthritis and Connective Tissue Diseases",
+    "description": "D446 Adult Health II, Section 5: Musculoskeletal. The knowledge units for Lewis chapter 69, Arthritis and Connective Tissue Diseases, in 9 lectures (the sections of this map, in the order of the Lewis Study Notes). Each concept's notes give the unit's full wording.",
+    "groups": [
+      {
+        "id": "l1",
+        "label": "Osteoarthritis"
+      },
+      {
+        "id": "l2",
+        "label": "Rheumatoid arthritis: disease and diagnosis"
+      },
+      {
+        "id": "l3",
+        "label": "Treating rheumatoid arthritis"
+      },
+      {
+        "id": "l4",
+        "label": "Gout"
+      },
+      {
+        "id": "l5",
+        "label": "Lyme disease and septic arthritis"
+      },
+      {
+        "id": "l6",
+        "label": "Ankylosing spondylitis, psoriatic arthritis and reactive arthritis"
+      },
+      {
+        "id": "l7",
+        "label": "Systemic lupus erythematosus (SLE)"
+      },
+      {
+        "id": "l8",
+        "label": "Scleroderma, polymyositis and dermatomyositis, and Sjögren syndrome"
+      },
+      {
+        "id": "l9",
+        "label": "Fibromyalgia, myofascial pain and systemic exertion intolerance disease"
+      }
+    ],
+    "items": [
+      {
+        "id": "l1-1",
+        "label": "Osteoarthritis",
+        "group": "l1",
+        "notes": "OA: noninflammatory cartilage loss, osteophytes, narrowed joint space; risk factors\n\nFocus: Pathology",
+        "x": 73,
+        "y": 278
+      },
+      {
+        "id": "l1-2",
+        "label": "OA manifestations",
+        "group": "l1",
+        "notes": "Pain with use, stiffness < 30 min, crepitation, asymmetric weight-bearing joints, Heberden/Bouchard nodes; no systemic signs\n\nFocus: Signs",
+        "x": 296,
+        "y": 278
+      },
+      {
+        "id": "l1-3",
+        "label": "Diagnosing OA",
+        "group": "l1",
+        "notes": "X-ray changes don't match pain; no lab test\n\nFocus: Diagnosis",
+        "x": 556,
+        "y": 278
+      },
+      {
+        "id": "l1-4",
+        "label": "OA drug therapy",
+        "group": "l1",
+        "notes": "NSAIDs first-line (GI, kidney risk; misoprostol); celecoxib; topicals (capsaicin, diclofenac); intra-articular steroids\n\nFocus: Drugs",
+        "x": 551,
+        "y": 331
+      },
+      {
+        "id": "l1-5",
+        "label": "OA self-care",
+        "group": "l1",
+        "notes": "Weight loss, exercise, heat/ice, assistive devices, joint protection, home safety; joint replacement when disabling\n\nFocus: Care",
+        "x": 807,
+        "y": 331
+      },
+      {
+        "id": "l2-1",
+        "label": "Rheumatoid arthritis",
+        "group": "l2",
+        "notes": "RA: systemic autoimmune synovitis; pannus erodes cartilage and bone; HLA-DR4; smoking\n\nFocus: Pathology",
+        "x": 52,
+        "y": 432
+      },
+      {
+        "id": "l2-2",
+        "label": "RA versus OA",
+        "group": "l2",
+        "notes": "RA vs OA: symmetric small joints, stiffness ≥ 60 min, nodules, positive RF/anti-CCP vs localized OA\n\nFocus: Compare",
+        "x": 560,
+        "y": 432
+      },
+      {
+        "id": "l2-3",
+        "label": "RA joint manifestations",
+        "group": "l2",
+        "notes": "Early fatigue and weight loss; warm swollen joints; deformities (ulnar drift, swan neck, boutonnière)\n\nFocus: Signs",
+        "x": 282,
+        "y": 432
+      },
+      {
+        "id": "l2-4",
+        "label": "Extra-articular RA",
+        "group": "l2",
+        "notes": "Rheumatoid nodules, Sjögren, Felty syndrome, heart, lung, vasculitis, eye, osteoporosis\n\nFocus: Extra-articular",
+        "x": 547,
+        "y": 485
+      },
+      {
+        "id": "l2-5",
+        "label": "Diagnosing RA",
+        "group": "l2",
+        "notes": "RF, anti-CCP (more specific), ANA, ESR/CRP; cloudy synovial fluid; erosions on x-ray; treat early\n\nFocus: Diagnosis",
+        "x": 801,
+        "y": 432
+      },
+      {
+        "id": "l3-1",
+        "label": "Conventional DMARDs",
+        "group": "l3",
+        "notes": "Methotrexate first-line (CBC, liver, kidney, no pregnancy), leflunomide, sulfasalazine, hydroxychloroquine (eye exams)\n\nFocus: DMARDs",
+        "x": 1005,
+        "y": 1241
+      },
+      {
+        "id": "l3-2",
+        "label": "Biologic and targeted DMARDs",
+        "group": "l3",
+        "notes": "TNF, IL-6, IL-1, T-cell, B-cell blockers; JAK inhibitors; don't combine TNF with anakinra/abatacept\n\nFocus: Biologics",
+        "x": 1227,
+        "y": 1241
+      },
+      {
+        "id": "l3-3",
+        "label": "Before starting biologics",
+        "group": "l3",
+        "notes": "Before biologics: TB test; no live vaccines; infection risk\n\nFocus: Safety",
+        "x": 1441,
+        "y": 1250
+      },
+      {
+        "id": "l3-4",
+        "label": "Steroids, NSAIDs and surgery in RA",
+        "group": "l3",
+        "notes": "Steroids as a bridge; NSAIDs for symptoms only; surgery\n\nFocus: Other",
+        "x": 1227,
+        "y": 1311
+      },
+      {
+        "id": "l3-5",
+        "label": "Rest and joint protection",
+        "group": "l3",
+        "notes": "Rest balance, firm mattress, no pillows under knees; joint protection techniques and devices\n\nFocus: Nursing",
+        "x": 526,
+        "y": 1241
+      },
+      {
+        "id": "l3-6",
+        "label": "Heat, cold and support in RA",
+        "group": "l3",
+        "notes": "Cold for flares, moist heat for stiffness; exercise; nutrition; psychosocial support; older adult concerns\n\nFocus: Nursing",
+        "x": 768,
+        "y": 1241
+      },
+      {
+        "id": "l4-1",
+        "label": "Hyperuricemia and gout",
+        "group": "l4",
+        "notes": "Hyperuricemia → urate crystals; primary vs secondary (diuretics, aspirin, kidney disease); risk factors\n\nFocus: Pathology",
+        "x": 40,
+        "y": 177
+      },
+      {
+        "id": "l4-2",
+        "label": "Acute versus chronic gout",
+        "group": "l4",
+        "notes": "Acute attack (podagra, night onset, can't bear a sheet) vs chronic tophaceous gout, kidney stones\n\nFocus: Signs",
+        "x": 271,
+        "y": 177
+      },
+      {
+        "id": "l4-3",
+        "label": "Diagnosing gout",
+        "group": "l4",
+        "notes": "Joint fluid with needle-shaped urate crystals is the gold standard; serum uric acid may be normal\n\nFocus: Diagnosis",
+        "x": 551,
+        "y": 177
+      },
+      {
+        "id": "l4-4",
+        "label": "Gout drug therapy",
+        "group": "l4",
+        "notes": "Acute: colchicine, NSAIDs, steroids; prevention: allopurinol, febuxostat; probenecid (no aspirin); pegloticase\n\nFocus: Drugs",
+        "x": 790,
+        "y": 177
+      },
+      {
+        "id": "l4-5",
+        "label": "Gout nursing care",
+        "group": "l4",
+        "notes": "Rest joint, bed cradle; limit alcohol and purines; fluids 2–3 L; gradual weight loss; adherence\n\nFocus: Teaching",
+        "x": 1020,
+        "y": 177
+      },
+      {
+        "id": "l5-1",
+        "label": "Lyme disease",
+        "group": "l5",
+        "notes": "Borrelia from deer tick; erythema migrans; later arthritis, carditis, Bell palsy; two-step testing; doxycycline\n\nFocus: Lyme",
+        "x": 73,
+        "y": 1241
+      },
+      {
+        "id": "l5-2",
+        "label": "Preventing Lyme disease",
+        "group": "l5",
+        "notes": "Avoid habitat, clothing, DEET/permethrin, tick checks, proper tick removal\n\nFocus: Prevention",
+        "x": 276,
+        "y": 1241
+      },
+      {
+        "id": "l5-3",
+        "label": "Septic arthritis",
+        "group": "l5",
+        "notes": "Septic arthritis: hot swollen large joint with fever; aspiration and cultures; emergency drainage and IV antibiotics\n\nFocus: Septic",
+        "x": 70,
+        "y": 1294
+      },
+      {
+        "id": "l5-4",
+        "label": "Hot joint with fever",
+        "group": "l5",
+        "notes": "Hot swollen joint with fever is septic until proven otherwise\n\nFocus: Safety",
+        "x": 294,
+        "y": 1294
+      },
+      {
+        "id": "l6-1",
+        "label": "Seronegative spondyloarthropathies",
+        "group": "l6",
+        "notes": "Seronegative spondyloarthropathies linked to HLA-B27\n\nFocus: Concept",
+        "x": 45,
+        "y": 586
+      },
+      {
+        "id": "l6-2",
+        "label": "Ankylosing spondylitis",
+        "group": "l6",
+        "notes": "Ankylosing spondylitis: SI and spine fusion; back pain better with activity; uveitis; complications\n\nFocus: AS",
+        "x": 283,
+        "y": 586
+      },
+      {
+        "id": "l6-3",
+        "label": "Ankylosing spondylitis care",
+        "group": "l6",
+        "notes": "Treatment: NSAIDs, TNF inhibitors; daily posture and breathing exercises, firm mattress, no smoking\n\nFocus: AS",
+        "x": 516,
+        "y": 586
+      },
+      {
+        "id": "l6-4",
+        "label": "Psoriatic arthritis",
+        "group": "l6",
+        "notes": "Psoriatic arthritis forms; pencil-in-cup; methotrexate, biologics\n\nFocus: PsA",
+        "x": 300,
+        "y": 639
+      },
+      {
+        "id": "l6-5",
+        "label": "Reactive arthritis",
+        "group": "l6",
+        "notes": "Reactive arthritis after Chlamydia or GI infection: urethritis, conjunctivitis, arthritis\n\nFocus: Reactive",
+        "x": 301,
+        "y": 692
+      },
+      {
+        "id": "l7-1",
+        "label": "Lupus pathophysiology",
+        "group": "l7",
+        "notes": "Autoantibodies and immune complexes inflame many organs; triggers including drugs (hydralazine, procainamide)\n\nFocus: Pathology",
+        "x": 42,
+        "y": 76
+      },
+      {
+        "id": "l7-2",
+        "label": "Lupus manifestations",
+        "group": "l7",
+        "notes": "Malar rash, photosensitivity, arthritis, serositis, lupus nephritis, neuro, blood, infection risk\n\nFocus: Signs",
+        "x": 287,
+        "y": 76
+      },
+      {
+        "id": "l7-3",
+        "label": "Lupus labs",
+        "group": "l7",
+        "notes": "ANA (sensitive), anti-dsDNA and anti-Sm (specific); rising anti-DNA and falling complement = activity\n\nFocus: Diagnosis",
+        "x": 568,
+        "y": 76
+      },
+      {
+        "id": "l7-4",
+        "label": "Lupus drug therapy",
+        "group": "l7",
+        "notes": "NSAIDs, hydroxychloroquine, steroids (lowest dose, taper), immunosuppressants, belimumab; no live vaccines\n\nFocus: Drugs",
+        "x": 786,
+        "y": 76
+      },
+      {
+        "id": "l7-5",
+        "label": "Lupus nursing care",
+        "group": "l7",
+        "notes": "Assess fever, joints, weight, I&O, bleeding, neuro; avoid sun, fatigue, stress, infection; never stop drugs abruptly\n\nFocus: Nursing",
+        "x": 1016,
+        "y": 76
+      },
+      {
+        "id": "l7-6",
+        "label": "Lupus and pregnancy",
+        "group": "l7",
+        "notes": "Plan pregnancy in remission; stop methotrexate 3 months before; postpartum flares\n\nFocus: Pregnancy",
+        "x": 1226,
+        "y": 76
+      },
+      {
+        "id": "l8-1",
+        "label": "Scleroderma types",
+        "group": "l8",
+        "notes": "Excess collagen fibrosis; limited (CREST) vs diffuse; Raynaud first\n\nFocus: Scleroderma",
+        "x": 56,
+        "y": 793
+      },
+      {
+        "id": "l8-2",
+        "label": "Scleroderma organ effects",
+        "group": "l8",
+        "notes": "Organ effects: dysphagia, lung fibrosis (main cause of death), renal crisis (ACE inhibitor)\n\nFocus: Scleroderma",
+        "x": 270,
+        "y": 797
+      },
+      {
+        "id": "l8-3",
+        "label": "Scleroderma care",
+        "group": "l8",
+        "notes": "Drugs and nursing: avoid cold, mouth stretches, skin care, small meals and upright after eating\n\nFocus: Scleroderma",
+        "x": 547,
+        "y": 797
+      },
+      {
+        "id": "l8-4",
+        "label": "Polymyositis and dermatomyositis",
+        "group": "l8",
+        "notes": "Polymyositis/dermatomyositis: proximal weakness, dysphagia, heliotrope rash, Gottron papules; biopsy; steroids\n\nFocus: Myositis",
+        "x": 62,
+        "y": 846
+      },
+      {
+        "id": "l8-5",
+        "label": "Myositis nursing care",
+        "group": "l8",
+        "notes": "Nursing: aspiration precautions, fall prevention, ROM then strengthening, steroid myopathy\n\nFocus: Myositis",
+        "x": 286,
+        "y": 850
+      },
+      {
+        "id": "l8-6",
+        "label": "Sjögren syndrome",
+        "group": "l8",
+        "notes": "Dry eyes and mouth; Schirmer test; artificial tears, pilocarpine, mouth care\n\nFocus: Sjögren",
+        "x": 58,
+        "y": 916
+      },
+      {
+        "id": "l9-1",
+        "label": "Fibromyalgia",
+        "group": "l9",
+        "notes": "Fibromyalgia: central pain processing; widespread pain, fatigue, unrefreshing sleep, fibro fog\n\nFocus: FMS",
+        "x": 75,
+        "y": 1017
+      },
+      {
+        "id": "l9-2",
+        "label": "Diagnosing fibromyalgia",
+        "group": "l9",
+        "notes": "Diagnosis by WPI and symptom severity scores ≥ 3 months\n\nFocus: FMS",
+        "x": 278,
+        "y": 1017
+      },
+      {
+        "id": "l9-3",
+        "label": "Fibromyalgia treatment",
+        "group": "l9",
+        "notes": "Drugs (pregabalin, duloxetine, milnacipran, low-dose TCA) and nondrug care; limit sugar, caffeine, alcohol\n\nFocus: FMS",
+        "x": 530,
+        "y": 1017
+      },
+      {
+        "id": "l9-4",
+        "label": "Myofascial pain",
+        "group": "l9",
+        "notes": "Myofascial pain: regional trigger points\n\nFocus: Myofascial",
+        "x": 66,
+        "y": 1070
+      },
+      {
+        "id": "l9-5",
+        "label": "Systemic exertion intolerance disease",
+        "group": "l9",
+        "notes": "SEID: fatigue, post-exertional malaise, unrefreshing sleep; graded activity\n\nFocus: SEID",
+        "x": 54,
+        "y": 1123
+      }
+    ],
+    "edges": [
+      {
+        "from": "l1-1",
+        "to": "l1-2"
+      },
+      {
+        "from": "l1-2",
+        "to": "l1-3"
+      },
+      {
+        "from": "l1-2",
+        "to": "l1-4"
+      },
+      {
+        "from": "l1-2",
+        "to": "l2-2"
+      },
+      {
+        "from": "l1-4",
+        "to": "l1-5"
+      },
+      {
+        "from": "l2-1",
+        "to": "l2-2"
+      },
+      {
+        "from": "l2-1",
+        "to": "l2-3"
+      },
+      {
+        "from": "l2-2",
+        "to": "l2-5"
+      },
+      {
+        "from": "l2-3",
+        "to": "l2-4"
+      },
+      {
+        "from": "l2-3",
+        "to": "l3-5"
+      },
+      {
+        "from": "l2-5",
+        "to": "l3-1"
+      },
+      {
+        "from": "l3-1",
+        "to": "l3-2"
+      },
+      {
+        "from": "l3-1",
+        "to": "l3-4"
+      },
+      {
+        "from": "l3-2",
+        "to": "l3-3"
+      },
+      {
+        "from": "l3-5",
+        "to": "l3-6"
+      },
+      {
+        "from": "l4-1",
+        "to": "l4-2"
+      },
+      {
+        "from": "l4-2",
+        "to": "l4-3"
+      },
+      {
+        "from": "l4-3",
+        "to": "l4-4"
+      },
+      {
+        "from": "l4-4",
+        "to": "l4-5"
+      },
+      {
+        "from": "l5-1",
+        "to": "l5-2"
+      },
+      {
+        "from": "l5-3",
+        "to": "l5-4"
+      },
+      {
+        "from": "l6-1",
+        "to": "l6-2"
+      },
+      {
+        "from": "l6-1",
+        "to": "l6-4"
+      },
+      {
+        "from": "l6-1",
+        "to": "l6-5"
+      },
+      {
+        "from": "l6-2",
+        "to": "l6-3"
+      },
+      {
+        "from": "l7-1",
+        "to": "l7-2"
+      },
+      {
+        "from": "l7-2",
+        "to": "l7-3"
+      },
+      {
+        "from": "l7-3",
+        "to": "l7-4"
+      },
+      {
+        "from": "l7-4",
+        "to": "l7-5"
+      },
+      {
+        "from": "l7-5",
+        "to": "l7-6"
+      },
+      {
+        "from": "l8-1",
+        "to": "l8-2"
+      },
+      {
+        "from": "l8-2",
+        "to": "l8-3"
+      },
+      {
+        "from": "l8-4",
+        "to": "l8-5"
+      },
+      {
+        "from": "l9-1",
+        "to": "l9-2"
+      },
+      {
+        "from": "l9-2",
+        "to": "l9-3"
+      }
+    ],
+    "sequence": [
+      "l1-1",
+      "l1-2",
+      "l1-3",
+      "l1-4",
+      "l1-5",
+      "l2-1",
+      "l2-2",
+      "l2-3",
+      "l2-4",
+      "l2-5",
+      "l3-1",
+      "l3-2",
+      "l3-3",
+      "l3-4",
+      "l3-5",
+      "l3-6",
+      "l4-1",
+      "l4-2",
+      "l4-3",
+      "l4-4",
+      "l4-5",
+      "l5-1",
+      "l5-2",
+      "l5-3",
+      "l5-4",
+      "l6-1",
+      "l6-2",
+      "l6-3",
+      "l6-4",
+      "l6-5",
+      "l7-1",
+      "l7-2",
+      "l7-3",
+      "l7-4",
+      "l7-5",
+      "l7-6",
+      "l8-1",
+      "l8-2",
+      "l8-3",
+      "l8-4",
+      "l8-5",
+      "l8-6",
+      "l9-1",
+      "l9-2",
+      "l9-3",
+      "l9-4",
+      "l9-5"
+    ]
+  }
+}

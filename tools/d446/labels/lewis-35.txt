@@ -1,0 +1,95 @@
+L1.1 Heart chambers and wall layers
+L1.2 Pericardium
+L1.3 Septa and ventricle walls
+L1.4 Path of blood through the heart
+L1.5 Heart valves
+L1.6 Coronary arteries
+L1.7 RCA blockage and conduction
+L1.8 Coronary veins
+L1.9 Tachycardia and coronary perfusion
+L2.1 Conduction pathway
+L2.2 Depolarization and refractory periods
+L2.3 ECG waves and intervals
+L2.4 Interval changes
+L2.5 S1, S2 and the cardiac cycle
+L2.6 Cardiac output formula
+L2.7 Heart rate control
+L2.8 Preload and Frank-Starling
+L2.9 Contractility
+L2.10 Afterload
+L2.11 Workload and cardiac reserve
+L3.1 Vascular circuit
+L3.2 Vessel types and roles
+L3.3 Endothelium and clotting
+L3.4 Venous return
+L3.5 Adrenergic receptor effects
+L3.6 Baroreceptor reflex
+L3.7 Blood pressure determinants
+L3.8 Measuring blood pressure
+L3.9 Pulse pressure
+L3.10 Aging heart and vessels
+L4.1 Cardiac symptom history
+L4.2 Allergies and cardiac history
+L4.3 Medication history
+L4.4 Non-cardiac drugs, cardiac effects
+L4.5 Major CAD risk factors
+L4.6 Sleep and breathing cues
+L4.7 Erectile dysfunction and nitrates
+L4.8 Genetic cardiac risk
+L4.9 Case: focused history
+L5.1 BP in both arms, orthostatics
+L5.2 Inspection of extremities
+L5.3 Palpating extremities and edema
+L5.4 Carotid and pulse grading
+L5.5 Capillary refill, thrills, bruits
+L5.6 Central versus peripheral cyanosis
+L5.7 Venous versus arterial ulcers
+L5.8 Abnormal pulse findings
+L6.1 Thoracic landmarks
+L6.2 Auscultatory areas
+L6.3 Heaves and displaced PMI
+L6.4 Normal heart sounds
+L6.5 Positioning for auscultation
+L6.6 S3 and S4
+L6.7 Murmurs and friction rubs
+L6.8 Pulse deficit
+L6.9 Documenting heart sounds
+L7.1 Interpreting cardiac biomarkers
+L7.2 Troponin
+L7.3 CK-MB and copeptin
+L7.4 CRP and hs-CRP
+L7.5 BNP
+L7.6 Lipoproteins
+L7.7 Lipid targets
+L8.1 12-lead ECG
+L8.2 Holter and event monitors
+L8.3 Six-minute walk test
+L8.4 Exercise stress test
+L8.5 Pharmacologic stress test
+L8.6 Chest x-ray and echocardiogram
+L8.7 TEE preparation and care
+L8.8 Cardiac CT and MRI
+L9.1 Right and left heart cath
+L9.2 Electrophysiology study
+L9.3 Before cardiac catheterization
+L9.4 After cardiac catheterization
+L9.5 Catheterization complications
+L9.6 Case: AF with RVR
+L10.1 Purpose of hemodynamic monitoring
+L10.2 Cardiac index and resistance
+L10.3 Estimating preload
+L10.4 Judging contractility
+L10.5 Normal hemodynamic values
+L10.6 Invasive monitoring system
+L10.7 Leveling the transducer
+L10.8 Zeroing and square wave test
+L10.9 Trend-based assessment
+L11.1 Arterial line indications
+L11.2 Reading an arterial line
+L11.3 Arterial line complications
+L11.4 Allen test
+L11.5 Arterial pressure cardiac output
+L11.6 PA catheter parts
+L11.7 PA catheter indications
+L11.8 PA catheter insertion
+L11.9 Central venous pressure

@@ -1,0 +1,32 @@
+L1.1 Primary versus secondary hypertension
+L1.2 How antihypertensives lower BP
+L1.3 Antihypertensive classes
+L1.4 First-line antihypertensives
+L1.5 Preeclampsia and RAAS blockers
+L1.6 Clonidine
+L1.7 Doxazosin
+L1.8 Beta blockers for hypertension
+L1.9 Carvedilol
+L1.10 Rebound hypertension
+L2.1 RAAS and angiotensin II
+L2.2 ACE inhibitor mechanism
+L2.3 ACE inhibitor adverse effects
+L2.4 Angioedema
+L2.5 Captopril and enalapril
+L2.6 ARBs
+L2.7 RAAS blocker interactions
+L2.8 Calcium channel blockers
+L2.9 Diuretics in hypertension
+L2.10 Hydralazine
+L2.11 Nitroprusside
+L2.12 Eplerenone and bosentan
+L3.1 Baseline cardiovascular assessment
+L3.2 Baseline labs and target organs
+L3.3 Contributing factors
+L3.4 Drug-specific screening
+L3.5 Response in Black patients
+L3.6 Adherence teaching
+L3.7 Orthostatic precautions
+L3.8 Home BP log and follow-up
+L3.9 Lifestyle teaching
+L3.10 Antihypertensive outcomes

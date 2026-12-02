@@ -1,0 +1,460 @@
+{
+  "format": "workbench-knowledge-space",
+  "version": 1,
+  "space": {
+    "id": "kst-d446-lilley-12",
+    "title": "Lilley Ch 12: Central Nervous System Depressants and Muscle Relaxants",
+    "description": "D446 Adult Health II, Section 5: Musculoskeletal. The knowledge units for Lilley chapter 12, Central Nervous System Depressants and Muscle Relaxants, in 8 lectures (the sections of this map, in the order of the Lilley Study Notes). Each concept's notes give the unit's full wording.",
+    "groups": [
+      {
+        "id": "l1",
+        "label": "CNS Depressants and Sleep Physiology"
+      },
+      {
+        "id": "l2",
+        "label": "Benzodiazepines"
+      },
+      {
+        "id": "l3",
+        "label": "Non-Benzodiazepine Hypnotics, Ramelteon, Orexin Antagonists and OTC Aids"
+      },
+      {
+        "id": "l4",
+        "label": "Barbiturates"
+      },
+      {
+        "id": "l5",
+        "label": "Muscle Relaxants"
+      },
+      {
+        "id": "l6",
+        "label": "Nursing Assessment Before CNS Depressant Therapy"
+      },
+      {
+        "id": "l7",
+        "label": "Implementation, Patient Teaching and Sleep Hygiene"
+      },
+      {
+        "id": "l8",
+        "label": "Cultural Considerations and Quick Comparisons"
+      }
+    ],
+    "items": [
+      {
+        "id": "l1-1",
+        "label": "Sedatives, hypnotics and GABA",
+        "group": "l1",
+        "notes": "Sedative vs hypnotic (dose-dependent), anxiolytic; GABA is the main inhibitory transmitter; therapeutic index\n\nFocus: Terms",
+        "x": 40,
+        "y": 76
+      },
+      {
+        "id": "l1-2",
+        "label": "Sleep architecture",
+        "group": "l1",
+        "notes": "Sleep architecture: NREM stages 1–4 and REM cycles 4–5×/night\n\nFocus: Sleep",
+        "x": 308,
+        "y": 85
+      },
+      {
+        "id": "l1-3",
+        "label": "Hypnotics and REM sleep",
+        "group": "l1",
+        "notes": "Sedative-hypnotics reduce REM with continued use → daytime fatigue\n\nFocus: Concept",
+        "x": 535,
+        "y": 85
+      },
+      {
+        "id": "l2-1",
+        "label": "Benzodiazepine actions and uses",
+        "group": "l2",
+        "notes": "Enhance GABA-A activity; uses: anxiety, sedation, insomnia, spasm, seizures, alcohol withdrawal\n\nFocus: Mechanism",
+        "x": 277,
+        "y": 194
+      },
+      {
+        "id": "l2-2",
+        "label": "Benzodiazepine durations",
+        "group": "l2",
+        "notes": "Long-, intermediate- and short-acting benzodiazepines\n\nFocus: Classes",
+        "x": 533,
+        "y": 194
+      },
+      {
+        "id": "l2-3",
+        "label": "Benzodiazepine adverse effects",
+        "group": "l2",
+        "notes": "Contraindications; adverse effects (hangover, paradoxical excitement, falls); dependence boxed warning\n\nFocus: Safety",
+        "x": 538,
+        "y": 247
+      },
+      {
+        "id": "l2-4",
+        "label": "Opioid-benzodiazepine warning",
+        "group": "l2",
+        "notes": "Opioid + benzodiazepine boxed warning: profound sedation, respiratory depression, death\n\nFocus: Safety",
+        "x": 786,
+        "y": 264
+      },
+      {
+        "id": "l2-5",
+        "label": "Flumazenil",
+        "group": "l2",
+        "notes": "Flumazenil 0.2 mg increments; lasts ~1 h → resedation; seizure risk\n\nFocus: Reversal",
+        "x": 825,
+        "y": 334
+      },
+      {
+        "id": "l2-6",
+        "label": "Benzodiazepine profiles and interactions",
+        "group": "l2",
+        "notes": "Diazepam, midazolam, temazepam, lorazepam (no active metabolites); interactions (CYP3A4, kava, valerian)\n\nFocus: Profiles",
+        "x": 783,
+        "y": 194
+      },
+      {
+        "id": "l3-1",
+        "label": "Zolpidem and eszopiclone",
+        "group": "l3",
+        "notes": "Zolpidem (lower dose for women) and eszopiclone; full 7–8 h sleep needed\n\nFocus: Z-drugs",
+        "x": 532,
+        "y": 965
+      },
+      {
+        "id": "l3-2",
+        "label": "Complex sleep behaviors",
+        "group": "l3",
+        "notes": "Boxed warning: complex sleep behaviors (sleep-driving)\n\nFocus: Safety",
+        "x": 780,
+        "y": 992
+      },
+      {
+        "id": "l3-3",
+        "label": "Ramelteon",
+        "group": "l3",
+        "notes": "Melatonin agonist, not controlled; sleep onset; avoid high-fat meal and liver disease\n\nFocus: Ramelteon",
+        "x": 581,
+        "y": 912
+      },
+      {
+        "id": "l3-4",
+        "label": "Orexin antagonists",
+        "group": "l3",
+        "notes": "Suvorexant, lemborexant block wakefulness signal; next-day drowsiness\n\nFocus: Orexin",
+        "x": 556,
+        "y": 1018
+      },
+      {
+        "id": "l3-5",
+        "label": "OTC and herbal sleep aids",
+        "group": "l3",
+        "notes": "Sedating antihistamines (anticholinergic, avoid in older adults); melatonin; kava and valerian liver risk\n\nFocus: OTC",
+        "x": 776,
+        "y": 939
+      },
+      {
+        "id": "l4-1",
+        "label": "Barbiturate actions and uses",
+        "group": "l4",
+        "notes": "Depress reticular formation, potentiate GABA; classes and schedules; uses (anesthesia, seizures)\n\nFocus: Mechanism",
+        "x": 292,
+        "y": 435
+      },
+      {
+        "id": "l4-2",
+        "label": "Barbiturate overdose and withdrawal",
+        "group": "l4",
+        "notes": "Low therapeutic index: overdose → respiratory depression, coma; REM rebound; taper\n\nFocus: Safety",
+        "x": 536,
+        "y": 505
+      },
+      {
+        "id": "l4-3",
+        "label": "Barbiturate enzyme induction",
+        "group": "l4",
+        "notes": "Enzyme induction: reduced warfarin, oral contraceptive, steroid effect\n\nFocus: Interactions",
+        "x": 553,
+        "y": 435
+      },
+      {
+        "id": "l4-4",
+        "label": "Barbiturate monitoring",
+        "group": "l4",
+        "notes": "Monitor LOC, RR, SpO2; phenobarbital level 15–40 mcg/mL; IV rate, extravasation; CBC\n\nFocus: Nursing",
+        "x": 788,
+        "y": 514
+      },
+      {
+        "id": "l5-1",
+        "label": "Types of muscle relaxants",
+        "group": "l5",
+        "notes": "Centrally acting (baclofen, cyclobenzaprine, carisoprodol, methocarbamol) vs direct (dantrolene)\n\nFocus: Types",
+        "x": 283,
+        "y": 623
+      },
+      {
+        "id": "l5-2",
+        "label": "Muscle relaxant uses",
+        "group": "l5",
+        "notes": "Acute spasm with PT; spasticity from MS, SCI, cerebral palsy; dantrolene for MH\n\nFocus: Uses",
+        "x": 548,
+        "y": 623
+      },
+      {
+        "id": "l5-3",
+        "label": "Muscle relaxant adverse effects",
+        "group": "l5",
+        "notes": "Drowsiness, orthostasis, additive CNS depression, no antidote; carisoprodol abuse\n\nFocus: Safety",
+        "x": 538,
+        "y": 676
+      },
+      {
+        "id": "l5-4",
+        "label": "Muscle relaxant profiles",
+        "group": "l5",
+        "notes": "Baclofen (don't stop abruptly), cyclobenzaprine (TCA-like anticholinergic), dantrolene (hepatotoxic)\n\nFocus: Profiles",
+        "x": 784,
+        "y": 685
+      },
+      {
+        "id": "l6-1",
+        "label": "Sleep history",
+        "group": "l6",
+        "notes": "Sleep history and pattern\n\nFocus: Assessment",
+        "x": 573,
+        "y": 794
+      },
+      {
+        "id": "l6-2",
+        "label": "Baseline for CNS depressants",
+        "group": "l6",
+        "notes": "VS including orthostatic BP, SpO2; neuro and mood; respiratory, liver, kidney disease; substances; labs\n\nFocus: Baseline",
+        "x": 806,
+        "y": 794
+      },
+      {
+        "id": "l6-3",
+        "label": "Drug-specific checks",
+        "group": "l6",
+        "notes": "Older adults start low; barbiturate, Z-drug, ramelteon and muscle relaxant checks\n\nFocus: Specific",
+        "x": 1040,
+        "y": 803
+      },
+      {
+        "id": "l7-1",
+        "label": "Nursing problems with CNS depressants",
+        "group": "l7",
+        "notes": "Respiratory depression, falls, dependence, knowledge deficit\n\nFocus: Priorities",
+        "x": 1021,
+        "y": 76
+      },
+      {
+        "id": "l7-2",
+        "label": "Giving CNS depressants safely",
+        "group": "l7",
+        "notes": "Fall precautions; time dose to onset; lowest dose short term; taper; no alcohol or driving; never double\n\nFocus: Safety",
+        "x": 1274,
+        "y": 76
+      },
+      {
+        "id": "l7-3",
+        "label": "Sleep hygiene",
+        "group": "l7",
+        "notes": "Sleep diary, consistent schedule, bed for sleep only, get up after 20 min, cool dark room, no caffeine 6 h before bed\n\nFocus: Sleep hygiene",
+        "x": 814,
+        "y": 93
+      },
+      {
+        "id": "l7-4",
+        "label": "Outcomes and case",
+        "group": "l7",
+        "notes": "Faster sleep onset, fewer awakenings, less hangover; case P.S. (alprazolam in an older adult)\n\nFocus: Evaluation",
+        "x": 1505,
+        "y": 85
+      },
+      {
+        "id": "l8-1",
+        "label": "Cultural considerations",
+        "group": "l8",
+        "notes": "Folk remedies history; lactose intolerance; Asian patients may need lower benzodiazepine doses\n\nFocus: Culture",
+        "x": 1035,
+        "y": 982
+      },
+      {
+        "id": "l8-2",
+        "label": "Comparing CNS depressant classes",
+        "group": "l8",
+        "notes": "Class comparison: reversal agents and major safety issues for each class\n\nFocus: Compare",
+        "x": 1020,
+        "y": 912
+      }
+    ],
+    "edges": [
+      {
+        "from": "l1-1",
+        "to": "l1-2"
+      },
+      {
+        "from": "l1-1",
+        "to": "l2-1"
+      },
+      {
+        "from": "l1-1",
+        "to": "l4-1"
+      },
+      {
+        "from": "l1-1",
+        "to": "l5-1"
+      },
+      {
+        "from": "l1-2",
+        "to": "l1-3"
+      },
+      {
+        "from": "l1-2",
+        "to": "l3-3"
+      },
+      {
+        "from": "l1-2",
+        "to": "l3-4"
+      },
+      {
+        "from": "l1-2",
+        "to": "l6-1"
+      },
+      {
+        "from": "l2-1",
+        "to": "l2-2"
+      },
+      {
+        "from": "l2-1",
+        "to": "l2-3"
+      },
+      {
+        "from": "l2-1",
+        "to": "l3-1"
+      },
+      {
+        "from": "l2-2",
+        "to": "l2-6"
+      },
+      {
+        "from": "l2-3",
+        "to": "l2-4"
+      },
+      {
+        "from": "l2-3",
+        "to": "l2-5"
+      },
+      {
+        "from": "l2-5",
+        "to": "l8-2"
+      },
+      {
+        "from": "l3-1",
+        "to": "l3-2"
+      },
+      {
+        "from": "l3-1",
+        "to": "l3-5"
+      },
+      {
+        "from": "l3-2",
+        "to": "l8-2"
+      },
+      {
+        "from": "l4-1",
+        "to": "l4-2"
+      },
+      {
+        "from": "l4-1",
+        "to": "l4-3"
+      },
+      {
+        "from": "l4-2",
+        "to": "l4-4"
+      },
+      {
+        "from": "l4-2",
+        "to": "l8-2"
+      },
+      {
+        "from": "l5-1",
+        "to": "l5-2"
+      },
+      {
+        "from": "l5-1",
+        "to": "l5-3"
+      },
+      {
+        "from": "l5-3",
+        "to": "l5-4"
+      },
+      {
+        "from": "l5-3",
+        "to": "l8-2"
+      },
+      {
+        "from": "l6-1",
+        "to": "l6-2"
+      },
+      {
+        "from": "l6-1",
+        "to": "l7-3"
+      },
+      {
+        "from": "l6-2",
+        "to": "l6-3"
+      },
+      {
+        "from": "l6-2",
+        "to": "l7-1"
+      },
+      {
+        "from": "l6-2",
+        "to": "l8-1"
+      },
+      {
+        "from": "l7-1",
+        "to": "l7-2"
+      },
+      {
+        "from": "l7-2",
+        "to": "l7-4"
+      }
+    ],
+    "sequence": [
+      "l1-1",
+      "l1-2",
+      "l1-3",
+      "l2-1",
+      "l2-2",
+      "l2-3",
+      "l2-4",
+      "l2-5",
+      "l2-6",
+      "l3-1",
+      "l3-2",
+      "l3-3",
+      "l3-4",
+      "l3-5",
+      "l4-1",
+      "l4-2",
+      "l4-3",
+      "l4-4",
+      "l5-1",
+      "l5-2",
+      "l5-3",
+      "l5-4",
+      "l6-1",
+      "l6-2",
+      "l6-3",
+      "l7-1",
+      "l7-2",
+      "l7-3",
+      "l7-4",
+      "l8-1",
+      "l8-2"
+    ]
+  }
+}

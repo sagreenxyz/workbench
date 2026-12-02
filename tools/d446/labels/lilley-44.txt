@@ -1,0 +1,31 @@
+L1.1 Inflammation
+L1.2 Inflammatory mediators
+L1.3 Arachidonic acid pathway
+L1.4 Prostaglandins and NSAID action
+L2.1 COX-1 versus COX-2
+L2.2 Aspirin's platelet effect
+L2.3 NSAID chemical classes
+L2.4 NSAID indications
+L3.1 NSAID contraindications
+L3.2 NSAID adverse effects
+L3.3 NSAID boxed warnings
+L3.4 NSAIDs, kidneys and GI protection
+L3.5 NSAID interactions
+L4.1 Salicylism
+L4.2 Salicylate acid-base effects
+L4.3 Treating salicylate overdose
+L4.4 Ibuprofen overdose
+L5.1 Aspirin profile
+L5.2 Indomethacin and ketorolac
+L5.3 Ibuprofen and naproxen
+L5.4 Celecoxib
+L5.5 Meloxicam and others
+L6.1 Uric acid formation
+L6.2 Allopurinol and febuxostat
+L6.3 Colchicine and probenecid
+L6.4 Fluids with antigout drugs
+L7.1 NSAID assessment
+L7.2 Drug-specific checks
+L7.3 NSAID teaching
+L7.4 Antigout teaching
+L7.5 Case: NSAID GI bleeding

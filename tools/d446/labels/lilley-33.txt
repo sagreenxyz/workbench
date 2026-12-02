@@ -1,0 +1,39 @@
+L1.1 Adrenal cortex and medulla
+L1.2 Glucocorticoid effects
+L1.3 Aldosterone effects
+L1.4 HPA axis
+L1.5 HPA suppression by steroids
+L1.6 Cortisol rhythm and dosing
+L2.1 Cushing syndrome
+L2.2 Osilodrostat
+L2.3 Primary aldosteronism
+L2.4 Addison disease
+L2.5 Addison replacement therapy
+L2.6 Adrenal crisis
+L2.7 Cushing versus Addison
+L3.1 Corticosteroid mechanism
+L3.2 Anti-inflammatory effects
+L3.3 Corticosteroid uses
+L3.4 Corticosteroid routes
+L3.5 Equivalent doses
+L4.1 Fluid and cardiovascular effects
+L4.2 Endocrine adverse effects
+L4.3 Bone, GI, skin and mood effects
+L4.4 Infection risk
+L4.5 Contraindications and cautions
+L4.6 Corticosteroid interactions
+L5.1 Fludrocortisone
+L5.2 Prednisone and prednisolone
+L5.3 Methylprednisolone
+L5.4 Solu-Medrol versus Solu-Cortef
+L5.5 Corticosteroid dose calculations
+L6.1 Corticosteroid monitoring
+L6.2 Timing and GI protection
+L6.3 Inhaled and joint injections
+L6.4 Stress dosing
+L6.5 Tapering corticosteroids
+L7.1 Taking corticosteroids
+L7.2 What to report on steroids
+L7.3 Bone and glucose protection
+L7.4 Case: steroid adverse effects
+L7.5 Case: stopped taper

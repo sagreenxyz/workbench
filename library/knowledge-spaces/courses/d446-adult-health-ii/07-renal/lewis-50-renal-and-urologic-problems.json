@@ -1,0 +1,844 @@
+{
+  "format": "workbench-knowledge-space",
+  "version": 1,
+  "space": {
+    "id": "kst-d446-lewis-50",
+    "title": "Lewis Ch 50: Renal and Urologic Problems",
+    "description": "D446 Adult Health II, Section 7: Renal. The knowledge units for Lewis chapter 50, Renal and Urologic Problems, in 11 lectures (the sections of this map, in the order of the Lewis Study Notes). Each concept's notes give the unit's full wording.",
+    "groups": [
+      {
+        "id": "l1",
+        "label": "Urinary tract infections: what they are and how they show up"
+      },
+      {
+        "id": "l2",
+        "label": "Treating UTIs and preventing CAUTI"
+      },
+      {
+        "id": "l3",
+        "label": "Pyelonephritis, urethritis and related infections"
+      },
+      {
+        "id": "l4",
+        "label": "Interstitial cystitis / bladder pain syndrome"
+      },
+      {
+        "id": "l5",
+        "label": "Glomerulonephritis and nephrotic syndrome"
+      },
+      {
+        "id": "l6",
+        "label": "Urinary obstruction and kidney stones"
+      },
+      {
+        "id": "l7",
+        "label": "Treating and preventing kidney stones"
+      },
+      {
+        "id": "l8",
+        "label": "Renal trauma, vascular problems and inherited kidney diseases"
+      },
+      {
+        "id": "l9",
+        "label": "Kidney and bladder cancer"
+      },
+      {
+        "id": "l10",
+        "label": "Urinary incontinence and urinary retention"
+      },
+      {
+        "id": "l11",
+        "label": "Catheters and urinary tract surgery"
+      }
+    ],
+    "items": [
+      {
+        "id": "l1-1",
+        "label": "Classifying UTIs",
+        "group": "l1",
+        "notes": "Upper (pyelonephritis) vs lower (cystitis, urethritis) UTI; urosepsis; uncomplicated vs complicated\n\nFocus: Classification",
+        "x": 72,
+        "y": 76
+      },
+      {
+        "id": "l1-2",
+        "label": "UTI organisms",
+        "group": "l1",
+        "notes": "E. coli most common; fungal UTI with immunosuppression, diabetes, antibiotics; normal defenses\n\nFocus: Organisms",
+        "x": 325,
+        "y": 76
+      },
+      {
+        "id": "l1-3",
+        "label": "UTI risk factors",
+        "group": "l1",
+        "notes": "Stasis/obstruction, catheters and instrumentation, weakened immunity, pregnancy, menopause, sexual activity, hygiene\n\nFocus: Risk",
+        "x": 571,
+        "y": 252
+      },
+      {
+        "id": "l1-4",
+        "label": "UTI manifestations",
+        "group": "l1",
+        "notes": "LUTS (dysuria, frequency, urgency, suprapubic pressure); upper tract fever, chills, flank pain\n\nFocus: Symptoms",
+        "x": 311,
+        "y": 129
+      },
+      {
+        "id": "l1-5",
+        "label": "UTIs in older adults",
+        "group": "l1",
+        "notes": "Older adults: often no fever or dysuria; confusion, anorexia, decline\n\nFocus: Older adults",
+        "x": 559,
+        "y": 76
+      },
+      {
+        "id": "l1-6",
+        "label": "Asymptomatic bacteriuria",
+        "group": "l1",
+        "notes": "Asymptomatic bacteriuria not treated except pregnancy, recent transplant, before urologic procedure\n\nFocus: Bacteriuria",
+        "x": 538,
+        "y": 129
+      },
+      {
+        "id": "l1-7",
+        "label": "Urinalysis and culture for UTI",
+        "group": "l1",
+        "notes": "Dipstick nitrites and leukocyte esterase; colony thresholds; culture for recurrent, complicated, CAUTI or upper UTI; clean catch\n\nFocus: Diagnosis",
+        "x": 541,
+        "y": 182
+      },
+      {
+        "id": "l2-1",
+        "label": "Uncomplicated UTI treatment",
+        "group": "l2",
+        "notes": "~3 days: TMP-SMX, nitrofurantoin, cephalexin, fosfomycin; fluconazole for fungal\n\nFocus: Uncomplicated",
+        "x": 803,
+        "y": 93
+      },
+      {
+        "id": "l2-2",
+        "label": "Complicated and recurrent UTI",
+        "group": "l2",
+        "notes": "7–14 days, fluoroquinolones; resistance; recurrent UTI suppression\n\nFocus: Complicated",
+        "x": 1023,
+        "y": 76
+      },
+      {
+        "id": "l2-3",
+        "label": "Phenazopyridine and nitrofurantoin",
+        "group": "l2",
+        "notes": "Phenazopyridine ≤ 2 days (orange urine); nitrofurantoin: avoid CrCl < 30, report pulmonary or neuropathy signs\n\nFocus: Drugs",
+        "x": 1041,
+        "y": 146
+      },
+      {
+        "id": "l2-4",
+        "label": "Preventing CAUTI",
+        "group": "l2",
+        "notes": "CAUTI most common HAI: avoid and remove catheters early, aseptic insertion, perineal care\n\nFocus: CAUTI",
+        "x": 808,
+        "y": 216
+      },
+      {
+        "id": "l2-5",
+        "label": "UTI self-care teaching",
+        "group": "l2",
+        "notes": "Fluids, avoid bladder irritants, heat for comfort, finish antibiotics, report persistent symptoms\n\nFocus: Care",
+        "x": 1037,
+        "y": 216
+      },
+      {
+        "id": "l2-6",
+        "label": "Preventing UTIs",
+        "group": "l2",
+        "notes": "Void before and after intercourse, every 3–4 h; avoid douches and irritants\n\nFocus: Prevention",
+        "x": 814,
+        "y": 163
+      },
+      {
+        "id": "l3-1",
+        "label": "Acute pyelonephritis",
+        "group": "l3",
+        "notes": "Acute pyelonephritis: ascending infection; fever, chills, flank pain, CVA tenderness\n\nFocus: Acute pyelo",
+        "x": 305,
+        "y": 353
+      },
+      {
+        "id": "l3-2",
+        "label": "Diagnosing pyelonephritis",
+        "group": "l3",
+        "notes": "UA (WBC casts), culture, blood cultures, CT preferred\n\nFocus: Diagnosis",
+        "x": 538,
+        "y": 353
+      },
+      {
+        "id": "l3-3",
+        "label": "Treating pyelonephritis",
+        "group": "l3",
+        "notes": "Mild: oral 5–14 days; severe: IV then oral; improvement in 48–72 h; urosepsis vigilance; teaching\n\nFocus: Treatment",
+        "x": 792,
+        "y": 353
+      },
+      {
+        "id": "l3-4",
+        "label": "Chronic pyelonephritis",
+        "group": "l3",
+        "notes": "Chronic pyelonephritis: scarring from reflux or recurrent infection → ESRD\n\nFocus: Chronic",
+        "x": 548,
+        "y": 406
+      },
+      {
+        "id": "l3-5",
+        "label": "Urethritis",
+        "group": "l3",
+        "notes": "Urethritis: STI causes in men; treat cause; abstain 7 days; partner evaluation\n\nFocus: Urethritis",
+        "x": 341,
+        "y": 406
+      },
+      {
+        "id": "l3-6",
+        "label": "Urethral diverticula and GU TB",
+        "group": "l3",
+        "notes": "Urethral diverticula (dysuria, dribbling, dyspareunia); GU tuberculosis\n\nFocus: Other",
+        "x": 534,
+        "y": 459
+      },
+      {
+        "id": "l4-1",
+        "label": "Interstitial cystitis",
+        "group": "l4",
+        "notes": "IC/BPS: chronic bladder pain with urgency/frequency, no infection; diagnosis of exclusion\n\nFocus: Concept",
+        "x": 564,
+        "y": 577
+      },
+      {
+        "id": "l4-2",
+        "label": "IC manifestations and cystoscopy",
+        "group": "l4",
+        "notes": "Pain worse with filling, relieved by voiding; cystoscopy: Hunner lesions, glomerulations\n\nFocus: Features",
+        "x": 796,
+        "y": 577
+      },
+      {
+        "id": "l4-3",
+        "label": "IC treatment",
+        "group": "l4",
+        "notes": "Avoid bladder irritants; amitriptyline; pentosan (weeks; macular toxicity); instillations, PT, botulinum toxin, neuromodulation\n\nFocus: Treatment",
+        "x": 1068,
+        "y": 577
+      },
+      {
+        "id": "l4-4",
+        "label": "IC nursing care",
+        "group": "l4",
+        "notes": "Voiding and pain diary; watch for UTI; standard multivitamin; validate and reassure\n\nFocus: Nursing",
+        "x": 1298,
+        "y": 577
+      },
+      {
+        "id": "l4-5",
+        "label": "Case: interstitial cystitis",
+        "group": "l4",
+        "notes": "Case L.T.: repeated negative cultures → IC diagnosis and pentosan\n\nFocus: Application",
+        "x": 1033,
+        "y": 630
+      },
+      {
+        "id": "l5-1",
+        "label": "Glomerulonephritis",
+        "group": "l5",
+        "notes": "Glomerulonephritis: bilateral glomerular inflammation; causes (diabetes, HTN, immune, infection, vasculitis)\n\nFocus: GN",
+        "x": 63,
+        "y": 731
+      },
+      {
+        "id": "l5-2",
+        "label": "Post-streptococcal GN",
+        "group": "l5",
+        "notes": "APSGN 1–6 weeks after strep: periorbital edema, HTN, oliguria, cola urine, proteinuria; ASO, low complement\n\nFocus: APSGN",
+        "x": 299,
+        "y": 731
+      },
+      {
+        "id": "l5-3",
+        "label": "Treating APSGN",
+        "group": "l5",
+        "notes": "Supportive: rest, sodium and fluid restriction, diuretics, antihypertensives; prevention by treating strep\n\nFocus: APSGN care",
+        "x": 568,
+        "y": 758
+      },
+      {
+        "id": "l5-4",
+        "label": "Chronic glomerulonephritis",
+        "group": "l5",
+        "notes": "Chronic GN: slow scarring to ESRD; supportive\n\nFocus: Chronic",
+        "x": 285,
+        "y": 784
+      },
+      {
+        "id": "l5-5",
+        "label": "Anti-GBM disease and RPGN",
+        "group": "l5",
+        "notes": "Anti-GBM disease (lungs and kidneys; plasmapheresis) and RPGN (crescents; rapid loss)\n\nFocus: Anti-GBM/RPGN",
+        "x": 300,
+        "y": 890
+      },
+      {
+        "id": "l5-6",
+        "label": "Nephrotic syndrome",
+        "group": "l5",
+        "notes": "Nephrotic syndrome: massive proteinuria, hypoalbuminemia, edema, hyperlipidemia; causes\n\nFocus: Nephrotic",
+        "x": 306,
+        "y": 837
+      },
+      {
+        "id": "l5-7",
+        "label": "Nephrotic syndrome care",
+        "group": "l5",
+        "notes": "Complications (infection, clots); steroids, ACEI/ARB, diuretics, statins; Na < 2 g, moderate protein; weights and girth\n\nFocus: Nephrotic care",
+        "x": 540,
+        "y": 811
+      },
+      {
+        "id": "l6-1",
+        "label": "Urinary obstruction",
+        "group": "l6",
+        "notes": "Obstruction anywhere; detrusor hypertrophy then failure; hydronephrosis and kidney failure; relieve blockage\n\nFocus: Obstruction",
+        "x": 62,
+        "y": 1008
+      },
+      {
+        "id": "l6-2",
+        "label": "Kidney stone formation",
+        "group": "l6",
+        "notes": "Stone risk and formation: supersaturation, pH effects, dehydration, diet, immobility, gout, UTI\n\nFocus: Stone formation",
+        "x": 297,
+        "y": 1008
+      },
+      {
+        "id": "l6-3",
+        "label": "Types of kidney stones",
+        "group": "l6",
+        "notes": "Calcium oxalate (most), calcium phosphate, struvite (Proteus, staghorn), uric acid, cystine; prevention by type\n\nFocus: Types",
+        "x": 547,
+        "y": 1061
+      },
+      {
+        "id": "l6-4",
+        "label": "Renal colic",
+        "group": "l6",
+        "notes": "Renal colic: excruciating flank-to-groin pain, nausea, can't lie still; pain follows the stone\n\nFocus: Renal colic",
+        "x": 585,
+        "y": 1008
+      },
+      {
+        "id": "l6-5",
+        "label": "Diagnosing kidney stones",
+        "group": "l6",
+        "notes": "Noncontrast CT or US; UA, urine pH; stone analysis; serum Ca, phosphorus, uric acid; 24-h urine\n\nFocus: Diagnosis",
+        "x": 783,
+        "y": 1008
+      },
+      {
+        "id": "l7-1",
+        "label": "Passing a kidney stone",
+        "group": "l7",
+        "notes": "Opioids/NSAIDs; ≤ 4 mm pass; tamsulosin aids passage; strain all urine; ambulate; don't force fluids during obstruction\n\nFocus: Acute",
+        "x": 792,
+        "y": 1162
+      },
+      {
+        "id": "l7-2",
+        "label": "Stone removal procedures",
+        "group": "l7",
+        "notes": "Indications for removal; cystoscopy, percutaneous nephrolithotomy, lithotripsy (expected hematuria, stent), open surgery\n\nFocus: Removal",
+        "x": 1025,
+        "y": 1162
+      },
+      {
+        "id": "l7-3",
+        "label": "Preventing kidney stones",
+        "group": "l7",
+        "notes": "~3 L fluid/day (output ≥ 2.5 L), low sodium, diet by stone type (oxalate and purine foods); immobile patients\n\nFocus: Prevention",
+        "x": 785,
+        "y": 1215
+      },
+      {
+        "id": "l7-4",
+        "label": "Ureteral and urethral strictures",
+        "group": "l7",
+        "notes": "Ureteral and urethral strictures: signs and treatment\n\nFocus: Strictures",
+        "x": 306,
+        "y": 1162
+      },
+      {
+        "id": "l8-1",
+        "label": "Renal trauma",
+        "group": "l8",
+        "notes": "Renal trauma: hematuria; CT; monitor for shock, output, pain\n\nFocus: Trauma",
+        "x": 82,
+        "y": 1316
+      },
+      {
+        "id": "l8-2",
+        "label": "Nephrosclerosis",
+        "group": "l8",
+        "notes": "Benign vs malignant nephrosclerosis (BP ≥ 180/120 with organ damage; lower over 24 h)\n\nFocus: Nephrosclerosis",
+        "x": 72,
+        "y": 1369
+      },
+      {
+        "id": "l8-3",
+        "label": "Renal artery stenosis and vein thrombosis",
+        "group": "l8",
+        "notes": "Renal artery stenosis (sudden or resistant HTN; angioplasty) and renal vein thrombosis (anticoagulation)\n\nFocus: RAS/RVT",
+        "x": 291,
+        "y": 1335
+      },
+      {
+        "id": "l8-4",
+        "label": "Polycystic kidney disease",
+        "group": "l8",
+        "notes": "Polycystic kidney disease: autosomal dominant, HTN first, flank pain, large kidneys; cerebral aneurysm screening; tolvaptan; genetic counseling\n\nFocus: PKD",
+        "x": 43,
+        "y": 1422
+      },
+      {
+        "id": "l8-5",
+        "label": "Other inherited kidney diseases",
+        "group": "l8",
+        "notes": "Medullary cystic disease (polyuria) and Alport syndrome (hematuria, hearing loss)\n\nFocus: Other inherited",
+        "x": 300,
+        "y": 1405
+      },
+      {
+        "id": "l9-1",
+        "label": "Renal cell carcinoma",
+        "group": "l9",
+        "notes": "RCC: smoking, obesity, HTN; often silent; hematuria and flank pain; a third metastatic at diagnosis\n\nFocus: Kidney cancer",
+        "x": 58,
+        "y": 1576
+      },
+      {
+        "id": "l9-2",
+        "label": "Kidney cancer treatment",
+        "group": "l9",
+        "notes": "CT diagnosis; staging; partial or radical nephrectomy, ablation; immunotherapy and targeted therapy for metastatic\n\nFocus: Kidney Tx",
+        "x": 293,
+        "y": 1576
+      },
+      {
+        "id": "l9-3",
+        "label": "Bladder cancer",
+        "group": "l9",
+        "notes": "Bladder cancer: smoking (half), chemicals; painless hematuria; urothelial recurrence\n\nFocus: Bladder cancer",
+        "x": 75,
+        "y": 1523
+      },
+      {
+        "id": "l9-4",
+        "label": "Diagnosing bladder cancer",
+        "group": "l9",
+        "notes": "Cytology, CT, cystoscopy with biopsy; grade and stage by depth\n\nFocus: Diagnosis",
+        "x": 286,
+        "y": 1523
+      },
+      {
+        "id": "l9-5",
+        "label": "Bladder cancer surgery",
+        "group": "l9",
+        "notes": "TURBT, partial or radical cystectomy with diversion; post-op fluids, expected hematuria vs clots\n\nFocus: Surgery",
+        "x": 546,
+        "y": 1523
+      },
+      {
+        "id": "l9-6",
+        "label": "Intravesical therapy",
+        "group": "l9",
+        "notes": "Intravesical BCG/chemo: hold 1–2 h, reposition every 15 min; irritative symptoms; no hair loss\n\nFocus: Intravesical",
+        "x": 802,
+        "y": 1523
+      },
+      {
+        "id": "l10-1",
+        "label": "Incontinence is not normal aging",
+        "group": "l10",
+        "notes": "Incontinence is never normal aging; risk factors\n\nFocus: Concept",
+        "x": 40,
+        "y": 1677
+      },
+      {
+        "id": "l10-2",
+        "label": "Types of incontinence",
+        "group": "l10",
+        "notes": "Stress, urge (OAB), overflow, reflex, functional, post-trauma/surgery incontinence and treatments\n\nFocus: Types",
+        "x": 301,
+        "y": 1677
+      },
+      {
+        "id": "l10-3",
+        "label": "Incontinence assessment",
+        "group": "l10",
+        "notes": "History, transient causes, voiding diary ≥ 3 days, function and cognition, skin, PVR within 10–20 min\n\nFocus: Assessment",
+        "x": 539,
+        "y": 1677
+      },
+      {
+        "id": "l10-4",
+        "label": "Incontinence treatment",
+        "group": "l10",
+        "notes": "Correct transient causes; Kegels (technique, weeks–months); scheduled voiding; antimuscarinic effects; dignity; delegation\n\nFocus: Treatment",
+        "x": 791,
+        "y": 1677
+      },
+      {
+        "id": "l10-5",
+        "label": "Urinary retention",
+        "group": "l10",
+        "notes": "Acute retention = emergency, drain promptly; chronic retention (PVR > 200 abnormal); causes\n\nFocus: Retention",
+        "x": 317,
+        "y": 1730
+      },
+      {
+        "id": "l10-6",
+        "label": "Retention treatment",
+        "group": "l10",
+        "notes": "Timed and double voiding, intermittent cath, alpha blockers, surgery; teaching\n\nFocus: Retention Tx",
+        "x": 557,
+        "y": 1730
+      },
+      {
+        "id": "l11-1",
+        "label": "Catheter indications",
+        "group": "l11",
+        "notes": "Appropriate indwelling and intermittent catheter indications; not for convenience\n\nFocus: Indications",
+        "x": 1044,
+        "y": 1831
+      },
+      {
+        "id": "l11-2",
+        "label": "Indwelling catheter care",
+        "group": "l11",
+        "notes": "Sterile insertion, closed system, downhill drainage, perineal care, securement, remove early; leg bag care\n\nFocus: Care",
+        "x": 1270,
+        "y": 1831
+      },
+      {
+        "id": "l11-3",
+        "label": "Nephrostomy tube care",
+        "group": "l11",
+        "notes": "Nephrostomy tube: never kink or clamp; irrigate ≤ 5 mL sterile saline\n\nFocus: Nephrostomy",
+        "x": 1500,
+        "y": 1831
+      },
+      {
+        "id": "l11-4",
+        "label": "Nephrectomy care",
+        "group": "l11",
+        "notes": "Nephrectomy: output ≥ 0.5 mL/kg/h, daily weights, analgesia and IS for flank incision, ileus\n\nFocus: Nephrectomy",
+        "x": 561,
+        "y": 1831
+      },
+      {
+        "id": "l11-5",
+        "label": "Urinary diversions",
+        "group": "l11",
+        "notes": "Ileal conduit, cutaneous ureterostomy, continent pouch (self-cath q4–6h), orthotopic neobladder (void q2–3h)\n\nFocus: Diversions",
+        "x": 806,
+        "y": 1831
+      },
+      {
+        "id": "l11-6",
+        "label": "Stoma and pouch care",
+        "group": "l11",
+        "notes": "Moist red stoma, high fluids, peristomal skin, pouch fit 1/8 inch, change q3–4 days; body image, WOC nurse\n\nFocus: Diversion care",
+        "x": 1037,
+        "y": 1884
+      }
+    ],
+    "edges": [
+      {
+        "from": "l1-1",
+        "to": "l1-2"
+      },
+      {
+        "from": "l1-1",
+        "to": "l1-4"
+      },
+      {
+        "from": "l1-1",
+        "to": "l3-1"
+      },
+      {
+        "from": "l1-1",
+        "to": "l3-5"
+      },
+      {
+        "from": "l1-2",
+        "to": "l1-3"
+      },
+      {
+        "from": "l1-3",
+        "to": "l2-4"
+      },
+      {
+        "from": "l1-3",
+        "to": "l2-6"
+      },
+      {
+        "from": "l1-4",
+        "to": "l1-5"
+      },
+      {
+        "from": "l1-4",
+        "to": "l1-6"
+      },
+      {
+        "from": "l1-4",
+        "to": "l1-7"
+      },
+      {
+        "from": "l1-4",
+        "to": "l4-1"
+      },
+      {
+        "from": "l1-7",
+        "to": "l2-1"
+      },
+      {
+        "from": "l2-1",
+        "to": "l2-2"
+      },
+      {
+        "from": "l2-1",
+        "to": "l2-3"
+      },
+      {
+        "from": "l2-1",
+        "to": "l2-5"
+      },
+      {
+        "from": "l2-4",
+        "to": "l11-1"
+      },
+      {
+        "from": "l3-1",
+        "to": "l3-2"
+      },
+      {
+        "from": "l3-1",
+        "to": "l3-4"
+      },
+      {
+        "from": "l3-2",
+        "to": "l3-3"
+      },
+      {
+        "from": "l3-5",
+        "to": "l3-6"
+      },
+      {
+        "from": "l4-1",
+        "to": "l4-2"
+      },
+      {
+        "from": "l4-2",
+        "to": "l4-3"
+      },
+      {
+        "from": "l4-2",
+        "to": "l4-5"
+      },
+      {
+        "from": "l4-3",
+        "to": "l4-4"
+      },
+      {
+        "from": "l5-1",
+        "to": "l5-2"
+      },
+      {
+        "from": "l5-1",
+        "to": "l5-4"
+      },
+      {
+        "from": "l5-1",
+        "to": "l5-5"
+      },
+      {
+        "from": "l5-1",
+        "to": "l5-6"
+      },
+      {
+        "from": "l5-2",
+        "to": "l5-3"
+      },
+      {
+        "from": "l5-6",
+        "to": "l5-7"
+      },
+      {
+        "from": "l6-1",
+        "to": "l6-2"
+      },
+      {
+        "from": "l6-1",
+        "to": "l7-4"
+      },
+      {
+        "from": "l6-2",
+        "to": "l6-3"
+      },
+      {
+        "from": "l6-2",
+        "to": "l6-4"
+      },
+      {
+        "from": "l6-3",
+        "to": "l7-3"
+      },
+      {
+        "from": "l6-4",
+        "to": "l6-5"
+      },
+      {
+        "from": "l6-4",
+        "to": "l7-1"
+      },
+      {
+        "from": "l7-1",
+        "to": "l7-2"
+      },
+      {
+        "from": "l8-2",
+        "to": "l8-3"
+      },
+      {
+        "from": "l8-4",
+        "to": "l8-5"
+      },
+      {
+        "from": "l9-1",
+        "to": "l9-2"
+      },
+      {
+        "from": "l9-2",
+        "to": "l11-4"
+      },
+      {
+        "from": "l9-3",
+        "to": "l9-4"
+      },
+      {
+        "from": "l9-4",
+        "to": "l9-5"
+      },
+      {
+        "from": "l9-5",
+        "to": "l9-6"
+      },
+      {
+        "from": "l9-5",
+        "to": "l11-5"
+      },
+      {
+        "from": "l10-1",
+        "to": "l10-2"
+      },
+      {
+        "from": "l10-1",
+        "to": "l10-5"
+      },
+      {
+        "from": "l10-2",
+        "to": "l10-3"
+      },
+      {
+        "from": "l10-3",
+        "to": "l10-4"
+      },
+      {
+        "from": "l10-5",
+        "to": "l10-6"
+      },
+      {
+        "from": "l11-1",
+        "to": "l11-2"
+      },
+      {
+        "from": "l11-2",
+        "to": "l11-3"
+      },
+      {
+        "from": "l11-5",
+        "to": "l11-6"
+      }
+    ],
+    "sequence": [
+      "l1-1",
+      "l1-2",
+      "l1-3",
+      "l1-4",
+      "l1-5",
+      "l1-6",
+      "l1-7",
+      "l2-1",
+      "l2-2",
+      "l2-3",
+      "l2-4",
+      "l2-5",
+      "l2-6",
+      "l3-1",
+      "l3-2",
+      "l3-3",
+      "l3-4",
+      "l3-5",
+      "l3-6",
+      "l4-1",
+      "l4-2",
+      "l4-3",
+      "l4-4",
+      "l4-5",
+      "l5-1",
+      "l5-2",
+      "l5-3",
+      "l5-4",
+      "l5-5",
+      "l5-6",
+      "l5-7",
+      "l6-1",
+      "l6-2",
+      "l6-3",
+      "l6-4",
+      "l6-5",
+      "l7-1",
+      "l7-2",
+      "l7-3",
+      "l7-4",
+      "l8-1",
+      "l8-2",
+      "l8-3",
+      "l8-4",
+      "l8-5",
+      "l9-1",
+      "l9-2",
+      "l9-3",
+      "l9-4",
+      "l9-5",
+      "l9-6",
+      "l10-1",
+      "l10-2",
+      "l10-3",
+      "l10-4",
+      "l10-5",
+      "l10-6",
+      "l11-1",
+      "l11-2",
+      "l11-3",
+      "l11-4",
+      "l11-5",
+      "l11-6"
+    ]
+  }
+}

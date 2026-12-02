@@ -1,0 +1,63 @@
+L1.1 Classifying UTIs
+L1.2 UTI organisms
+L1.3 UTI risk factors
+L1.4 UTI manifestations
+L1.5 UTIs in older adults
+L1.6 Asymptomatic bacteriuria
+L1.7 Urinalysis and culture for UTI
+L2.1 Uncomplicated UTI treatment
+L2.2 Complicated and recurrent UTI
+L2.3 Phenazopyridine and nitrofurantoin
+L2.4 Preventing CAUTI
+L2.5 UTI self-care teaching
+L2.6 Preventing UTIs
+L3.1 Acute pyelonephritis
+L3.2 Diagnosing pyelonephritis
+L3.3 Treating pyelonephritis
+L3.4 Chronic pyelonephritis
+L3.5 Urethritis
+L3.6 Urethral diverticula and GU TB
+L4.1 Interstitial cystitis
+L4.2 IC manifestations and cystoscopy
+L4.3 IC treatment
+L4.4 IC nursing care
+L4.5 Case: interstitial cystitis
+L5.1 Glomerulonephritis
+L5.2 Post-streptococcal GN
+L5.3 Treating APSGN
+L5.4 Chronic glomerulonephritis
+L5.5 Anti-GBM disease and RPGN
+L5.6 Nephrotic syndrome
+L5.7 Nephrotic syndrome care
+L6.1 Urinary obstruction
+L6.2 Kidney stone formation
+L6.3 Types of kidney stones
+L6.4 Renal colic
+L6.5 Diagnosing kidney stones
+L7.1 Passing a kidney stone
+L7.2 Stone removal procedures
+L7.3 Preventing kidney stones
+L7.4 Ureteral and urethral strictures
+L8.1 Renal trauma
+L8.2 Nephrosclerosis
+L8.3 Renal artery stenosis and vein thrombosis
+L8.4 Polycystic kidney disease
+L8.5 Other inherited kidney diseases
+L9.1 Renal cell carcinoma
+L9.2 Kidney cancer treatment
+L9.3 Bladder cancer
+L9.4 Diagnosing bladder cancer
+L9.5 Bladder cancer surgery
+L9.6 Intravesical therapy
+L10.1 Incontinence is not normal aging
+L10.2 Types of incontinence
+L10.3 Incontinence assessment
+L10.4 Incontinence treatment
+L10.5 Urinary retention
+L10.6 Retention treatment
+L11.1 Catheter indications
+L11.2 Indwelling catheter care
+L11.3 Nephrostomy tube care
+L11.4 Nephrectomy care
+L11.5 Urinary diversions
+L11.6 Stoma and pouch care

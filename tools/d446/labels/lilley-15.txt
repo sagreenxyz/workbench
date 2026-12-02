@@ -1,0 +1,42 @@
+L1.1 Dopamine-acetylcholine imbalance
+L1.2 PD onset and diagnosis
+L1.3 Cardinal signs of PD
+L1.4 Dopamine loss before symptoms
+L1.5 On-off and dyskinesias
+L1.6 PD dementia and psychosis
+L2.1 PD treatment overview
+L2.2 Two drug strategies
+L2.3 Antiparkinson drug classes
+L2.4 Brand and generic switches
+L3.1 MAO-B inhibition
+L3.2 Selective MAO-B and tyramine
+L3.3 Selegiline and rasagiline use
+L3.4 MAO-B interactions
+L3.5 MAO-B adverse effects
+L4.1 Amantadine
+L4.2 Amantadine adverse effects
+L4.3 COMT inhibitors
+L4.4 Tolcapone hepatotoxicity
+L4.5 COMT adverse effects
+L5.1 Dopamine agonists
+L5.2 Bromocriptine
+L5.3 Non-ergot dopamine agonists
+L5.4 Dopamine agonist adverse effects
+L5.5 Dopamine agonist interactions
+L6.1 How carbidopa-levodopa works
+L6.2 Carbidopa-levodopa use
+L6.3 Levodopa contraindications
+L6.4 Levodopa adverse effects
+L6.5 Levodopa interactions
+L6.6 Levodopa and dietary protein
+L7.1 Anticholinergics in PD
+L7.2 Cholinergic versus anticholinergic
+L7.3 Benztropine
+L7.4 Anticholinergic cautions
+L7.5 Giving anticholinergics
+L8.1 Antiparkinson assessment
+L8.2 Exact dose timing
+L8.3 Managing drug effects
+L8.4 Antiparkinson teaching
+L8.5 Antiparkinson outcomes
+L8.6 Case: on-off fluctuations

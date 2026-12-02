@@ -1,0 +1,353 @@
+{
+  "format": "workbench-knowledge-space",
+  "version": 1,
+  "space": {
+    "id": "kst-d446-lilley-21",
+    "title": "Lilley Ch 21: Cholinergic-Blocking Drugs",
+    "description": "D446 Adult Health II, Section 6: Neurological. The knowledge units for Lilley chapter 21, Cholinergic-Blocking Drugs, in 5 lectures (the sections of this map, in the order of the Lilley Study Notes). Each concept's notes give the unit's full wording.",
+    "groups": [
+      {
+        "id": "l1",
+        "label": "How cholinergic blockers work"
+      },
+      {
+        "id": "l2",
+        "label": "Indications and drug profiles: atropine, glycopyrrolate, scopolamine"
+      },
+      {
+        "id": "l3",
+        "label": "GI and bladder antispasmodics and overactive bladder"
+      },
+      {
+        "id": "l4",
+        "label": "Contraindications, adverse effects, toxicity and interactions"
+      },
+      {
+        "id": "l5",
+        "label": "Nursing care for patients taking cholinergic blockers"
+      }
+    ],
+    "items": [
+      {
+        "id": "l1-1",
+        "label": "Muscarinic antagonist action",
+        "group": "l1",
+        "notes": "Competitive muscarinic antagonists; sympathetic effects dominate; little nicotinic effect\n\nFocus: Mechanism",
+        "x": 40,
+        "y": 76
+      },
+      {
+        "id": "l1-2",
+        "label": "Belladonna alkaloids versus synthetics",
+        "group": "l1",
+        "notes": "Belladonna alkaloids (atropine, scopolamine, hyoscyamine) vs synthetic agents (glycopyrrolate, oxybutynin, tolterodine, ipratropium, benztropine)\n\nFocus: Classes",
+        "x": 258,
+        "y": 76
+      },
+      {
+        "id": "l1-3",
+        "label": "Anticholinergic effects by system",
+        "group": "l1",
+        "notes": "Dose-dependent HR effects; CNS (less tremor; high-dose delirium); mydriasis, cycloplegia, ↑ IOP; ↓ GI motility; urinary retention; dry secretions; bronchodilation\n\nFocus: Effects",
+        "x": 265,
+        "y": 146
+      },
+      {
+        "id": "l1-4",
+        "label": "Anticholinergic memory aid",
+        "group": "l1",
+        "notes": "Hot as a hare, dry as a bone, blind as a bat, red as a beet, mad as a hatter, full as a flask\n\nFocus: Memory aid",
+        "x": 511,
+        "y": 155
+      },
+      {
+        "id": "l2-1",
+        "label": "Anticholinergic indications",
+        "group": "l2",
+        "notes": "Parkinson/EPS, bradycardia, bronchodilation, preoperative drying, IBS, overactive bladder, motion sickness\n\nFocus: Indications",
+        "x": 514,
+        "y": 264
+      },
+      {
+        "id": "l2-2",
+        "label": "Atropine",
+        "group": "l2",
+        "notes": "Atropine: bradycardia 0.5–1 mg IV q3–5 min (max 3 mg); organophosphate antidote; contraindicated in angle-closure glaucoma; Lomotil\n\nFocus: Atropine",
+        "x": 821,
+        "y": 317
+      },
+      {
+        "id": "l2-3",
+        "label": "Glycopyrrolate",
+        "group": "l2",
+        "notes": "Glycopyrrolate: preoperative secretion control; contraindications; syringe compatibility\n\nFocus: Glycopyrrolate",
+        "x": 802,
+        "y": 264
+      },
+      {
+        "id": "l2-4",
+        "label": "Scopolamine patch",
+        "group": "l2",
+        "notes": "Scopolamine patch: behind ear ≥ 4 h before travel, every 3 days; PONV timing; drowsiness, alcohol\n\nFocus: Scopolamine",
+        "x": 788,
+        "y": 370
+      },
+      {
+        "id": "l3-1",
+        "label": "Dicyclomine",
+        "group": "l3",
+        "notes": "Dicyclomine for IBS; contraindications (obstruction, MG, ileus, megacolon)\n\nFocus: Dicyclomine",
+        "x": 558,
+        "y": 471
+      },
+      {
+        "id": "l3-2",
+        "label": "Oxybutynin",
+        "group": "l3",
+        "notes": "Oxybutynin: OAB and neurogenic bladder; oral, ER, patch twice weekly; 1 h before or 2 h after meals\n\nFocus: Oxybutynin",
+        "x": 561,
+        "y": 524
+      },
+      {
+        "id": "l3-3",
+        "label": "Tolterodine",
+        "group": "l3",
+        "notes": "Tolterodine with food; halve dose with liver disease or CYP3A4 inhibitors\n\nFocus: Tolterodine",
+        "x": 812,
+        "y": 541
+      },
+      {
+        "id": "l3-4",
+        "label": "Bladder-selective antimuscarinics",
+        "group": "l3",
+        "notes": "Bladder-selective drugs (solifenacin, darifenacin, trospium, fesoterodine) cause less dry mouth; β3 agonists aren't anticholinergic\n\nFocus: Newer",
+        "x": 793,
+        "y": 471
+      },
+      {
+        "id": "l3-5",
+        "label": "Overactive bladder in older adults",
+        "group": "l3",
+        "notes": "OAB in older adults: ask directly; nondrug options (limit caffeine, bladder diary, Kegels, timed voiding)\n\nFocus: OAB",
+        "x": 1015,
+        "y": 471
+      },
+      {
+        "id": "l4-1",
+        "label": "Anticholinergic contraindications",
+        "group": "l4",
+        "notes": "Angle-closure glaucoma, acute asthma, MG, tachycardia/ischemia, GI/GU obstruction including BPH, ileus, megacolon\n\nFocus: Contraindications",
+        "x": 794,
+        "y": 748
+      },
+      {
+        "id": "l4-2",
+        "label": "Anticholinergic adverse effects",
+        "group": "l4",
+        "notes": "Tachycardia, CNS confusion and delirium, blurred vision, dry mouth, constipation, retention, hyperthermia\n\nFocus: Adverse",
+        "x": 523,
+        "y": 642
+      },
+      {
+        "id": "l4-3",
+        "label": "High-risk groups",
+        "group": "l4",
+        "notes": "Older adults (delirium), infants, Down syndrome, brain damage\n\nFocus: High risk",
+        "x": 795,
+        "y": 818
+      },
+      {
+        "id": "l4-4",
+        "label": "Anticholinergic toxicity",
+        "group": "l4",
+        "notes": "Delirium, hyperthermia, dysrhythmias; supportive, ECG, charcoal within 1 h; physostigmine for extreme cases\n\nFocus: Overdose",
+        "x": 776,
+        "y": 642
+      },
+      {
+        "id": "l4-5",
+        "label": "Anticholinergic interactions",
+        "group": "l4",
+        "notes": "Additive with antihistamines, TCAs, phenothiazines, amantadine; digoxin; CNS depressants; CYP3A4 and tolterodine\n\nFocus: Interactions",
+        "x": 762,
+        "y": 695
+      },
+      {
+        "id": "l5-1",
+        "label": "Anticholinergic assessment",
+        "group": "l5",
+        "notes": "Medication history; screen glaucoma, GERD, obstruction, BPH, MG, heart disease; OAB pattern; close monitoring of old and young\n\nFocus: Assessment",
+        "x": 1013,
+        "y": 1078
+      },
+      {
+        "id": "l5-2",
+        "label": "Giving anticholinergics",
+        "group": "l5",
+        "notes": "Same time daily with fluids; eye drops with canthus pressure; meal timing by drug; patch site care and rotation\n\nFocus: Administration",
+        "x": 1028,
+        "y": 972
+      },
+      {
+        "id": "l5-3",
+        "label": "Atropine dose safety",
+        "group": "l5",
+        "notes": "Atropine 0.5 mg from 1 mg/mL = 0.5 mL; 5 mL = tenfold error; monitor and notify\n\nFocus: Calculation",
+        "x": 1035,
+        "y": 919
+      },
+      {
+        "id": "l5-4",
+        "label": "Anticholinergic teaching",
+        "group": "l5",
+        "notes": "Dry mouth and dental care, constipation, heat avoidance, sunglasses, no driving if drowsy, check new drugs, report retention\n\nFocus: Teaching",
+        "x": 772,
+        "y": 919
+      },
+      {
+        "id": "l5-5",
+        "label": "Anticholinergic outcomes",
+        "group": "l5",
+        "notes": "Less tremor, GI pain, fewer accidents, fewer secretions; watch toxicity\n\nFocus: Evaluation",
+        "x": 1020,
+        "y": 1131
+      },
+      {
+        "id": "l5-6",
+        "label": "Case: scopolamine patch",
+        "group": "l5",
+        "notes": "Case J.: scopolamine patch screening, alcohol, mydriasis, don't reuse patch\n\nFocus: Application",
+        "x": 1021,
+        "y": 1025
+      }
+    ],
+    "edges": [
+      {
+        "from": "l1-1",
+        "to": "l1-2"
+      },
+      {
+        "from": "l1-1",
+        "to": "l1-3"
+      },
+      {
+        "from": "l1-3",
+        "to": "l1-4"
+      },
+      {
+        "from": "l1-3",
+        "to": "l2-1"
+      },
+      {
+        "from": "l1-3",
+        "to": "l3-1"
+      },
+      {
+        "from": "l1-3",
+        "to": "l3-2"
+      },
+      {
+        "from": "l1-3",
+        "to": "l4-1"
+      },
+      {
+        "from": "l1-3",
+        "to": "l4-2"
+      },
+      {
+        "from": "l2-1",
+        "to": "l2-2"
+      },
+      {
+        "from": "l2-1",
+        "to": "l2-3"
+      },
+      {
+        "from": "l2-1",
+        "to": "l2-4"
+      },
+      {
+        "from": "l2-2",
+        "to": "l5-3"
+      },
+      {
+        "from": "l2-4",
+        "to": "l5-6"
+      },
+      {
+        "from": "l3-2",
+        "to": "l3-3"
+      },
+      {
+        "from": "l3-2",
+        "to": "l3-4"
+      },
+      {
+        "from": "l3-3",
+        "to": "l5-2"
+      },
+      {
+        "from": "l3-4",
+        "to": "l3-5"
+      },
+      {
+        "from": "l4-1",
+        "to": "l5-1"
+      },
+      {
+        "from": "l4-2",
+        "to": "l4-3"
+      },
+      {
+        "from": "l4-2",
+        "to": "l4-4"
+      },
+      {
+        "from": "l4-2",
+        "to": "l4-5"
+      },
+      {
+        "from": "l4-2",
+        "to": "l5-4"
+      },
+      {
+        "from": "l4-3",
+        "to": "l5-1"
+      },
+      {
+        "from": "l5-4",
+        "to": "l5-5"
+      },
+      {
+        "from": "l5-4",
+        "to": "l5-6"
+      }
+    ],
+    "sequence": [
+      "l1-1",
+      "l1-2",
+      "l1-3",
+      "l1-4",
+      "l2-1",
+      "l2-2",
+      "l2-3",
+      "l2-4",
+      "l3-1",
+      "l3-2",
+      "l3-3",
+      "l3-4",
+      "l3-5",
+      "l4-1",
+      "l4-2",
+      "l4-3",
+      "l4-4",
+      "l4-5",
+      "l5-1",
+      "l5-2",
+      "l5-3",
+      "l5-4",
+      "l5-5",
+      "l5-6"
+    ]
+  }
+}

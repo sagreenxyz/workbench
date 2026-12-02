@@ -1,0 +1,849 @@
+{
+  "format": "workbench-knowledge-space",
+  "version": 1,
+  "space": {
+    "id": "kst-d446-lewis-62",
+    "title": "Lewis Ch 62: Stroke",
+    "description": "D446 Adult Health II, Section 6: Neurological. The knowledge units for Lewis chapter 62, Stroke, in 9 lectures (the sections of this map, in the order of the Lewis Study Notes). Each concept's notes give the unit's full wording.",
+    "groups": [
+      {
+        "id": "l1",
+        "label": "Stroke: what it is and who is at risk"
+      },
+      {
+        "id": "l2",
+        "label": "Transient ischemic attack and the types of stroke"
+      },
+      {
+        "id": "l3",
+        "label": "Clinical manifestations of stroke"
+      },
+      {
+        "id": "l4",
+        "label": "Diagnosing stroke and preventing recurrence"
+      },
+      {
+        "id": "l5",
+        "label": "Acute care of ischemic stroke"
+      },
+      {
+        "id": "l6",
+        "label": "Acute care of hemorrhagic stroke"
+      },
+      {
+        "id": "l7",
+        "label": "Acute nursing care of the patient with a stroke"
+      },
+      {
+        "id": "l8",
+        "label": "Communication, perceptual deficits and coping"
+      },
+      {
+        "id": "l9",
+        "label": "Rehabilitation and life after stroke"
+      }
+    ],
+    "items": [
+      {
+        "id": "l1-1",
+        "label": "Stroke defined",
+        "group": "l1",
+        "notes": "Stroke = brain cell death from ischemia or hemorrhage; a \"brain attack\"; leading cause of long-term disability\n\nFocus: Concept",
+        "x": 40,
+        "y": 317
+      },
+      {
+        "id": "l1-2",
+        "label": "FAST and onset time",
+        "group": "l1",
+        "notes": "FAST (face, arm, speech, time); call 911 even if signs resolve; note symptom onset; other sudden signs\n\nFocus: Recognition",
+        "x": 230,
+        "y": 423
+      },
+      {
+        "id": "l1-3",
+        "label": "Cerebral blood flow needs",
+        "group": "l1",
+        "notes": "Brain needs ~750–1,000 mL/min (20% of CO); no flow → cell death in ~5 min; flow depends on BP, CO, viscosity\n\nFocus: Physiology",
+        "x": 212,
+        "y": 370
+      },
+      {
+        "id": "l1-4",
+        "label": "Nonmodifiable stroke risk",
+        "group": "l1",
+        "notes": "Nonmodifiable risk: age, sex, race (Black adults ~2× rate), family history; screen for familial aneurysm\n\nFocus: Risk",
+        "x": 214,
+        "y": 317
+      },
+      {
+        "id": "l1-5",
+        "label": "Modifiable stroke risk",
+        "group": "l1",
+        "notes": "Modifiable risk (~90%): hypertension most important (SBP < 140), AF (~25% of strokes), diabetes, smoking, obesity, inactivity, alcohol, cocaine, others\n\nFocus: Risk",
+        "x": 469,
+        "y": 317
+      },
+      {
+        "id": "l1-6",
+        "label": "Stroke prevention teaching",
+        "group": "l1",
+        "notes": "Prevention teaching: diet, weight, glucose, no tobacco, moderate alcohol, SBP < 140, 150 min/week exercise, cardiac adherence\n\nFocus: Prevention",
+        "x": 696,
+        "y": 317
+      },
+      {
+        "id": "l2-1",
+        "label": "Transient ischemic attack",
+        "group": "l2",
+        "notes": "TIA: transient ischemia without infarct (< 1 h); ⅓ go on to stroke; treat as an emergency\n\nFocus: TIA",
+        "x": 456,
+        "y": 110
+      },
+      {
+        "id": "l2-2",
+        "label": "Carotid versus vertebrobasilar signs",
+        "group": "l2",
+        "notes": "Carotid signs (amaurosis fugax, unilateral weakness, aphasia) vs vertebrobasilar signs (vertigo, diplopia, dysarthria, ataxia)\n\nFocus: TIA signs",
+        "x": 715,
+        "y": 76
+      },
+      {
+        "id": "l2-3",
+        "label": "ABCD2 score",
+        "group": "l2",
+        "notes": "ABCD2 score (age, BP, clinical features, duration, diabetes); ≥ 4 usually means admission\n\nFocus: ABCD2",
+        "x": 739,
+        "y": 146
+      },
+      {
+        "id": "l2-4",
+        "label": "Thrombotic versus embolic stroke",
+        "group": "l2",
+        "notes": "Thrombotic (most common; during sleep, after TIAs, stepwise) vs embolic (sudden, during activity, cardiac source)\n\nFocus: Ischemic",
+        "x": 695,
+        "y": 199
+      },
+      {
+        "id": "l2-5",
+        "label": "Intracerebral versus subarachnoid hemorrhage",
+        "group": "l2",
+        "notes": "Intracerebral hemorrhage (hypertension; sudden, falling LOC; high mortality) vs SAH (aneurysm; \"worst headache of my life\")\n\nFocus: Hemorrhagic",
+        "x": 211,
+        "y": 199
+      },
+      {
+        "id": "l2-6",
+        "label": "Hemorrhage by site",
+        "group": "l2",
+        "notes": "Hemorrhage by site: putamen, thalamus, cerebellum, pons (most serious)\n\nFocus: Location",
+        "x": 474,
+        "y": 163
+      },
+      {
+        "id": "l2-7",
+        "label": "SAH complications",
+        "group": "l2",
+        "notes": "SAH complications: rebleeding, vasospasm (days 6–10), hydrocephalus\n\nFocus: SAH",
+        "x": 477,
+        "y": 216
+      },
+      {
+        "id": "l3-1",
+        "label": "Deficits by artery",
+        "group": "l3",
+        "notes": "Deficits by artery: ACA (leg > arm), MCA (arm/face > leg, aphasia or neglect), PCA (vision), vertebrobasilar (CN, coma)\n\nFocus: By artery",
+        "x": 980,
+        "y": 924
+      },
+      {
+        "id": "l3-2",
+        "label": "Left versus right brain stroke",
+        "group": "l3",
+        "notes": "Left brain: right hemiplegia, aphasia, slow and cautious; right brain: left hemiplegia, neglect, impulsive, denies deficits\n\nFocus: Sides",
+        "x": 1220,
+        "y": 977
+      },
+      {
+        "id": "l3-3",
+        "label": "Motor deficits",
+        "group": "l3",
+        "notes": "Contralateral weakness; flaccid then spastic; typical posture; airway, swallow and self-care affected\n\nFocus: Motor",
+        "x": 1245,
+        "y": 924
+      },
+      {
+        "id": "l3-4",
+        "label": "Aphasia versus dysarthria",
+        "group": "l3",
+        "notes": "Broca (expressive), Wernicke (receptive), global aphasia vs dysarthria\n\nFocus: Language",
+        "x": 1455,
+        "y": 1047
+      },
+      {
+        "id": "l3-5",
+        "label": "Affect, cognition and perception",
+        "group": "l3",
+        "notes": "Emotional lability, depression; cognitive deficits; neglect, homonymous hemianopsia, agnosia, apraxia\n\nFocus: Other",
+        "x": 1472,
+        "y": 924
+      },
+      {
+        "id": "l3-6",
+        "label": "Elimination after stroke",
+        "group": "l3",
+        "notes": "Early urgency and incontinence (usually temporary), constipation, functional incontinence\n\nFocus: Elimination",
+        "x": 1465,
+        "y": 994
+      },
+      {
+        "id": "l3-7",
+        "label": "Case: emotional lability",
+        "group": "l3",
+        "notes": "Case: crying at meals = emotional lability; teach family; distraction, adaptive utensils, referrals\n\nFocus: Application",
+        "x": 1710,
+        "y": 933
+      },
+      {
+        "id": "l4-1",
+        "label": "Onset time and noncontrast CT",
+        "group": "l4",
+        "notes": "Time of onset and immediate noncontrast CT (rules out hemorrhage) decide treatment\n\nFocus: Priority",
+        "x": 947,
+        "y": 173
+      },
+      {
+        "id": "l4-2",
+        "label": "Vascular imaging",
+        "group": "l4",
+        "notes": "CTA/MRA, perfusion imaging, angiography (risks), carotid duplex, transcranial Doppler\n\nFocus: Imaging",
+        "x": 1235,
+        "y": 76
+      },
+      {
+        "id": "l4-3",
+        "label": "Stroke labs and cardiac tests",
+        "group": "l4",
+        "notes": "ECG, echo, troponin; coags, CBC, glucose (treat hypoglycemia), lipids; LP for SAH only without raised ICP\n\nFocus: Workup",
+        "x": 1215,
+        "y": 269
+      },
+      {
+        "id": "l4-4",
+        "label": "Drugs to prevent recurrence",
+        "group": "l4",
+        "notes": "Antiplatelets first-line (aspirin, clopidogrel, dipyridamole/aspirin); anticoagulants (warfarin, DOACs) for AF; statins\n\nFocus: Prevention",
+        "x": 945,
+        "y": 243
+      },
+      {
+        "id": "l4-5",
+        "label": "Procedures to prevent recurrence",
+        "group": "l4",
+        "notes": "Carotid endarterectomy, stenting with filter, left atrial appendage occlusion, PFO closure; post-procedure checks\n\nFocus: Procedures",
+        "x": 1219,
+        "y": 199
+      },
+      {
+        "id": "l4-6",
+        "label": "Stroke centers and timelines",
+        "group": "l4",
+        "notes": "Stroke centers; door-to-needle goals (MD 10 min, CT 25, read 45, lytic 60); stroke core measures\n\nFocus: Systems",
+        "x": 1229,
+        "y": 129
+      },
+      {
+        "id": "l5-1",
+        "label": "Initial ischemic stroke care",
+        "group": "l5",
+        "notes": "ABCs, SpO2 ≥ 95%, IV NS, glucose check, CT, HOB 30°, seizure precautions, NPO until swallow screen; NIHSS monitoring\n\nFocus: Emergency",
+        "x": 1205,
+        "y": 1355
+      },
+      {
+        "id": "l5-2",
+        "label": "Blood pressure targets",
+        "group": "l5",
+        "notes": "No lytic: treat BP only > 220/120; before tPA < 185/110, then ≤ 180/105 for 24 h; IV labetalol or nicardipine\n\nFocus: BP",
+        "x": 1466,
+        "y": 1302
+      },
+      {
+        "id": "l5-3",
+        "label": "Fluids, glucose and ICP",
+        "group": "l5",
+        "notes": "Hydrate without overload; avoid D5W; watch SIADH and glucose; ICP measures (HOB, alignment, normothermia)\n\nFocus: Fluids/ICP",
+        "x": 1464,
+        "y": 1355
+      },
+      {
+        "id": "l5-4",
+        "label": "tPA for ischemic stroke",
+        "group": "l5",
+        "notes": "tPA: plasminogen → plasmin; IV within 3–4.5 h (intra-arterial within 6 h); screening exclusions\n\nFocus: tPA",
+        "x": 1711,
+        "y": 1302
+      },
+      {
+        "id": "l5-5",
+        "label": "Bleeding on tPA",
+        "group": "l5",
+        "notes": "Sudden LOC drop, headache, vomiting or rising BP on tPA = intracranial bleed: stop infusion, notify provider\n\nFocus: Safety",
+        "x": 1981,
+        "y": 1302
+      },
+      {
+        "id": "l5-6",
+        "label": "Mechanical thrombectomy",
+        "group": "l5",
+        "notes": "Mechanical thrombectomy (stent retriever) for large-vessel occlusion\n\nFocus: Thrombectomy",
+        "x": 1947,
+        "y": 1355
+      },
+      {
+        "id": "l5-7",
+        "label": "Antithrombotics after stroke",
+        "group": "l5",
+        "notes": "No heparin acutely; aspirin within 24–48 h; later antiplatelets, AF anticoagulation, statins\n\nFocus: Antithrombotics",
+        "x": 1201,
+        "y": 1302
+      },
+      {
+        "id": "l6-1",
+        "label": "Initial hemorrhagic stroke care",
+        "group": "l6",
+        "notes": "No anticoagulants or antiplatelets; SBP < ~160; seizure prophylaxis as needed; ICP management\n\nFocus: Drugs",
+        "x": 1704,
+        "y": 1184
+      },
+      {
+        "id": "l6-2",
+        "label": "Surgery for hemorrhage",
+        "group": "l6",
+        "notes": "Hematoma removal (cerebellar > 3 cm); AVM resection or embolization; aneurysm clipping or coiling\n\nFocus: Surgery",
+        "x": 1955,
+        "y": 1148
+      },
+      {
+        "id": "l6-3",
+        "label": "Preventing vasospasm",
+        "group": "l6",
+        "notes": "After aneurysm secured: hypertension, volume expansion, hemodilution to counter vasospasm\n\nFocus: Vasospasm",
+        "x": 2193,
+        "y": 1148
+      },
+      {
+        "id": "l6-4",
+        "label": "SAH nursing care",
+        "group": "l6",
+        "notes": "Prevent rebleeding (minimize coughing/suction, quiet room); nimodipine for vasospasm; ventriculostomy for hydrocephalus\n\nFocus: SAH care",
+        "x": 726,
+        "y": 1148
+      },
+      {
+        "id": "l6-5",
+        "label": "Nimodipine",
+        "group": "l6",
+        "notes": "Nimodipine: check BP and apical pulse; hold if HR ≤ 60 or SBP ≤ 90\n\nFocus: Drug alert",
+        "x": 998,
+        "y": 1148
+      },
+      {
+        "id": "l6-6",
+        "label": "Early rehabilitation",
+        "group": "l6",
+        "notes": "Rehabilitation begins as soon as stable; physiatrist\n\nFocus: Rehab",
+        "x": 1972,
+        "y": 1201
+      },
+      {
+        "id": "l7-1",
+        "label": "Stroke assessment and NIHSS",
+        "group": "l7",
+        "notes": "Primary assessment, history when stable; NIHSS (15 items, 0–42; higher = worse)\n\nFocus: Assessment",
+        "x": 1464,
+        "y": 235
+      },
+      {
+        "id": "l7-2",
+        "label": "Airway in stroke",
+        "group": "l7",
+        "notes": "Priority: airway, O2, suction, positioning; intubation for brainstem/hemorrhagic stroke; NPO until swallow screen\n\nFocus: Respiratory",
+        "x": 1733,
+        "y": 76
+      },
+      {
+        "id": "l7-3",
+        "label": "Neuro and cardiovascular monitoring",
+        "group": "l7",
+        "notes": "Frequent LOC, pupil, strength checks; falling LOC = rising ICP; VS, I&O, orthostatics; VTE prevention\n\nFocus: Neuro/CV",
+        "x": 1703,
+        "y": 288
+      },
+      {
+        "id": "l7-4",
+        "label": "Positioning and ROM",
+        "group": "l7",
+        "notes": "Passive ROM day 1; trochanter roll, hand cones, shoulder support; never pull affected arm; foot-drop prevention\n\nFocus: Musculoskeletal",
+        "x": 1472,
+        "y": 305
+      },
+      {
+        "id": "l7-5",
+        "label": "Skin protection",
+        "group": "l7",
+        "notes": "Reposition ≥ q2h; affected side only 30 min; pressure relief, float heels\n\nFocus: Skin",
+        "x": 1736,
+        "y": 235
+      },
+      {
+        "id": "l7-6",
+        "label": "Bowel care after stroke",
+        "group": "l7",
+        "notes": "Constipation management; enemas last resort (vagal → ICP); bowel program after breakfast\n\nFocus: Bowel",
+        "x": 1711,
+        "y": 129
+      },
+      {
+        "id": "l7-7",
+        "label": "Bladder care after stroke",
+        "group": "l7",
+        "notes": "Avoid indwelling catheters; intermittent cath and bladder scan; retraining (fluids 7–7, toilet q2h)\n\nFocus: Bladder",
+        "x": 1706,
+        "y": 182
+      },
+      {
+        "id": "l7-8",
+        "label": "Dysphagia screening and feeding",
+        "group": "l7",
+        "notes": "Speech therapy swallow eval within 24 h; bedside gag check; high Fowler's, chin tuck, unaffected side, check pocketing; thickened liquids; PEG if persistent\n\nFocus: Swallowing",
+        "x": 1951,
+        "y": 76
+      },
+      {
+        "id": "l8-1",
+        "label": "Communicating with aphasia",
+        "group": "l8",
+        "notes": "Aphasia communication: reduce distractions, adult tone, one idea, yes/no, wait, gestures and boards, don't pretend to understand\n\nFocus: Aphasia",
+        "x": 1719,
+        "y": 753
+      },
+      {
+        "id": "l8-2",
+        "label": "Right brain stroke care",
+        "group": "l8",
+        "notes": "Right brain stroke: impulsive, injury risk; simple verbal steps, clutter-free, cue neglected side\n\nFocus: Right brain",
+        "x": 1467,
+        "y": 770
+      },
+      {
+        "id": "l8-3",
+        "label": "Left brain stroke care",
+        "group": "l8",
+        "notes": "Left brain stroke: slow and cautious, aware; nonverbal cues and demonstration\n\nFocus: Left brain",
+        "x": 1471,
+        "y": 823
+      },
+      {
+        "id": "l8-4",
+        "label": "Homonymous hemianopsia",
+        "group": "l8",
+        "notes": "Homonymous hemianopsia: items in intact field first, then teach scanning toward the blind side\n\nFocus: Hemianopsia",
+        "x": 1698,
+        "y": 823
+      },
+      {
+        "id": "l8-5",
+        "label": "Safety with perceptual deficits",
+        "group": "l8",
+        "notes": "Close observation, low bed, avoid restraints; eye patch for diplopia; eye protection if no corneal reflex\n\nFocus: Safety",
+        "x": 1713,
+        "y": 683
+      },
+      {
+        "id": "l8-6",
+        "label": "Family coping",
+        "group": "l8",
+        "notes": "Family coping: repeat explanations, daily updates, family meetings, advance directives, social services\n\nFocus: Family",
+        "x": 1987,
+        "y": 762
+      },
+      {
+        "id": "l9-1",
+        "label": "Stroke rehabilitation planning",
+        "group": "l9",
+        "notes": "Most recovery in 6 months; early discharge planning; setting depends on needs; equipment and community resources\n\nFocus: Transitions",
+        "x": 1720,
+        "y": 547
+      },
+      {
+        "id": "l9-2",
+        "label": "Rehabilitation team",
+        "group": "l9",
+        "notes": "PT (mobility), OT (ADLs, cognition-perception), speech (communication, swallow); rehab nurse coordinates\n\nFocus: Team",
+        "x": 1971,
+        "y": 582
+      },
+      {
+        "id": "l9-3",
+        "label": "Recovery and mobility training",
+        "group": "l9",
+        "notes": "Recovery signs (spasticity within ~48 h = progress); balance training; bed-to-chair transfer to strong side, block knees\n\nFocus: Motor",
+        "x": 1713,
+        "y": 477
+      },
+      {
+        "id": "l9-4",
+        "label": "Therapy approaches",
+        "group": "l9",
+        "notes": "Bobath method; constraint-induced movement therapy; assistive devices\n\nFocus: Methods",
+        "x": 1966,
+        "y": 529
+      },
+      {
+        "id": "l9-5",
+        "label": "Emotional recovery",
+        "group": "l9",
+        "notes": "Grief, depression, fear of recurrence; emotional lability: distract, explain, calm, never scold\n\nFocus: Emotions",
+        "x": 1723,
+        "y": 424
+      },
+      {
+        "id": "l9-6",
+        "label": "Caregivers and sexuality",
+        "group": "l9",
+        "notes": "Caregiver strain, maladaptive dependence; sexuality discussion; support groups and organizations\n\nFocus: Family",
+        "x": 1953,
+        "y": 476
+      },
+      {
+        "id": "l9-7",
+        "label": "Case: hemorrhage into tumor",
+        "group": "l9",
+        "notes": "Case J.K.: hemorrhage into tumor bed; ICP, BP, swallow; neglect and hemianopsia safety; aphasia; referrals\n\nFocus: Application",
+        "x": 1959,
+        "y": 406
+      }
+    ],
+    "edges": [
+      {
+        "from": "l1-1",
+        "to": "l1-2"
+      },
+      {
+        "from": "l1-1",
+        "to": "l1-3"
+      },
+      {
+        "from": "l1-1",
+        "to": "l1-4"
+      },
+      {
+        "from": "l1-1",
+        "to": "l2-5"
+      },
+      {
+        "from": "l1-2",
+        "to": "l2-1"
+      },
+      {
+        "from": "l1-4",
+        "to": "l1-5"
+      },
+      {
+        "from": "l1-5",
+        "to": "l1-6"
+      },
+      {
+        "from": "l2-1",
+        "to": "l2-2"
+      },
+      {
+        "from": "l2-1",
+        "to": "l2-3"
+      },
+      {
+        "from": "l2-1",
+        "to": "l2-4"
+      },
+      {
+        "from": "l2-4",
+        "to": "l3-1"
+      },
+      {
+        "from": "l2-4",
+        "to": "l4-1"
+      },
+      {
+        "from": "l2-4",
+        "to": "l4-4"
+      },
+      {
+        "from": "l2-5",
+        "to": "l2-6"
+      },
+      {
+        "from": "l2-5",
+        "to": "l2-7"
+      },
+      {
+        "from": "l2-5",
+        "to": "l4-1"
+      },
+      {
+        "from": "l2-7",
+        "to": "l6-3"
+      },
+      {
+        "from": "l2-7",
+        "to": "l6-4"
+      },
+      {
+        "from": "l3-1",
+        "to": "l3-2"
+      },
+      {
+        "from": "l3-1",
+        "to": "l3-3"
+      },
+      {
+        "from": "l3-2",
+        "to": "l3-4"
+      },
+      {
+        "from": "l3-2",
+        "to": "l3-5"
+      },
+      {
+        "from": "l3-2",
+        "to": "l8-2"
+      },
+      {
+        "from": "l3-2",
+        "to": "l8-3"
+      },
+      {
+        "from": "l3-3",
+        "to": "l3-6"
+      },
+      {
+        "from": "l3-3",
+        "to": "l7-4"
+      },
+      {
+        "from": "l3-4",
+        "to": "l8-1"
+      },
+      {
+        "from": "l3-5",
+        "to": "l3-7"
+      },
+      {
+        "from": "l3-5",
+        "to": "l8-4"
+      },
+      {
+        "from": "l3-5",
+        "to": "l9-5"
+      },
+      {
+        "from": "l3-6",
+        "to": "l7-6"
+      },
+      {
+        "from": "l3-6",
+        "to": "l7-7"
+      },
+      {
+        "from": "l4-1",
+        "to": "l4-2"
+      },
+      {
+        "from": "l4-1",
+        "to": "l4-3"
+      },
+      {
+        "from": "l4-1",
+        "to": "l4-6"
+      },
+      {
+        "from": "l4-1",
+        "to": "l5-1"
+      },
+      {
+        "from": "l4-3",
+        "to": "l5-4"
+      },
+      {
+        "from": "l4-4",
+        "to": "l4-5"
+      },
+      {
+        "from": "l4-4",
+        "to": "l5-7"
+      },
+      {
+        "from": "l5-1",
+        "to": "l5-2"
+      },
+      {
+        "from": "l5-1",
+        "to": "l5-3"
+      },
+      {
+        "from": "l5-1",
+        "to": "l7-1"
+      },
+      {
+        "from": "l5-2",
+        "to": "l5-4"
+      },
+      {
+        "from": "l5-3",
+        "to": "l6-1"
+      },
+      {
+        "from": "l5-4",
+        "to": "l5-5"
+      },
+      {
+        "from": "l5-4",
+        "to": "l5-6"
+      },
+      {
+        "from": "l6-1",
+        "to": "l6-2"
+      },
+      {
+        "from": "l6-1",
+        "to": "l6-6"
+      },
+      {
+        "from": "l6-1",
+        "to": "l9-7"
+      },
+      {
+        "from": "l6-2",
+        "to": "l6-3"
+      },
+      {
+        "from": "l6-4",
+        "to": "l6-5"
+      },
+      {
+        "from": "l7-1",
+        "to": "l7-2"
+      },
+      {
+        "from": "l7-1",
+        "to": "l7-3"
+      },
+      {
+        "from": "l7-1",
+        "to": "l9-1"
+      },
+      {
+        "from": "l7-2",
+        "to": "l7-8"
+      },
+      {
+        "from": "l7-4",
+        "to": "l7-5"
+      },
+      {
+        "from": "l7-4",
+        "to": "l9-3"
+      },
+      {
+        "from": "l8-1",
+        "to": "l8-6"
+      },
+      {
+        "from": "l8-1",
+        "to": "l9-7"
+      },
+      {
+        "from": "l8-2",
+        "to": "l8-5"
+      },
+      {
+        "from": "l8-4",
+        "to": "l9-7"
+      },
+      {
+        "from": "l9-1",
+        "to": "l9-2"
+      },
+      {
+        "from": "l9-3",
+        "to": "l9-4"
+      },
+      {
+        "from": "l9-5",
+        "to": "l9-6"
+      }
+    ],
+    "sequence": [
+      "l1-1",
+      "l1-2",
+      "l1-3",
+      "l1-4",
+      "l1-5",
+      "l1-6",
+      "l2-1",
+      "l2-2",
+      "l2-3",
+      "l2-4",
+      "l2-5",
+      "l2-6",
+      "l2-7",
+      "l3-1",
+      "l3-2",
+      "l3-3",
+      "l3-4",
+      "l3-5",
+      "l3-6",
+      "l3-7",
+      "l4-1",
+      "l4-2",
+      "l4-3",
+      "l4-4",
+      "l4-5",
+      "l4-6",
+      "l5-1",
+      "l5-2",
+      "l5-3",
+      "l5-4",
+      "l5-5",
+      "l5-6",
+      "l5-7",
+      "l6-1",
+      "l6-2",
+      "l6-3",
+      "l6-4",
+      "l6-5",
+      "l6-6",
+      "l7-1",
+      "l7-2",
+      "l7-3",
+      "l7-4",
+      "l7-5",
+      "l7-6",
+      "l7-7",
+      "l7-8",
+      "l8-1",
+      "l8-2",
+      "l8-3",
+      "l8-4",
+      "l8-5",
+      "l8-6",
+      "l9-1",
+      "l9-2",
+      "l9-3",
+      "l9-4",
+      "l9-5",
+      "l9-6",
+      "l9-7"
+    ]
+  }
+}

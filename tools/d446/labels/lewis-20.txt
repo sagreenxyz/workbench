@@ -1,0 +1,41 @@
+L1.1 PACU goals
+L1.2 PACU phases and fast tracking
+L1.3 Anesthesia handoff
+L1.4 Initial PACU assessment
+L1.5 After regional anesthesia
+L1.6 Postop problems and team roles
+L2.1 Pulmonary complication risk
+L2.2 Airway and breathing problems
+L2.3 Opioid respiratory monitoring
+L2.4 Respiratory complication signs
+L2.5 Signs of poor oxygenation
+L2.6 Positioning for airway safety
+L2.7 Respiratory interventions
+L3.1 Postop cardiovascular problems
+L3.2 Postop vital sign limits
+L3.3 Treating BP and rhythm problems
+L3.4 Postop fluid retention
+L3.5 Postop VTE prevention
+L3.6 Syncope and early ambulation
+L4.1 Postop delirium and emergence
+L4.2 Neurologic safety measures
+L4.3 Postop pain assessment
+L4.4 Multimodal analgesia
+L4.5 PCA and epidural analgesia
+L4.6 Postop hypothermia
+L4.7 Postop fever timeline
+L4.8 Warming and fever workup
+L5.1 Postop GI problems
+L5.2 GI assessment and diet
+L5.3 Postop urinary problems
+L5.4 Urine output and voiding
+L5.5 Surgical site infection
+L5.6 Wound drainage changes
+L5.7 Expected drain outputs
+L5.8 Dressings and drains
+L6.1 PACU discharge criteria
+L6.2 Handoff to the unit
+L6.3 Ambulatory discharge
+L6.4 Postop discharge teaching
+L6.5 Older adults after surgery
+L6.6 Case: hip replacement

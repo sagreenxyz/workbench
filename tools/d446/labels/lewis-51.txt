@@ -1,0 +1,53 @@
+L1.1 Acute kidney injury
+L1.2 AKI versus CKD
+L1.3 Prerenal AKI
+L1.4 Intrarenal AKI
+L1.5 Postrenal AKI
+L1.6 RIFLE staging
+L2.1 Oliguric phase
+L2.2 Fluid and acid-base effects in AKI
+L2.3 Hyperkalemia in AKI
+L2.4 Infection and waste products in AKI
+L2.5 Diuretic phase
+L2.6 Recovery phase
+L2.7 Diagnosing AKI
+L3.1 Fluid management in AKI
+L3.2 Treating hyperkalemia
+L3.3 Renal replacement indications
+L3.4 Nutrition in AKI
+L3.5 AKI nursing assessment
+L3.6 Preventing AKI
+L4.1 Chronic kidney disease
+L4.2 CKD stages
+L4.3 CKD risk factors
+L4.4 Uremia and metabolic effects
+L4.5 Hematologic and cardiovascular effects
+L4.6 Other body system effects of CKD
+L4.7 CKD-mineral and bone disorder
+L4.8 Diagnosing CKD
+L5.1 BP control in CKD
+L5.2 Managing mineral and bone disorder
+L5.3 Managing anemia of CKD
+L5.4 Lipids and drug dosing in CKD
+L5.5 Diet in CKD
+L5.6 CKD teaching
+L5.7 Case: stage 3b CKD
+L6.1 When to start dialysis
+L6.2 Dialysis principles
+L6.3 PD versus HD
+L6.4 PD catheter care
+L6.5 PD exchange cycle
+L6.6 PD complications
+L7.1 Hemodialysis vascular access
+L7.2 Access complications
+L7.3 Protecting the access arm
+L7.4 Hemodialysis nursing care
+L7.5 Hemodialysis complications
+L7.6 Continuous renal replacement therapy
+L8.1 Kidney transplant candidates
+L8.2 Living and deceased donors
+L8.3 Transplant surgery and preparation
+L8.4 Post-transplant fluid management
+L8.5 Living donor care
+L8.6 Transplant complications
+L8.7 Older adults and stopping dialysis

@@ -1,0 +1,62 @@
+L1.1 BP equation and SVR
+L1.2 Short- and long-term BP control
+L1.3 Sympathetic BP effects
+L1.4 Adrenergic receptors and BP
+L1.5 Baroreceptors and BP
+L1.6 Endothelial vasoactive substances
+L1.7 RAAS
+L1.8 Prostaglandins and natriuretic peptides
+L1.9 Adrenal epinephrine
+L1.10 Drug classes by mechanism
+L2.1 BP categories
+L2.2 Diagnosing hypertension
+L2.3 Hypertension in Black adults
+L2.4 Primary versus secondary hypertension
+L2.5 Secondary causes
+L2.6 Raised SVR as hallmark
+L2.7 Contributing mechanisms
+L2.8 Hypertension risk factors
+L3.1 The silent killer
+L3.2 Heart damage from hypertension
+L3.3 Brain damage from hypertension
+L3.4 Peripheral vascular damage
+L3.5 Hypertensive retinopathy
+L3.6 Diagnostic workup
+L3.7 Ambulatory BP monitoring
+L3.8 Diurnal BP and dipping
+L4.1 Lifestyle as therapy
+L4.2 Weight loss and DASH diet
+L4.3 Sodium restriction
+L4.4 Alcohol limits
+L4.5 Physical activity for BP
+L4.6 Tobacco, stress and social factors
+L5.1 Diuretics for hypertension
+L5.2 Thiazide diuretics
+L5.3 Loop diuretics
+L5.4 Potassium-sparing and aldosterone blockers
+L5.5 BP treatment goals
+L5.6 First-line drug choices
+L5.7 Combination pills
+L5.8 Resistant hypertension
+L6.1 Central alpha2 agonists
+L6.2 Alpha1 blockers
+L6.3 Beta blockers for hypertension
+L6.4 Combined alpha-beta blockers
+L6.5 ACE inhibitors
+L6.6 ARBs
+L6.7 Calcium channel blockers
+L6.8 Direct vasodilators
+L7.1 Hypertension history
+L7.2 Correct BP technique
+L7.3 Orthostatic BP checks
+L7.4 Home BP monitoring
+L7.5 Managing drug side effects
+L7.6 Hypertension teaching
+L7.7 Hypertension in older adults
+L8.1 Hypertensive crisis
+L8.2 Causes of crisis
+L8.3 Hypertensive encephalopathy
+L8.4 How fast to lower BP
+L8.5 IV drugs for emergency
+L8.6 Hypertensive urgency
+L8.7 Case: stage 2 hypertension

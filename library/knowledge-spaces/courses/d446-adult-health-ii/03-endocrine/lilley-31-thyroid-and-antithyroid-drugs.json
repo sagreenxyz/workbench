@@ -1,0 +1,151 @@
+{
+  "format": "workbench-knowledge-space",
+  "version": 1,
+  "space": {
+    "id": "kst-d446-lilley-31",
+    "title": "Lilley Ch 31: Thyroid and Antithyroid Drugs",
+    "description": "D446 Adult Health II, Section 3: Endocrine. The knowledge units for Lilley chapter 31, Thyroid and Antithyroid Drugs, in 1 lectures (the sections of this map, in the order of the Lilley Study Notes). Each concept's notes give the unit's full wording.",
+    "groups": [
+      {
+        "id": "l1",
+        "label": "Thyroid and Antithyroid Drugs"
+      }
+    ],
+    "items": [
+      {
+        "id": "l1-1",
+        "label": "Thyroid hormone synthesis",
+        "group": "l1",
+        "notes": "T4 and T3 made with iodine; T3 more active, mostly from T4; TRH–TSH negative feedback\n\nFocus: Concept",
+        "x": 40,
+        "y": 76
+      },
+      {
+        "id": "l1-2",
+        "label": "Hypothyroid versus hyperthyroid",
+        "group": "l1",
+        "notes": "Hypo (high TSH, low T4; slow) vs hyper (low TSH, high T4/T3; fast); myxedema coma vs thyroid storm\n\nFocus: Concept",
+        "x": 290,
+        "y": 76
+      },
+      {
+        "id": "l1-3",
+        "label": "Levothyroxine and liothyronine",
+        "group": "l1",
+        "notes": "Levothyroxine: drug of choice for hypothyroidism, lifelong; IV for myxedema coma; liothyronine is T3\n\nFocus: Drug",
+        "x": 512,
+        "y": 76
+      },
+      {
+        "id": "l1-4",
+        "label": "Taking levothyroxine",
+        "group": "l1",
+        "notes": "Once daily, empty stomach 30–60 min before breakfast; separate 4 h from Ca, iron, antacids; TSH changes take 4–6 weeks; same brand\n\nFocus: Administration",
+        "x": 749,
+        "y": 76
+      },
+      {
+        "id": "l1-5",
+        "label": "Levothyroxine cautions",
+        "group": "l1",
+        "notes": "Start low in older adults and heart disease; adverse effects = hyperthyroid signs; hold for pulse > 100 or chest pain\n\nFocus: Safety",
+        "x": 979,
+        "y": 76
+      },
+      {
+        "id": "l1-6",
+        "label": "Levothyroxine interactions",
+        "group": "l1",
+        "notes": "Raises warfarin effect and diabetic drug needs; not for weight loss\n\nFocus: Interactions",
+        "x": 731,
+        "y": 182
+      },
+      {
+        "id": "l1-7",
+        "label": "Methimazole versus PTU",
+        "group": "l1",
+        "notes": "Methimazole (preferred, not first trimester) vs PTU (first trimester, thyroid storm; liver injury)\n\nFocus: Drug",
+        "x": 492,
+        "y": 146
+      },
+      {
+        "id": "l1-8",
+        "label": "Potassium iodide and RAI",
+        "group": "l1",
+        "notes": "Potassium iodide before surgery or in storm (dilute, straw); RAI → hypothyroidism, no pregnancy\n\nFocus: Drug",
+        "x": 734,
+        "y": 235
+      },
+      {
+        "id": "l1-9",
+        "label": "Antithyroid drug monitoring",
+        "group": "l1",
+        "notes": "Agranulocytosis: report fever and sore throat; CBC; liver toxicity signs; weeks to full effect, propranolol meanwhile\n\nFocus: Safety",
+        "x": 727,
+        "y": 129
+      },
+      {
+        "id": "l1-10",
+        "label": "Thyroid drug teaching",
+        "group": "l1",
+        "notes": "Report too-much vs too-little symptoms; medical ID; avoid iodine-rich foods with antithyroid drugs\n\nFocus: Teaching",
+        "x": 1204,
+        "y": 103
+      }
+    ],
+    "edges": [
+      {
+        "from": "l1-1",
+        "to": "l1-2"
+      },
+      {
+        "from": "l1-2",
+        "to": "l1-3"
+      },
+      {
+        "from": "l1-2",
+        "to": "l1-7"
+      },
+      {
+        "from": "l1-3",
+        "to": "l1-4"
+      },
+      {
+        "from": "l1-3",
+        "to": "l1-6"
+      },
+      {
+        "from": "l1-4",
+        "to": "l1-5"
+      },
+      {
+        "from": "l1-5",
+        "to": "l1-10"
+      },
+      {
+        "from": "l1-7",
+        "to": "l1-8"
+      },
+      {
+        "from": "l1-7",
+        "to": "l1-9"
+      },
+      {
+        "from": "l1-9",
+        "to": "l1-10"
+      }
+    ],
+    "sequence": [
+      "l1-1",
+      "l1-2",
+      "l1-3",
+      "l1-4",
+      "l1-5",
+      "l1-6",
+      "l1-7",
+      "l1-8",
+      "l1-9",
+      "l1-10"
+    ]
+  }
+}

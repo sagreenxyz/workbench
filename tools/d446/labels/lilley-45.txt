@@ -1,0 +1,46 @@
+L1.1 Cancer terminology
+L1.2 Stages of cancer development
+L1.3 Benign versus malignant
+L1.4 Classifying cancers by tissue
+L1.5 Paraneoplastic syndromes
+L1.6 Cancer risk factors
+L2.1 Phases of the cell cycle
+L2.2 Growth fraction and doubling time
+L2.3 Cell cycle-specific versus nonspecific
+L2.4 Chemotherapy goals and combinations
+L2.5 Chemotherapy dosing safety
+L3.1 Dose-limiting toxicities
+L3.2 Emetic potential
+L3.3 Nadir and holding chemotherapy
+L3.4 Vesicant extravasation
+L3.5 Tumor lysis syndrome
+L3.6 Organ and skin toxicities
+L3.7 Contraindications and pregnancy
+L4.1 Antimetabolite mechanism
+L4.2 Antimetabolite classes
+L4.3 Methotrexate
+L4.4 Other antimetabolite toxicities
+L4.5 Antimetabolite interactions
+L5.1 Vinca alkaloids
+L5.2 Vincristine route safety
+L5.3 Paclitaxel and taxanes
+L5.4 Etoposide
+L5.5 Vinca and etoposide extravasation
+L6.1 Topoisomerase I inhibitors
+L6.2 Topoisomerase I marrow effects
+L6.3 Irinotecan diarrhea
+L6.4 Asparaginase
+L7.1 Chemotherapy baseline assessment
+L7.2 Blood counts and the nadir
+L7.3 Nursing problems in chemotherapy
+L7.4 Tumor markers and response
+L7.5 Monitoring during infusion
+L8.1 Mouth care teaching
+L8.2 Nausea and diarrhea management
+L8.3 Hair loss teaching
+L8.4 Infection precautions teaching
+L8.5 Bleeding precautions on chemo
+L8.6 Fertility and contraception
+L8.7 Safe chemotherapy administration
+L8.8 Drug-specific chemo teaching
+L8.9 Case: chemotherapy support

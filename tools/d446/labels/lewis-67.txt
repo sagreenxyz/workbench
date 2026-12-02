@@ -1,0 +1,47 @@
+L1.1 Injury prevention
+L1.2 Sprains versus strains
+L1.3 RICE
+L1.4 Dislocation and subluxation
+L1.5 Repetitive strain and carpal tunnel
+L1.6 Other sports and overuse injuries
+L2.1 Fracture classifications
+L2.2 Fracture signs
+L2.3 Stages of bone healing
+L2.4 Factors slowing healing
+L2.5 Healing complications
+L3.1 Fracture treatment goals
+L3.2 Closed reduction versus ORIF
+L3.3 Skin versus skeletal traction
+L3.4 Traction care
+L3.5 Casts, splints and external fixation
+L3.6 Nutrition for bone healing
+L4.1 Emergency fracture care
+L4.2 Neurovascular assessment
+L4.3 Early versus late nerve signs
+L4.4 Post-op fracture care
+L4.5 Cast care
+L4.6 Weight bearing and mobility aids
+L5.1 Open fracture care
+L5.2 Compartment syndrome signs
+L5.3 Compartment syndrome response
+L5.4 VTE after fracture
+L5.5 Fat embolism syndrome
+L5.6 Rhabdomyolysis and other complications
+L6.1 Colles' and humeral fractures
+L6.2 Hip fracture
+L6.3 Care after hip fracture repair
+L6.4 Femoral shaft and tibial fractures
+L6.5 Vertebral fractures
+L6.6 Facial and jaw fractures
+L7.1 Causes of amputation
+L7.2 Preparing for amputation
+L7.3 Residual limb care
+L7.4 Phantom limb pain
+L7.5 Preventing hip contracture
+L7.6 Residual limb and prosthesis care
+L8.1 Types of joint surgery
+L8.2 Total hip precautions
+L8.3 Total knee recovery
+L8.4 Other joint replacements
+L8.5 Arthroplasty complications
+L8.6 Going home after replacement

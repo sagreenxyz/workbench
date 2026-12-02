@@ -1,0 +1,687 @@
+{
+  "format": "workbench-knowledge-space",
+  "version": 1,
+  "space": {
+    "id": "kst-d446-lewis-52",
+    "title": "Lewis Ch 52: Assessment: Endocrine System",
+    "description": "D446 Adult Health II, Section 3: Endocrine. The knowledge units for Lewis chapter 52, Assessment: Endocrine System, in 7 lectures (the sections of this map, in the order of the Lewis Study Notes). Each concept's notes give the unit's full wording.",
+    "groups": [
+      {
+        "id": "l1",
+        "label": "Hormones and how they are regulated"
+      },
+      {
+        "id": "l2",
+        "label": "The hypothalamus, pituitary and pineal gland"
+      },
+      {
+        "id": "l3",
+        "label": "The thyroid and parathyroid glands"
+      },
+      {
+        "id": "l4",
+        "label": "The adrenal glands and the pancreas"
+      },
+      {
+        "id": "l5",
+        "label": "Aging and the health history"
+      },
+      {
+        "id": "l6",
+        "label": "Physical assessment"
+      },
+      {
+        "id": "l7",
+        "label": "Diagnostic studies"
+      }
+    ],
+    "items": [
+      {
+        "id": "l1-1",
+        "label": "Endocrine glands",
+        "group": "l1",
+        "notes": "Endocrine glands: hypothalamus, pituitary, thyroid, parathyroids, adrenals, pancreatic islets, gonads, pineal; kidney, heart and GI also secrete hormones\n\nFocus: Structure",
+        "x": 40,
+        "y": 76
+      },
+      {
+        "id": "l1-2",
+        "label": "Hormone receptors and targets",
+        "group": "l1",
+        "notes": "Hormones act only on cells with a specific receptor (lock-and-key / target cell); paracrine action on nearby cells\n\nFocus: Concept",
+        "x": 229,
+        "y": 76
+      },
+      {
+        "id": "l1-3",
+        "label": "Lipid- versus water-soluble hormones",
+        "group": "l1",
+        "notes": "Lipid-soluble (steroids, thyroid) bind plasma proteins and intracellular receptors; water-soluble (insulin, GH) bind membrane receptors and use second messengers\n\nFocus: Concept",
+        "x": 457,
+        "y": 129
+      },
+      {
+        "id": "l1-4",
+        "label": "Negative feedback",
+        "group": "l1",
+        "notes": "Negative feedback (most common): e.g., low Ca → PTH → Ca rises → PTH shuts off\n\nFocus: Regulation",
+        "x": 484,
+        "y": 76
+      },
+      {
+        "id": "l1-5",
+        "label": "Positive feedback and nervous control",
+        "group": "l1",
+        "notes": "Positive feedback (estradiol–FSH loop) and nervous system control (stress → catecholamines)\n\nFocus: Regulation",
+        "x": 726,
+        "y": 129
+      },
+      {
+        "id": "l1-6",
+        "label": "Circadian hormone rhythms",
+        "group": "l1",
+        "notes": "Circadian rhythms: cortisol peaks in the morning; GH, TSH, prolactin peak in sleep\n\nFocus: Regulation",
+        "x": 708,
+        "y": 76
+      },
+      {
+        "id": "l1-7",
+        "label": "Timing hormone labs",
+        "group": "l1",
+        "notes": "Lab timing: record draw time and night-shift work for rhythmic hormones such as cortisol\n\nFocus: Application",
+        "x": 974,
+        "y": 76
+      },
+      {
+        "id": "l2-1",
+        "label": "Hypothalamic hormones",
+        "group": "l2",
+        "notes": "Hypothalamus releasing/inhibiting hormones (CRH, TRH, GHRH, GnRH; somatostatin, PIF) control the anterior pituitary\n\nFocus: Structure",
+        "x": 719,
+        "y": 247
+      },
+      {
+        "id": "l2-2",
+        "label": "Pituitary anatomy",
+        "group": "l2",
+        "notes": "Pituitary in the sella turcica: anterior lobe via portal capillaries, posterior lobe is nerve tissue of the hypothalamus\n\nFocus: Structure",
+        "x": 985,
+        "y": 300
+      },
+      {
+        "id": "l2-3",
+        "label": "Anterior pituitary hormones",
+        "group": "l2",
+        "notes": "Anterior tropic hormones: TSH, ACTH, FSH, LH, GH, prolactin and their targets\n\nFocus: Hormones",
+        "x": 1197,
+        "y": 300
+      },
+      {
+        "id": "l2-4",
+        "label": "Antidiuretic hormone",
+        "group": "l2",
+        "notes": "ADH: high osmolality or hypovolemia → ADH → water reabsorption, concentrated urine; potent vasoconstrictor\n\nFocus: Hormones",
+        "x": 1218,
+        "y": 353
+      },
+      {
+        "id": "l2-5",
+        "label": "Oxytocin",
+        "group": "l2",
+        "notes": "Oxytocin: uterine contraction and milk ejection\n\nFocus: Hormones",
+        "x": 1255,
+        "y": 247
+      },
+      {
+        "id": "l2-6",
+        "label": "Pineal melatonin",
+        "group": "l2",
+        "notes": "Pineal melatonin rises in the dark; sets circadian rhythm and puberty onset\n\nFocus: Structure",
+        "x": 988,
+        "y": 247
+      },
+      {
+        "id": "l3-1",
+        "label": "T4 and T3",
+        "group": "l3",
+        "notes": "T4 is ~90% of output; T3 is more potent and mostly converted from T4; iodine required\n\nFocus: Hormones",
+        "x": 764,
+        "y": 507
+      },
+      {
+        "id": "l3-2",
+        "label": "Thyroid hormone effects",
+        "group": "l3",
+        "notes": "Thyroid hormones set metabolic rate, O2 use, growth, brain and nerve function; only free hormone is active\n\nFocus: Concept",
+        "x": 963,
+        "y": 472
+      },
+      {
+        "id": "l3-3",
+        "label": "Thyroid feedback loop",
+        "group": "l3",
+        "notes": "TRH → TSH → T3/T4 loop with negative feedback\n\nFocus: Regulation",
+        "x": 1459,
+        "y": 454
+      },
+      {
+        "id": "l3-4",
+        "label": "Calcitonin",
+        "group": "l3",
+        "notes": "Calcitonin (C cells) lowers serum calcium\n\nFocus: Hormones",
+        "x": 764,
+        "y": 454
+      },
+      {
+        "id": "l3-5",
+        "label": "Parathyroid hormone",
+        "group": "l3",
+        "notes": "PTH raises Ca: bone release, renal Ca reabsorption and phosphate excretion, activates vitamin D\n\nFocus: Hormones",
+        "x": 730,
+        "y": 560
+      },
+      {
+        "id": "l3-6",
+        "label": "Calcium and phosphate balance",
+        "group": "l3",
+        "notes": "Calcium and phosphate move in opposite directions in parathyroid disorders\n\nFocus: Concept",
+        "x": 966,
+        "y": 525
+      },
+      {
+        "id": "l4-1",
+        "label": "Adrenal medulla",
+        "group": "l4",
+        "notes": "Adrenal medulla secretes catecholamines for fight-or-flight\n\nFocus: Structure",
+        "x": 1479,
+        "y": 714
+      },
+      {
+        "id": "l4-2",
+        "label": "Cortisol",
+        "group": "l4",
+        "notes": "Cortisol: raises glucose, mobilizes fat, inhibits protein synthesis, anti-inflammatory, needed for stress; CRH → ACTH → cortisol\n\nFocus: Hormones",
+        "x": 1505,
+        "y": 661
+      },
+      {
+        "id": "l4-3",
+        "label": "Aldosterone",
+        "group": "l4",
+        "notes": "Aldosterone: retains Na, excretes K and H; triggered by low Na, high K, angiotensin II; inhibited by ANP\n\nFocus: Hormones",
+        "x": 1726,
+        "y": 714
+      },
+      {
+        "id": "l4-4",
+        "label": "Adrenal androgens",
+        "group": "l4",
+        "notes": "Adrenal androgens are the main estrogen source after menopause\n\nFocus: Hormones",
+        "x": 1705,
+        "y": 661
+      },
+      {
+        "id": "l4-5",
+        "label": "Pancreatic islet cells",
+        "group": "l4",
+        "notes": "Islets: alpha (glucagon raises glucose), beta (insulin, amylin), delta (somatostatin), PP cells\n\nFocus: Hormones",
+        "x": 731,
+        "y": 661
+      },
+      {
+        "id": "l4-6",
+        "label": "Insulin actions",
+        "group": "l4",
+        "notes": "Insulin stores fuel after meals; high glucose stimulates it; brain, nerves, lens, kidney cells don't need insulin for uptake (damage from hyperglycemia)\n\nFocus: Concept",
+        "x": 995,
+        "y": 661
+      },
+      {
+        "id": "l5-1",
+        "label": "Endocrine changes with aging",
+        "group": "l5",
+        "notes": "Aging lowers hormone output and tissue response; more hypothyroidism, hypercalcemia, glucose intolerance\n\nFocus: Aging",
+        "x": 1208,
+        "y": 815
+      },
+      {
+        "id": "l5-2",
+        "label": "Endocrine signs mistaken for aging",
+        "group": "l5",
+        "notes": "Fatigue, constipation, mental slowing in older adults may be endocrine, not 'just aging'\n\nFocus: Safety",
+        "x": 1449,
+        "y": 815
+      },
+      {
+        "id": "l5-3",
+        "label": "Common presenting problems",
+        "group": "l5",
+        "notes": "Common presenting problems: fatigue, weakness, menstrual change, weight change; onset and clusters\n\nFocus: History",
+        "x": 240,
+        "y": 815
+      },
+      {
+        "id": "l5-4",
+        "label": "Endocrine medication history",
+        "group": "l5",
+        "notes": "Medication history: insulin, thyroid hormone, corticosteroids (glucose rise, bone loss)\n\nFocus: History",
+        "x": 475,
+        "y": 815
+      },
+      {
+        "id": "l5-5",
+        "label": "Past and family history",
+        "group": "l5",
+        "notes": "Past and family history: head/neck radiation, autoimmune thyroid disease, diabetes, MEN\n\nFocus: History",
+        "x": 472,
+        "y": 885
+      },
+      {
+        "id": "l5-6",
+        "label": "Functional pattern clues",
+        "group": "l5",
+        "notes": "Functional-pattern clues: weight vs appetite, heat/cold intolerance, thirst and urination, bowel changes, stress coping\n\nFocus: History",
+        "x": 1208,
+        "y": 885
+      },
+      {
+        "id": "l6-1",
+        "label": "General survey",
+        "group": "l6",
+        "notes": "General survey: mental status, vital signs, height, weight, BMI\n\nFocus: Exam",
+        "x": 495,
+        "y": 986
+      },
+      {
+        "id": "l6-2",
+        "label": "Skin and hair findings",
+        "group": "l6",
+        "notes": "Skin and hair: Addison bronzing, texture, hair distribution, bruising, slow healing\n\nFocus: Exam",
+        "x": 1696,
+        "y": 986
+      },
+      {
+        "id": "l6-3",
+        "label": "Chvostek and Trousseau signs",
+        "group": "l6",
+        "notes": "Chvostek and Trousseau signs indicate hypocalcemia\n\nFocus: Exam",
+        "x": 1206,
+        "y": 986
+      },
+      {
+        "id": "l6-4",
+        "label": "Eye findings",
+        "group": "l6",
+        "notes": "Eyes: exophthalmos (hyperthyroidism), visual field loss (pituitary tumor)\n\nFocus: Exam",
+        "x": 1245,
+        "y": 1056
+      },
+      {
+        "id": "l6-5",
+        "label": "Thyroid palpation",
+        "group": "l6",
+        "notes": "Thyroid palpation (anterior/posterior with swallowing); listen for bruit over enlarged gland\n\nFocus: Exam",
+        "x": 985,
+        "y": 986
+      },
+      {
+        "id": "l6-6",
+        "label": "Avoid pressing on the thyroid",
+        "group": "l6",
+        "notes": "Never press hard on or massage an enlarged thyroid: hormone surge\n\nFocus: Safety",
+        "x": 1216,
+        "y": 1109
+      },
+      {
+        "id": "l6-7",
+        "label": "Endocrine finding clusters",
+        "group": "l6",
+        "notes": "Match finding clusters: Cushing, hypo-/hyperthyroidism, acromegaly, hypocalcemia, polyuria/polydipsia\n\nFocus: Patterns",
+        "x": 1918,
+        "y": 1012
+      },
+      {
+        "id": "l7-1",
+        "label": "Endocrine test principles",
+        "group": "l7",
+        "notes": "Rhythmic hormones need timed draws; suppression vs stimulation tests; 24-hour urine smooths swings\n\nFocus: Principle",
+        "x": 962,
+        "y": 1227
+      },
+      {
+        "id": "l7-2",
+        "label": "Thyroid tests",
+        "group": "l7",
+        "notes": "TSH first and most sensitive; then free T4, T3, antibodies; RAIU, scan (cold nodules concerning), ultrasound\n\nFocus: Thyroid",
+        "x": 1723,
+        "y": 1227
+      },
+      {
+        "id": "l7-3",
+        "label": "Parathyroid and calcium tests",
+        "group": "l7",
+        "notes": "PTH, Ca and phosphate drawn together; ionized Ca unaffected by albumin; Ca ~9–10.5, phosphate ~3–4.5\n\nFocus: Parathyroid",
+        "x": 1208,
+        "y": 1227
+      },
+      {
+        "id": "l7-4",
+        "label": "Cortisol and ACTH tests",
+        "group": "l7",
+        "notes": "Morning cortisol; ACTH on ice 6–8 AM; cosyntropin stimulation (adrenal vs pituitary); dexamethasone suppression for Cushing\n\nFocus: Adrenal",
+        "x": 1689,
+        "y": 1280
+      },
+      {
+        "id": "l7-5",
+        "label": "Aldosterone and catecholamine tests",
+        "group": "l7",
+        "notes": "Aldosterone after 2 h in ordered position; metanephrines and 24-h VMA for pheochromocytoma\n\nFocus: Adrenal",
+        "x": 1937,
+        "y": 1227
+      },
+      {
+        "id": "l7-6",
+        "label": "GH and DI tests",
+        "group": "l7",
+        "notes": "IGF-1 reflects GH; water deprivation test for DI (stop if weight drops > 2 kg)\n\nFocus: Pituitary",
+        "x": 1481,
+        "y": 1227
+      },
+      {
+        "id": "l7-7",
+        "label": "Diabetes tests",
+        "group": "l7",
+        "notes": "Fasting glucose, OGTT, HbA1c (~90 days), C-peptide (low in type 1), urine ketones\n\nFocus: Pancreas",
+        "x": 1239,
+        "y": 1297
+      },
+      {
+        "id": "l7-8",
+        "label": "Endocrine imaging",
+        "group": "l7",
+        "notes": "MRI for pituitary; CT with contrast: check renal function, allergies, hold metformin\n\nFocus: Imaging",
+        "x": 1225,
+        "y": 1350
+      }
+    ],
+    "edges": [
+      {
+        "from": "l1-1",
+        "to": "l1-2"
+      },
+      {
+        "from": "l1-1",
+        "to": "l5-3"
+      },
+      {
+        "from": "l1-2",
+        "to": "l1-3"
+      },
+      {
+        "from": "l1-2",
+        "to": "l1-4"
+      },
+      {
+        "from": "l1-3",
+        "to": "l3-1"
+      },
+      {
+        "from": "l1-3",
+        "to": "l4-5"
+      },
+      {
+        "from": "l1-4",
+        "to": "l1-5"
+      },
+      {
+        "from": "l1-4",
+        "to": "l1-6"
+      },
+      {
+        "from": "l1-4",
+        "to": "l2-1"
+      },
+      {
+        "from": "l1-4",
+        "to": "l3-4"
+      },
+      {
+        "from": "l1-4",
+        "to": "l3-5"
+      },
+      {
+        "from": "l1-5",
+        "to": "l4-1"
+      },
+      {
+        "from": "l1-6",
+        "to": "l1-7"
+      },
+      {
+        "from": "l1-6",
+        "to": "l2-6"
+      },
+      {
+        "from": "l1-6",
+        "to": "l4-2"
+      },
+      {
+        "from": "l1-6",
+        "to": "l7-1"
+      },
+      {
+        "from": "l2-1",
+        "to": "l2-2"
+      },
+      {
+        "from": "l2-2",
+        "to": "l2-3"
+      },
+      {
+        "from": "l2-2",
+        "to": "l2-4"
+      },
+      {
+        "from": "l2-2",
+        "to": "l2-5"
+      },
+      {
+        "from": "l2-2",
+        "to": "l6-4"
+      },
+      {
+        "from": "l2-3",
+        "to": "l3-3"
+      },
+      {
+        "from": "l2-3",
+        "to": "l4-2"
+      },
+      {
+        "from": "l2-3",
+        "to": "l7-6"
+      },
+      {
+        "from": "l2-4",
+        "to": "l7-6"
+      },
+      {
+        "from": "l3-1",
+        "to": "l3-2"
+      },
+      {
+        "from": "l3-1",
+        "to": "l3-3"
+      },
+      {
+        "from": "l3-1",
+        "to": "l6-5"
+      },
+      {
+        "from": "l3-2",
+        "to": "l5-1"
+      },
+      {
+        "from": "l3-2",
+        "to": "l5-6"
+      },
+      {
+        "from": "l3-2",
+        "to": "l6-4"
+      },
+      {
+        "from": "l3-3",
+        "to": "l7-2"
+      },
+      {
+        "from": "l3-4",
+        "to": "l3-6"
+      },
+      {
+        "from": "l3-5",
+        "to": "l3-6"
+      },
+      {
+        "from": "l3-5",
+        "to": "l5-1"
+      },
+      {
+        "from": "l3-5",
+        "to": "l6-3"
+      },
+      {
+        "from": "l3-6",
+        "to": "l7-3"
+      },
+      {
+        "from": "l4-1",
+        "to": "l7-5"
+      },
+      {
+        "from": "l4-2",
+        "to": "l4-3"
+      },
+      {
+        "from": "l4-2",
+        "to": "l4-4"
+      },
+      {
+        "from": "l4-2",
+        "to": "l6-2"
+      },
+      {
+        "from": "l4-2",
+        "to": "l7-4"
+      },
+      {
+        "from": "l4-3",
+        "to": "l7-5"
+      },
+      {
+        "from": "l4-5",
+        "to": "l4-6"
+      },
+      {
+        "from": "l4-6",
+        "to": "l5-1"
+      },
+      {
+        "from": "l4-6",
+        "to": "l7-7"
+      },
+      {
+        "from": "l5-1",
+        "to": "l5-2"
+      },
+      {
+        "from": "l5-3",
+        "to": "l5-4"
+      },
+      {
+        "from": "l5-3",
+        "to": "l5-5"
+      },
+      {
+        "from": "l5-3",
+        "to": "l5-6"
+      },
+      {
+        "from": "l5-3",
+        "to": "l6-1"
+      },
+      {
+        "from": "l6-2",
+        "to": "l6-7"
+      },
+      {
+        "from": "l6-3",
+        "to": "l6-7"
+      },
+      {
+        "from": "l6-4",
+        "to": "l6-7"
+      },
+      {
+        "from": "l6-5",
+        "to": "l6-6"
+      },
+      {
+        "from": "l7-1",
+        "to": "l7-4"
+      },
+      {
+        "from": "l7-1",
+        "to": "l7-8"
+      }
+    ],
+    "sequence": [
+      "l1-1",
+      "l1-2",
+      "l1-3",
+      "l1-4",
+      "l1-5",
+      "l1-6",
+      "l1-7",
+      "l2-1",
+      "l2-2",
+      "l2-3",
+      "l2-4",
+      "l2-5",
+      "l2-6",
+      "l3-1",
+      "l3-2",
+      "l3-3",
+      "l3-4",
+      "l3-5",
+      "l3-6",
+      "l4-1",
+      "l4-2",
+      "l4-3",
+      "l4-4",
+      "l4-5",
+      "l4-6",
+      "l5-1",
+      "l5-2",
+      "l5-3",
+      "l5-4",
+      "l5-5",
+      "l5-6",
+      "l6-1",
+      "l6-2",
+      "l6-3",
+      "l6-4",
+      "l6-5",
+      "l6-6",
+      "l6-7",
+      "l7-1",
+      "l7-2",
+      "l7-3",
+      "l7-4",
+      "l7-5",
+      "l7-6",
+      "l7-7",
+      "l7-8"
+    ]
+  }
+}

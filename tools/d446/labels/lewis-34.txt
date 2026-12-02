@@ -1,0 +1,66 @@
+L1.1 Anemia as a sign
+L1.2 Morphologic classes of anemia
+L1.3 Severity of anemia
+L1.4 Anemia nursing care
+L1.5 Iron deficiency anemia
+L1.6 Oral iron teaching
+L1.7 Parenteral iron
+L1.8 Thalassemia
+L2.1 Pernicious anemia
+L2.2 B12 deficiency signs
+L2.3 B12 replacement
+L2.4 Folate deficiency
+L2.5 Anemia of chronic disease
+L2.6 Aplastic anemia
+L2.7 Acute blood loss
+L2.8 Chronic blood loss
+L3.1 Sickle cell genetics
+L3.2 Sickling triggers and crisis
+L3.3 Sickle cell crisis care
+L3.4 Long-term sickle cell care
+L3.5 Acquired hemolytic anemia
+L3.6 Hemochromatosis
+L3.7 Polycythemia vera versus secondary
+L3.8 Polycythemia treatment
+L4.1 Thrombocytopenia causes
+L4.2 Immune thrombocytopenia
+L4.3 Thrombotic thrombocytopenic purpura
+L4.4 Heparin-induced thrombocytopenia
+L4.5 Thrombocytopenia labs
+L4.6 Thrombocytopenia nursing care
+L4.7 Bleeding precautions teaching
+L5.1 Hemophilia and vWD genetics
+L5.2 Hemophilia signs and labs
+L5.3 Hemophilia treatment
+L5.4 Hemophilia nursing care
+L5.5 DIC triggers and process
+L5.6 DIC signs and labs
+L5.7 DIC treatment
+L6.1 Neutropenia and ANC
+L6.2 Neutropenic fever
+L6.3 Muted infection signs
+L6.4 Neutropenia nursing care
+L6.5 Neutropenia teaching
+L6.6 Myelodysplastic syndrome
+L7.1 Classifying leukemia
+L7.2 Types of leukemia
+L7.3 Diagnosing leukemia
+L7.4 Leukemia chemotherapy phases
+L7.5 Targeted and cellular therapy
+L7.6 Leukemia nursing care
+L7.7 Case: AML
+L8.1 Hodgkin versus non-Hodgkin
+L8.2 Lymphoma signs and staging
+L8.3 Lymphoma treatment
+L8.4 Rituximab safety
+L8.5 Multiple myeloma
+L8.6 Myeloma treatment
+L8.7 Myeloma nursing care
+L8.8 Spleen disorders
+L9.1 Blood components
+L9.2 Before transfusion
+L9.3 During transfusion
+L9.4 Acute transfusion reactions
+L9.5 Responding to a reaction
+L9.6 Delayed transfusion complications
+L9.7 Autotransfusion and refusal

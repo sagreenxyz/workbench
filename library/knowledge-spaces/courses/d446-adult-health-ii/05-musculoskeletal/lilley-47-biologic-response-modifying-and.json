@@ -1,0 +1,512 @@
+{
+  "format": "workbench-knowledge-space",
+  "version": 1,
+  "space": {
+    "id": "kst-d446-lilley-47",
+    "title": "Lilley Ch 47: Biologic Response-Modifying and Antirheumatic Drugs",
+    "description": "D446 Adult Health II, Section 5: Musculoskeletal. The knowledge units for Lilley chapter 47, Biologic Response-Modifying and Antirheumatic Drugs, in 8 lectures (the sections of this map, in the order of the Lilley Study Notes). Each concept's notes give the unit's full wording.",
+    "groups": [
+      {
+        "id": "l1",
+        "label": "The Immune System: Humoral and Cell-Mediated Immunity"
+      },
+      {
+        "id": "l2",
+        "label": "Biologic Response Modifiers and Hematopoietic Drugs"
+      },
+      {
+        "id": "l3",
+        "label": "Interferons"
+      },
+      {
+        "id": "l4",
+        "label": "Monoclonal Antibodies"
+      },
+      {
+        "id": "l5",
+        "label": "Interleukins, Interleukin Antagonists and Miscellaneous Immunomodulators"
+      },
+      {
+        "id": "l6",
+        "label": "Rheumatoid Arthritis and Nonbiologic DMARDs"
+      },
+      {
+        "id": "l7",
+        "label": "Biologic and Targeted DMARDs"
+      },
+      {
+        "id": "l8",
+        "label": "Nursing Process for BRMs and Antirheumatic Drugs"
+      }
+    ],
+    "items": [
+      {
+        "id": "l1-1",
+        "label": "Antigens and immune surveillance",
+        "group": "l1",
+        "notes": "Antigens; tumor antigens; immune surveillance destroys cancer cells\n\nFocus: Concept",
+        "x": 40,
+        "y": 471
+      },
+      {
+        "id": "l1-2",
+        "label": "B cells and antibodies",
+        "group": "l1",
+        "notes": "B cells → plasma cells → antibodies; memory cells; monoclonal meaning\n\nFocus: Humoral",
+        "x": 267,
+        "y": 471
+      },
+      {
+        "id": "l1-3",
+        "label": "Immunoglobulin classes",
+        "group": "l1",
+        "notes": "IgA, IgD, IgE (allergy), IgG (main, memory), IgM (first)\n\nFocus: Antibodies",
+        "x": 506,
+        "y": 475
+      },
+      {
+        "id": "l1-4",
+        "label": "T cells and other immune cells",
+        "group": "l1",
+        "notes": "T cells: cytotoxic, helper (master controllers), suppressor; NK cells, macrophages\n\nFocus: Cellular",
+        "x": 256,
+        "y": 524
+      },
+      {
+        "id": "l1-5",
+        "label": "Cytokines",
+        "group": "l1",
+        "notes": "Cytokines: interferons, interleukins, TNF, colony-stimulating factors\n\nFocus: Cytokines",
+        "x": 549,
+        "y": 528
+      },
+      {
+        "id": "l2-1",
+        "label": "Biologic response modifier classes",
+        "group": "l2",
+        "notes": "BRM classes: hematopoietic and immunomodulating; fourth cancer modality; biosimilars\n\nFocus: BRMs",
+        "x": 748,
+        "y": 520
+      },
+      {
+        "id": "l2-2",
+        "label": "Hematopoietic drugs",
+        "group": "l2",
+        "notes": "Epoetin/darbepoetin (RBC), filgrastim/pegfilgrastim (neutrophils), sargramostim (GM-CSF), romiplostim (platelets)\n\nFocus: Drugs",
+        "x": 1014,
+        "y": 528
+      },
+      {
+        "id": "l2-3",
+        "label": "Growth factor timing",
+        "group": "l2",
+        "notes": "No filgrastim/sargramostim within 24 h of myelosuppressive chemo; not with > 10% blasts\n\nFocus: Safety",
+        "x": 1261,
+        "y": 471
+      },
+      {
+        "id": "l2-4",
+        "label": "Growth factor adverse effects",
+        "group": "l2",
+        "notes": "Fever, bone pain, myalgia, flushing; lithium and steroids add effect\n\nFocus: Adverse",
+        "x": 1256,
+        "y": 524
+      },
+      {
+        "id": "l3-1",
+        "label": "Interferon effects",
+        "group": "l3",
+        "notes": "Antiviral, antitumor, immunomodulating effects\n\nFocus: Mechanism",
+        "x": 777,
+        "y": 813
+      },
+      {
+        "id": "l3-2",
+        "label": "Interferon types and uses",
+        "group": "l3",
+        "notes": "Alfa (hairy cell leukemia, Kaposi, hepatitis C), peginterferon, beta (MS), gamma\n\nFocus: Products",
+        "x": 999,
+        "y": 813
+      },
+      {
+        "id": "l3-3",
+        "label": "Interferon adverse effects",
+        "group": "l3",
+        "notes": "Flu-like syndrome, dose-limiting fatigue; CV and CNS effects; boxed warning (autoimmune, neuropsychiatric)\n\nFocus: Adverse",
+        "x": 1244,
+        "y": 813
+      },
+      {
+        "id": "l3-4",
+        "label": "Interferon cautions and dosing",
+        "group": "l3",
+        "notes": "Contraindications; CYP450 inhibition; dose in millions of units (no 'MU' abbreviation)\n\nFocus: Safety",
+        "x": 1497,
+        "y": 813
+      },
+      {
+        "id": "l4-1",
+        "label": "Monoclonal antibody basics",
+        "group": "l4",
+        "notes": "-mab drugs: infusion reactions (premedicate), infection risk, long tissue persistence\n\nFocus: Class",
+        "x": 493,
+        "y": 370
+      },
+      {
+        "id": "l4-2",
+        "label": "Monoclonal antibodies for cancer",
+        "group": "l4",
+        "notes": "Rituximab (CD20), trastuzumab (HER2, cardiotoxicity), bevacizumab (VEGF), cetuximab (EGFR), alemtuzumab (CD52)\n\nFocus: Drugs",
+        "x": 750,
+        "y": 283
+      },
+      {
+        "id": "l4-3",
+        "label": "Other monoclonal antibodies",
+        "group": "l4",
+        "notes": "Ibritumomab, natalizumab (PML), belimumab (SLE), vedolizumab; MS drugs\n\nFocus: Drugs",
+        "x": 776,
+        "y": 353
+      },
+      {
+        "id": "l4-4",
+        "label": "Monoclonal antibody interactions",
+        "group": "l4",
+        "notes": "Paclitaxel and trastuzumab; don't combine biologics\n\nFocus: Interactions",
+        "x": 1014,
+        "y": 283
+      },
+      {
+        "id": "l5-1",
+        "label": "Aldesleukin",
+        "group": "l5",
+        "notes": "Aldesleukin: T-cell and LAK activation for renal cell carcinoma and melanoma\n\nFocus: IL-2",
+        "x": 795,
+        "y": 931
+      },
+      {
+        "id": "l5-2",
+        "label": "Capillary leak syndrome",
+        "group": "l5",
+        "notes": "Capillary leak syndrome: hypotension, edema, weight gain, pulmonary edema\n\nFocus: Safety",
+        "x": 1004,
+        "y": 984
+      },
+      {
+        "id": "l5-3",
+        "label": "Interleukin antagonists",
+        "group": "l5",
+        "notes": "Anakinra (IL-1), tocilizumab/sarilumab (IL-6), IL-17A blockers\n\nFocus: Antagonists",
+        "x": 760,
+        "y": 984
+      },
+      {
+        "id": "l5-4",
+        "label": "Other immunomodulators",
+        "group": "l5",
+        "notes": "BCG intravesical, mitoxantrone, thalidomide, pegademase\n\nFocus: Misc",
+        "x": 1000,
+        "y": 931
+      },
+      {
+        "id": "l6-1",
+        "label": "Rheumatoid arthritis",
+        "group": "l6",
+        "notes": "RA: symmetric autoimmune joint inflammation; RF and anti-CCP; vs osteoarthritis\n\nFocus: RA",
+        "x": 518,
+        "y": 182
+      },
+      {
+        "id": "l6-2",
+        "label": "DMARD principles",
+        "group": "l6",
+        "notes": "DMARDs change disease course; slow onset; methotrexate first-line\n\nFocus: DMARDs",
+        "x": 775,
+        "y": 182
+      },
+      {
+        "id": "l6-3",
+        "label": "Weekly methotrexate",
+        "group": "l6",
+        "notes": "Methotrexate for RA is ONCE WEEKLY; marrow suppression, folic acid, no pregnancy or alcohol, CBC/LFT/renal\n\nFocus: Safety",
+        "x": 1013,
+        "y": 76
+      },
+      {
+        "id": "l6-4",
+        "label": "Other nonbiologic DMARDs",
+        "group": "l6",
+        "notes": "Leflunomide (category X, LFTs, with food); hydroxychloroquine, sulfasalazine\n\nFocus: Drugs",
+        "x": 994,
+        "y": 129
+      },
+      {
+        "id": "l6-5",
+        "label": "DMARD contraindications",
+        "group": "l6",
+        "notes": "Active infection, zoster, TB, hepatitis B/C\n\nFocus: Contraindications",
+        "x": 999,
+        "y": 182
+      },
+      {
+        "id": "l7-1",
+        "label": "TNF inhibitors",
+        "group": "l7",
+        "notes": "TNF inhibitors: adalimumab, infliximab, etanercept, certolizumab, golimumab\n\nFocus: TNF",
+        "x": 1035,
+        "y": 642
+      },
+      {
+        "id": "l7-2",
+        "label": "TNF inhibitor boxed warnings",
+        "group": "l7",
+        "notes": "Boxed warnings: serious infection and lymphoma; no live vaccines\n\nFocus: Safety",
+        "x": 1264,
+        "y": 642
+      },
+      {
+        "id": "l7-3",
+        "label": "Abatacept",
+        "group": "l7",
+        "notes": "T-cell co-stimulation modulator; update vaccines; not with anakinra or TNF blockers\n\nFocus: Abatacept",
+        "x": 1293,
+        "y": 712
+      },
+      {
+        "id": "l7-4",
+        "label": "JAK inhibitors",
+        "group": "l7",
+        "notes": "Tofacitinib: oral; boxed warning (infection, malignancy, thrombosis, MACE)\n\nFocus: JAK",
+        "x": 1526,
+        "y": 642
+      },
+      {
+        "id": "l7-5",
+        "label": "Screening before biologics",
+        "group": "l7",
+        "notes": "Before biologics/JAK: TB, hepatitis B/C, infection, vaccines\n\nFocus: Screening",
+        "x": 1486,
+        "y": 695
+      },
+      {
+        "id": "l8-1",
+        "label": "BRM baseline assessment",
+        "group": "l8",
+        "notes": "Baseline CBC/ANC, VS, allergies, respiratory and cardiac status; drug-specific checks (interferon psych history, aldesleukin PFTs, DMARD screening)\n\nFocus: Assessment",
+        "x": 1488,
+        "y": 931
+      },
+      {
+        "id": "l8-2",
+        "label": "Giving BRMs",
+        "group": "l8",
+        "notes": "Premedicate; filgrastim timing and stopping; interferon units and ECG; infection monitoring; fluids\n\nFocus: Implementation",
+        "x": 1733,
+        "y": 931
+      },
+      {
+        "id": "l8-3",
+        "label": "BRM teaching",
+        "group": "l8",
+        "notes": "Report infection (≥ 38.1°C) and bleeding; contraception; self-injection; no live vaccines; DMARDs take weeks\n\nFocus: Teaching",
+        "x": 1892,
+        "y": 931
+      },
+      {
+        "id": "l8-4",
+        "label": "Case: filgrastim in lymphoma",
+        "group": "l8",
+        "notes": "Case P.S.: NHL with low ANC on filgrastim; neutropenic precautions\n\nFocus: Application",
+        "x": 2059,
+        "y": 931
+      }
+    ],
+    "edges": [
+      {
+        "from": "l1-1",
+        "to": "l1-2"
+      },
+      {
+        "from": "l1-1",
+        "to": "l1-4"
+      },
+      {
+        "from": "l1-2",
+        "to": "l1-3"
+      },
+      {
+        "from": "l1-2",
+        "to": "l4-1"
+      },
+      {
+        "from": "l1-4",
+        "to": "l1-5"
+      },
+      {
+        "from": "l1-4",
+        "to": "l6-1"
+      },
+      {
+        "from": "l1-5",
+        "to": "l2-1"
+      },
+      {
+        "from": "l1-5",
+        "to": "l3-1"
+      },
+      {
+        "from": "l1-5",
+        "to": "l5-1"
+      },
+      {
+        "from": "l1-5",
+        "to": "l5-3"
+      },
+      {
+        "from": "l2-1",
+        "to": "l2-2"
+      },
+      {
+        "from": "l2-2",
+        "to": "l2-3"
+      },
+      {
+        "from": "l2-2",
+        "to": "l2-4"
+      },
+      {
+        "from": "l2-2",
+        "to": "l8-1"
+      },
+      {
+        "from": "l3-1",
+        "to": "l3-2"
+      },
+      {
+        "from": "l3-2",
+        "to": "l3-3"
+      },
+      {
+        "from": "l3-3",
+        "to": "l3-4"
+      },
+      {
+        "from": "l3-3",
+        "to": "l8-1"
+      },
+      {
+        "from": "l4-1",
+        "to": "l4-2"
+      },
+      {
+        "from": "l4-1",
+        "to": "l4-3"
+      },
+      {
+        "from": "l4-2",
+        "to": "l4-4"
+      },
+      {
+        "from": "l5-1",
+        "to": "l5-2"
+      },
+      {
+        "from": "l5-1",
+        "to": "l5-4"
+      },
+      {
+        "from": "l5-2",
+        "to": "l8-1"
+      },
+      {
+        "from": "l6-1",
+        "to": "l6-2"
+      },
+      {
+        "from": "l6-2",
+        "to": "l6-3"
+      },
+      {
+        "from": "l6-2",
+        "to": "l6-4"
+      },
+      {
+        "from": "l6-2",
+        "to": "l6-5"
+      },
+      {
+        "from": "l6-2",
+        "to": "l7-1"
+      },
+      {
+        "from": "l6-5",
+        "to": "l8-1"
+      },
+      {
+        "from": "l7-1",
+        "to": "l7-2"
+      },
+      {
+        "from": "l7-1",
+        "to": "l7-3"
+      },
+      {
+        "from": "l7-2",
+        "to": "l7-4"
+      },
+      {
+        "from": "l7-2",
+        "to": "l7-5"
+      },
+      {
+        "from": "l8-1",
+        "to": "l8-2"
+      },
+      {
+        "from": "l8-2",
+        "to": "l8-3"
+      },
+      {
+        "from": "l8-3",
+        "to": "l8-4"
+      }
+    ],
+    "sequence": [
+      "l1-1",
+      "l1-2",
+      "l1-3",
+      "l1-4",
+      "l1-5",
+      "l2-1",
+      "l2-2",
+      "l2-3",
+      "l2-4",
+      "l3-1",
+      "l3-2",
+      "l3-3",
+      "l3-4",
+      "l4-1",
+      "l4-2",
+      "l4-3",
+      "l4-4",
+      "l5-1",
+      "l5-2",
+      "l5-3",
+      "l5-4",
+      "l6-1",
+      "l6-2",
+      "l6-3",
+      "l6-4",
+      "l6-5",
+      "l7-1",
+      "l7-2",
+      "l7-3",
+      "l7-4",
+      "l7-5",
+      "l8-1",
+      "l8-2",
+      "l8-3",
+      "l8-4"
+    ]
+  }
+}

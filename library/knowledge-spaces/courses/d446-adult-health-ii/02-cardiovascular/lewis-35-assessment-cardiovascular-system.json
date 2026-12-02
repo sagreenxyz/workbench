@@ -1,0 +1,1392 @@
+{
+  "format": "workbench-knowledge-space",
+  "version": 1,
+  "space": {
+    "id": "kst-d446-lewis-35",
+    "title": "Lewis Ch 35: Assessment: Cardiovascular System",
+    "description": "D446 Adult Health II, Section 2: Cardiovascular. The knowledge units for Lewis chapter 35, Assessment: Cardiovascular System, in 11 lectures (the sections of this map, in the order of the Lewis Study Notes). Each concept's notes give the unit's full wording.",
+    "groups": [
+      {
+        "id": "l1",
+        "label": "Heart Structure and Coronary Circulation"
+      },
+      {
+        "id": "l2",
+        "label": "Conduction, ECG and Cardiac Output"
+      },
+      {
+        "id": "l3",
+        "label": "Vessels, Regulation, Blood Pressure and Aging"
+      },
+      {
+        "id": "l4",
+        "label": "Subjective Assessment"
+      },
+      {
+        "id": "l5",
+        "label": "Vital Signs and Peripheral Vascular Assessment"
+      },
+      {
+        "id": "l6",
+        "label": "Thorax and Heart Sounds"
+      },
+      {
+        "id": "l7",
+        "label": "Cardiac Biomarkers and Lipids"
+      },
+      {
+        "id": "l8",
+        "label": "ECG, Stress Testing and Imaging"
+      },
+      {
+        "id": "l9",
+        "label": "Cardiac Catheterization and Interventional Studies"
+      },
+      {
+        "id": "l10",
+        "label": "Hemodynamic Monitoring Principles"
+      },
+      {
+        "id": "l11",
+        "label": "Arterial Lines, PA Catheter and CVP"
+      }
+    ],
+    "items": [
+      {
+        "id": "l1-1",
+        "label": "Heart chambers and wall layers",
+        "group": "l1",
+        "notes": "The heart is a four-chambered muscular pump in the mediastinum. Its wall has three layers: endocardium (inner lining), myocardium (contracting muscle) and epicardium (outer).\n\nFocus: Structure",
+        "x": 40,
+        "y": 336
+      },
+      {
+        "id": "l1-2",
+        "label": "Pericardium",
+        "group": "l1",
+        "notes": "The pericardium has visceral and parietal layers with 10–15 mL of fluid that prevents friction. When inflamed (pericarditis), the layers rub and make a friction rub.\n\nFocus: Structure",
+        "x": 777,
+        "y": 442
+      },
+      {
+        "id": "l1-3",
+        "label": "Septa and ventricle walls",
+        "group": "l1",
+        "notes": "Septa divide the atria and the ventricles. The left ventricle is 2–3 times thicker than the right because it pumps against the high-resistance systemic circulation.\n\nFocus: Structure",
+        "x": 275,
+        "y": 345
+      },
+      {
+        "id": "l1-4",
+        "label": "Path of blood through the heart",
+        "group": "l1",
+        "notes": "Path of blood: venae cavae and coronary sinus → RA → tricuspid → RV → pulmonic → pulmonary artery → lungs → pulmonary veins → LA → mitral → LV → aortic → aorta.\n\nFocus: Blood flow",
+        "x": 511,
+        "y": 336
+      },
+      {
+        "id": "l1-5",
+        "label": "Heart valves",
+        "group": "l1",
+        "notes": "AV valves (tricuspid, mitral) are anchored by chordae tendineae and papillary muscles so they don't flip back into the atria. Semilunar valves (pulmonic, aortic) stop backflow into the ventricles.\n\nFocus: Blood flow",
+        "x": 776,
+        "y": 389
+      },
+      {
+        "id": "l1-6",
+        "label": "Coronary arteries",
+        "group": "l1",
+        "notes": "Coronary arteries fill mainly during diastole. The left coronary (LAD, circumflex) supplies the LA, LV and septum; the RCA supplies the RA, RV, posterior LV and, in 90% of people, the AV node and bundle of His.\n\nFocus: Coronary supply",
+        "x": 760,
+        "y": 336
+      },
+      {
+        "id": "l1-7",
+        "label": "RCA blockage and conduction",
+        "group": "l1",
+        "notes": "An RCA blockage often causes conduction defects such as heart blocks, because the RCA usually feeds the AV node.\n\nFocus: Coronary supply",
+        "x": 988,
+        "y": 336
+      },
+      {
+        "id": "l1-8",
+        "label": "Coronary veins",
+        "group": "l1",
+        "notes": "Coronary veins run with the arteries and drain into the coronary sinus, which empties into the right atrium.\n\nFocus: Coronary supply",
+        "x": 998,
+        "y": 406
+      },
+      {
+        "id": "l1-9",
+        "label": "Tachycardia and coronary perfusion",
+        "group": "l1",
+        "notes": "Tachycardia shortens diastole, leaving less time for ventricular filling and coronary perfusion, so sustained fast rates can cause ischemia.\n\nFocus: Coronary supply",
+        "x": 964,
+        "y": 459
+      },
+      {
+        "id": "l2-1",
+        "label": "Conduction pathway",
+        "group": "l2",
+        "notes": "Impulse path: SA node → atria → AV node (a short delay lets the ventricles fill) → bundle of His → bundle branches → Purkinje fibers. Ventricular conduction takes about 0.12 s.\n\nFocus: Conduction",
+        "x": 750,
+        "y": 235
+      },
+      {
+        "id": "l2-2",
+        "label": "Depolarization and refractory periods",
+        "group": "l2",
+        "notes": "Depolarization triggers contraction; repolarization restores the resting state. The absolute refractory period allows no response; in the relative refractory period excitability returns.\n\nFocus: Conduction",
+        "x": 987,
+        "y": 165
+      },
+      {
+        "id": "l2-3",
+        "label": "ECG waves and intervals",
+        "group": "l2",
+        "notes": "P = atrial depolarization; PR = AV node delay; QRS = ventricular depolarization; T = ventricular repolarization; U = Purkinje repolarization, large with hypokalemia.\n\nFocus: ECG",
+        "x": 968,
+        "y": 235
+      },
+      {
+        "id": "l2-4",
+        "label": "Interval changes",
+        "group": "l2",
+        "notes": "Changes in the PR, QRS and QT intervals show how long conduction takes and often indicate a pathologic condition.\n\nFocus: ECG",
+        "x": 1246,
+        "y": 129
+      },
+      {
+        "id": "l2-5",
+        "label": "S1, S2 and the cardiac cycle",
+        "group": "l2",
+        "notes": "S1 (AV valves close) comes right after the QRS and starts systole; S2 (semilunar valves close) comes near the end of the T wave and starts diastole.\n\nFocus: ECG",
+        "x": 1211,
+        "y": 235
+      },
+      {
+        "id": "l2-6",
+        "label": "Cardiac output formula",
+        "group": "l2",
+        "notes": "CO = SV × HR; normal adult resting CO is 4–8 L/min (divide mL by 1,000).\n\nFocus: Cardiac output",
+        "x": 1227,
+        "y": 182
+      },
+      {
+        "id": "l2-7",
+        "label": "Heart rate control",
+        "group": "l2",
+        "notes": "HR is controlled mainly by the ANS. Rates up to 180 are tolerated briefly, but fast rates shorten filling and coronary perfusion time.\n\nFocus: Cardiac output",
+        "x": 1493,
+        "y": 235
+      },
+      {
+        "id": "l2-8",
+        "label": "Preload and Frank-Starling",
+        "group": "l2",
+        "notes": "Preload is the end-diastolic stretch of the ventricle (Frank-Starling: more stretch, stronger contraction, up to a point). Raised by hypervolemia; lowered by hypovolemia and fast HR.\n\nFocus: Cardiac output",
+        "x": 1465,
+        "y": 182
+      },
+      {
+        "id": "l2-9",
+        "label": "Contractility",
+        "group": "l2",
+        "notes": "Contractility is the force of contraction; epinephrine and norepinephrine (sympathetic stimulation) raise it.\n\nFocus: Cardiac output",
+        "x": 1510,
+        "y": 76
+      },
+      {
+        "id": "l2-10",
+        "label": "Afterload",
+        "group": "l2",
+        "notes": "Afterload is the resistance the ventricle pumps against; high arterial BP raises it. RV afterload is pulmonary resistance. Chronically high afterload causes ventricular hypertrophy.\n\nFocus: Cardiac output",
+        "x": 1519,
+        "y": 129
+      },
+      {
+        "id": "l2-11",
+        "label": "Workload and cardiac reserve",
+        "group": "l2",
+        "notes": "Raising preload, contractility or afterload all increase workload and O2 demand. Cardiac reserve is the ability to raise CO for exercise, stress or hypovolemia.\n\nFocus: Cardiac output",
+        "x": 1728,
+        "y": 121
+      },
+      {
+        "id": "l3-1",
+        "label": "Vascular circuit",
+        "group": "l3",
+        "notes": "Circuit: arteries → arterioles → capillaries → venules → veins. Arteries carry oxygenated blood away from the heart (except the pulmonary artery); veins carry it back (except the pulmonary veins).\n\nFocus: Vascular system",
+        "x": 767,
+        "y": 1165
+      },
+      {
+        "id": "l3-2",
+        "label": "Vessel types and roles",
+        "group": "l3",
+        "notes": "Large arteries cushion and recoil; arterioles control BP and flow distribution; capillaries exchange nutrients and wastes; veins are a low-pressure, high-volume system with valves.\n\nFocus: Vascular system",
+        "x": 975,
+        "y": 1218
+      },
+      {
+        "id": "l3-3",
+        "label": "Endothelium and clotting",
+        "group": "l3",
+        "notes": "The endothelium promotes flow and normally inhibits clotting; when disrupted (a ruptured plaque), the coagulation cascade forms a fibrin clot.\n\nFocus: Vascular system",
+        "x": 1221,
+        "y": 1271
+      },
+      {
+        "id": "l3-4",
+        "label": "Venous return",
+        "group": "l3",
+        "notes": "Venous return depends on arterial flow, the skeletal muscle pump, thoracic and abdominal pressure, and RA pressure. High RA pressure backs up as JVD or liver engorgement.\n\nFocus: Vascular system",
+        "x": 1254,
+        "y": 1218
+      },
+      {
+        "id": "l3-5",
+        "label": "Adrenergic receptor effects",
+        "group": "l3",
+        "notes": "Sympathetic beta receptors raise HR, AV conduction and contractility; alpha1 receptors cause vasoconstriction. The parasympathetic vagus nerve slows SA firing and AV conduction.\n\nFocus: Regulation",
+        "x": 959,
+        "y": 1165
+      },
+      {
+        "id": "l3-6",
+        "label": "Baroreceptor reflex",
+        "group": "l3",
+        "notes": "Baroreceptors (aortic arch, carotid sinus): high BP → less sympathetic, more parasympathetic → lower HR and vasodilation. Chemoreceptors respond mainly to high CO2 (also acidosis, hypoxia) by raising RR and BP.\n\nFocus: Regulation",
+        "x": 1238,
+        "y": 1165
+      },
+      {
+        "id": "l3-7",
+        "label": "Blood pressure determinants",
+        "group": "l3",
+        "notes": "BP = CO × SVR, with SVR made mainly in the arterioles. Normal is SBP under 120 and DBP under 80.\n\nFocus: Blood pressure",
+        "x": 1501,
+        "y": 1165
+      },
+      {
+        "id": "l3-8",
+        "label": "Measuring blood pressure",
+        "group": "l3",
+        "notes": "Measure at the brachial artery with the right cuff, arm at heart level; inflate 20–30 above the usual SBP (palpate first if unknown). Korotkoff phase 1 = SBP, phase 5 = DBP; watch for an auscultatory gap.\n\nFocus: Blood pressure",
+        "x": 1715,
+        "y": 1218
+      },
+      {
+        "id": "l3-9",
+        "label": "Pulse pressure",
+        "group": "l3",
+        "notes": "Pulse pressure = SBP − DBP (about one-third of SBP): wider with exercise and atherosclerosis, narrower with HF and hypovolemia. MAP = (SBP + 2 × DBP) ÷ 3 and must stay above 60 to perfuse organs.\n\nFocus: Blood pressure",
+        "x": 1750,
+        "y": 1165
+      },
+      {
+        "id": "l3-10",
+        "label": "Aging heart and vessels",
+        "group": "l3",
+        "notes": "Aging brings stiffer ventricles (S4), less reserve, conduction fibrosis (longer intervals), calcified valves (murmur), stiff arteries (higher SBP, wide pulse pressure), fewer beta receptors, and orthostatic and postprandial hypotension that raise fall risk.\n\nFocus: Aging",
+        "x": 1971,
+        "y": 1165
+      },
+      {
+        "id": "l4-1",
+        "label": "Cardiac symptom history",
+        "group": "l4",
+        "notes": "Explore every symptom (dyspnea, fatigue, positional dizziness, syncope, edema, claudication, palpitations) and past history (angina, diabetes, rheumatic fever, hypertension, stroke, dysrhythmias, thrombophlebitis).\n\nFocus: History",
+        "x": 1968,
+        "y": 322
+      },
+      {
+        "id": "l4-2",
+        "label": "Allergies and cardiac history",
+        "group": "l4",
+        "notes": "Ask about allergies, especially contrast media, and prior cardiac procedures, admissions, ECGs and chest x-rays.\n\nFocus: History",
+        "x": 2231,
+        "y": 199
+      },
+      {
+        "id": "l4-3",
+        "label": "Medication history",
+        "group": "l4",
+        "notes": "Record each drug's dose and time last taken, including OTC drugs and herbals (aspirin, hidden in some cold remedies, prolongs clotting).\n\nFocus: Medications",
+        "x": 2239,
+        "y": 269
+      },
+      {
+        "id": "l4-4",
+        "label": "Non-cardiac drugs, cardiac effects",
+        "group": "l4",
+        "notes": "Non-cardiac drugs with cardiac effects: NSAIDs (MI, stroke, HF), corticosteroids (hypertension, edema, K loss), hormones (clots, MI), stimulants (tachycardia, MI), antipsychotics and TCAs (dysrhythmias, orthostasis), doxorubicin (cardiomyopathy).\n\nFocus: Medications",
+        "x": 2462,
+        "y": 76
+      },
+      {
+        "id": "l4-5",
+        "label": "Major CAD risk factors",
+        "group": "l4",
+        "notes": "Major risk factors: abnormal lipids, hypertension, inactivity, diabetes, obesity, tobacco (pack-years = packs/day × years) and family history of early heart disease (men under 50, women under 55).\n\nFocus: Functional patterns",
+        "x": 2226,
+        "y": 322
+      },
+      {
+        "id": "l4-6",
+        "label": "Sleep and breathing cues",
+        "group": "l4",
+        "notes": "Sleep–rest cues: number of pillows (orthopnea), PND, Cheyne-Stokes respirations (HF), and sleep apnea (raises dysrhythmia risk).\n\nFocus: Functional patterns",
+        "x": 2469,
+        "y": 146
+      },
+      {
+        "id": "l4-7",
+        "label": "Erectile dysfunction and nitrates",
+        "group": "l4",
+        "notes": "Erectile dysfunction may signal PVD or a drug effect. PDE-5 inhibitors with nitrates cause severe hypotension. Oral contraceptives plus smoking raise clot risk.\n\nFocus: Functional patterns",
+        "x": 2472,
+        "y": 199
+      },
+      {
+        "id": "l4-8",
+        "label": "Genetic cardiac risk",
+        "group": "l4",
+        "notes": "Genetic risk: CAD clusters in families; hypertrophic cardiomyopathy is autosomal dominant; hypertension reflects genes plus environment.\n\nFocus: Functional patterns",
+        "x": 2486,
+        "y": 269
+      },
+      {
+        "id": "l4-9",
+        "label": "Case: focused history",
+        "group": "l4",
+        "notes": "A symptomatic patient (L.P.) gets a focused history, is treated as unstable until results are back, and is taught only once stable. Diabetes can mask ischemic pain; a loop diuretic raises hypokalemia and dysrhythmia risk.\n\nFocus: Case study",
+        "x": 2480,
+        "y": 322
+      },
+      {
+        "id": "l5-1",
+        "label": "BP in both arms, orthostatics",
+        "group": "l5",
+        "notes": "Take BP in both arms (5–15 mmHg difference is normal; use the higher arm). Normal orthostatic change from supine to standing: SBP falls no more than 20 and HR rises no more than 20.\n\nFocus: Vital signs",
+        "x": 1995,
+        "y": 700
+      },
+      {
+        "id": "l5-2",
+        "label": "Inspection of extremities",
+        "group": "l5",
+        "notes": "Inspect skin color, hair, venous pattern, edema, dependent rubor, clubbing, varicosities and ulcers. JVD at 30–45° suggests high RA pressure or right-sided HF.\n\nFocus: Inspection",
+        "x": 1471,
+        "y": 840
+      },
+      {
+        "id": "l5-3",
+        "label": "Palpating extremities and edema",
+        "group": "l5",
+        "notes": "Compare temperature, moisture, pulses and edema on both sides. Grade pitting edema 1+ to 4+ after pressing 5 seconds over the tibia or medial malleolus.\n\nFocus: Palpation",
+        "x": 1717,
+        "y": 823
+      },
+      {
+        "id": "l5-4",
+        "label": "Carotid and pulse grading",
+        "group": "l5",
+        "notes": "Palpate the carotids one at a time (vagal bradycardia risk). Pulse grades: 0 absent, 1+ weak, 2+ normal, 3+ bounding.\n\nFocus: Palpation",
+        "x": 1966,
+        "y": 840
+      },
+      {
+        "id": "l5-5",
+        "label": "Capillary refill, thrills, bruits",
+        "group": "l5",
+        "notes": "Capillary refill should be under 2 seconds. A thrill is a palpable vibration; a bruit is turbulent flow heard with the bell over the carotids, abdominal aorta and femorals.\n\nFocus: Palpation and auscultation",
+        "x": 2211,
+        "y": 840
+      },
+      {
+        "id": "l5-6",
+        "label": "Central versus peripheral cyanosis",
+        "group": "l5",
+        "notes": "Central cyanosis (lips, tongue) = low arterial O2; peripheral cyanosis = low flow or vasoconstriction; clubbing = prolonged hypoxia or endocarditis; splinter hemorrhages = endocarditis.\n\nFocus: Abnormal findings",
+        "x": 1718,
+        "y": 753
+      },
+      {
+        "id": "l5-7",
+        "label": "Venous versus arterial ulcers",
+        "group": "l5",
+        "notes": "Venous ulcers: crater-like, at the medial malleolus (poor venous return). Arterial ulcers: pale base, well-defined edges, on toes and heels (arteriosclerosis, diabetes).\n\nFocus: Abnormal findings",
+        "x": 1977,
+        "y": 770
+      },
+      {
+        "id": "l5-8",
+        "label": "Abnormal pulse findings",
+        "group": "l5",
+        "notes": "Pulse clues: absent (embolus, atherosclerosis), bounding (fever, anemia, anxiety), thready (low CO, blood loss), pulsus alternans (HF, tamponade), irregular (dysrhythmia).\n\nFocus: Abnormal findings",
+        "x": 2221,
+        "y": 787
+      },
+      {
+        "id": "l6-1",
+        "label": "Thoracic landmarks",
+        "group": "l6",
+        "notes": "The angle of Louis marks the 2nd rib; count intercostal spaces down from the 2nd ICS just below it.\n\nFocus: Thorax",
+        "x": 753,
+        "y": 1957
+      },
+      {
+        "id": "l6-2",
+        "label": "Auscultatory areas",
+        "group": "l6",
+        "notes": "Auscultatory areas: aortic 2nd ICS right sternal border; pulmonic 2nd ICS left; Erb's point 3rd ICS left; tricuspid 5th ICS left sternal border; mitral/PMI 5th ICS left midclavicular line.\n\nFocus: Thorax",
+        "x": 986,
+        "y": 1957
+      },
+      {
+        "id": "l6-3",
+        "label": "Heaves and displaced PMI",
+        "group": "l6",
+        "notes": "Heaves suggest LVH. A PMI below the 5th ICS or lateral to the midclavicular line suggests an enlarged heart.\n\nFocus: Thorax",
+        "x": 1216,
+        "y": 1957
+      },
+      {
+        "id": "l6-4",
+        "label": "Normal heart sounds",
+        "group": "l6",
+        "notes": "S1 (mitral and tricuspid closure) starts systole; S2 (aortic and pulmonic closure) starts diastole; both with the diaphragm. A physiologic split S2 is heard at the pulmonic area on inspiration.\n\nFocus: Heart sounds",
+        "x": 1483,
+        "y": 1957
+      },
+      {
+        "id": "l6-5",
+        "label": "Positioning for auscultation",
+        "group": "l6",
+        "notes": "Sitting and leaning forward brings out aortic and pulmonic sounds (and rubs); left side-lying brings out mitral sounds.\n\nFocus: Heart sounds",
+        "x": 1711,
+        "y": 1957
+      },
+      {
+        "id": "l6-6",
+        "label": "S3 and S4",
+        "group": "l6",
+        "notes": "S3 (early diastole, bell): normal in young adults, pathologic in left HF and volume overload. S4 (late diastole, bell): normal in older adults, pathologic with stiff ventricles (LVH, hypertension, aortic stenosis).\n\nFocus: Heart sounds",
+        "x": 2265,
+        "y": 1957
+      },
+      {
+        "id": "l6-7",
+        "label": "Murmurs and friction rubs",
+        "group": "l6",
+        "notes": "A murmur is turbulent flow, graded I/VI to VI/VI. A pericardial friction rub is high-pitched and scratchy, heard best sitting forward after expiration (pericarditis).\n\nFocus: Heart sounds",
+        "x": 1715,
+        "y": 2010
+      },
+      {
+        "id": "l6-8",
+        "label": "Pulse deficit",
+        "group": "l6",
+        "notes": "Pulse deficit = apical minus radial rate, counted together for a full minute; it suggests a dysrhythmia such as atrial fibrillation.\n\nFocus: Heart sounds",
+        "x": 2258,
+        "y": 2010
+      },
+      {
+        "id": "l6-9",
+        "label": "Documenting heart sounds",
+        "group": "l6",
+        "notes": "Record abnormal sounds by timing, loudest location, best position and related findings, and know the benchmarks of a normal exam (no JVD at 45°, PMI 4th–5th ICS MCL, pulses 2+, cap refill under 2 s).\n\nFocus: Documentation",
+        "x": 2463,
+        "y": 1984
+      },
+      {
+        "id": "l7-1",
+        "label": "Interpreting cardiac biomarkers",
+        "group": "l7",
+        "notes": "Injured heart cells release biomarkers; interpret them with symptom timing, symptoms, history and the ECG.\n\nFocus: Cardiac biomarkers",
+        "x": 984,
+        "y": 1372
+      },
+      {
+        "id": "l7-2",
+        "label": "Troponin",
+        "group": "l7",
+        "notes": "Troponin is the biomarker of choice for ACS: rises in about 4–6 h, peaks 10–24 h, lasts up to 10–14 days. High-sensitivity troponin detects injury within 1–3 h (baseline, then 1–2 h).\n\nFocus: Cardiac biomarkers",
+        "x": 1270,
+        "y": 1381
+      },
+      {
+        "id": "l7-3",
+        "label": "CK-MB and copeptin",
+        "group": "l7",
+        "notes": "CK-MB (rises 3–6 h, back to baseline in 12–48 h) is rarely used now; copeptin with troponin speeds rule-out of MI.\n\nFocus: Cardiac biomarkers",
+        "x": 1484,
+        "y": 1478
+      },
+      {
+        "id": "l7-4",
+        "label": "CRP and hs-CRP",
+        "group": "l7",
+        "notes": "CRP marks inflammation and atherosclerosis risk (hs-CRP: under 1 low, 1–3 moderate, over 3 high). Homocysteine links to CVD and stroke and rises with low B6, B12 or folate.\n\nFocus: Inflammatory markers",
+        "x": 1496,
+        "y": 1372
+      },
+      {
+        "id": "l7-5",
+        "label": "BNP",
+        "group": "l7",
+        "notes": "BNP is released when the ventricles are stretched and promotes natriuresis. Under 100 pg/mL is normal; it separates cardiac from respiratory dyspnea. NT-proBNP is more sensitive and shows HF severity.\n\nFocus: Natriuretic peptides",
+        "x": 1778,
+        "y": 1425
+      },
+      {
+        "id": "l7-6",
+        "label": "Lipoproteins",
+        "group": "l7",
+        "notes": "Lipoproteins: LDL (mostly cholesterol, strongly linked to CAD), HDL (protective, removes cholesterol from tissues), VLDL and chylomicrons (mostly triglycerides).\n\nFocus: Serum lipids",
+        "x": 1509,
+        "y": 1425
+      },
+      {
+        "id": "l7-7",
+        "label": "Lipid targets",
+        "group": "l7",
+        "notes": "Targets: total cholesterol under 200; LDL under 130; HDL 60 or above protective, under 40 high risk; total cholesterol ÷ HDL over 5 is increased risk; no alcohol 24 h before triglycerides; repeat tests because levels vary.\n\nFocus: Serum lipids",
+        "x": 1757,
+        "y": 1372
+      },
+      {
+        "id": "l8-1",
+        "label": "12-lead ECG",
+        "group": "l8",
+        "notes": "A 12-lead ECG records 12 views at one moment (dysrhythmias, ischemia, infarction, hypertrophy). Prepare the skin, position supine, and have the patient lie still; it is painless.\n\nFocus: ECG studies",
+        "x": 1260,
+        "y": 1579
+      },
+      {
+        "id": "l8-2",
+        "label": "Holter and event monitors",
+        "group": "l8",
+        "notes": "Holter: continuous 24–48 h with an activity diary, no bathing. Event/loop recorder: worn 2–4 weeks, patient starts recording at symptoms. Implantable loop recorders and signal-averaged ECGs catch rare or high-risk rhythms.\n\nFocus: ECG studies",
+        "x": 1468,
+        "y": 1579
+      },
+      {
+        "id": "l8-3",
+        "label": "Six-minute walk test",
+        "group": "l8",
+        "notes": "The six-minute walk test measures functional capacity in patients who can't use a treadmill.\n\nFocus: Stress testing",
+        "x": 1983,
+        "y": 1579
+      },
+      {
+        "id": "l8-4",
+        "label": "Exercise stress test",
+        "group": "l8",
+        "notes": "Exercise stress test: target HR 220 − age; stop for chest pain, vital sign or ECG changes. Prep: beta blockers may be held 24 h, no caffeine 12–24 h, no smoking or strenuous exercise 3 h.\n\nFocus: Stress testing",
+        "x": 1736,
+        "y": 1579
+      },
+      {
+        "id": "l8-5",
+        "label": "Pharmacologic stress test",
+        "group": "l8",
+        "notes": "Pharmacologic stress for patients who can't exercise: vasodilators (regadenoson, adenosine, dipyridamole) or dobutamine; aminophylline reverses dipyridamole side effects.\n\nFocus: Stress testing",
+        "x": 1965,
+        "y": 1632
+      },
+      {
+        "id": "l8-6",
+        "label": "Chest x-ray and echocardiogram",
+        "group": "l8",
+        "notes": "Chest x-ray shows heart size and congestion; echocardiogram shows valves, wall motion and EF (left side-lying); a bubble study detects a PFO.\n\nFocus: Imaging",
+        "x": 994,
+        "y": 1579
+      },
+      {
+        "id": "l8-7",
+        "label": "TEE preparation and care",
+        "group": "l8",
+        "notes": "TEE: NPO 6 h, remove dentures, sedation and throat anesthetic, bite block; nothing by mouth until the gag reflex returns; needs a driver.\n\nFocus: Imaging",
+        "x": 1220,
+        "y": 1632
+      },
+      {
+        "id": "l8-8",
+        "label": "Cardiac CT and MRI",
+        "group": "l8",
+        "notes": "CT calcium score, coronary CTA (contrast allergy, slowed HR), MRI (screen for metal; no radiation), MUGA, SPECT and PET. Contrast causes a warm flush and metallic taste; push fluids after nuclear studies.\n\nFocus: Imaging",
+        "x": 1236,
+        "y": 1685
+      },
+      {
+        "id": "l9-1",
+        "label": "Right and left heart cath",
+        "group": "l9",
+        "notes": "Right heart cath (vein) measures RA, RV and PA pressures and PAWP; left heart cath (artery) with coronary angiography shows blockages, and PCI can be done in the same procedure.\n\nFocus: Interventional studies",
+        "x": 1474,
+        "y": 1786
+      },
+      {
+        "id": "l9-2",
+        "label": "Electrophysiology study",
+        "group": "l9",
+        "notes": "EPS induces and maps dysrhythmias (hold antidysrhythmics, NPO 6–8 h, bed rest 6–8 h after). FFR and IVUS decide and check stenting.\n\nFocus: Interventional studies",
+        "x": 1721,
+        "y": 1786
+      },
+      {
+        "id": "l9-3",
+        "label": "Before cardiac catheterization",
+        "group": "l9",
+        "notes": "Check contrast allergy, baseline vital signs, SpO2, heart and lung sounds, distal neurovascular status, NPO 6 h, and creatinine (contrast is nephrotoxic). Warn about a warm flush and fluttering.\n\nFocus: Before cath",
+        "x": 1749,
+        "y": 1839
+      },
+      {
+        "id": "l9-4",
+        "label": "After cardiac catheterization",
+        "group": "l9",
+        "notes": "Compare vital signs with baseline; check distal pulses, color and sensation; check the site for bleeding or hematoma every 15 min for the first hour; watch the ECG and ask about chest pain; bed rest after femoral access; fluids to flush contrast.\n\nFocus: After cath",
+        "x": 1999,
+        "y": 1839
+      },
+      {
+        "id": "l9-5",
+        "label": "Catheterization complications",
+        "group": "l9",
+        "notes": "Complications: bleeding or hematoma, contrast reaction, dysrhythmias, MI, stroke, thrombus, dissection. The priority on return is vital signs, ECG, the site and distal pulses, not ambulation.\n\nFocus: After cath",
+        "x": 2249,
+        "y": 1839
+      },
+      {
+        "id": "l9-6",
+        "label": "Case: AF with RVR",
+        "group": "l9",
+        "notes": "L.P.: AF with RVR, hypokalemia from furosemide, elevated proBNP and normal troponin → rate control with diltiazem, potassium replacement and heparin for stroke risk.\n\nFocus: Case study",
+        "x": 2728,
+        "y": 1786
+      },
+      {
+        "id": "l10-1",
+        "label": "Purpose of hemodynamic monitoring",
+        "group": "l10",
+        "notes": "Hemodynamic monitoring measures pressure, flow and oxygenation to guide fluids and drugs, invasively or noninvasively.\n\nFocus: What we measure",
+        "x": 1716,
+        "y": 941
+      },
+      {
+        "id": "l10-2",
+        "label": "Cardiac index and resistance",
+        "group": "l10",
+        "notes": "Cardiac index is CO adjusted for body size (2.2–4 L/min/m²). SVR is LV afterload; PVR is RV afterload.\n\nFocus: What we measure",
+        "x": 1990,
+        "y": 994
+      },
+      {
+        "id": "l10-3",
+        "label": "Estimating preload",
+        "group": "l10",
+        "notes": "Preload is estimated by pressure: PAWP for the left side, CVP for the right. Fluids raise it; diuresis and vasodilation lower it.\n\nFocus: What we measure",
+        "x": 1738,
+        "y": 1064
+      },
+      {
+        "id": "l10-4",
+        "label": "Judging contractility",
+        "group": "l10",
+        "notes": "Contractility has no direct measure: if CO changes while preload, HR and afterload stay constant, contractility changed. Positive inotropes raise it; CCBs, beta blockers and acidosis lower it.\n\nFocus: What we measure",
+        "x": 1732,
+        "y": 1011
+      },
+      {
+        "id": "l10-5",
+        "label": "Normal hemodynamic values",
+        "group": "l10",
+        "notes": "Normal values: CVP 2–8, PAWP 6–12, MAP 70–105, CO 4–8, CI 2.2–4, SVR 800–1200, SvO2 60–80% (report below 60), ScvO2 about 70%.\n\nFocus: What we measure",
+        "x": 2228,
+        "y": 1021
+      },
+      {
+        "id": "l10-6",
+        "label": "Invasive monitoring system",
+        "group": "l10",
+        "notes": "Noninvasive methods are safer but less accurate. An invasive system has a catheter, noncompliant tubing, a transducer (converts pressure waves into an electrical signal) and a flush of 1–3 mL/h.\n\nFocus: Setting up a line",
+        "x": 1961,
+        "y": 941
+      },
+      {
+        "id": "l10-7",
+        "label": "Leveling the transducer",
+        "group": "l10",
+        "notes": "Level the transducer to the phlebostatic axis (4th ICS, mid-axillary line). Too high reads falsely low; too low reads falsely high. Relevel with every position change.\n\nFocus: Setting up a line",
+        "x": 2223,
+        "y": 968
+      },
+      {
+        "id": "l10-8",
+        "label": "Zeroing and square wave test",
+        "group": "l10",
+        "notes": "Zero to atmosphere at setup, after disconnection and when in doubt. Square wave test every 8–12 h: 1–2 quick oscillations is optimal; overdamped reads low, underdamped reads SBP high.\n\nFocus: Setting up a line",
+        "x": 2469,
+        "y": 994
+      },
+      {
+        "id": "l10-9",
+        "label": "Trend-based assessment",
+        "group": "l10",
+        "notes": "Assess trends, not single values: appearance, LOC, skin, pulses, capillary refill, urine output and bowel sounds alongside monitor data. Early bleeding: pale and cool with stable BP; septic shock: warm with tachycardia.\n\nFocus: Nursing assessment",
+        "x": 2468,
+        "y": 941
+      },
+      {
+        "id": "l11-1",
+        "label": "Arterial line indications",
+        "group": "l11",
+        "notes": "Indications: unstable BP, shock, vasoactive infusions, frequent ABGs. Radial or femoral; gives continuous SBP, DBP and MAP; the dicrotic notch marks aortic valve closure.\n\nFocus: Arterial line",
+        "x": 2714,
+        "y": 546
+      },
+      {
+        "id": "l11-2",
+        "label": "Reading an arterial line",
+        "group": "l11",
+        "notes": "To read it: level and zero, square wave test, read at end expiration, set high and low alarms.\n\nFocus: Arterial line",
+        "x": 2947,
+        "y": 546
+      },
+      {
+        "id": "l11-3",
+        "label": "Arterial line complications",
+        "group": "l11",
+        "notes": "Complications: hemorrhage (Luer-locks, alarms always on), infection (change system every 96 h), thrombus or ischemia (hourly distal neurovascular checks), loss of patency (bag at 300 mmHg).\n\nFocus: Arterial line",
+        "x": 2937,
+        "y": 423
+      },
+      {
+        "id": "l11-4",
+        "label": "Allen test",
+        "group": "l11",
+        "notes": "Allen test before a radial line: compress both arteries, release the ulnar; color back within 6 s = adequate flow. A cool, pale limb, refill over 3 s, or paresthesia distal to the line is an emergency.\n\nFocus: Arterial line",
+        "x": 3179,
+        "y": 599
+      },
+      {
+        "id": "l11-5",
+        "label": "Arterial pressure cardiac output",
+        "group": "l11",
+        "notes": "APCO uses the arterial waveform plus age, sex, height and weight to give continuous CO and SV; stroke volume variation predicts whether a fluid bolus will help.\n\nFocus: APCO",
+        "x": 2941,
+        "y": 476
+      },
+      {
+        "id": "l11-6",
+        "label": "PA catheter parts",
+        "group": "l11",
+        "notes": "PA catheter parts: distal port (PA pressures, SvO2), balloon (PAWP), proximal port (CVP, injectate), thermistor (thermodilution CO). PADP and PAWP rise with HF and overload and fall with hypovolemia.\n\nFocus: PA catheter",
+        "x": 2494,
+        "y": 599
+      },
+      {
+        "id": "l11-7",
+        "label": "PA catheter indications",
+        "group": "l11",
+        "notes": "Indications: shock, pulmonary hypertension, complicated MI, severe HF. Contraindications: coagulopathy, endocardial pacemaker, endocarditis, mechanical tricuspid or pulmonic valve, right heart mass.\n\nFocus: PA catheter",
+        "x": 2713,
+        "y": 599
+      },
+      {
+        "id": "l11-8",
+        "label": "PA catheter insertion",
+        "group": "l11",
+        "notes": "Before insertion correct K, Mg, hypoxemia and acidosis. Waveforms advance RA → RV (highest dysrhythmia risk) → PA → wedge; keep continuous ECG; confirm with chest x-ray before use.\n\nFocus: PA catheter",
+        "x": 2953,
+        "y": 599
+      },
+      {
+        "id": "l11-9",
+        "label": "Central venous pressure",
+        "group": "l11",
+        "notes": "CVP reflects RV preload and volume status: normal 2–8 at end expiration; high = RV failure or overload; low = hypovolemia. Waves: a (atrial contraction), c (tricuspid bulge), v (atrial filling), x and y descents.\n\nFocus: CVP",
+        "x": 1970,
+        "y": 599
+      }
+    ],
+    "edges": [
+      {
+        "from": "l1-1",
+        "to": "l1-2"
+      },
+      {
+        "from": "l1-1",
+        "to": "l1-3"
+      },
+      {
+        "from": "l1-2",
+        "to": "l6-7"
+      },
+      {
+        "from": "l1-3",
+        "to": "l1-4"
+      },
+      {
+        "from": "l1-4",
+        "to": "l1-5"
+      },
+      {
+        "from": "l1-4",
+        "to": "l1-6"
+      },
+      {
+        "from": "l1-4",
+        "to": "l2-1"
+      },
+      {
+        "from": "l1-4",
+        "to": "l3-1"
+      },
+      {
+        "from": "l1-4",
+        "to": "l6-1"
+      },
+      {
+        "from": "l1-5",
+        "to": "l2-5"
+      },
+      {
+        "from": "l1-5",
+        "to": "l6-2"
+      },
+      {
+        "from": "l1-5",
+        "to": "l8-6"
+      },
+      {
+        "from": "l1-6",
+        "to": "l1-7"
+      },
+      {
+        "from": "l1-6",
+        "to": "l1-8"
+      },
+      {
+        "from": "l1-6",
+        "to": "l1-9"
+      },
+      {
+        "from": "l1-6",
+        "to": "l7-1"
+      },
+      {
+        "from": "l1-9",
+        "to": "l2-7"
+      },
+      {
+        "from": "l2-1",
+        "to": "l2-2"
+      },
+      {
+        "from": "l2-1",
+        "to": "l2-3"
+      },
+      {
+        "from": "l2-1",
+        "to": "l3-5"
+      },
+      {
+        "from": "l2-1",
+        "to": "l9-2"
+      },
+      {
+        "from": "l2-2",
+        "to": "l2-6"
+      },
+      {
+        "from": "l2-3",
+        "to": "l2-4"
+      },
+      {
+        "from": "l2-3",
+        "to": "l2-5"
+      },
+      {
+        "from": "l2-3",
+        "to": "l8-1"
+      },
+      {
+        "from": "l2-5",
+        "to": "l6-4"
+      },
+      {
+        "from": "l2-6",
+        "to": "l2-7"
+      },
+      {
+        "from": "l2-6",
+        "to": "l2-8"
+      },
+      {
+        "from": "l2-6",
+        "to": "l2-9"
+      },
+      {
+        "from": "l2-6",
+        "to": "l2-10"
+      },
+      {
+        "from": "l2-6",
+        "to": "l3-7"
+      },
+      {
+        "from": "l2-7",
+        "to": "l8-4"
+      },
+      {
+        "from": "l2-8",
+        "to": "l2-11"
+      },
+      {
+        "from": "l2-8",
+        "to": "l7-5"
+      },
+      {
+        "from": "l2-8",
+        "to": "l10-3"
+      },
+      {
+        "from": "l2-9",
+        "to": "l2-11"
+      },
+      {
+        "from": "l2-9",
+        "to": "l10-4"
+      },
+      {
+        "from": "l2-10",
+        "to": "l2-11"
+      },
+      {
+        "from": "l2-10",
+        "to": "l10-2"
+      },
+      {
+        "from": "l2-11",
+        "to": "l4-1"
+      },
+      {
+        "from": "l2-11",
+        "to": "l8-3"
+      },
+      {
+        "from": "l3-1",
+        "to": "l3-2"
+      },
+      {
+        "from": "l3-2",
+        "to": "l3-3"
+      },
+      {
+        "from": "l3-2",
+        "to": "l3-4"
+      },
+      {
+        "from": "l3-2",
+        "to": "l3-7"
+      },
+      {
+        "from": "l3-3",
+        "to": "l7-4"
+      },
+      {
+        "from": "l3-3",
+        "to": "l7-6"
+      },
+      {
+        "from": "l3-4",
+        "to": "l5-2"
+      },
+      {
+        "from": "l3-5",
+        "to": "l3-6"
+      },
+      {
+        "from": "l3-5",
+        "to": "l3-10"
+      },
+      {
+        "from": "l3-7",
+        "to": "l3-8"
+      },
+      {
+        "from": "l3-7",
+        "to": "l3-9"
+      },
+      {
+        "from": "l3-7",
+        "to": "l4-1"
+      },
+      {
+        "from": "l3-7",
+        "to": "l10-1"
+      },
+      {
+        "from": "l3-8",
+        "to": "l5-1"
+      },
+      {
+        "from": "l3-9",
+        "to": "l3-10"
+      },
+      {
+        "from": "l3-10",
+        "to": "l6-6"
+      },
+      {
+        "from": "l4-1",
+        "to": "l4-2"
+      },
+      {
+        "from": "l4-1",
+        "to": "l4-3"
+      },
+      {
+        "from": "l4-1",
+        "to": "l4-5"
+      },
+      {
+        "from": "l4-3",
+        "to": "l4-4"
+      },
+      {
+        "from": "l4-3",
+        "to": "l4-9"
+      },
+      {
+        "from": "l4-5",
+        "to": "l4-6"
+      },
+      {
+        "from": "l4-5",
+        "to": "l4-7"
+      },
+      {
+        "from": "l4-5",
+        "to": "l4-8"
+      },
+      {
+        "from": "l4-5",
+        "to": "l4-9"
+      },
+      {
+        "from": "l4-9",
+        "to": "l9-6"
+      },
+      {
+        "from": "l5-2",
+        "to": "l5-3"
+      },
+      {
+        "from": "l5-2",
+        "to": "l5-6"
+      },
+      {
+        "from": "l5-3",
+        "to": "l5-4"
+      },
+      {
+        "from": "l5-4",
+        "to": "l5-5"
+      },
+      {
+        "from": "l5-4",
+        "to": "l5-8"
+      },
+      {
+        "from": "l5-4",
+        "to": "l6-8"
+      },
+      {
+        "from": "l5-5",
+        "to": "l11-4"
+      },
+      {
+        "from": "l5-6",
+        "to": "l5-7"
+      },
+      {
+        "from": "l5-8",
+        "to": "l10-9"
+      },
+      {
+        "from": "l6-1",
+        "to": "l6-2"
+      },
+      {
+        "from": "l6-2",
+        "to": "l6-3"
+      },
+      {
+        "from": "l6-2",
+        "to": "l6-4"
+      },
+      {
+        "from": "l6-4",
+        "to": "l6-5"
+      },
+      {
+        "from": "l6-4",
+        "to": "l6-6"
+      },
+      {
+        "from": "l6-4",
+        "to": "l6-7"
+      },
+      {
+        "from": "l6-4",
+        "to": "l6-8"
+      },
+      {
+        "from": "l6-5",
+        "to": "l6-9"
+      },
+      {
+        "from": "l6-6",
+        "to": "l6-9"
+      },
+      {
+        "from": "l6-7",
+        "to": "l6-9"
+      },
+      {
+        "from": "l6-8",
+        "to": "l6-9"
+      },
+      {
+        "from": "l7-1",
+        "to": "l7-2"
+      },
+      {
+        "from": "l7-2",
+        "to": "l7-3"
+      },
+      {
+        "from": "l7-2",
+        "to": "l9-6"
+      },
+      {
+        "from": "l7-5",
+        "to": "l9-6"
+      },
+      {
+        "from": "l7-6",
+        "to": "l7-7"
+      },
+      {
+        "from": "l8-1",
+        "to": "l8-2"
+      },
+      {
+        "from": "l8-1",
+        "to": "l8-4"
+      },
+      {
+        "from": "l8-4",
+        "to": "l8-5"
+      },
+      {
+        "from": "l8-6",
+        "to": "l8-7"
+      },
+      {
+        "from": "l8-6",
+        "to": "l8-8"
+      },
+      {
+        "from": "l8-8",
+        "to": "l9-1"
+      },
+      {
+        "from": "l9-1",
+        "to": "l9-2"
+      },
+      {
+        "from": "l9-1",
+        "to": "l9-3"
+      },
+      {
+        "from": "l9-3",
+        "to": "l9-4"
+      },
+      {
+        "from": "l9-4",
+        "to": "l9-5"
+      },
+      {
+        "from": "l10-1",
+        "to": "l10-2"
+      },
+      {
+        "from": "l10-1",
+        "to": "l10-6"
+      },
+      {
+        "from": "l10-2",
+        "to": "l10-5"
+      },
+      {
+        "from": "l10-2",
+        "to": "l11-5"
+      },
+      {
+        "from": "l10-3",
+        "to": "l10-5"
+      },
+      {
+        "from": "l10-3",
+        "to": "l11-9"
+      },
+      {
+        "from": "l10-5",
+        "to": "l10-9"
+      },
+      {
+        "from": "l10-5",
+        "to": "l11-6"
+      },
+      {
+        "from": "l10-6",
+        "to": "l10-7"
+      },
+      {
+        "from": "l10-7",
+        "to": "l10-8"
+      },
+      {
+        "from": "l10-8",
+        "to": "l11-1"
+      },
+      {
+        "from": "l11-1",
+        "to": "l11-2"
+      },
+      {
+        "from": "l11-1",
+        "to": "l11-3"
+      },
+      {
+        "from": "l11-1",
+        "to": "l11-5"
+      },
+      {
+        "from": "l11-3",
+        "to": "l11-4"
+      },
+      {
+        "from": "l11-6",
+        "to": "l11-7"
+      },
+      {
+        "from": "l11-7",
+        "to": "l11-8"
+      }
+    ],
+    "sequence": [
+      "l1-1",
+      "l1-2",
+      "l1-3",
+      "l1-4",
+      "l1-5",
+      "l1-6",
+      "l1-7",
+      "l1-8",
+      "l1-9",
+      "l2-1",
+      "l2-2",
+      "l2-3",
+      "l2-4",
+      "l2-5",
+      "l2-6",
+      "l2-7",
+      "l2-8",
+      "l2-9",
+      "l2-10",
+      "l2-11",
+      "l3-1",
+      "l3-2",
+      "l3-3",
+      "l3-4",
+      "l3-5",
+      "l3-6",
+      "l3-7",
+      "l3-8",
+      "l3-9",
+      "l3-10",
+      "l4-1",
+      "l4-2",
+      "l4-3",
+      "l4-4",
+      "l4-5",
+      "l4-6",
+      "l4-7",
+      "l4-8",
+      "l4-9",
+      "l5-1",
+      "l5-2",
+      "l5-3",
+      "l5-4",
+      "l5-5",
+      "l5-6",
+      "l5-7",
+      "l5-8",
+      "l6-1",
+      "l6-2",
+      "l6-3",
+      "l6-4",
+      "l6-5",
+      "l6-6",
+      "l6-7",
+      "l6-8",
+      "l6-9",
+      "l7-1",
+      "l7-2",
+      "l7-3",
+      "l7-4",
+      "l7-5",
+      "l7-6",
+      "l7-7",
+      "l8-1",
+      "l8-2",
+      "l8-3",
+      "l8-4",
+      "l8-5",
+      "l8-6",
+      "l8-7",
+      "l8-8",
+      "l9-1",
+      "l9-2",
+      "l9-3",
+      "l9-4",
+      "l9-5",
+      "l9-6",
+      "l10-1",
+      "l10-2",
+      "l10-3",
+      "l10-4",
+      "l10-5",
+      "l10-6",
+      "l10-7",
+      "l10-8",
+      "l10-9",
+      "l11-1",
+      "l11-2",
+      "l11-3",
+      "l11-4",
+      "l11-5",
+      "l11-6",
+      "l11-7",
+      "l11-8",
+      "l11-9"
+    ]
+  }
+}

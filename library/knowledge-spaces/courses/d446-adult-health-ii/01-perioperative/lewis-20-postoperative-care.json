@@ -1,0 +1,570 @@
+{
+  "format": "workbench-knowledge-space",
+  "version": 1,
+  "space": {
+    "id": "kst-d446-lewis-20",
+    "title": "Lewis Ch 20: Postoperative Care",
+    "description": "D446 Adult Health II, Section 1: Perioperative. The knowledge units for Lewis chapter 20, Postoperative Care, in 6 lectures (the sections of this map, in the order of the Lewis Study Notes). Each concept's notes give the unit's full wording.",
+    "groups": [
+      {
+        "id": "l1",
+        "label": "PACU Admission and Assessment"
+      },
+      {
+        "id": "l2",
+        "label": "Respiratory Problems"
+      },
+      {
+        "id": "l3",
+        "label": "Cardiovascular Problems"
+      },
+      {
+        "id": "l4",
+        "label": "Neurologic, Pain and Temperature Problems"
+      },
+      {
+        "id": "l5",
+        "label": "GI, Urinary and Wound Problems"
+      },
+      {
+        "id": "l6",
+        "label": "Discharge and Older Adults"
+      }
+    ],
+    "items": [
+      {
+        "id": "l1-1",
+        "label": "PACU goals",
+        "group": "l1",
+        "notes": "PACU goals: safety, identify problems, intervene\n\nFocus: Concept",
+        "x": 40,
+        "y": 541
+      },
+      {
+        "id": "l1-2",
+        "label": "PACU phases and fast tracking",
+        "group": "l1",
+        "notes": "Phase I, Phase II, extended observation; fast tracking only when safe\n\nFocus: Phases",
+        "x": 193,
+        "y": 594
+      },
+      {
+        "id": "l1-3",
+        "label": "Anesthesia handoff",
+        "group": "l1",
+        "notes": "Standardized ACP handoff: procedure, anesthesia, reversal, airway, drugs, fluids, losses\n\nFocus: Handoff",
+        "x": 202,
+        "y": 541
+      },
+      {
+        "id": "l1-4",
+        "label": "Initial PACU assessment",
+        "group": "l1",
+        "notes": "Initial ABCs first; SpO2 and capnography; ECG, BP, temperature; neuro (hearing returns first); site, drains, I&O\n\nFocus: Assessment",
+        "x": 411,
+        "y": 541
+      },
+      {
+        "id": "l1-5",
+        "label": "After regional anesthesia",
+        "group": "l1",
+        "notes": "After regional anesthesia: dermatome level, respiratory distress, hypotension, hematoma\n\nFocus: Safety",
+        "x": 647,
+        "y": 541
+      },
+      {
+        "id": "l1-6",
+        "label": "Postop problems and team roles",
+        "group": "l1",
+        "notes": "Potential problems by system; RN, AP, RT, PT roles\n\nFocus: Overview",
+        "x": 641,
+        "y": 594
+      },
+      {
+        "id": "l2-1",
+        "label": "Pulmonary complication risk",
+        "group": "l2",
+        "notes": "Pulmonary complications are the greatest early risk; high-risk patient factors\n\nFocus: Risk",
+        "x": 649,
+        "y": 199
+      },
+      {
+        "id": "l2-2",
+        "label": "Airway and breathing problems",
+        "group": "l2",
+        "notes": "Tongue obstruction, hypoxemia (SpO2 < 90%), atelectasis, aspiration, bronchospasm, hypoventilation\n\nFocus: Causes",
+        "x": 909,
+        "y": 199
+      },
+      {
+        "id": "l2-3",
+        "label": "Opioid respiratory monitoring",
+        "group": "l2",
+        "notes": "Assess respiratory rate and sedation with opioids; capnography; reversal\n\nFocus: Safety",
+        "x": 1173,
+        "y": 76
+      },
+      {
+        "id": "l2-4",
+        "label": "Respiratory complication signs",
+        "group": "l2",
+        "notes": "Complication table: signs and interventions (laryngospasm, laryngeal edema, pulmonary edema, PE, splinting)\n\nFocus: Complications",
+        "x": 1151,
+        "y": 199
+      },
+      {
+        "id": "l2-5",
+        "label": "Signs of poor oxygenation",
+        "group": "l2",
+        "notes": "Signs of inadequate oxygenation by system; urine < 0.5 mL/kg/h\n\nFocus: Assessment",
+        "x": 1147,
+        "y": 146
+      },
+      {
+        "id": "l2-6",
+        "label": "Positioning for airway safety",
+        "group": "l2",
+        "notes": "Unconscious: lateral recovery position; conscious: HOB elevated\n\nFocus: Positioning",
+        "x": 1404,
+        "y": 138
+      },
+      {
+        "id": "l2-7",
+        "label": "Respiratory interventions",
+        "group": "l2",
+        "notes": "O2, deep breathing, incentive spirometry 10×/h, splinted coughing, reposition, ambulate, analgesia, hydration\n\nFocus: Interventions",
+        "x": 1628,
+        "y": 146
+      },
+      {
+        "id": "l3-1",
+        "label": "Postop cardiovascular problems",
+        "group": "l3",
+        "notes": "Hypotension (fluid/blood loss most common), hypertension (pain, anxiety, bladder), dysrhythmias (hypoxemia, electrolytes)\n\nFocus: PACU",
+        "x": 655,
+        "y": 748
+      },
+      {
+        "id": "l3-2",
+        "label": "Postop vital sign limits",
+        "group": "l3",
+        "notes": "VS every 15 min; report SBP < 90 or > 160, HR < 60 or > 120; warm dry vs cold clammy hypotension\n\nFocus: Assessment",
+        "x": 906,
+        "y": 748
+      },
+      {
+        "id": "l3-3",
+        "label": "Treating BP and rhythm problems",
+        "group": "l3",
+        "notes": "Hypotension: O2, fluid bolus, check incision; hypertension: remove cause; dysrhythmia: find cause, ACLS\n\nFocus: Implementation",
+        "x": 1155,
+        "y": 748
+      },
+      {
+        "id": "l3-4",
+        "label": "Postop fluid retention",
+        "group": "l3",
+        "notes": "Stress response fluid retention days 1–3 (ADH, aldosterone); overload vs deficit; hypokalemia\n\nFocus: Unit",
+        "x": 909,
+        "y": 801
+      },
+      {
+        "id": "l3-5",
+        "label": "Postop VTE prevention",
+        "group": "l3",
+        "notes": "VTE risk and PE signs; prophylaxis (ambulation, compression, anticoagulants); superficial thrombophlebitis\n\nFocus: VTE",
+        "x": 1157,
+        "y": 818
+      },
+      {
+        "id": "l3-6",
+        "label": "Syncope and early ambulation",
+        "group": "l3",
+        "notes": "Syncope; progressive ambulation (HOB up, dangle, walk with pulse checks); stop if dizzy\n\nFocus: Mobility",
+        "x": 1413,
+        "y": 801
+      },
+      {
+        "id": "l4-1",
+        "label": "Postop delirium and emergence",
+        "group": "l4",
+        "notes": "Emergence delirium (suspect hypoxia first), delayed emergence, POCD, postoperative delirium, alcohol withdrawal\n\nFocus: Neuro",
+        "x": 663,
+        "y": 423
+      },
+      {
+        "id": "l4-2",
+        "label": "Neurologic safety measures",
+        "group": "l4",
+        "notes": "Safety until communicating; delirium prevention (orientation, aids, family, sleep)\n\nFocus: Neuro",
+        "x": 888,
+        "y": 320
+      },
+      {
+        "id": "l4-3",
+        "label": "Postop pain assessment",
+        "group": "l4",
+        "notes": "Pain causes; self-report most reliable; assess at rest and activity; consider other causes\n\nFocus: Pain",
+        "x": 649,
+        "y": 317
+      },
+      {
+        "id": "l4-4",
+        "label": "Multimodal analgesia",
+        "group": "l4",
+        "notes": "Multimodal analgesia; time doses before activity; opioid side effects; assess before analgesic\n\nFocus: Pain",
+        "x": 910,
+        "y": 373
+      },
+      {
+        "id": "l4-5",
+        "label": "PCA and epidural analgesia",
+        "group": "l4",
+        "notes": "PCA (safety: verify programming), epidural, peri-incisional local, non-drug measures\n\nFocus: Pain",
+        "x": 1143,
+        "y": 373
+      },
+      {
+        "id": "l4-6",
+        "label": "Postop hypothermia",
+        "group": "l4",
+        "notes": "Hypothermia (< 36°C) risks and complications; shivering raises O2 use\n\nFocus: Temperature",
+        "x": 662,
+        "y": 370
+      },
+      {
+        "id": "l4-7",
+        "label": "Postop fever timeline",
+        "group": "l4",
+        "notes": "Fever timeline: mild first 48 h (inflammation), day 3+ infection; MH signs\n\nFocus: Temperature",
+        "x": 910,
+        "y": 426
+      },
+      {
+        "id": "l4-8",
+        "label": "Warming and fever workup",
+        "group": "l4",
+        "notes": "Temperature checks; passive and active warming; fever workup with cultures before antibiotics\n\nFocus: Nursing",
+        "x": 1145,
+        "y": 426
+      },
+      {
+        "id": "l5-1",
+        "label": "Postop GI problems",
+        "group": "l5",
+        "notes": "PONV risk factors; constipation; postoperative ileus; hiccups\n\nFocus: GI",
+        "x": 915,
+        "y": 576
+      },
+      {
+        "id": "l5-2",
+        "label": "GI assessment and diet",
+        "group": "l5",
+        "notes": "Assess nausea, distention, bowel sounds; return of motility; advance diet; recovery position if vomiting\n\nFocus: GI",
+        "x": 1156,
+        "y": 594
+      },
+      {
+        "id": "l5-3",
+        "label": "Postop urinary problems",
+        "group": "l5",
+        "notes": "Low output first 24 h is common; acute retention causes; oliguria\n\nFocus: Urinary",
+        "x": 1152,
+        "y": 541
+      },
+      {
+        "id": "l5-4",
+        "label": "Urine output and voiding",
+        "group": "l5",
+        "notes": "Output ≥ 0.5 mL/kg/h; remove catheters early; void within 6–8 h, bladder scan before catheterizing\n\nFocus: Urinary",
+        "x": 1394,
+        "y": 541
+      },
+      {
+        "id": "l5-5",
+        "label": "Surgical site infection",
+        "group": "l5",
+        "notes": "SSI risk factors and signs (days 3–5); drains; nutrition\n\nFocus: Wound",
+        "x": 909,
+        "y": 629
+      },
+      {
+        "id": "l5-6",
+        "label": "Wound drainage changes",
+        "group": "l5",
+        "notes": "Drainage progression sanguineous → serosanguineous → serous; purulent = SSI; sudden fluid may precede dehiscence\n\nFocus: Wound",
+        "x": 1149,
+        "y": 647
+      },
+      {
+        "id": "l5-7",
+        "label": "Expected drain outputs",
+        "group": "l5",
+        "notes": "Expected output by device (urinary catheter, NG, drains, T-tube, chest tubes)\n\nFocus: Output",
+        "x": 1399,
+        "y": 594
+      },
+      {
+        "id": "l5-8",
+        "label": "Dressings and drains",
+        "group": "l5",
+        "notes": "First dressing change, protect drains, dressing types\n\nFocus: Dressings",
+        "x": 1406,
+        "y": 647
+      },
+      {
+        "id": "l6-1",
+        "label": "PACU discharge criteria",
+        "group": "l6",
+        "notes": "PACU discharge criteria (modified Aldrete); ambulatory discharge criteria\n\nFocus: Discharge",
+        "x": 412,
+        "y": 919
+      },
+      {
+        "id": "l6-2",
+        "label": "Handoff to the unit",
+        "group": "l6",
+        "notes": "SBAR handoff to the unit; receiving checklist (ABCs, VS, neuro, pain, drains, IV, urine, safety)\n\nFocus: Handoff",
+        "x": 667,
+        "y": 919
+      },
+      {
+        "id": "l6-3",
+        "label": "Ambulatory discharge",
+        "group": "l6",
+        "notes": "Ambulatory discharge: stable, PONV and pain controlled, adult escort, no driving\n\nFocus: Ambulatory",
+        "x": 656,
+        "y": 972
+      },
+      {
+        "id": "l6-4",
+        "label": "Postop discharge teaching",
+        "group": "l6",
+        "notes": "Discharge teaching: symptoms to report, meds, wound care, activity, diet, follow-up; teach-back\n\nFocus: Teaching",
+        "x": 893,
+        "y": 972
+      },
+      {
+        "id": "l6-5",
+        "label": "Older adults after surgery",
+        "group": "l6",
+        "notes": "Older adults: reduced cough and reserve, slower drug clearance, delirium (anticholinergics, benzodiazepines), underreported pain\n\nFocus: Older adults",
+        "x": 896,
+        "y": 919
+      },
+      {
+        "id": "l6-6",
+        "label": "Case: hip replacement",
+        "group": "l6",
+        "notes": "Case E.G. (hip replacement): atelectasis, SSI, VTE and delirium risks; RT, PT, smoking cessation, case management referrals\n\nFocus: Application",
+        "x": 1159,
+        "y": 919
+      }
+    ],
+    "edges": [
+      {
+        "from": "l1-1",
+        "to": "l1-2"
+      },
+      {
+        "from": "l1-1",
+        "to": "l1-3"
+      },
+      {
+        "from": "l1-2",
+        "to": "l6-1"
+      },
+      {
+        "from": "l1-3",
+        "to": "l1-4"
+      },
+      {
+        "from": "l1-4",
+        "to": "l1-5"
+      },
+      {
+        "from": "l1-4",
+        "to": "l1-6"
+      },
+      {
+        "from": "l1-4",
+        "to": "l2-1"
+      },
+      {
+        "from": "l1-4",
+        "to": "l3-1"
+      },
+      {
+        "from": "l1-4",
+        "to": "l4-1"
+      },
+      {
+        "from": "l1-4",
+        "to": "l4-3"
+      },
+      {
+        "from": "l1-4",
+        "to": "l4-6"
+      },
+      {
+        "from": "l1-6",
+        "to": "l5-1"
+      },
+      {
+        "from": "l1-6",
+        "to": "l5-5"
+      },
+      {
+        "from": "l2-1",
+        "to": "l2-2"
+      },
+      {
+        "from": "l2-2",
+        "to": "l2-3"
+      },
+      {
+        "from": "l2-2",
+        "to": "l2-4"
+      },
+      {
+        "from": "l2-2",
+        "to": "l2-5"
+      },
+      {
+        "from": "l2-5",
+        "to": "l2-6"
+      },
+      {
+        "from": "l2-6",
+        "to": "l2-7"
+      },
+      {
+        "from": "l3-1",
+        "to": "l3-2"
+      },
+      {
+        "from": "l3-1",
+        "to": "l3-4"
+      },
+      {
+        "from": "l3-2",
+        "to": "l3-3"
+      },
+      {
+        "from": "l3-4",
+        "to": "l3-5"
+      },
+      {
+        "from": "l3-4",
+        "to": "l5-3"
+      },
+      {
+        "from": "l3-5",
+        "to": "l3-6"
+      },
+      {
+        "from": "l4-1",
+        "to": "l4-2"
+      },
+      {
+        "from": "l4-1",
+        "to": "l6-5"
+      },
+      {
+        "from": "l4-3",
+        "to": "l4-4"
+      },
+      {
+        "from": "l4-4",
+        "to": "l4-5"
+      },
+      {
+        "from": "l4-6",
+        "to": "l4-7"
+      },
+      {
+        "from": "l4-7",
+        "to": "l4-8"
+      },
+      {
+        "from": "l5-1",
+        "to": "l5-2"
+      },
+      {
+        "from": "l5-3",
+        "to": "l5-4"
+      },
+      {
+        "from": "l5-5",
+        "to": "l5-6"
+      },
+      {
+        "from": "l5-6",
+        "to": "l5-7"
+      },
+      {
+        "from": "l5-6",
+        "to": "l5-8"
+      },
+      {
+        "from": "l6-1",
+        "to": "l6-2"
+      },
+      {
+        "from": "l6-1",
+        "to": "l6-3"
+      },
+      {
+        "from": "l6-3",
+        "to": "l6-4"
+      },
+      {
+        "from": "l6-5",
+        "to": "l6-6"
+      }
+    ],
+    "sequence": [
+      "l1-1",
+      "l1-2",
+      "l1-3",
+      "l1-4",
+      "l1-5",
+      "l1-6",
+      "l2-1",
+      "l2-2",
+      "l2-3",
+      "l2-4",
+      "l2-5",
+      "l2-6",
+      "l2-7",
+      "l3-1",
+      "l3-2",
+      "l3-3",
+      "l3-4",
+      "l3-5",
+      "l3-6",
+      "l4-1",
+      "l4-2",
+      "l4-3",
+      "l4-4",
+      "l4-5",
+      "l4-6",
+      "l4-7",
+      "l4-8",
+      "l5-1",
+      "l5-2",
+      "l5-3",
+      "l5-4",
+      "l5-5",
+      "l5-6",
+      "l5-7",
+      "l5-8",
+      "l6-1",
+      "l6-2",
+      "l6-3",
+      "l6-4",
+      "l6-5",
+      "l6-6"
+    ]
+  }
+}

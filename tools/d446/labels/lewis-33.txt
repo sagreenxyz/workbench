@@ -1,0 +1,47 @@
+L1.1 Functions of blood
+L1.2 Bone marrow and stem cells
+L1.3 Hematopoietic growth factors
+L1.4 Plasma and plasma proteins
+L1.5 Kidney and liver links
+L2.1 Red cells and hemoglobin
+L2.2 Erythropoiesis
+L2.3 Reticulocyte count
+L2.4 Red cell breakdown
+L2.5 Iron metabolism
+L2.6 Iron studies
+L3.1 Types of leukocytes
+L3.2 Leukocyte roles and percentages
+L3.3 Segs, bands and left shift
+L3.4 Macrophages and dendritic cells
+L4.1 Platelet production
+L4.2 Steps of hemostasis
+L4.3 Coagulation pathways
+L4.4 Natural anticoagulants and fibrinolysis
+L4.5 Platelet versus factor bleeding
+L5.1 Spleen functions
+L5.2 Lymphatic system
+L5.3 Liver roles in hematology
+L5.4 Hematologic aging
+L5.5 Infection signs in older adults
+L6.1 Hematologic history
+L6.2 Medication history
+L6.3 Surgeries affecting absorption
+L6.4 Lifestyle and bleeding history
+L6.5 Exposures and menstrual history
+L7.1 Lymph node assessment
+L7.2 Liver and spleen palpation
+L7.3 Skin and mucosa findings
+L7.4 Signs of anemia
+L7.5 Case: pancytopenia
+L8.1 CBC reference ranges
+L8.2 Red cell indices
+L8.3 Differential and ANC
+L8.4 Platelet count and bleeding risk
+L8.5 Coagulation studies
+L8.6 Other blood studies
+L8.7 ABO and Rh typing
+L9.1 Bone marrow biopsy
+L9.2 After marrow biopsy
+L9.3 Molecular studies
+L9.4 LP and lymph node biopsy
+L9.5 Hematologic imaging

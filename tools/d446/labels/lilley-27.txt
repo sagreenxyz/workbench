@@ -1,0 +1,21 @@
+L1.1 Lipoproteins
+L1.2 LDL and atherosclerosis
+L1.3 Cholesterol synthesis
+L1.4 Primary and secondary prevention
+L1.5 Statin benefit groups
+L1.6 Statin mechanism and intensity
+L1.7 Statin timing
+L1.8 Statin adverse effects
+L1.9 Statin myopathy interactions
+L1.10 Muscle pain and dark urine
+L1.11 Supplements and bleeding risk
+L2.1 Role of non-statins
+L2.2 Bile acid sequestrants
+L2.3 Niacin
+L2.4 Fibrates
+L2.5 Ezetimibe
+L2.6 PCSK9 inhibitors
+L2.7 Antilipemic baseline assessment
+L2.8 Lipid follow-up schedule
+L2.9 Antilipemic teaching
+L2.10 Antilipemic outcomes

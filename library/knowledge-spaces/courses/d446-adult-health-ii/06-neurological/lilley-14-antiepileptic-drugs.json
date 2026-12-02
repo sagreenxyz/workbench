@@ -1,0 +1,633 @@
+{
+  "format": "workbench-knowledge-space",
+  "version": 1,
+  "space": {
+    "id": "kst-d446-lilley-14",
+    "title": "Lilley Ch 14: Antiepileptic Drugs",
+    "description": "D446 Adult Health II, Section 6: Neurological. The knowledge units for Lilley chapter 14, Antiepileptic Drugs, in 8 lectures (the sections of this map, in the order of the Lilley Study Notes). Each concept's notes give the unit's full wording.",
+    "groups": [
+      {
+        "id": "l1",
+        "label": "Epilepsy, Seizures and Classification"
+      },
+      {
+        "id": "l2",
+        "label": "Principles of Antiepileptic Drug Therapy"
+      },
+      {
+        "id": "l3",
+        "label": "Status Epilepticus and Seizure Care"
+      },
+      {
+        "id": "l4",
+        "label": "Traditional AEDs: Phenytoin, Fosphenytoin, Phenobarbital and Primidone"
+      },
+      {
+        "id": "l5",
+        "label": "Carbamazepine, Oxcarbazepine, Valproic Acid and Ethosuximide"
+      },
+      {
+        "id": "l6",
+        "label": "Second- and Third-Generation AEDs"
+      },
+      {
+        "id": "l7",
+        "label": "Adverse Effects, Interactions and Pregnancy"
+      },
+      {
+        "id": "l8",
+        "label": "Nursing Process: Assessment, Administration and Teaching"
+      }
+    ],
+    "items": [
+      {
+        "id": "l1-1",
+        "label": "Seizure, convulsion and epilepsy",
+        "group": "l1",
+        "notes": "Seizure vs convulsion vs epilepsy (chronic recurrent seizures)\n\nFocus: Terms",
+        "x": 40,
+        "y": 353
+      },
+      {
+        "id": "l1-2",
+        "label": "Causes of seizures",
+        "group": "l1",
+        "notes": "Primary/idiopathic (~50%) vs secondary causes; febrile seizures aren't epilepsy\n\nFocus: Causes",
+        "x": 291,
+        "y": 353
+      },
+      {
+        "id": "l1-3",
+        "label": "Diagnosing epilepsy",
+        "group": "l1",
+        "notes": "EEG plus history (EEG may be normal); CT/MRI; rule out mimics\n\nFocus: Diagnosis",
+        "x": 288,
+        "y": 406
+      },
+      {
+        "id": "l1-4",
+        "label": "ILAE seizure classification",
+        "group": "l1",
+        "notes": "ILAE: focal aware/impaired, focal to bilateral, generalized tonic-clonic, absence; older terms\n\nFocus: Classification",
+        "x": 269,
+        "y": 459
+      },
+      {
+        "id": "l1-5",
+        "label": "Treating a single seizure",
+        "group": "l1",
+        "notes": "~40% recurrence after one seizure, so AEDs usually not started\n\nFocus: Single seizure",
+        "x": 512,
+        "y": 406
+      },
+      {
+        "id": "l2-1",
+        "label": "Goals of AED therapy",
+        "group": "l2",
+        "notes": "Balance seizure control and toxicity; monotherapy first (~70% controlled); taper when switching\n\nFocus: Goals",
+        "x": 522,
+        "y": 252
+      },
+      {
+        "id": "l2-2",
+        "label": "Never stopping AEDs abruptly",
+        "group": "l2",
+        "notes": "Never stop abruptly (status risk); supervised taper after 1–2 seizure-free years\n\nFocus: Safety",
+        "x": 761,
+        "y": 76
+      },
+      {
+        "id": "l2-3",
+        "label": "Choosing an AED",
+        "group": "l2",
+        "notes": "Drug choice by seizure type, effects, interactions, cost; carbamazepine worsens absence\n\nFocus: Selection",
+        "x": 773,
+        "y": 199
+      },
+      {
+        "id": "l2-4",
+        "label": "How AEDs work",
+        "group": "l2",
+        "notes": "AEDs alter Na, Ca, K movement or enhance GABA; raise seizure threshold, limit spread\n\nFocus: Mechanism",
+        "x": 777,
+        "y": 252
+      },
+      {
+        "id": "l2-5",
+        "label": "AED therapeutic ranges",
+        "group": "l2",
+        "notes": "Ranges: phenytoin 10–20, carbamazepine 4–12, valproate 50–100, phenobarbital 10–40, primidone 5–12 mcg/mL\n\nFocus: Levels",
+        "x": 753,
+        "y": 146
+      },
+      {
+        "id": "l2-6",
+        "label": "Interpreting drug levels",
+        "group": "l2",
+        "notes": "Treat the patient not the number; low level → adherence; steady state 4–5 half-lives; brand/generic switches\n\nFocus: Levels",
+        "x": 998,
+        "y": 146
+      },
+      {
+        "id": "l3-1",
+        "label": "Status epilepticus",
+        "group": "l3",
+        "notes": "Status epilepticus: continuous seizures or no recovery between; emergency\n\nFocus: Status",
+        "x": 533,
+        "y": 560
+      },
+      {
+        "id": "l3-2",
+        "label": "Treating status epilepticus",
+        "group": "l3",
+        "notes": "Airway, O2, side-lying, glucose → IV lorazepam or diazepam → fosphenytoin/levetiracetam/valproate/phenobarbital; respiratory depression\n\nFocus: Treatment",
+        "x": 744,
+        "y": 560
+      },
+      {
+        "id": "l3-3",
+        "label": "Case: diazepam dose",
+        "group": "l3",
+        "notes": "Case: diazepam 8 mg from 10 mg/mL = 0.8 mL at 2 mg/min over 4 min\n\nFocus: Calculation",
+        "x": 1004,
+        "y": 560
+      },
+      {
+        "id": "l3-4",
+        "label": "Seizure first aid",
+        "group": "l3",
+        "notes": "Stay, time, protect head, side-lying, nothing in mouth, no restraint; O2/suction; document and reorient\n\nFocus: First aid",
+        "x": 778,
+        "y": 666
+      },
+      {
+        "id": "l3-5",
+        "label": "Prophylactic AEDs",
+        "group": "l3",
+        "notes": "AEDs given prophylactically after brain surgery or head injury\n\nFocus: Prophylaxis",
+        "x": 769,
+        "y": 613
+      },
+      {
+        "id": "l4-1",
+        "label": "Phenytoin uses",
+        "group": "l4",
+        "notes": "Phenytoin: tonic-clonic and focal; contraindicated in bradycardia/heart block\n\nFocus: Phenytoin",
+        "x": 1023,
+        "y": 974
+      },
+      {
+        "id": "l4-2",
+        "label": "Phenytoin toxicity",
+        "group": "l4",
+        "notes": "Toxicity > 20: nystagmus first, ataxia, slurred speech, confusion; long-term gingival hyperplasia, hirsutism, osteoporosis, SJS\n\nFocus: Toxicity",
+        "x": 1257,
+        "y": 974
+      },
+      {
+        "id": "l4-3",
+        "label": "Phenytoin kinetics",
+        "group": "l4",
+        "notes": "Highly protein bound (low albumin → toxicity at normal level); enzyme inducer (OCs, warfarin, steroids)\n\nFocus: Kinetics",
+        "x": 1255,
+        "y": 1080
+      },
+      {
+        "id": "l4-4",
+        "label": "IV phenytoin safety",
+        "group": "l4",
+        "notes": "IV phenytoin: large vein, NS only, filter, ≤ 50 mg/min with monitoring; purple glove; never IM\n\nFocus: IV phenytoin",
+        "x": 1252,
+        "y": 1027
+      },
+      {
+        "id": "l4-5",
+        "label": "Fosphenytoin",
+        "group": "l4",
+        "notes": "Fosphenytoin: dosed in PE, IV or IM, NS or D5W, ≤ 150 mg PE/min; fall precautions after\n\nFocus: Fosphenytoin",
+        "x": 1515,
+        "y": 1027
+      },
+      {
+        "id": "l4-6",
+        "label": "Phenobarbital and primidone",
+        "group": "l4",
+        "notes": "Phenobarbital (sedation, paradoxical reactions, strong inducer); primidone → phenobarbital, less sedation\n\nFocus: Barbiturates",
+        "x": 1014,
+        "y": 1027
+      },
+      {
+        "id": "l5-1",
+        "label": "Carbamazepine uses",
+        "group": "l5",
+        "notes": "Carbamazepine: focal and tonic-clonic, trigeminal neuralgia, bipolar; worsens absence/myoclonic\n\nFocus: Carbamazepine",
+        "x": 1005,
+        "y": 767
+      },
+      {
+        "id": "l5-2",
+        "label": "Carbamazepine warnings",
+        "group": "l5",
+        "notes": "Autoinduction; boxed warnings aplastic anemia/agranulocytosis (CBC) and SJS (HLA-B*1502); hyponatremia; grapefruit and CYP3A4 inhibitors; with food\n\nFocus: Carbamazepine",
+        "x": 1233,
+        "y": 767
+      },
+      {
+        "id": "l5-3",
+        "label": "Oxcarbazepine",
+        "group": "l5",
+        "notes": "Oxcarbazepine: fewer interactions, more hyponatremia\n\nFocus: Oxcarbazepine",
+        "x": 1265,
+        "y": 820
+      },
+      {
+        "id": "l5-4",
+        "label": "Valproate warnings",
+        "group": "l5",
+        "notes": "Valproate: broad spectrum; boxed hepatotoxicity, pancreatitis, teratogenicity; monitor LFTs, ammonia, platelets\n\nFocus: Valproate",
+        "x": 1010,
+        "y": 820
+      },
+      {
+        "id": "l5-5",
+        "label": "Valproate interactions",
+        "group": "l5",
+        "notes": "Valproate is an enzyme inhibitor (doubles lamotrigine), displaces phenytoin/warfarin; don't crush; with food\n\nFocus: Valproate",
+        "x": 1244,
+        "y": 873
+      },
+      {
+        "id": "l5-6",
+        "label": "Ethosuximide",
+        "group": "l5",
+        "notes": "Ethosuximide: drug of choice for absence seizures\n\nFocus: Ethosuximide",
+        "x": 546,
+        "y": 767
+      },
+      {
+        "id": "l6-1",
+        "label": "Newer AEDs",
+        "group": "l6",
+        "notes": "Newer AEDs: fewer interactions and less level monitoring\n\nFocus: Newer AEDs",
+        "x": 1274,
+        "y": 146
+      },
+      {
+        "id": "l6-2",
+        "label": "Lamotrigine",
+        "group": "l6",
+        "notes": "Lamotrigine: SJS boxed warning, slow titration, stop for any rash; valproate raises levels\n\nFocus: Lamotrigine",
+        "x": 1520,
+        "y": 76
+      },
+      {
+        "id": "l6-3",
+        "label": "Levetiracetam",
+        "group": "l6",
+        "notes": "Levetiracetam: well tolerated; behavioral changes and suicidality\n\nFocus: Levetiracetam",
+        "x": 1513,
+        "y": 129
+      },
+      {
+        "id": "l6-4",
+        "label": "Topiramate",
+        "group": "l6",
+        "notes": "Topiramate: cognitive slowing, angle-closure glaucoma, kidney stones, acidosis, cleft risk, lowers OC\n\nFocus: Topiramate",
+        "x": 1522,
+        "y": 182
+      },
+      {
+        "id": "l6-5",
+        "label": "Gabapentin and pregabalin",
+        "group": "l6",
+        "notes": "Gabapentin and pregabalin: neuropathic pain too; sedation, edema; misuse; taper\n\nFocus: Gabapentinoids",
+        "x": 1473,
+        "y": 235
+      },
+      {
+        "id": "l6-6",
+        "label": "Other newer AEDs",
+        "group": "l6",
+        "notes": "Zonisamide (sulfa, stones), tiagabine, vigabatrin (vision loss), lacosamide (PR prolongation), perampanel\n\nFocus: Others",
+        "x": 1500,
+        "y": 288
+      },
+      {
+        "id": "l7-1",
+        "label": "AED class adverse effects",
+        "group": "l7",
+        "notes": "Drowsiness, ataxia, diplopia, nystagmus, cognitive slowing; paradoxical reactions in old and young\n\nFocus: Class effects",
+        "x": 989,
+        "y": 1181
+      },
+      {
+        "id": "l7-2",
+        "label": "AEDs and suicidality",
+        "group": "l7",
+        "notes": "All AEDs: suicidal thoughts and behavior; monitor mood\n\nFocus: Boxed warning",
+        "x": 1494,
+        "y": 1234
+      },
+      {
+        "id": "l7-3",
+        "label": "AED interactions",
+        "group": "l7",
+        "notes": "Inducers lower OCs, warfarin, steroids; valproate inhibits; protein displacement; carbamazepine raised by CYP3A4 inhibitors; alcohol\n\nFocus: Interactions",
+        "x": 1505,
+        "y": 1181
+      },
+      {
+        "id": "l7-4",
+        "label": "AEDs in pregnancy",
+        "group": "l7",
+        "notes": "Balance seizure vs fetal risk; valproate highest risk, phenytoin hydantoin syndrome, topiramate clefts; folic acid; monitor levels\n\nFocus: Pregnancy",
+        "x": 1721,
+        "y": 1181
+      },
+      {
+        "id": "l7-5",
+        "label": "AED look-alike names",
+        "group": "l7",
+        "notes": "Look-alike names: Cerebyx/Celebrex, Lamictal/Lamisil\n\nFocus: Safety",
+        "x": 1245,
+        "y": 1181
+      },
+      {
+        "id": "l8-1",
+        "label": "AED baseline assessment",
+        "group": "l8",
+        "notes": "Seizure history, baseline neuro and mood, labs (CBC, LFTs, albumin, sodium, levels), oral and skin status, contraception\n\nFocus: Assessment",
+        "x": 1232,
+        "y": 1335
+      },
+      {
+        "id": "l8-2",
+        "label": "Giving AEDs",
+        "group": "l8",
+        "notes": "Same times daily; shake suspensions; don't crush ER; with food; IV rate limits and monitoring\n\nFocus: Administration",
+        "x": 1742,
+        "y": 1335
+      },
+      {
+        "id": "l8-3",
+        "label": "AED teaching",
+        "group": "l8",
+        "notes": "No abrupt stop; control ≠ cure; report rash, bleeding, sore throat, jaundice, abdominal pain, vision, mood changes\n\nFocus: Teaching",
+        "x": 1919,
+        "y": 1335
+      },
+      {
+        "id": "l8-4",
+        "label": "Living with epilepsy",
+        "group": "l8",
+        "notes": "Avoid alcohol, no driving until allowed, seizure diary, medical ID, dental care, plan pregnancy\n\nFocus: Lifestyle",
+        "x": 2083,
+        "y": 1335
+      },
+      {
+        "id": "l8-5",
+        "label": "Home safety with epilepsy",
+        "group": "l8",
+        "notes": "Shower, don't lock door, back burners, helmet, buddy swimming; driving laws; ADA\n\nFocus: Home safety",
+        "x": 2286,
+        "y": 1335
+      }
+    ],
+    "edges": [
+      {
+        "from": "l1-1",
+        "to": "l1-2"
+      },
+      {
+        "from": "l1-1",
+        "to": "l1-3"
+      },
+      {
+        "from": "l1-1",
+        "to": "l1-4"
+      },
+      {
+        "from": "l1-3",
+        "to": "l1-5"
+      },
+      {
+        "from": "l1-4",
+        "to": "l2-1"
+      },
+      {
+        "from": "l1-4",
+        "to": "l3-1"
+      },
+      {
+        "from": "l1-4",
+        "to": "l5-6"
+      },
+      {
+        "from": "l2-1",
+        "to": "l2-2"
+      },
+      {
+        "from": "l2-1",
+        "to": "l2-3"
+      },
+      {
+        "from": "l2-1",
+        "to": "l2-4"
+      },
+      {
+        "from": "l2-1",
+        "to": "l2-5"
+      },
+      {
+        "from": "l2-1",
+        "to": "l3-5"
+      },
+      {
+        "from": "l2-3",
+        "to": "l4-1"
+      },
+      {
+        "from": "l2-3",
+        "to": "l5-1"
+      },
+      {
+        "from": "l2-3",
+        "to": "l5-4"
+      },
+      {
+        "from": "l2-4",
+        "to": "l4-6"
+      },
+      {
+        "from": "l2-4",
+        "to": "l7-1"
+      },
+      {
+        "from": "l2-5",
+        "to": "l2-6"
+      },
+      {
+        "from": "l2-5",
+        "to": "l4-2"
+      },
+      {
+        "from": "l2-6",
+        "to": "l6-1"
+      },
+      {
+        "from": "l3-1",
+        "to": "l3-2"
+      },
+      {
+        "from": "l3-1",
+        "to": "l3-4"
+      },
+      {
+        "from": "l3-2",
+        "to": "l3-3"
+      },
+      {
+        "from": "l4-1",
+        "to": "l4-2"
+      },
+      {
+        "from": "l4-1",
+        "to": "l4-3"
+      },
+      {
+        "from": "l4-1",
+        "to": "l4-4"
+      },
+      {
+        "from": "l4-3",
+        "to": "l7-3"
+      },
+      {
+        "from": "l4-4",
+        "to": "l4-5"
+      },
+      {
+        "from": "l4-5",
+        "to": "l8-2"
+      },
+      {
+        "from": "l5-1",
+        "to": "l5-2"
+      },
+      {
+        "from": "l5-1",
+        "to": "l5-3"
+      },
+      {
+        "from": "l5-4",
+        "to": "l5-5"
+      },
+      {
+        "from": "l5-5",
+        "to": "l6-2"
+      },
+      {
+        "from": "l5-5",
+        "to": "l7-3"
+      },
+      {
+        "from": "l6-1",
+        "to": "l6-2"
+      },
+      {
+        "from": "l6-1",
+        "to": "l6-3"
+      },
+      {
+        "from": "l6-1",
+        "to": "l6-4"
+      },
+      {
+        "from": "l6-1",
+        "to": "l6-5"
+      },
+      {
+        "from": "l6-1",
+        "to": "l6-6"
+      },
+      {
+        "from": "l7-1",
+        "to": "l7-2"
+      },
+      {
+        "from": "l7-1",
+        "to": "l7-5"
+      },
+      {
+        "from": "l7-1",
+        "to": "l8-1"
+      },
+      {
+        "from": "l7-2",
+        "to": "l8-3"
+      },
+      {
+        "from": "l7-3",
+        "to": "l7-4"
+      },
+      {
+        "from": "l8-2",
+        "to": "l8-3"
+      },
+      {
+        "from": "l8-3",
+        "to": "l8-4"
+      },
+      {
+        "from": "l8-4",
+        "to": "l8-5"
+      }
+    ],
+    "sequence": [
+      "l1-1",
+      "l1-2",
+      "l1-3",
+      "l1-4",
+      "l1-5",
+      "l2-1",
+      "l2-2",
+      "l2-3",
+      "l2-4",
+      "l2-5",
+      "l2-6",
+      "l3-1",
+      "l3-2",
+      "l3-3",
+      "l3-4",
+      "l3-5",
+      "l4-1",
+      "l4-2",
+      "l4-3",
+      "l4-4",
+      "l4-5",
+      "l4-6",
+      "l5-1",
+      "l5-2",
+      "l5-3",
+      "l5-4",
+      "l5-5",
+      "l5-6",
+      "l6-1",
+      "l6-2",
+      "l6-3",
+      "l6-4",
+      "l6-5",
+      "l6-6",
+      "l7-1",
+      "l7-2",
+      "l7-3",
+      "l7-4",
+      "l7-5",
+      "l8-1",
+      "l8-2",
+      "l8-3",
+      "l8-4",
+      "l8-5"
+    ]
+  }
+}

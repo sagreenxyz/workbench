@@ -1,0 +1,531 @@
+{
+  "format": "workbench-knowledge-space",
+  "version": 1,
+  "space": {
+    "id": "kst-d446-lilley-11",
+    "title": "Lilley Ch 11: General and Local Anesthetics",
+    "description": "D446 Adult Health II, Section 1: Perioperative. The knowledge units for Lilley chapter 11, General and Local Anesthetics, in 6 lectures (the sections of this map, in the order of the Lilley Study Notes). Each concept's notes give the unit's full wording.",
+    "groups": [
+      {
+        "id": "l1",
+        "label": "General Anesthesia Overview"
+      },
+      {
+        "id": "l2",
+        "label": "General Anesthetic Drug Profiles and Adjuncts"
+      },
+      {
+        "id": "l3",
+        "label": "Moderate Sedation"
+      },
+      {
+        "id": "l4",
+        "label": "Local Anesthetics"
+      },
+      {
+        "id": "l5",
+        "label": "Neuromuscular Blocking Drugs"
+      },
+      {
+        "id": "l6",
+        "label": "Nursing Process"
+      }
+    ],
+    "items": [
+      {
+        "id": "l1-1",
+        "label": "General versus local anesthesia",
+        "group": "l1",
+        "notes": "General (CNS, unconscious, needs ventilation) vs local (peripheral, conscious) anesthesia\n\nFocus: Terms",
+        "x": 40,
+        "y": 76
+      },
+      {
+        "id": "l1-2",
+        "label": "Anesthesia types and adjuncts",
+        "group": "l1",
+        "notes": "Adjuncts, balanced anesthesia, moderate sedation, MAC, spinal anesthesia; only anesthesia providers give anesthetics\n\nFocus: Terms",
+        "x": 254,
+        "y": 146
+      },
+      {
+        "id": "l1-3",
+        "label": "Parenteral and inhaled agents",
+        "group": "l1",
+        "notes": "Parenteral (etomidate, ketamine, methohexital, propofol) vs inhaled (nitrous oxide, desflurane, isoflurane, sevoflurane)\n\nFocus: Drugs",
+        "x": 252,
+        "y": 76
+      },
+      {
+        "id": "l1-4",
+        "label": "Anesthetic potency and depth",
+        "group": "l1",
+        "notes": "Meyer-Overton: potency rises with lipid solubility; senses lost first, cardiopulmonary (medulla) last\n\nFocus: Mechanism",
+        "x": 489,
+        "y": 76
+      },
+      {
+        "id": "l1-5",
+        "label": "Body system effects",
+        "group": "l1",
+        "notes": "Body system effects: respiratory, cardiovascular, ICP, hepatic and renal clearance, muscle relaxation\n\nFocus: Effects",
+        "x": 754,
+        "y": 85
+      },
+      {
+        "id": "l1-6",
+        "label": "Contraindications and older adults",
+        "group": "l1",
+        "notes": "Contraindications; older adults (less clearance, more sensitivity); hypotension and PONV\n\nFocus: Safety",
+        "x": 987,
+        "y": 129
+      },
+      {
+        "id": "l1-7",
+        "label": "Malignant hyperthermia triggers",
+        "group": "l1",
+        "notes": "Malignant hyperthermia: volatile agents and succinylcholine trigger; temperature rise, tachycardia, rigidity; dantrolene\n\nFocus: MH",
+        "x": 1250,
+        "y": 129
+      },
+      {
+        "id": "l1-8",
+        "label": "Anesthetic drug interactions",
+        "group": "l1",
+        "notes": "Antihypertensives add hypotension; beta blockers add myocardial depression\n\nFocus: Interactions",
+        "x": 985,
+        "y": 76
+      },
+      {
+        "id": "l2-1",
+        "label": "Anesthesia adjunct classes",
+        "group": "l2",
+        "notes": "Adjunct classes: opioids, benzodiazepines, anticholinergics, antihistamines, barbiturates, dexmedetomidine\n\nFocus: Adjuncts",
+        "x": 478,
+        "y": 264
+      },
+      {
+        "id": "l2-2",
+        "label": "Dexmedetomidine",
+        "group": "l2",
+        "notes": "Dexmedetomidine: alpha2 agonist, sedation without respiratory depression; dosed mcg/kg/hour\n\nFocus: Drug",
+        "x": 761,
+        "y": 264
+      },
+      {
+        "id": "l2-3",
+        "label": "Ketamine",
+        "group": "l2",
+        "notes": "Ketamine: NMDA, bronchodilator (asthma), hallucinations; ED fracture sedation\n\nFocus: Drug",
+        "x": 533,
+        "y": 317
+      },
+      {
+        "id": "l2-4",
+        "label": "Propofol",
+        "group": "l2",
+        "notes": "Propofol: lipid emulsion (monitor lipids), ICU ventilator sedation; RN use limited by state\n\nFocus: Drug",
+        "x": 536,
+        "y": 370
+      },
+      {
+        "id": "l2-5",
+        "label": "Inhaled anesthetic profiles",
+        "group": "l2",
+        "notes": "Nitrous oxide (weakest, good analgesic); sevoflurane and desflurane fast on/off, desflurane irritates airway\n\nFocus: Drug",
+        "x": 480,
+        "y": 423
+      },
+      {
+        "id": "l3-1",
+        "label": "Sedation staffing and safety",
+        "group": "l3",
+        "notes": "ACLS staff, one dedicated monitor, someone able to intubate\n\nFocus: Standards",
+        "x": 475,
+        "y": 524
+      },
+      {
+        "id": "l3-2",
+        "label": "Sedation drug combinations",
+        "group": "l3",
+        "notes": "Midazolam + fentanyl/morphine; reduce dose 30–50% when combined; propofol debate\n\nFocus: Drugs",
+        "x": 730,
+        "y": 524
+      },
+      {
+        "id": "l3-3",
+        "label": "Amnesia and patient awareness",
+        "group": "l3",
+        "notes": "Amnesia not guaranteed; speak as if the patient is awake; regular drinkers may need more\n\nFocus: Concept",
+        "x": 1009,
+        "y": 524
+      },
+      {
+        "id": "l3-4",
+        "label": "Dosing and reversal agents",
+        "group": "l3",
+        "notes": "Weight-based, start low, reversal agents (naloxone, flumazenil) at bedside\n\nFocus: Pediatrics",
+        "x": 989,
+        "y": 594
+      },
+      {
+        "id": "l3-5",
+        "label": "Recovery criteria after sedation",
+        "group": "l3",
+        "notes": "Criteria: baseline LOC, gag reflex, stable VS 30 min, SpO2 ≥ 95%, ambulation, fluids, adult escort\n\nFocus: Discharge",
+        "x": 748,
+        "y": 577
+      },
+      {
+        "id": "l3-6",
+        "label": "Midazolam and patient teaching",
+        "group": "l3",
+        "notes": "Midazolam kinetics; what patients should ask and expect; no driving 24 h\n\nFocus: Teaching",
+        "x": 1003,
+        "y": 647
+      },
+      {
+        "id": "l4-1",
+        "label": "Local anesthesia routes",
+        "group": "l4",
+        "notes": "Central/spinal, intrathecal, epidural, infiltration, nerve block, topical, nerve catheter pumps\n\nFocus: Types",
+        "x": 247,
+        "y": 765
+      },
+      {
+        "id": "l4-2",
+        "label": "Local anesthetic agents",
+        "group": "l4",
+        "notes": "Topical and parenteral agents: lidocaine, mepivacaine, procaine, tetracaine, bupivacaine\n\nFocus: Drugs",
+        "x": 489,
+        "y": 765
+      },
+      {
+        "id": "l4-3",
+        "label": "Sodium channel blockade",
+        "group": "l4",
+        "notes": "Block sodium channels; lose autonomic → sensory → motor, recover in reverse\n\nFocus: Mechanism",
+        "x": 482,
+        "y": 818
+      },
+      {
+        "id": "l4-4",
+        "label": "Esters versus amides",
+        "group": "l4",
+        "notes": "Esters (PABA, more allergy) vs amides (liver, rare allergy; 'i' before -caine)\n\nFocus: Classes",
+        "x": 751,
+        "y": 765
+      },
+      {
+        "id": "l4-5",
+        "label": "Systemic effects and spinal headache",
+        "group": "l4",
+        "notes": "High plasma levels cause systemic effects; spinal headache (bed rest, caffeine, blood patch)\n\nFocus: Adverse",
+        "x": 732,
+        "y": 818
+      },
+      {
+        "id": "l4-6",
+        "label": "Epinephrine additive and lidocaine",
+        "group": "l4",
+        "notes": "Epinephrine additive keeps drug local, risk of dysrhythmias; lidocaine uses (EMLA, patch, IV dysrhythmia)\n\nFocus: Drug",
+        "x": 996,
+        "y": 818
+      },
+      {
+        "id": "l5-1",
+        "label": "NMBD safety rules",
+        "group": "l5",
+        "notes": "Never give an NMBD to a non-ventilated patient; high-alert, look-alike names\n\nFocus: Safety",
+        "x": 45,
+        "y": 936
+      },
+      {
+        "id": "l5-2",
+        "label": "Depolarizing versus nondepolarizing",
+        "group": "l5",
+        "notes": "Depolarizing (succinylcholine, fasciculations) vs nondepolarizing (rocuronium, vecuronium, atracurium)\n\nFocus: Mechanism",
+        "x": 259,
+        "y": 936
+      },
+      {
+        "id": "l5-3",
+        "label": "Order of paralysis",
+        "group": "l5",
+        "notes": "Paralysis order small muscles → diaphragm last; no sedation or analgesia: give both\n\nFocus: Mechanism",
+        "x": 507,
+        "y": 1059
+      },
+      {
+        "id": "l5-4",
+        "label": "Succinylcholine risks",
+        "group": "l5",
+        "notes": "Succinylcholine: hyperkalemia, raised IOP/ICP, MH; contraindications\n\nFocus: Adverse",
+        "x": 1508,
+        "y": 936
+      },
+      {
+        "id": "l5-5",
+        "label": "Factors affecting blockade",
+        "group": "l5",
+        "notes": "Histamine release, ganglionic blockade effects; conditions that increase or oppose block; check K and Mg\n\nFocus: Adverse",
+        "x": 480,
+        "y": 1006
+      },
+      {
+        "id": "l5-6",
+        "label": "Reversing neuromuscular block",
+        "group": "l5",
+        "notes": "Neostigmine/pyridostigmine or sugammadex for nondepolarizing; succinylcholine not reversed\n\nFocus: Reversal",
+        "x": 483,
+        "y": 936
+      },
+      {
+        "id": "l5-7",
+        "label": "NMBD doses and kinetics",
+        "group": "l5",
+        "notes": "Succinylcholine and rocuronium doses and kinetics\n\nFocus: Profiles",
+        "x": 738,
+        "y": 945
+      },
+      {
+        "id": "l6-1",
+        "label": "Preanesthesia assessment",
+        "group": "l6",
+        "notes": "ABCs, allergies, meds, alcohol and smoking, height/weight, labs, pregnancy test, neuro baseline, MH history\n\nFocus: Assessment",
+        "x": 1241,
+        "y": 1160
+      },
+      {
+        "id": "l6-2",
+        "label": "Drug-specific assessments",
+        "group": "l6",
+        "notes": "Specific: NMBD (K, Mg, IOP/ICP), spinal and epidural baselines, epinephrine and vascular disease; herbals\n\nFocus: Assessment",
+        "x": 1488,
+        "y": 1160
+      },
+      {
+        "id": "l6-3",
+        "label": "Postanesthesia monitoring",
+        "group": "l6",
+        "notes": "Frequent ABCs, VS, SpO2, temperature (MH), orthostatic BP, neuro checks; cautious CNS depressants\n\nFocus: Implementation",
+        "x": 1491,
+        "y": 1213
+      },
+      {
+        "id": "l6-4",
+        "label": "NMBDs in the ICU",
+        "group": "l6",
+        "notes": "NMBD in ICU: sedation and analgesia; patient can hear; moderate sedation monitoring\n\nFocus: Implementation",
+        "x": 762,
+        "y": 1160
+      },
+      {
+        "id": "l6-5",
+        "label": "Monitoring regional block",
+        "group": "l6",
+        "notes": "Monitor rising block, hypotension, return of sensation; spinal headache care\n\nFocus: Spinal/epidural",
+        "x": 994,
+        "y": 1160
+      },
+      {
+        "id": "l6-6",
+        "label": "Recovery teaching and evaluation",
+        "group": "l6",
+        "notes": "Turn, cough, deep breathe, walk; request analgesia early; safety; evaluation by anesthesia type\n\nFocus: Teaching",
+        "x": 1739,
+        "y": 1196
+      }
+    ],
+    "edges": [
+      {
+        "from": "l1-1",
+        "to": "l1-2"
+      },
+      {
+        "from": "l1-1",
+        "to": "l1-3"
+      },
+      {
+        "from": "l1-1",
+        "to": "l4-1"
+      },
+      {
+        "from": "l1-2",
+        "to": "l2-1"
+      },
+      {
+        "from": "l1-2",
+        "to": "l3-1"
+      },
+      {
+        "from": "l1-3",
+        "to": "l1-4"
+      },
+      {
+        "from": "l1-3",
+        "to": "l2-3"
+      },
+      {
+        "from": "l1-3",
+        "to": "l2-4"
+      },
+      {
+        "from": "l1-3",
+        "to": "l2-5"
+      },
+      {
+        "from": "l1-4",
+        "to": "l1-5"
+      },
+      {
+        "from": "l1-5",
+        "to": "l1-6"
+      },
+      {
+        "from": "l1-5",
+        "to": "l1-8"
+      },
+      {
+        "from": "l1-6",
+        "to": "l1-7"
+      },
+      {
+        "from": "l1-6",
+        "to": "l6-1"
+      },
+      {
+        "from": "l1-7",
+        "to": "l5-4"
+      },
+      {
+        "from": "l2-1",
+        "to": "l2-2"
+      },
+      {
+        "from": "l3-1",
+        "to": "l3-2"
+      },
+      {
+        "from": "l3-1",
+        "to": "l3-5"
+      },
+      {
+        "from": "l3-2",
+        "to": "l3-3"
+      },
+      {
+        "from": "l3-2",
+        "to": "l3-4"
+      },
+      {
+        "from": "l3-5",
+        "to": "l3-6"
+      },
+      {
+        "from": "l4-1",
+        "to": "l4-2"
+      },
+      {
+        "from": "l4-1",
+        "to": "l4-3"
+      },
+      {
+        "from": "l4-2",
+        "to": "l4-4"
+      },
+      {
+        "from": "l4-3",
+        "to": "l4-5"
+      },
+      {
+        "from": "l4-5",
+        "to": "l4-6"
+      },
+      {
+        "from": "l4-5",
+        "to": "l6-5"
+      },
+      {
+        "from": "l5-1",
+        "to": "l5-2"
+      },
+      {
+        "from": "l5-2",
+        "to": "l5-3"
+      },
+      {
+        "from": "l5-2",
+        "to": "l5-4"
+      },
+      {
+        "from": "l5-2",
+        "to": "l5-5"
+      },
+      {
+        "from": "l5-2",
+        "to": "l5-6"
+      },
+      {
+        "from": "l5-3",
+        "to": "l6-4"
+      },
+      {
+        "from": "l5-6",
+        "to": "l5-7"
+      },
+      {
+        "from": "l6-1",
+        "to": "l6-2"
+      },
+      {
+        "from": "l6-1",
+        "to": "l6-3"
+      },
+      {
+        "from": "l6-3",
+        "to": "l6-6"
+      }
+    ],
+    "sequence": [
+      "l1-1",
+      "l1-2",
+      "l1-3",
+      "l1-4",
+      "l1-5",
+      "l1-6",
+      "l1-7",
+      "l1-8",
+      "l2-1",
+      "l2-2",
+      "l2-3",
+      "l2-4",
+      "l2-5",
+      "l3-1",
+      "l3-2",
+      "l3-3",
+      "l3-4",
+      "l3-5",
+      "l3-6",
+      "l4-1",
+      "l4-2",
+      "l4-3",
+      "l4-4",
+      "l4-5",
+      "l4-6",
+      "l5-1",
+      "l5-2",
+      "l5-3",
+      "l5-4",
+      "l5-5",
+      "l5-6",
+      "l5-7",
+      "l6-1",
+      "l6-2",
+      "l6-3",
+      "l6-4",
+      "l6-5",
+      "l6-6"
+    ]
+  }
+}

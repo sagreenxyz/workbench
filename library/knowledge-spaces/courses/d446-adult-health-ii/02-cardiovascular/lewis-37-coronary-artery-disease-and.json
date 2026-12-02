@@ -1,0 +1,1316 @@
+{
+  "format": "workbench-knowledge-space",
+  "version": 1,
+  "space": {
+    "id": "kst-d446-lewis-37",
+    "title": "Lewis Ch 37: Coronary Artery Disease and Acute Coronary Syndrome",
+    "description": "D446 Adult Health II, Section 2: Cardiovascular. The knowledge units for Lewis chapter 37, Coronary Artery Disease and Acute Coronary Syndrome, in 14 lectures (the sections of this map, in the order of the Lewis Study Notes). Each concept's notes give the unit's full wording.",
+    "groups": [
+      {
+        "id": "l1",
+        "label": "Pathophysiology of Atherosclerosis"
+      },
+      {
+        "id": "l2",
+        "label": "Risk Factors for CAD"
+      },
+      {
+        "id": "l3",
+        "label": "Health Promotion, Activity and Diet"
+      },
+      {
+        "id": "l4",
+        "label": "Lipid-Lowering and Antiplatelet Prevention"
+      },
+      {
+        "id": "l5",
+        "label": "Chronic Stable Angina and Types of Angina"
+      },
+      {
+        "id": "l6",
+        "label": "Angina Care and Nitrates"
+      },
+      {
+        "id": "l7",
+        "label": "Antianginal and Antithrombotic Drugs"
+      },
+      {
+        "id": "l8",
+        "label": "Diagnostics and PCI"
+      },
+      {
+        "id": "l9",
+        "label": "CABG Surgery and Postoperative Care"
+      },
+      {
+        "id": "l10",
+        "label": "ACS Pathophysiology and Manifestations"
+      },
+      {
+        "id": "l11",
+        "label": "Complications and Diagnosis of MI"
+      },
+      {
+        "id": "l12",
+        "label": "ACS Emergency Care, Reperfusion and Drugs"
+      },
+      {
+        "id": "l13",
+        "label": "ACS Nursing Management and Rehabilitation"
+      },
+      {
+        "id": "l14",
+        "label": "Sudden Cardiac Death and Case Study"
+      }
+    ],
+    "items": [
+      {
+        "id": "l1-1",
+        "label": "CAD overview",
+        "group": "l1",
+        "notes": "CAD is atherosclerosis of the coronary arteries, the leading cause of death in the US; it can be silent, cause stable angina, or progress to ACS (UA and MI).\n\nFocus: CAD",
+        "x": 40,
+        "y": 76
+      },
+      {
+        "id": "l1-2",
+        "label": "How atherosclerosis starts",
+        "group": "l1",
+        "notes": "Atherosclerosis starts with endothelial injury and inflammation (tobacco, high lipids, hypertension, diabetes, toxins, infection) that lets lipid deposit in the intima.\n\nFocus: Etiology",
+        "x": 208,
+        "y": 76
+      },
+      {
+        "id": "l1-3",
+        "label": "Inflammatory and risk markers",
+        "group": "l1",
+        "notes": "Inflammatory and risk markers: CRP (inflammation), Lp(a) and homocysteine (damage the lining, promote clotting); used for intermediate or high suspected risk, not routine.\n\nFocus: Etiology",
+        "x": 461,
+        "y": 76
+      },
+      {
+        "id": "l1-4",
+        "label": "Stages of plaque development",
+        "group": "l1",
+        "notes": "Fatty streak (by about 20) → fibrous plaque (by about 30; collagen cap narrows the lumen) → complicated lesion (unstable plaque ruptures, platelets aggregate, thrombus forms).\n\nFocus: Stages",
+        "x": 476,
+        "y": 146
+      },
+      {
+        "id": "l1-5",
+        "label": "Plaque rupture and ACS",
+        "group": "l1",
+        "notes": "Plaque rupture with thrombus is the event behind ACS: partial occlusion → UA or NSTEMI; total occlusion → STEMI. Activated platelets' GP IIb/IIIa receptors bind fibrinogen, which is why antiplatelets are central.\n\nFocus: Stages",
+        "x": 691,
+        "y": 163
+      },
+      {
+        "id": "l1-6",
+        "label": "Collateral circulation",
+        "group": "l1",
+        "notes": "Collateral circulation grows with slow-developing blockage (angiogenesis, chronic ischemia); with sudden occlusion there is no time, so a younger person's first MI can be worse.\n\nFocus: Collaterals",
+        "x": 702,
+        "y": 110
+      },
+      {
+        "id": "l2-1",
+        "label": "Nonmodifiable CAD risk",
+        "group": "l2",
+        "notes": "Nonmodifiable risk: men over 45, women over 55 (diagnosed about 10 years later), family history of premature CAD (under 55); genes account for 40–60% of risk.\n\nFocus: Nonmodifiable",
+        "x": 454,
+        "y": 454
+      },
+      {
+        "id": "l2-2",
+        "label": "CAD in women",
+        "group": "l2",
+        "notes": "Women more often present first with UA and atypical symptoms (fatigue, dyspnea, upper back pain, indigestion), have more silent MIs, seek care later and are undertreated.\n\nFocus: Sex differences",
+        "x": 720,
+        "y": 577
+      },
+      {
+        "id": "l2-3",
+        "label": "Familial hypercholesterolemia",
+        "group": "l2",
+        "notes": "Familial hypercholesterolemia: autosomal dominant LDL receptor defect, lifelong high LDL and early atherosclerosis; get early lipid profiles in families; treat with diet, exercise, statins, PCSK9 inhibitors.\n\nFocus: Nonmodifiable",
+        "x": 698,
+        "y": 454
+      },
+      {
+        "id": "l2-4",
+        "label": "Lipid risk thresholds",
+        "group": "l2",
+        "notes": "Lipids: risk with total >200, LDL >130, HDL <40 (men) or <50 (women), TG ≥150. HDL carries cholesterol to the liver; LDL deposits in walls and is the main drug target.\n\nFocus: Modifiable",
+        "x": 466,
+        "y": 507
+      },
+      {
+        "id": "l2-5",
+        "label": "Hypertension and tobacco",
+        "group": "l2",
+        "notes": "Hypertension stresses the endothelium; tobacco raises HR, BP, LDL and CO, lowers HDL (secondhand smoke raises risk 25–30%); diabetes raises CAD 2–4 times (A1C goal <7%).\n\nFocus: Modifiable",
+        "x": 683,
+        "y": 524
+      },
+      {
+        "id": "l2-6",
+        "label": "Metabolic syndrome and inactivity",
+        "group": "l2",
+        "notes": "Metabolic syndrome (central obesity, hypertension, dyslipidemia, high glucose), inactivity and obesity (BMI >30; waist >40 in men, >35 in women; apple shape highest risk) all raise risk.\n\nFocus: Modifiable",
+        "x": 929,
+        "y": 489
+      },
+      {
+        "id": "l2-7",
+        "label": "Psychosocial risk factors",
+        "group": "l2",
+        "notes": "Stress, depression, hostility and poor support act through the SNS (catecholamines raise BP, HR, platelet activation); cocaine and methamphetamine cause spasm and MI.\n\nFocus: Contributing",
+        "x": 928,
+        "y": 559
+      },
+      {
+        "id": "l2-8",
+        "label": "Oxygen supply and demand",
+        "group": "l2",
+        "notes": "Angina = O2 demand exceeds supply. Supply falls with atherosclerosis, spasm, anemia, hypoxemia; demand rises with tachycardia, hypertension, exertion, hyperthyroidism. Every treatment raises supply or lowers demand.\n\nFocus: O2 balance",
+        "x": 1165,
+        "y": 454
+      },
+      {
+        "id": "l3-1",
+        "label": "Screening for CAD risk",
+        "group": "l3",
+        "notes": "CAD is silent early, so screen for risk: family history, symptoms, diet, exercise, tobacco, alcohol, stressors, work, health beliefs and literacy.\n\nFocus: Health promotion",
+        "x": 935,
+        "y": 762
+      },
+      {
+        "id": "l3-2",
+        "label": "Managing high-risk patients",
+        "group": "l3",
+        "notes": "Manage high-risk people one risk factor at a time, with realistic goals they set, respecting their decisions.\n\nFocus: Health promotion",
+        "x": 1164,
+        "y": 762
+      },
+      {
+        "id": "l3-3",
+        "label": "Physical activity with CAD",
+        "group": "l3",
+        "notes": "150 min/week moderate (or 75 vigorous) activity plus weights twice a week. With CAD: warm-up and cool-down, isotonic large-muscle activity, build from 5–10 to 30 min; after MI without a stress test keep HR within 20 of resting.\n\nFocus: Activity",
+        "x": 1419,
+        "y": 762
+      },
+      {
+        "id": "l3-4",
+        "label": "TLC diet",
+        "group": "l3",
+        "notes": "TLC diet: fat 25–35% of calories, saturated fat <7%, cholesterol <200 mg/day, minimal trans fat; add plant sterols and soluble fiber. High TG: cut alcohol and simple sugars, fatty fish twice a week.\n\nFocus: Diet",
+        "x": 740,
+        "y": 762
+      },
+      {
+        "id": "l3-5",
+        "label": "Lipid screening schedule",
+        "group": "l3",
+        "notes": "Lipid profile every 5 years from age 20 (more often with risk); 10-year risk calculator for ages 40–79 (under 5% = low risk).\n\nFocus: Lipid screening",
+        "x": 688,
+        "y": 815
+      },
+      {
+        "id": "l3-6",
+        "label": "Who needs a statin",
+        "group": "l3",
+        "notes": "Statins for known CAD (high-dose), LDL ≥190, diabetes age 40–75 with LDL >70, or 10-year risk ≥7.5%. LDL goal <70 for very high risk, <100 for high or moderate; recheck lipids 4–12 weeks after starting.\n\nFocus: Statins",
+        "x": 946,
+        "y": 815
+      },
+      {
+        "id": "l4-1",
+        "label": "Statins",
+        "group": "l4",
+        "notes": "Statins block hepatic cholesterol synthesis and raise LDL receptors (LDL down most): monitor liver enzymes; check CK for muscle aches (rhabdomyolysis, more likely with fibrates, niacin, amiodarone, erythromycin).\n\nFocus: Lipid drugs",
+        "x": 1230,
+        "y": 916
+      },
+      {
+        "id": "l4-2",
+        "label": "Niacin",
+        "group": "l4",
+        "notes": "Niacin lowers LDL and TG and raises HDL but causes flushing (aspirin 30 min before, take with food) and liver toxicity; fibrates lower TG, boost warfarin and raise myopathy risk with statins.\n\nFocus: Lipid drugs",
+        "x": 1481,
+        "y": 916
+      },
+      {
+        "id": "l4-3",
+        "label": "Bile acid sequestrants",
+        "group": "l4",
+        "notes": "Bile acid sequestrants bind bile acids (constipation; give other drugs 1 h before or 3–4 h after). Ezetimibe blocks gut absorption. PCSK9 inhibitors (subcut every 2–4 weeks) for FH or statin intolerance. Omega-3s lower TG.\n\nFocus: Lipid drugs",
+        "x": 1432,
+        "y": 969
+      },
+      {
+        "id": "l4-4",
+        "label": "Aspirin for primary prevention",
+        "group": "l4",
+        "notes": "Low-dose aspirin for primary prevention only for selected adults 40–59 at low bleeding risk, not started after 60; for known CAD aspirin is given unless truly allergic.\n\nFocus: Antiplatelet",
+        "x": 948,
+        "y": 916
+      },
+      {
+        "id": "l4-5",
+        "label": "Prevention in older adults",
+        "group": "l4",
+        "notes": "Risk reduction still works in older adults: treat BP and lipids, quit tobacco, modest diet change plus gradual walking, longer warm-ups and rest, avoid temperature extremes.\n\nFocus: Older adults",
+        "x": 1662,
+        "y": 916
+      },
+      {
+        "id": "l5-1",
+        "label": "Chronic stable angina",
+        "group": "l5",
+        "notes": "Angina appears when an artery is about 70% blocked (50% left main). Chronic stable angina has a predictable pattern, is triggered by exertion or emotion, lasts a few minutes and is relieved by rest or SL NTG.\n\nFocus: Stable angina",
+        "x": 1433,
+        "y": 1431
+      },
+      {
+        "id": "l5-2",
+        "label": "Describing angina",
+        "group": "l5",
+        "notes": "Patients may describe pressure, heaviness or tightness rather than pain; it doesn't change with position or breathing. Assess with PQRST (precipitating, quality, region/radiation, severity, timing).\n\nFocus: Stable angina",
+        "x": 1685,
+        "y": 1484
+      },
+      {
+        "id": "l5-3",
+        "label": "Angina location",
+        "group": "l5",
+        "notes": "Location: substernal, radiating to neck, jaw, shoulders, arms; may feel like indigestion or between the shoulder blades. Angina equivalents (dyspnea, nausea, fatigue) are common in women and older adults.\n\nFocus: Stable angina",
+        "x": 1936,
+        "y": 1431
+      },
+      {
+        "id": "l5-4",
+        "label": "Angina triggers",
+        "group": "l5",
+        "notes": "Triggers: early-morning circadian peak, heavy meals, exertion (especially isometric arm work like shoveling), sex, stimulants, strong emotion, temperature extremes, tobacco.\n\nFocus: Triggers",
+        "x": 1693,
+        "y": 1431
+      },
+      {
+        "id": "l5-5",
+        "label": "Ischemic ECG changes",
+        "group": "l5",
+        "notes": "Ischemia on ECG: ST depression and/or T inversion of ≥1 mm in two contiguous leads, returning to baseline when pain resolves. Silent ischemia (common in diabetes) carries the same prognosis.\n\nFocus: ECG",
+        "x": 1669,
+        "y": 1537
+      },
+      {
+        "id": "l5-6",
+        "label": "Prinzmetal's angina",
+        "group": "l5",
+        "notes": "Prinzmetal's (vasospastic): at rest, often during REM sleep, transient ST elevation, triggers include cocaine, smoking, cold, triptans; treat with CCBs and nitrates.\n\nFocus: Types",
+        "x": 1923,
+        "y": 1484
+      },
+      {
+        "id": "l5-7",
+        "label": "Microvascular angina",
+        "group": "l5",
+        "notes": "Microvascular angina: small distal vessels, more common in women, positive stress test with normal cath. Unstable angina: new, at rest, or worsening pattern lasting >10 min, an emergency (ACS). Any change in pattern needs evaluation.\n\nFocus: Types",
+        "x": 1917,
+        "y": 1537
+      },
+      {
+        "id": "l6-1",
+        "label": "Chest pain first response",
+        "group": "l6",
+        "notes": "For chest pain of uncertain cause: sit upright, O2, vital signs, continuous ECG and 12-lead, prompt pain relief (NTG, then IV opioid), biomarkers, heart and lung sounds, chest x-ray; rate pain 0–10 before and after each treatment.\n\nFocus: Acute chest pain",
+        "x": 1906,
+        "y": 1277
+      },
+      {
+        "id": "l6-2",
+        "label": "Angina therapy ABCDE",
+        "group": "l6",
+        "notes": "Angina therapy ABCDE(F): antiplatelets/anticoagulants, antianginals, ACE inhibitor/ARB; beta blocker, BP; cigarettes, cholesterol, CCBs, cardiac rehab; diet, diabetes, depression; education, exercise; flu vaccine.\n\nFocus: ABCDE",
+        "x": 2165,
+        "y": 1277
+      },
+      {
+        "id": "l6-3",
+        "label": "How nitrates work",
+        "group": "l6",
+        "notes": "Nitrates dilate veins (less preload) and arteries (less SVR), cutting O2 demand, and dilate coronaries; orthostatic hypotension and headache are common.\n\nFocus: Nitrates",
+        "x": 1444,
+        "y": 1277
+      },
+      {
+        "id": "l6-4",
+        "label": "Sublingual nitroglycerin",
+        "group": "l6",
+        "notes": "SL NTG: sit down, 1 tablet or 1–2 sprays, relief in about 5 min; if no better after 5 min, call 911. Tablet should tingle; store in the dark airtight bottle, replace 6 months after opening; can take 5–10 min before a triggering activity.\n\nFocus: Nitrates",
+        "x": 1668,
+        "y": 1330
+      },
+      {
+        "id": "l6-5",
+        "label": "Long-acting nitrates",
+        "group": "l6",
+        "notes": "Long-acting nitrates (isosorbide, paste, patch) reduce attack frequency; allow a 10–14 h nitrate-free interval to prevent tolerance; wear gloves; never defibrillate over a patch.\n\nFocus: Nitrates",
+        "x": 1678,
+        "y": 1277
+      },
+      {
+        "id": "l6-6",
+        "label": "Nitrates and ED drugs",
+        "group": "l6",
+        "notes": "Never combine nitrates with ED drugs (sildenafil, tadalafil): severe hypotension or death. Report any change in the angina pattern.\n\nFocus: Nitrates",
+        "x": 1916,
+        "y": 1330
+      },
+      {
+        "id": "l7-1",
+        "label": "Beta blockers for CAD",
+        "group": "l7",
+        "notes": "Beta blockers cut HR, contractility and BP (less O2 demand); continue indefinitely after MI; contraindicated in severe bradycardia and decompensated HF; mask hypoglycemia; don't stop abruptly.\n\nFocus: Antianginals",
+        "x": 1432,
+        "y": 129
+      },
+      {
+        "id": "l7-2",
+        "label": "ACE inhibitors for CAD",
+        "group": "l7",
+        "notes": "ACE inhibitors (ARB if cough or angioedema) are given indefinitely with EF ≤40%, diabetes, hypertension or CKD; they prevent ventricular remodeling.\n\nFocus: Antianginals",
+        "x": 1671,
+        "y": 76
+      },
+      {
+        "id": "l7-3",
+        "label": "CCBs for angina",
+        "group": "l7",
+        "notes": "CCBs when beta blockers fail or for Prinzmetal's: vasodilation and coronary dilation; non-DHPs slow HR and raise digoxin levels; verapamil causes constipation.\n\nFocus: Antianginals",
+        "x": 2186,
+        "y": 129
+      },
+      {
+        "id": "l7-4",
+        "label": "Ranolazine",
+        "group": "l7",
+        "notes": "Ranolazine is an add-on for refractory angina that doesn't change HR or BP but can prolong QT; a moderate- or high-dose statin for all.\n\nFocus: Antianginals",
+        "x": 1707,
+        "y": 129
+      },
+      {
+        "id": "l7-5",
+        "label": "Antiplatelet therapy",
+        "group": "l7",
+        "notes": "Aspirin for every patient with CAD unless truly allergic. P2Y12 inhibitors (clopidogrel, prasugrel, ticagrelor) with aspirin for ACS and PCI; GP IIb/IIIa inhibitors (eptifibatide, tirofiban) during ACS or PCI.\n\nFocus: Antiplatelets",
+        "x": 945,
+        "y": 129
+      },
+      {
+        "id": "l7-6",
+        "label": "Anticoagulants in CAD",
+        "group": "l7",
+        "notes": "Anticoagulants: heparin, LMWH, bivalirudin (PCI), argatroban (HIT), fondaparinux (UA/NSTEMI), DOACs and warfarin for AF or LV thrombus risk; monitor for bleeding. Thrombolytics only for STEMI without timely PCI.\n\nFocus: Anticoagulants",
+        "x": 1182,
+        "y": 129
+      },
+      {
+        "id": "l8-1",
+        "label": "Evaluating new chest pain",
+        "group": "l8",
+        "notes": "New chest pain or a changed pattern: 12-lead ECG and biomarkers to rule ACS in or out; if negative, exercise or pharmacologic stress testing; coronary CTA if pain-free.\n\nFocus: Diagnostics",
+        "x": 1903,
+        "y": 969
+      },
+      {
+        "id": "l8-2",
+        "label": "Cardiac catheterization",
+        "group": "l8",
+        "notes": "Cardiac catheterization is the gold standard for worsening angina and is done when the patient is a candidate for PCI or CABG.\n\nFocus: Diagnostics",
+        "x": 2164,
+        "y": 969
+      },
+      {
+        "id": "l8-3",
+        "label": "PCI and stents",
+        "group": "l8",
+        "notes": "PCI: balloon angioplasty compresses plaque; a stent holds the artery open. Drug-eluting stents have less in-stent restenosis than bare-metal stents.\n\nFocus: PCI",
+        "x": 2438,
+        "y": 969
+      },
+      {
+        "id": "l8-4",
+        "label": "Dual antiplatelet therapy",
+        "group": "l8",
+        "notes": "Stents are thrombogenic, so DAPT (aspirin + P2Y12 inhibitor) continues until new intima covers the stent (1 year after ACS); aspirin for life. Stopping early causes stent thrombosis and MI.\n\nFocus: PCI",
+        "x": 2641,
+        "y": 969
+      },
+      {
+        "id": "l8-5",
+        "label": "PCI complications",
+        "group": "l8",
+        "notes": "Complications: abrupt closure, access-site and retroperitoneal bleeding (back pain), MI from stent thrombosis, contrast reaction, kidney injury, dysrhythmias, stroke.\n\nFocus: PCI",
+        "x": 2661,
+        "y": 916
+      },
+      {
+        "id": "l8-6",
+        "label": "PCI nursing care",
+        "group": "l8",
+        "notes": "Before: contrast allergy, baseline vital signs and neurovascular status, NPO, creatinine. After: site and distal pulse checks every 15 min the first hour, ECG and ST monitoring, chest or back pain, bed rest after femoral access, teach DAPT and warning signs.\n\nFocus: PCI nursing",
+        "x": 2897,
+        "y": 916
+      },
+      {
+        "id": "l9-1",
+        "label": "CABG indications",
+        "group": "l9",
+        "notes": "CABG for left main or three-vessel disease, failed medical therapy or PCI, or diabetes with LV dysfunction. CABG and PCI are palliative: grafts also develop atherosclerosis.\n\nFocus: CABG",
+        "x": 2429,
+        "y": 1070
+      },
+      {
+        "id": "l9-2",
+        "label": "Graft types",
+        "group": "l9",
+        "notes": "Grafts: LIMA to LAD (best long-term patency), saphenous vein (more occlusion), radial artery (spasm-prone, needs CCBs or nitrates). Conventional CABG uses sternotomy and cardiopulmonary bypass.\n\nFocus: CABG",
+        "x": 2682,
+        "y": 1070
+      },
+      {
+        "id": "l9-3",
+        "label": "Less invasive surgery",
+        "group": "l9",
+        "notes": "Less invasive options: MIDCAB, OPCAB (beating heart, no bypass), TECAB (robotic); EECP leg cuffs for refractory angina.\n\nFocus: Alternatives",
+        "x": 2881,
+        "y": 1070
+      },
+      {
+        "id": "l9-4",
+        "label": "Post-CABG ICU care",
+        "group": "l9",
+        "notes": "ICU 24–48 h with arterial line, PA monitoring, chest tubes, pacing wires, ventilator (extubate within about 6 h). Bypass complications: bleeding, anemia, fluid and electrolyte shifts, hypothermia, systemic inflammation.\n\nFocus: Post-op",
+        "x": 2884,
+        "y": 1123
+      },
+      {
+        "id": "l9-5",
+        "label": "Post-CABG complications",
+        "group": "l9",
+        "notes": "Atrial fibrillation in 20–50% (beta blockers before and after surgery); check radial-harvest hand sensation; pain control, VTE prevention, incentive spirometry and splinted coughing.\n\nFocus: Post-op",
+        "x": 3103,
+        "y": 1070
+      },
+      {
+        "id": "l9-6",
+        "label": "Postoperative cognitive dysfunction",
+        "group": "l9",
+        "notes": "Postoperative cognitive dysfunction: memory, concentration and mood changes for days to months; older adults have more complications.\n\nFocus: Post-op",
+        "x": 3110,
+        "y": 1123
+      },
+      {
+        "id": "l10-1",
+        "label": "ACS overview",
+        "group": "l10",
+        "notes": "ACS (UA, NSTEMI, STEMI) is prolonged ischemia from plaque rupture and thrombus. Cells become hypoxic within 10 s and stay viable about 20 min; then irreversible damage begins unless flow returns.\n\nFocus: ACS",
+        "x": 963,
+        "y": 230
+      },
+      {
+        "id": "l10-2",
+        "label": "UA versus NSTEMI versus STEMI",
+        "group": "l10",
+        "notes": "UA: partial thrombus, normal biomarkers. NSTEMI: partial thrombus, elevated biomarkers, no ST elevation. STEMI: occlusive thrombus, ST elevation, cath within 90 min.\n\nFocus: ACS types",
+        "x": 1170,
+        "y": 230
+      },
+      {
+        "id": "l10-3",
+        "label": "Unstable angina",
+        "group": "l10",
+        "notes": "UA: new angina, angina at rest, or more frequent, longer or easier-triggered angina, usually ≥10 min; unpredictable, may be the first sign of CAD, needs immediate care.\n\nFocus: Unstable angina",
+        "x": 2186,
+        "y": 353
+      },
+      {
+        "id": "l10-4",
+        "label": "STEMI criteria",
+        "group": "l10",
+        "notes": "STEMI = ST elevation ≥1 mm in 2 contiguous leads (≥2 mm in V2–V3); open the artery within 90 min (PCI) or thrombolytics within 30 min. Delayed reperfusion leaves a permanent pathologic Q wave.\n\nFocus: STEMI",
+        "x": 1457,
+        "y": 243
+      },
+      {
+        "id": "l10-5",
+        "label": "ECG leads and coronary arteries",
+        "group": "l10",
+        "notes": "Leads map to walls and arteries: V1–V4 septal/anterior (LAD); I, aVL, V5–V6 lateral (circumflex); II, III, aVF inferior (RCA); suspect RV infarction with inferior STEMI.\n\nFocus: Location",
+        "x": 1666,
+        "y": 234
+      },
+      {
+        "id": "l10-6",
+        "label": "MI pain",
+        "group": "l10",
+        "notes": "MI pain: severe, persistent (≥20 min) pressure or crushing, substernal or epigastric, radiating, not relieved by rest or NTG. Atypical in women (fatigue, dyspnea), diabetes (silent) and older adults (confusion, dyspnea).\n\nFocus: Manifestations",
+        "x": 1229,
+        "y": 300
+      },
+      {
+        "id": "l10-7",
+        "label": "MI sympathetic signs",
+        "group": "l10",
+        "notes": "SNS signs (diaphoresis, cool clammy ashen skin, rising HR and BP), then falling BP and urine output as CO drops; crackles, JVD, S3/S4, new murmur; nausea (inferior MI); fever up to 38°C for 4–5 days; hyperglycemia.\n\nFocus: Manifestations",
+        "x": 1434,
+        "y": 296
+      },
+      {
+        "id": "l10-8",
+        "label": "Myocardial healing timeline",
+        "group": "l10",
+        "notes": "Healing: necrotic tissue cleared by day 4 (thin wall), weak collagen at 10–14 days, scar by 6 weeks. Ventricular remodeling can cause late HF; ACE inhibitors limit it.\n\nFocus: Healing",
+        "x": 1166,
+        "y": 353
+      },
+      {
+        "id": "l11-1",
+        "label": "Dysrhythmias after MI",
+        "group": "l11",
+        "notes": "Dysrhythmias are the most common complication (80–90%); VT and VF cause most deaths before hospital, usually within 4 h of pain. Node damage causes bradycardia and heart block; reperfusion rhythms are treated only if symptomatic.\n\nFocus: Complications",
+        "x": 1183,
+        "y": 1070
+      },
+      {
+        "id": "l11-2",
+        "label": "Heart failure after MI",
+        "group": "l11",
+        "notes": "Heart failure after MI: early mild dyspnea, restlessness and tachycardia; later crackles, S3, PND; right-sided JVD and edema. Cardiogenic shock (severe LV failure or rupture) needs inotropes and mechanical support.\n\nFocus: Complications",
+        "x": 1677,
+        "y": 1070
+      },
+      {
+        "id": "l11-3",
+        "label": "Structural complications of MI",
+        "group": "l11",
+        "notes": "Papillary muscle rupture (new apical systolic murmur, acute mitral regurgitation, pulmonary edema), septal rupture (loud murmur, shock) and free wall rupture need emergency surgery; LV aneurysm risks HF and emboli.\n\nFocus: Structural",
+        "x": 1900,
+        "y": 1070
+      },
+      {
+        "id": "l11-4",
+        "label": "Acute pericarditis after MI",
+        "group": "l11",
+        "notes": "Acute pericarditis (2–3 days): pain worse on inspiration, relieved sitting forward, friction rub, diffuse ST elevation; high-dose aspirin, avoid NSAIDs and steroids for 4 weeks. Priority: vital signs and listen for a rub.\n\nFocus: Pericarditis",
+        "x": 1420,
+        "y": 1070
+      },
+      {
+        "id": "l11-5",
+        "label": "Dressler syndrome",
+        "group": "l11",
+        "notes": "Dressler syndrome (1–8 weeks): autoimmune pericarditis with fever, arthralgia, effusion and high WBC; high-dose aspirin.\n\nFocus: Dressler",
+        "x": 1682,
+        "y": 1176
+      },
+      {
+        "id": "l11-6",
+        "label": "Serial ECG changes",
+        "group": "l11",
+        "notes": "Serial 12-lead ECGs: STEMI evolves from ST elevation to T inversion and Q waves (unless reperfused early); UA and NSTEMI show ST depression or T inversion without Q waves.\n\nFocus: Diagnosis",
+        "x": 1680,
+        "y": 1123
+      },
+      {
+        "id": "l11-7",
+        "label": "Serial troponin",
+        "group": "l11",
+        "notes": "Troponin rises in 4–6 h, peaks 10–24 h, stays 10–14 days, drawn serially; hs-troponin within 1 h; CK-MB is less sensitive. Cath: STEMI within 90 min; UA/NSTEMI within 12–72 h.\n\nFocus: Diagnosis",
+        "x": 1939,
+        "y": 1140
+      },
+      {
+        "id": "l12-1",
+        "label": "Initial ACS care",
+        "group": "l12",
+        "notes": "Initial care: ABCs, upright, O2 to keep SpO2 >93%, vital signs, 12-lead ECG and monitor, two IVs, PQRST pain assessment, SL NTG, chewed aspirin 162–325 mg, morphine if NTG fails, high-dose statin, labs, chest x-ray, contraindication screen.\n\nFocus: ED care",
+        "x": 2189,
+        "y": 507
+      },
+      {
+        "id": "l12-2",
+        "label": "Triage by ECG",
+        "group": "l12",
+        "notes": "Next steps by ECG: ST elevation → cath lab; ST depression or T inversion → telemetry/ICU, serial biomarkers, heparin or LMWH. Consider other causes: dissection, PE, pneumothorax, tamponade, GERD, cocaine.\n\nFocus: ED care",
+        "x": 2673,
+        "y": 454
+      },
+      {
+        "id": "l12-3",
+        "label": "Emergent PCI for STEMI",
+        "group": "l12",
+        "notes": "Emergent PCI is first-line for STEMI (door to balloon ≤90 min), then DAPT for 1 year and aspirin for life.\n\nFocus: Reperfusion",
+        "x": 2873,
+        "y": 507
+      },
+      {
+        "id": "l12-4",
+        "label": "Thrombolytic therapy",
+        "group": "l12",
+        "notes": "Thrombolytics only for STEMI when PCI isn't available within 120 min; give within 30 min of arrival for pain <12 h; draw labs, place 2–3 IVs and do invasive procedures first. Reperfusion signs: ST returns to baseline, pain resolves, biomarkers rise fast.\n\nFocus: Reperfusion",
+        "x": 3117,
+        "y": 507
+      },
+      {
+        "id": "l12-5",
+        "label": "Thrombolytic contraindications",
+        "group": "l12",
+        "notes": "Absolute contraindications: active internal bleeding, any prior intracranial hemorrhage, recent intracranial surgery or ischemic stroke, intracranial tumor or AVM, suspected aortic dissection. Major bleeding signs (falling BP, rising HR, mental status change, blood in urine or stool): stop the drug, notify.\n\nFocus: Reperfusion",
+        "x": 3344,
+        "y": 490
+      },
+      {
+        "id": "l12-6",
+        "label": "Acute ACS drugs",
+        "group": "l12",
+        "notes": "ACS drugs: aspirin + P2Y12 inhibitor; LMWH or fondaparinux for UA/NSTEMI; IV NTG titrated to pain (watch hypotension); morphine for unrelieved pain; oral beta blocker within 24 h unless HF, block, bradycardia or shock risk.\n\nFocus: Drugs",
+        "x": 2430,
+        "y": 454
+      },
+      {
+        "id": "l12-7",
+        "label": "Long-term ACS drugs",
+        "group": "l12",
+        "notes": "ACE inhibitor/ARB within 24 h if BP stable (indefinitely with HF or EF ≤40%), high-intensity statin, aldosterone antagonist after STEMI, stool softeners to avoid Valsalva. Thrombolytics are not used for NSTEMI.\n\nFocus: Drugs",
+        "x": 2649,
+        "y": 507
+      },
+      {
+        "id": "l13-1",
+        "label": "ACS nursing assessment",
+        "group": "l13",
+        "notes": "Assess history (CAD, HF, diabetes, family history, drugs, self-treatment), symptoms (pain, nausea, dyspnea, sense of doom) and findings (dysrhythmias, S3/S4, murmur, cool clammy skin, biomarkers, ECG changes).\n\nFocus: Assessment",
+        "x": 1664,
+        "y": 762
+      },
+      {
+        "id": "l13-2",
+        "label": "Monitoring and pain relief",
+        "group": "l13",
+        "notes": "Frequent vital signs and SpO2, continuous ECG, serial 12-leads and biomarkers; relieve pain with NTG, morphine and O2; treat life-threatening dysrhythmias fast; report any ST shift (silent ischemia or reinfarction); watch for early HF.\n\nFocus: Acute care",
+        "x": 1904,
+        "y": 762
+      },
+      {
+        "id": "l13-3",
+        "label": "Rest and activity after MI",
+        "group": "l13",
+        "notes": "Uncomplicated MI doesn't need prolonged bed rest; plan uninterrupted rest and increase activity gradually to a level adequate for home.\n\nFocus: Rest and comfort",
+        "x": 2159,
+        "y": 762
+      },
+      {
+        "id": "l13-4",
+        "label": "Anxiety after MI",
+        "group": "l13",
+        "notes": "Identify the source of anxiety (fear of being alone, the unknown, lack of information); invite talk about fear of dying; recognize anger, denial, dependency and depression.\n\nFocus: Anxiety",
+        "x": 1935,
+        "y": 815
+      },
+      {
+        "id": "l13-5",
+        "label": "ACS teaching",
+        "group": "l13",
+        "notes": "Teach briefly and repeat when the patient is ready: angina vs MI signs, NTG use and when to call 911, risk factor plan, return to activity, work and sex.\n\nFocus: Teaching",
+        "x": 2194,
+        "y": 815
+      },
+      {
+        "id": "l13-6",
+        "label": "Cardiac rehabilitation",
+        "group": "l13",
+        "notes": "Cardiac rehab phases: I hospital, II early recovery (2–12 weeks, supervised), III lifelong maintenance; refer every patient after UA, MI, PCI or CABG. Tolerate 3–6 METs by discharge; favor isotonic over isometric activity; stop for chest pain or dyspnea.\n\nFocus: Rehab",
+        "x": 2416,
+        "y": 762
+      },
+      {
+        "id": "l13-7",
+        "label": "Sexual activity after MI",
+        "group": "l13",
+        "notes": "Sex is about 2 flights of stairs: safe once the patient can climb a flight without symptoms; wait 3–4 h after a big meal or alcohol; no NTG within 48 h of ED drugs. Raise the topic yourself.\n\nFocus: Sexual activity",
+        "x": 2646,
+        "y": 815
+      },
+      {
+        "id": "l14-1",
+        "label": "Sudden cardiac death",
+        "group": "l14",
+        "notes": "Sudden cardiac death: unexpected death within 1 h of symptoms from a lethal dysrhythmia (mostly VT/VF), most often from CAD; it is the first sign of heart disease in up to half.\n\nFocus: SCD",
+        "x": 1432,
+        "y": 661
+      },
+      {
+        "id": "l14-2",
+        "label": "Predictors of SCD",
+        "group": "l14",
+        "notes": "The strongest predictor is LV dysfunction (EF ≤30% is the usual ICD criterion). In people under 45: hypertrophic cardiomyopathy, long QT, WPW, Brugada.\n\nFocus: SCD",
+        "x": 1686,
+        "y": 608
+      },
+      {
+        "id": "l14-3",
+        "label": "Workup after SCD",
+        "group": "l14",
+        "notes": "After SCD: serial biomarkers and ECGs to rule out MI, cath for reversible CAD, EPS if no cause; Holter, mobile telemetry or loop recorder for syncope.\n\nFocus: Workup",
+        "x": 1685,
+        "y": 661
+      },
+      {
+        "id": "l14-4",
+        "label": "ICD therapy",
+        "group": "l14",
+        "notes": "ICD for primary and secondary prevention; after acute MI wait 40 days of therapy (wearable LifeVest as a bridge). Teach CPR and AED use to the family.\n\nFocus: Prevention",
+        "x": 1947,
+        "y": 608
+      },
+      {
+        "id": "l14-5",
+        "label": "Psychosocial care after SCD",
+        "group": "l14",
+        "notes": "Survivors may feel like a 'time bomb' (fear, anxiety, depression) and face driving limits and role changes; support patient and caregiver.\n\nFocus: Psychosocial",
+        "x": 2148,
+        "y": 608
+      },
+      {
+        "id": "l14-6",
+        "label": "Case: inferolateral STEMI",
+        "group": "l14",
+        "notes": "D.M.: inferolateral STEMI (II, III, aVF, V5–V6 → RCA or circumflex): activate the cath lab, aspirin, statin, NTG held if SBP <100, morphine; watch for VT/VF, RV involvement and bradycardia; after PCI check the site and pulses every 15 min.\n\nFocus: Case study",
+        "x": 2404,
+        "y": 608
+      }
+    ],
+    "edges": [
+      {
+        "from": "l1-1",
+        "to": "l1-2"
+      },
+      {
+        "from": "l1-2",
+        "to": "l1-3"
+      },
+      {
+        "from": "l1-2",
+        "to": "l1-4"
+      },
+      {
+        "from": "l1-2",
+        "to": "l2-1"
+      },
+      {
+        "from": "l1-2",
+        "to": "l2-4"
+      },
+      {
+        "from": "l1-4",
+        "to": "l1-5"
+      },
+      {
+        "from": "l1-4",
+        "to": "l1-6"
+      },
+      {
+        "from": "l1-5",
+        "to": "l2-8"
+      },
+      {
+        "from": "l1-5",
+        "to": "l4-4"
+      },
+      {
+        "from": "l1-5",
+        "to": "l7-5"
+      },
+      {
+        "from": "l1-5",
+        "to": "l10-1"
+      },
+      {
+        "from": "l2-1",
+        "to": "l2-2"
+      },
+      {
+        "from": "l2-1",
+        "to": "l2-3"
+      },
+      {
+        "from": "l2-1",
+        "to": "l3-1"
+      },
+      {
+        "from": "l2-2",
+        "to": "l10-6"
+      },
+      {
+        "from": "l2-4",
+        "to": "l2-5"
+      },
+      {
+        "from": "l2-4",
+        "to": "l3-4"
+      },
+      {
+        "from": "l2-4",
+        "to": "l3-5"
+      },
+      {
+        "from": "l2-5",
+        "to": "l2-6"
+      },
+      {
+        "from": "l2-5",
+        "to": "l2-7"
+      },
+      {
+        "from": "l2-5",
+        "to": "l3-1"
+      },
+      {
+        "from": "l2-7",
+        "to": "l2-8"
+      },
+      {
+        "from": "l2-8",
+        "to": "l5-1"
+      },
+      {
+        "from": "l2-8",
+        "to": "l6-3"
+      },
+      {
+        "from": "l2-8",
+        "to": "l7-1"
+      },
+      {
+        "from": "l3-1",
+        "to": "l3-2"
+      },
+      {
+        "from": "l3-2",
+        "to": "l3-3"
+      },
+      {
+        "from": "l3-3",
+        "to": "l4-5"
+      },
+      {
+        "from": "l3-5",
+        "to": "l3-6"
+      },
+      {
+        "from": "l3-6",
+        "to": "l4-1"
+      },
+      {
+        "from": "l4-1",
+        "to": "l4-2"
+      },
+      {
+        "from": "l4-1",
+        "to": "l4-3"
+      },
+      {
+        "from": "l4-1",
+        "to": "l4-5"
+      },
+      {
+        "from": "l5-1",
+        "to": "l5-2"
+      },
+      {
+        "from": "l5-1",
+        "to": "l5-4"
+      },
+      {
+        "from": "l5-1",
+        "to": "l5-5"
+      },
+      {
+        "from": "l5-2",
+        "to": "l5-3"
+      },
+      {
+        "from": "l5-2",
+        "to": "l6-1"
+      },
+      {
+        "from": "l5-5",
+        "to": "l5-6"
+      },
+      {
+        "from": "l5-5",
+        "to": "l5-7"
+      },
+      {
+        "from": "l5-5",
+        "to": "l8-1"
+      },
+      {
+        "from": "l5-6",
+        "to": "l7-3"
+      },
+      {
+        "from": "l5-7",
+        "to": "l10-3"
+      },
+      {
+        "from": "l6-1",
+        "to": "l6-2"
+      },
+      {
+        "from": "l6-1",
+        "to": "l12-1"
+      },
+      {
+        "from": "l6-3",
+        "to": "l6-4"
+      },
+      {
+        "from": "l6-3",
+        "to": "l6-5"
+      },
+      {
+        "from": "l6-4",
+        "to": "l6-6"
+      },
+      {
+        "from": "l6-4",
+        "to": "l13-5"
+      },
+      {
+        "from": "l6-6",
+        "to": "l13-7"
+      },
+      {
+        "from": "l7-1",
+        "to": "l7-2"
+      },
+      {
+        "from": "l7-1",
+        "to": "l7-3"
+      },
+      {
+        "from": "l7-1",
+        "to": "l7-4"
+      },
+      {
+        "from": "l7-5",
+        "to": "l7-6"
+      },
+      {
+        "from": "l7-5",
+        "to": "l8-4"
+      },
+      {
+        "from": "l7-5",
+        "to": "l12-6"
+      },
+      {
+        "from": "l8-1",
+        "to": "l8-2"
+      },
+      {
+        "from": "l8-2",
+        "to": "l8-3"
+      },
+      {
+        "from": "l8-2",
+        "to": "l9-1"
+      },
+      {
+        "from": "l8-3",
+        "to": "l8-4"
+      },
+      {
+        "from": "l8-3",
+        "to": "l8-5"
+      },
+      {
+        "from": "l8-4",
+        "to": "l12-3"
+      },
+      {
+        "from": "l8-5",
+        "to": "l8-6"
+      },
+      {
+        "from": "l9-1",
+        "to": "l9-2"
+      },
+      {
+        "from": "l9-2",
+        "to": "l9-3"
+      },
+      {
+        "from": "l9-2",
+        "to": "l9-4"
+      },
+      {
+        "from": "l9-4",
+        "to": "l9-5"
+      },
+      {
+        "from": "l9-4",
+        "to": "l9-6"
+      },
+      {
+        "from": "l10-1",
+        "to": "l10-2"
+      },
+      {
+        "from": "l10-1",
+        "to": "l10-6"
+      },
+      {
+        "from": "l10-1",
+        "to": "l10-8"
+      },
+      {
+        "from": "l10-1",
+        "to": "l11-1"
+      },
+      {
+        "from": "l10-2",
+        "to": "l10-3"
+      },
+      {
+        "from": "l10-2",
+        "to": "l10-4"
+      },
+      {
+        "from": "l10-2",
+        "to": "l12-2"
+      },
+      {
+        "from": "l10-4",
+        "to": "l10-5"
+      },
+      {
+        "from": "l10-4",
+        "to": "l11-6"
+      },
+      {
+        "from": "l10-5",
+        "to": "l14-6"
+      },
+      {
+        "from": "l10-6",
+        "to": "l10-7"
+      },
+      {
+        "from": "l10-6",
+        "to": "l12-1"
+      },
+      {
+        "from": "l10-7",
+        "to": "l11-2"
+      },
+      {
+        "from": "l10-7",
+        "to": "l13-1"
+      },
+      {
+        "from": "l10-8",
+        "to": "l11-4"
+      },
+      {
+        "from": "l10-8",
+        "to": "l12-7"
+      },
+      {
+        "from": "l11-1",
+        "to": "l13-2"
+      },
+      {
+        "from": "l11-1",
+        "to": "l14-1"
+      },
+      {
+        "from": "l11-2",
+        "to": "l11-3"
+      },
+      {
+        "from": "l11-4",
+        "to": "l11-5"
+      },
+      {
+        "from": "l11-6",
+        "to": "l11-7"
+      },
+      {
+        "from": "l12-1",
+        "to": "l12-2"
+      },
+      {
+        "from": "l12-1",
+        "to": "l12-6"
+      },
+      {
+        "from": "l12-1",
+        "to": "l14-6"
+      },
+      {
+        "from": "l12-2",
+        "to": "l12-3"
+      },
+      {
+        "from": "l12-3",
+        "to": "l12-4"
+      },
+      {
+        "from": "l12-4",
+        "to": "l12-5"
+      },
+      {
+        "from": "l12-6",
+        "to": "l12-7"
+      },
+      {
+        "from": "l13-1",
+        "to": "l13-2"
+      },
+      {
+        "from": "l13-1",
+        "to": "l13-4"
+      },
+      {
+        "from": "l13-2",
+        "to": "l13-3"
+      },
+      {
+        "from": "l13-3",
+        "to": "l13-6"
+      },
+      {
+        "from": "l13-4",
+        "to": "l13-5"
+      },
+      {
+        "from": "l13-6",
+        "to": "l13-7"
+      },
+      {
+        "from": "l14-1",
+        "to": "l14-2"
+      },
+      {
+        "from": "l14-1",
+        "to": "l14-3"
+      },
+      {
+        "from": "l14-2",
+        "to": "l14-4"
+      },
+      {
+        "from": "l14-4",
+        "to": "l14-5"
+      }
+    ],
+    "sequence": [
+      "l1-1",
+      "l1-2",
+      "l1-3",
+      "l1-4",
+      "l1-5",
+      "l1-6",
+      "l2-1",
+      "l2-2",
+      "l2-3",
+      "l2-4",
+      "l2-5",
+      "l2-6",
+      "l2-7",
+      "l2-8",
+      "l3-1",
+      "l3-2",
+      "l3-3",
+      "l3-4",
+      "l3-5",
+      "l3-6",
+      "l4-1",
+      "l4-2",
+      "l4-3",
+      "l4-4",
+      "l4-5",
+      "l5-1",
+      "l5-2",
+      "l5-3",
+      "l5-4",
+      "l5-5",
+      "l5-6",
+      "l5-7",
+      "l6-1",
+      "l6-2",
+      "l6-3",
+      "l6-4",
+      "l6-5",
+      "l6-6",
+      "l7-1",
+      "l7-2",
+      "l7-3",
+      "l7-4",
+      "l7-5",
+      "l7-6",
+      "l8-1",
+      "l8-2",
+      "l8-3",
+      "l8-4",
+      "l8-5",
+      "l8-6",
+      "l9-1",
+      "l9-2",
+      "l9-3",
+      "l9-4",
+      "l9-5",
+      "l9-6",
+      "l10-1",
+      "l10-2",
+      "l10-3",
+      "l10-4",
+      "l10-5",
+      "l10-6",
+      "l10-7",
+      "l10-8",
+      "l11-1",
+      "l11-2",
+      "l11-3",
+      "l11-4",
+      "l11-5",
+      "l11-6",
+      "l11-7",
+      "l12-1",
+      "l12-2",
+      "l12-3",
+      "l12-4",
+      "l12-5",
+      "l12-6",
+      "l12-7",
+      "l13-1",
+      "l13-2",
+      "l13-3",
+      "l13-4",
+      "l13-5",
+      "l13-6",
+      "l13-7",
+      "l14-1",
+      "l14-2",
+      "l14-3",
+      "l14-4",
+      "l14-5",
+      "l14-6"
+    ]
+  }
+}

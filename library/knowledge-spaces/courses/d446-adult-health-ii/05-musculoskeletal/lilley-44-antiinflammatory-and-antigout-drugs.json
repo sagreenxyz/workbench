@@ -1,0 +1,452 @@
+{
+  "format": "workbench-knowledge-space",
+  "version": 1,
+  "space": {
+    "id": "kst-d446-lilley-44",
+    "title": "Lilley Ch 44: Antiinflammatory and Antigout Drugs",
+    "description": "D446 Adult Health II, Section 5: Musculoskeletal. The knowledge units for Lilley chapter 44, Antiinflammatory and Antigout Drugs, in 7 lectures (the sections of this map, in the order of the Lilley Study Notes). Each concept's notes give the unit's full wording.",
+    "groups": [
+      {
+        "id": "l1",
+        "label": "Inflammation and the Arachidonic Acid Pathway"
+      },
+      {
+        "id": "l2",
+        "label": "NSAIDs: Mechanism, Classes and Indications"
+      },
+      {
+        "id": "l3",
+        "label": "NSAID Contraindications, Adverse Effects and Interactions"
+      },
+      {
+        "id": "l4",
+        "label": "Salicylate Toxicity and NSAID Overdose"
+      },
+      {
+        "id": "l5",
+        "label": "Key NSAID Drug Profiles"
+      },
+      {
+        "id": "l6",
+        "label": "Gout and Antigout Drugs"
+      },
+      {
+        "id": "l7",
+        "label": "Nursing Process for Anti-Inflammatory and Antigout Drugs"
+      }
+    ],
+    "items": [
+      {
+        "id": "l1-1",
+        "label": "Inflammation",
+        "group": "l1",
+        "notes": "Inflammation: protective response; classic signs pain, heat, redness, swelling, loss of function\n\nFocus: Concept",
+        "x": 59,
+        "y": 76
+      },
+      {
+        "id": "l1-2",
+        "label": "Inflammatory mediators",
+        "group": "l1",
+        "notes": "Complement, histamine, serotonin, bradykinin, leukotrienes, prostaglandins\n\nFocus: Mediators",
+        "x": 249,
+        "y": 76
+      },
+      {
+        "id": "l1-3",
+        "label": "Arachidonic acid pathway",
+        "group": "l1",
+        "notes": "Phospholipase → arachidonic acid → COX (prostaglandins, prostacyclin, TXA2) and lipoxygenase (leukotrienes)\n\nFocus: Pathway",
+        "x": 486,
+        "y": 76
+      },
+      {
+        "id": "l1-4",
+        "label": "Prostaglandins and NSAID action",
+        "group": "l1",
+        "notes": "PGE2 fever; prostacyclin vs thromboxane on platelets; NSAIDs block COX, not lipoxygenase\n\nFocus: Effects",
+        "x": 728,
+        "y": 76
+      },
+      {
+        "id": "l2-1",
+        "label": "COX-1 versus COX-2",
+        "group": "l2",
+        "notes": "COX-1 (protects GI, kidneys, platelets) vs COX-2 (inflammation); celecoxib spares COX-1\n\nFocus: Mechanism",
+        "x": 971,
+        "y": 85
+      },
+      {
+        "id": "l2-2",
+        "label": "Aspirin's platelet effect",
+        "group": "l2",
+        "notes": "Aspirin irreversibly blocks platelet COX-1 for platelet lifespan\n\nFocus: Aspirin",
+        "x": 1184,
+        "y": 129
+      },
+      {
+        "id": "l2-3",
+        "label": "NSAID chemical classes",
+        "group": "l2",
+        "notes": "Salicylates, acetic acids, COX-2 inhibitor, enolic acids, propionic acids\n\nFocus: Classes",
+        "x": 1180,
+        "y": 76
+      },
+      {
+        "id": "l2-4",
+        "label": "NSAID indications",
+        "group": "l2",
+        "notes": "Pain, fever, inflammatory conditions; aspirin for MI/stroke (chew 160–325 mg at MI onset); opioid-sparing; ceiling effect\n\nFocus: Uses",
+        "x": 1442,
+        "y": 129
+      },
+      {
+        "id": "l3-1",
+        "label": "NSAID contraindications",
+        "group": "l3",
+        "notes": "Aspirin allergy, bleeding risk, third trimester, CABG; stop 1 week before surgery\n\nFocus: Contraindications",
+        "x": 1675,
+        "y": 230
+      },
+      {
+        "id": "l3-2",
+        "label": "NSAID adverse effects",
+        "group": "l3",
+        "notes": "GI bleeding (leading death cause), AKI, MI/stroke/HF, bleeding, liver, tinnitus\n\nFocus: Adverse",
+        "x": 1185,
+        "y": 230
+      },
+      {
+        "id": "l3-3",
+        "label": "NSAID boxed warnings",
+        "group": "l3",
+        "notes": "Boxed warnings: cardiovascular (not aspirin) and GI bleeding\n\nFocus: Safety",
+        "x": 1426,
+        "y": 230
+      },
+      {
+        "id": "l3-4",
+        "label": "NSAIDs, kidneys and GI protection",
+        "group": "l3",
+        "notes": "Kidneys depend on prostaglandins (dehydration risk); misoprostol for GI protection\n\nFocus: Protection",
+        "x": 1424,
+        "y": 283
+      },
+      {
+        "id": "l3-5",
+        "label": "NSAID interactions",
+        "group": "l3",
+        "notes": "Alcohol/steroids/other NSAIDs (GI bleed), warfarin, diuretics/ACEI, lithium, cyclosporine, herbals\n\nFocus: Interactions",
+        "x": 1439,
+        "y": 353
+      },
+      {
+        "id": "l4-1",
+        "label": "Salicylism",
+        "group": "l4",
+        "notes": "Salicylism: tinnitus and hearing loss early; CNS, GI, metabolic signs\n\nFocus: Toxicity",
+        "x": 1466,
+        "y": 454
+      },
+      {
+        "id": "l4-2",
+        "label": "Salicylate acid-base effects",
+        "group": "l4",
+        "notes": "Respiratory alkalosis then metabolic acidosis; hypoglycemia\n\nFocus: Acid-base",
+        "x": 1664,
+        "y": 454
+      },
+      {
+        "id": "l4-3",
+        "label": "Treating salicylate overdose",
+        "group": "l4",
+        "notes": "Severity by mg/kg; level at ≥ 6 h on Dunn nomogram; charcoal, fluids, alkalinization, hemodialysis\n\nFocus: Overdose",
+        "x": 1917,
+        "y": 454
+      },
+      {
+        "id": "l4-4",
+        "label": "Ibuprofen overdose",
+        "group": "l4",
+        "notes": "Ibuprofen overdose: milder; charcoal and support; dialysis doesn't help\n\nFocus: Other NSAIDs",
+        "x": 2172,
+        "y": 454
+      },
+      {
+        "id": "l5-1",
+        "label": "Aspirin profile",
+        "group": "l5",
+        "notes": "Doses 81–325 mg; vinegar odor = breakdown; Reye's syndrome: no aspirin in children/teens with viral illness\n\nFocus: Aspirin",
+        "x": 1454,
+        "y": 555
+      },
+      {
+        "id": "l5-2",
+        "label": "Indomethacin and ketorolac",
+        "group": "l5",
+        "notes": "Indomethacin (PDA closure); ketorolac 5-day maximum, all routes\n\nFocus: Acetic acids",
+        "x": 1411,
+        "y": 714
+      },
+      {
+        "id": "l5-3",
+        "label": "Ibuprofen and naproxen",
+        "group": "l5",
+        "notes": "Ibuprofen and naproxen\n\nFocus: Propionic",
+        "x": 1423,
+        "y": 608
+      },
+      {
+        "id": "l5-4",
+        "label": "Celecoxib",
+        "group": "l5",
+        "notes": "Celecoxib: CV risk, no sulfa allergy, look-alike names\n\nFocus: COX-2",
+        "x": 1225,
+        "y": 555
+      },
+      {
+        "id": "l5-5",
+        "label": "Meloxicam and others",
+        "group": "l5",
+        "notes": "Meloxicam (max 15 mg/day), piroxicam, nabumetone\n\nFocus: Enolic",
+        "x": 1429,
+        "y": 661
+      },
+      {
+        "id": "l6-1",
+        "label": "Uric acid formation",
+        "group": "l6",
+        "notes": "Purine → xanthine → uric acid via xanthine oxidase; overproduction or underexcretion; urate deposits\n\nFocus: Pathology",
+        "x": 40,
+        "y": 194
+      },
+      {
+        "id": "l6-2",
+        "label": "Allopurinol and febuxostat",
+        "group": "l6",
+        "notes": "Allopurinol (xanthine oxidase inhibitor; rash), febuxostat (CV warning)\n\nFocus: Drugs",
+        "x": 241,
+        "y": 194
+      },
+      {
+        "id": "l6-3",
+        "label": "Colchicine and probenecid",
+        "group": "l6",
+        "notes": "Colchicine for attacks (doesn't lower uric acid; GI toxicity); probenecid uricosuric (no aspirin)\n\nFocus: Drugs",
+        "x": 239,
+        "y": 247
+      },
+      {
+        "id": "l6-4",
+        "label": "Fluids with antigout drugs",
+        "group": "l6",
+        "notes": "Fluids 3 L/day, urine output ≥ 30–60 mL/h\n\nFocus: Nursing",
+        "x": 487,
+        "y": 221
+      },
+      {
+        "id": "l7-1",
+        "label": "NSAID assessment",
+        "group": "l7",
+        "notes": "Med history, labs, pain and joints; Reye's; older adult caution; aspirin triad; NSAIDs mask infection\n\nFocus: Assessment",
+        "x": 1945,
+        "y": 815
+      },
+      {
+        "id": "l7-2",
+        "label": "Drug-specific checks",
+        "group": "l7",
+        "notes": "Ketorolac ≤ 5 days; celecoxib sulfa check; antigout hydration and labs\n\nFocus: Assessment",
+        "x": 1684,
+        "y": 815
+      },
+      {
+        "id": "l7-3",
+        "label": "NSAID teaching",
+        "group": "l7",
+        "notes": "With food, don't crush EC; avoid alcohol and other NSAIDs; report GI bleeding signs; stop before surgery\n\nFocus: Teaching",
+        "x": 1702,
+        "y": 868
+      },
+      {
+        "id": "l7-4",
+        "label": "Antigout teaching",
+        "group": "l7",
+        "notes": "Colchicine and allopurinol teaching (fluids, rash); glucosamine/warfarin\n\nFocus: Teaching",
+        "x": 512,
+        "y": 815
+      },
+      {
+        "id": "l7-5",
+        "label": "Case: NSAID GI bleeding",
+        "group": "l7",
+        "notes": "Case: diclofenac tendonitis → GI bleeding with anemia\n\nFocus: Application",
+        "x": 1928,
+        "y": 868
+      }
+    ],
+    "edges": [
+      {
+        "from": "l1-1",
+        "to": "l1-2"
+      },
+      {
+        "from": "l1-2",
+        "to": "l1-3"
+      },
+      {
+        "from": "l1-3",
+        "to": "l1-4"
+      },
+      {
+        "from": "l1-4",
+        "to": "l2-1"
+      },
+      {
+        "from": "l2-1",
+        "to": "l2-2"
+      },
+      {
+        "from": "l2-1",
+        "to": "l2-3"
+      },
+      {
+        "from": "l2-1",
+        "to": "l3-2"
+      },
+      {
+        "from": "l2-1",
+        "to": "l5-4"
+      },
+      {
+        "from": "l2-2",
+        "to": "l2-4"
+      },
+      {
+        "from": "l2-2",
+        "to": "l4-1"
+      },
+      {
+        "from": "l2-2",
+        "to": "l5-1"
+      },
+      {
+        "from": "l2-4",
+        "to": "l3-1"
+      },
+      {
+        "from": "l3-1",
+        "to": "l7-1"
+      },
+      {
+        "from": "l3-2",
+        "to": "l3-3"
+      },
+      {
+        "from": "l3-2",
+        "to": "l3-4"
+      },
+      {
+        "from": "l3-2",
+        "to": "l3-5"
+      },
+      {
+        "from": "l3-2",
+        "to": "l5-2"
+      },
+      {
+        "from": "l3-2",
+        "to": "l5-3"
+      },
+      {
+        "from": "l3-2",
+        "to": "l5-5"
+      },
+      {
+        "from": "l3-5",
+        "to": "l7-3"
+      },
+      {
+        "from": "l4-1",
+        "to": "l4-2"
+      },
+      {
+        "from": "l4-2",
+        "to": "l4-3"
+      },
+      {
+        "from": "l4-3",
+        "to": "l4-4"
+      },
+      {
+        "from": "l5-2",
+        "to": "l7-2"
+      },
+      {
+        "from": "l6-1",
+        "to": "l6-2"
+      },
+      {
+        "from": "l6-1",
+        "to": "l6-3"
+      },
+      {
+        "from": "l6-2",
+        "to": "l6-4"
+      },
+      {
+        "from": "l6-2",
+        "to": "l7-4"
+      },
+      {
+        "from": "l6-3",
+        "to": "l6-4"
+      },
+      {
+        "from": "l6-3",
+        "to": "l7-4"
+      },
+      {
+        "from": "l6-4",
+        "to": "l7-2"
+      },
+      {
+        "from": "l7-3",
+        "to": "l7-5"
+      }
+    ],
+    "sequence": [
+      "l1-1",
+      "l1-2",
+      "l1-3",
+      "l1-4",
+      "l2-1",
+      "l2-2",
+      "l2-3",
+      "l2-4",
+      "l3-1",
+      "l3-2",
+      "l3-3",
+      "l3-4",
+      "l3-5",
+      "l4-1",
+      "l4-2",
+      "l4-3",
+      "l4-4",
+      "l5-1",
+      "l5-2",
+      "l5-3",
+      "l5-4",
+      "l5-5",
+      "l6-1",
+      "l6-2",
+      "l6-3",
+      "l6-4",
+      "l7-1",
+      "l7-2",
+      "l7-3",
+      "l7-4",
+      "l7-5"
+    ]
+  }
+}

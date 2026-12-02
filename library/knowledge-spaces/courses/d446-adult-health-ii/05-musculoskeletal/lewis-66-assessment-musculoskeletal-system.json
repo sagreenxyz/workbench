@@ -1,0 +1,552 @@
+{
+  "format": "workbench-knowledge-space",
+  "version": 1,
+  "space": {
+    "id": "kst-d446-lewis-66",
+    "title": "Lewis Ch 66: Assessment: Musculoskeletal System",
+    "description": "D446 Adult Health II, Section 5: Musculoskeletal. The knowledge units for Lewis chapter 66, Assessment: Musculoskeletal System, in 9 lectures (the sections of this map, in the order of the Lewis Study Notes). Each concept's notes give the unit's full wording.",
+    "groups": [
+      {
+        "id": "l1",
+        "label": "Bone: Structure, Function, and Remodeling"
+      },
+      {
+        "id": "l2",
+        "label": "Bone and Joint Classifications; Movement Terms"
+      },
+      {
+        "id": "l3",
+        "label": "Cartilage, Muscle, and Connective Tissues"
+      },
+      {
+        "id": "l4",
+        "label": "Aging and the Musculoskeletal System"
+      },
+      {
+        "id": "l5",
+        "label": "Subjective Assessment: The Health History"
+      },
+      {
+        "id": "l6",
+        "label": "Objective Assessment: The Physical Examination"
+      },
+      {
+        "id": "l7",
+        "label": "Common Assessment Abnormalities"
+      },
+      {
+        "id": "l8",
+        "label": "Diagnostic Studies: Laboratory Tests and Synovial Fluid"
+      },
+      {
+        "id": "l9",
+        "label": "Imaging, Procedures, and the Case Study"
+      }
+    ],
+    "items": [
+      {
+        "id": "l1-1",
+        "label": "Functions of bone",
+        "group": "l1",
+        "notes": "Bone supports, protects, moves, makes blood cells, stores calcium and phosphorus\n\nFocus: Function",
+        "x": 40,
+        "y": 765
+      },
+      {
+        "id": "l1-2",
+        "label": "Cortical versus cancellous bone",
+        "group": "l1",
+        "notes": "Cortical (osteons, Haversian canals) vs cancellous bone (marrow spaces)\n\nFocus: Structure",
+        "x": 232,
+        "y": 765
+      },
+      {
+        "id": "l1-3",
+        "label": "Bone cells and remodeling",
+        "group": "l1",
+        "notes": "Osteoblasts build, osteoclasts resorb, osteocytes are mature; remodeling\n\nFocus: Cells",
+        "x": 480,
+        "y": 818
+      },
+      {
+        "id": "l1-4",
+        "label": "Parts of a long bone",
+        "group": "l1",
+        "notes": "Long bone parts: epiphysis, diaphysis, metaphysis, growth plate (child injury stunts growth), periosteum\n\nFocus: Structure",
+        "x": 500,
+        "y": 765
+      },
+      {
+        "id": "l1-5",
+        "label": "Adult red marrow sites",
+        "group": "l1",
+        "notes": "Adult red marrow in flat bones and long-bone ends\n\nFocus: Marrow",
+        "x": 727,
+        "y": 765
+      },
+      {
+        "id": "l2-1",
+        "label": "Bones by shape",
+        "group": "l2",
+        "notes": "Bones by shape: long, short, flat, irregular, sesamoid\n\nFocus: Classification",
+        "x": 513,
+        "y": 972
+      },
+      {
+        "id": "l2-2",
+        "label": "Joint classifications",
+        "group": "l2",
+        "notes": "Synarthrotic, amphiarthrotic, diarthrodial (synovial) joints; synovial membrane and fluid\n\nFocus: Joints",
+        "x": 736,
+        "y": 972
+      },
+      {
+        "id": "l2-3",
+        "label": "Synovial joint types",
+        "group": "l2",
+        "notes": "Synovial joint types: hinge, ball-and-socket, pivot, condyloid, saddle, gliding\n\nFocus: Joints",
+        "x": 973,
+        "y": 972
+      },
+      {
+        "id": "l2-4",
+        "label": "Movement terms",
+        "group": "l2",
+        "notes": "Movement terms: abduction/adduction, flexion/extension, dorsiflexion/plantar flexion, inversion/eversion, rotation, pronation/supination, circumduction, opposition\n\nFocus: Terms",
+        "x": 1235,
+        "y": 972
+      },
+      {
+        "id": "l3-1",
+        "label": "Types of cartilage",
+        "group": "l3",
+        "notes": "Hyaline, elastic, fibrocartilage; articular cartilage is avascular so heals slowly\n\nFocus: Cartilage",
+        "x": 978,
+        "y": 664
+      },
+      {
+        "id": "l3-2",
+        "label": "Types of muscle",
+        "group": "l3",
+        "notes": "Cardiac, smooth, skeletal muscle\n\nFocus: Muscle",
+        "x": 45,
+        "y": 594
+      },
+      {
+        "id": "l3-3",
+        "label": "Skeletal muscle function",
+        "group": "l3",
+        "notes": "Skeletal muscle structure; isometric vs isotonic; hypertrophy vs atrophy; slow vs fast twitch\n\nFocus: Muscle",
+        "x": 238,
+        "y": 594
+      },
+      {
+        "id": "l3-4",
+        "label": "Neuromuscular junction",
+        "group": "l3",
+        "notes": "Neuromuscular junction: ACh, calcium release; low calcium → tetany\n\nFocus: Physiology",
+        "x": 488,
+        "y": 594
+      },
+      {
+        "id": "l3-5",
+        "label": "Tendons, ligaments, fascia, bursae",
+        "group": "l3",
+        "notes": "Tendons (muscle-bone), ligaments (bone-bone), fascia, bursae\n\nFocus: Connective",
+        "x": 477,
+        "y": 647
+      },
+      {
+        "id": "l4-1",
+        "label": "Bone loss with aging",
+        "group": "l4",
+        "notes": "Bone loss (osteopenia, osteoporosis), kyphosis, height loss\n\nFocus: Aging",
+        "x": 733,
+        "y": 1073
+      },
+      {
+        "id": "l4-2",
+        "label": "Joint changes with aging",
+        "group": "l4",
+        "notes": "Cartilage erosion, stiffness, crepitation; osteoarthritis vs osteoporosis\n\nFocus: Aging",
+        "x": 1209,
+        "y": 1073
+      },
+      {
+        "id": "l4-3",
+        "label": "Muscle and nerve changes",
+        "group": "l4",
+        "notes": "Muscle and nerve loss: weakness, slower reflexes, fall risk\n\nFocus: Aging",
+        "x": 478,
+        "y": 1073
+      },
+      {
+        "id": "l5-1",
+        "label": "Key musculoskeletal symptoms",
+        "group": "l5",
+        "notes": "Key symptoms: pain, weakness, deformity, stiffness, crepitation, sensation changes\n\nFocus: History",
+        "x": 734,
+        "y": 269
+      },
+      {
+        "id": "l5-2",
+        "label": "Past history and injuries",
+        "group": "l5",
+        "notes": "Past conditions, remote infections (osteomyelitis), injuries and mechanism, immobilization\n\nFocus: History",
+        "x": 960,
+        "y": 76
+      },
+      {
+        "id": "l5-3",
+        "label": "Drugs with musculoskeletal effects",
+        "group": "l5",
+        "notes": "Antiseizure (osteomalacia), phenothiazines (gait), corticosteroids (avascular necrosis, bone loss), K-depleting diuretics (cramps)\n\nFocus: Medications",
+        "x": 948,
+        "y": 129
+      },
+      {
+        "id": "l5-4",
+        "label": "Functional pattern assessment",
+        "group": "l5",
+        "notes": "Functional patterns: ergonomics, calcium/vitamin D/protein, toileting, activity, sleep, pain, self-concept\n\nFocus: Patterns",
+        "x": 978,
+        "y": 199
+      },
+      {
+        "id": "l5-5",
+        "label": "Musculoskeletal family history",
+        "group": "l5",
+        "notes": "Family history: RA, SLE, ankylosing spondylitis, gout, osteoporosis; HLA genes\n\nFocus: Family",
+        "x": 963,
+        "y": 269
+      },
+      {
+        "id": "l6-1",
+        "label": "Inspection and palpation",
+        "group": "l6",
+        "notes": "Inspection (butterfly rash, posture, symmetry) and palpation (warm hands)\n\nFocus: Exam",
+        "x": 958,
+        "y": 387
+      },
+      {
+        "id": "l6-2",
+        "label": "Range of motion",
+        "group": "l6",
+        "notes": "Active vs passive ROM; stop passive ROM with pain; goniometer\n\nFocus: Exam",
+        "x": 1236,
+        "y": 387
+      },
+      {
+        "id": "l6-3",
+        "label": "Muscle strength grading",
+        "group": "l6",
+        "notes": "Muscle strength 0/5–5/5 scale\n\nFocus: Exam",
+        "x": 1211,
+        "y": 440
+      },
+      {
+        "id": "l6-4",
+        "label": "Limb measurements",
+        "group": "l6",
+        "notes": "Leg length and muscle circumference measurements; assistive device fit\n\nFocus: Exam",
+        "x": 1224,
+        "y": 493
+      },
+      {
+        "id": "l6-5",
+        "label": "Special tests",
+        "group": "l6",
+        "notes": "Special tests: scoliosis screen, straight-leg raise\n\nFocus: Exam",
+        "x": 1497,
+        "y": 387
+      },
+      {
+        "id": "l7-1",
+        "label": "Soft-tissue and joint findings",
+        "group": "l7",
+        "notes": "Soft-tissue and joint findings: tendinitis, epicondylitis, plantar fasciitis, contracture, crepitation, ankylosis, dislocation\n\nFocus: Findings",
+        "x": 1225,
+        "y": 594
+      },
+      {
+        "id": "l7-2",
+        "label": "Hand deformities",
+        "group": "l7",
+        "notes": "Boutonnière, swan-neck, ulnar drift\n\nFocus: Deformities",
+        "x": 1484,
+        "y": 594
+      },
+      {
+        "id": "l7-3",
+        "label": "Spine and limb deformities",
+        "group": "l7",
+        "notes": "Kyphosis, lordosis, scoliosis, torticollis, genu valgum/varum, pes planus\n\nFocus: Deformities",
+        "x": 1454,
+        "y": 647
+      },
+      {
+        "id": "l7-4",
+        "label": "Abnormal gaits",
+        "group": "l7",
+        "notes": "Antalgic, ataxic, festinating, spastic, steppage, short-leg gaits\n\nFocus: Gaits",
+        "x": 1240,
+        "y": 664
+      },
+      {
+        "id": "l7-5",
+        "label": "Paresthesia under a cast",
+        "group": "l7",
+        "notes": "Paresthesia under a cast or dressing may mean nerve compression\n\nFocus: Safety",
+        "x": 1460,
+        "y": 700
+      },
+      {
+        "id": "l8-1",
+        "label": "Synovial fluid analysis",
+        "group": "l8",
+        "notes": "Normal vs inflammatory, septic, gout (urate crystals), bloody fluid\n\nFocus: Synovial fluid",
+        "x": 965,
+        "y": 1174
+      },
+      {
+        "id": "l8-2",
+        "label": "Musculoskeletal blood tests",
+        "group": "l8",
+        "notes": "Calcium, phosphorus, alkaline phosphatase, CK, aldolase, potassium, CRP\n\nFocus: Labs",
+        "x": 1200,
+        "y": 1174
+      },
+      {
+        "id": "l8-3",
+        "label": "Autoimmune markers",
+        "group": "l8",
+        "notes": "RF vs anti-CCP (more specific for RA); ANA (SLE screen) vs anti-DNA (most specific); HLA-B27\n\nFocus: Labs",
+        "x": 1470,
+        "y": 1174
+      },
+      {
+        "id": "l9-1",
+        "label": "Musculoskeletal imaging",
+        "group": "l9",
+        "notes": "X-ray, bone scan, CT (contrast: renal function, hold metformin), MRI, DEXA, ultrasound\n\nFocus: Imaging",
+        "x": 1460,
+        "y": 871
+      },
+      {
+        "id": "l9-2",
+        "label": "Neurodiagnostic studies",
+        "group": "l9",
+        "notes": "EMG, SSEP, thermography, discogram, myelogram\n\nFocus: Studies",
+        "x": 1700,
+        "y": 871
+      },
+      {
+        "id": "l9-3",
+        "label": "Arthrocentesis and arthroscopy",
+        "group": "l9",
+        "notes": "Arthrocentesis and arthroscopy nursing care\n\nFocus: Procedures",
+        "x": 1228,
+        "y": 801
+      },
+      {
+        "id": "l9-4",
+        "label": "Case: gout",
+        "group": "l9",
+        "notes": "Case G.A.: gout (urate crystals); thiazide, alcohol, weight raise uric acid\n\nFocus: Application",
+        "x": 1253,
+        "y": 871
+      }
+    ],
+    "edges": [
+      {
+        "from": "l1-1",
+        "to": "l1-2"
+      },
+      {
+        "from": "l1-2",
+        "to": "l1-3"
+      },
+      {
+        "from": "l1-2",
+        "to": "l1-4"
+      },
+      {
+        "from": "l1-2",
+        "to": "l2-1"
+      },
+      {
+        "from": "l1-3",
+        "to": "l4-1"
+      },
+      {
+        "from": "l1-4",
+        "to": "l1-5"
+      },
+      {
+        "from": "l2-1",
+        "to": "l2-2"
+      },
+      {
+        "from": "l2-2",
+        "to": "l2-3"
+      },
+      {
+        "from": "l2-2",
+        "to": "l3-1"
+      },
+      {
+        "from": "l2-2",
+        "to": "l8-1"
+      },
+      {
+        "from": "l2-3",
+        "to": "l2-4"
+      },
+      {
+        "from": "l3-1",
+        "to": "l4-2"
+      },
+      {
+        "from": "l3-2",
+        "to": "l3-3"
+      },
+      {
+        "from": "l3-3",
+        "to": "l3-4"
+      },
+      {
+        "from": "l3-3",
+        "to": "l3-5"
+      },
+      {
+        "from": "l3-3",
+        "to": "l4-3"
+      },
+      {
+        "from": "l4-3",
+        "to": "l5-1"
+      },
+      {
+        "from": "l5-1",
+        "to": "l5-2"
+      },
+      {
+        "from": "l5-1",
+        "to": "l5-3"
+      },
+      {
+        "from": "l5-1",
+        "to": "l5-4"
+      },
+      {
+        "from": "l5-1",
+        "to": "l5-5"
+      },
+      {
+        "from": "l5-1",
+        "to": "l6-1"
+      },
+      {
+        "from": "l6-1",
+        "to": "l6-2"
+      },
+      {
+        "from": "l6-1",
+        "to": "l6-3"
+      },
+      {
+        "from": "l6-1",
+        "to": "l6-4"
+      },
+      {
+        "from": "l6-1",
+        "to": "l7-1"
+      },
+      {
+        "from": "l6-1",
+        "to": "l7-4"
+      },
+      {
+        "from": "l6-2",
+        "to": "l6-5"
+      },
+      {
+        "from": "l7-1",
+        "to": "l7-2"
+      },
+      {
+        "from": "l7-1",
+        "to": "l7-3"
+      },
+      {
+        "from": "l7-1",
+        "to": "l7-5"
+      },
+      {
+        "from": "l8-1",
+        "to": "l8-2"
+      },
+      {
+        "from": "l8-1",
+        "to": "l9-3"
+      },
+      {
+        "from": "l8-1",
+        "to": "l9-4"
+      },
+      {
+        "from": "l8-2",
+        "to": "l8-3"
+      },
+      {
+        "from": "l8-2",
+        "to": "l9-1"
+      },
+      {
+        "from": "l9-1",
+        "to": "l9-2"
+      }
+    ],
+    "sequence": [
+      "l1-1",
+      "l1-2",
+      "l1-3",
+      "l1-4",
+      "l1-5",
+      "l2-1",
+      "l2-2",
+      "l2-3",
+      "l2-4",
+      "l3-1",
+      "l3-2",
+      "l3-3",
+      "l3-4",
+      "l3-5",
+      "l4-1",
+      "l4-2",
+      "l4-3",
+      "l5-1",
+      "l5-2",
+      "l5-3",
+      "l5-4",
+      "l5-5",
+      "l6-1",
+      "l6-2",
+      "l6-3",
+      "l6-4",
+      "l6-5",
+      "l7-1",
+      "l7-2",
+      "l7-3",
+      "l7-4",
+      "l7-5",
+      "l8-1",
+      "l8-2",
+      "l8-3",
+      "l9-1",
+      "l9-2",
+      "l9-3",
+      "l9-4"
+    ]
+  }
+}

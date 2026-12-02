@@ -1,0 +1,30 @@
+L1.1 Hematopoiesis and EPO
+L1.2 Red cell life cycle
+L1.3 Cytoplasmic versus nuclear defects
+L1.4 Hemolytic and chronic disease anemia
+L1.5 Matching drug to cause
+L2.1 Epoetin and darbepoetin
+L2.2 Iron needs with ESAs
+L2.3 ESA black box warning
+L2.4 ESA adverse effects
+L2.5 Giving ESAs
+L3.1 Iron functions and needs
+L3.2 Iron therapy indications
+L3.3 Iron contraindications
+L3.4 Iron adverse effects
+L3.5 Iron overdose
+L3.6 Iron interactions
+L4.1 Oral iron products
+L4.2 Iron dextran safety
+L4.3 Other IV iron products
+L4.4 After IV iron
+L5.1 Folic acid
+L5.2 Neural tube defect prevention
+L5.3 Drugs causing folate deficiency
+L5.4 Folic acid masking B12 deficiency
+L5.5 Vitamin B12 therapy
+L6.1 Anemia drug assessment
+L6.2 Giving oral iron
+L6.3 Iron teaching
+L6.4 Anemia drug outcomes
+L6.5 Case: ESA and iron on chemo

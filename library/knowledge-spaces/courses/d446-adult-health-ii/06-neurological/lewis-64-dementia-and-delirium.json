@@ -1,0 +1,604 @@
+{
+  "format": "workbench-knowledge-space",
+  "version": 1,
+  "space": {
+    "id": "kst-d446-lewis-64",
+    "title": "Lewis Ch 64: Dementia and Delirium",
+    "description": "D446 Adult Health II, Section 6: Neurological. The knowledge units for Lewis chapter 64, Dementia and Delirium, in 7 lectures (the sections of this map, in the order of the Lewis Study Notes). Each concept's notes give the unit's full wording.",
+    "groups": [
+      {
+        "id": "l1",
+        "label": "Dementia: definitions, causes and workup"
+      },
+      {
+        "id": "l2",
+        "label": "Alzheimer disease: risk factors and pathophysiology"
+      },
+      {
+        "id": "l3",
+        "label": "Alzheimer disease: manifestations, stages and the spectrum"
+      },
+      {
+        "id": "l4",
+        "label": "Diagnosing and treating Alzheimer disease"
+      },
+      {
+        "id": "l5",
+        "label": "Communication, behavior and safety in Alzheimer disease"
+      },
+      {
+        "id": "l6",
+        "label": "Physical care, caregiver support and brain health"
+      },
+      {
+        "id": "l7",
+        "label": "Delirium"
+      }
+    ],
+    "items": [
+      {
+        "id": "l1-1",
+        "label": "Dementia defined",
+        "group": "l1",
+        "notes": "Dementia: gradual progressive cognitive decline that interferes with daily function\n\nFocus: Concept",
+        "x": 40,
+        "y": 247
+      },
+      {
+        "id": "l1-2",
+        "label": "Dementia, delirium and depression",
+        "group": "l1",
+        "notes": "Dementia vs delirium vs depression: onset, duration, thinking, attention, perception, sleep\n\nFocus: Compare",
+        "x": 230,
+        "y": 300
+      },
+      {
+        "id": "l1-3",
+        "label": "Causes of dementia",
+        "group": "l1",
+        "notes": "Neurodegenerative (AD 60–80%, Lewy body, frontotemporal) and vascular causes\n\nFocus: Causes",
+        "x": 240,
+        "y": 247
+      },
+      {
+        "id": "l1-4",
+        "label": "Reversible causes of dementia",
+        "group": "l1",
+        "notes": "Potentially reversible causes: drugs (anticholinergics, sedatives), B12/folate/thiamine, thyroid, organ failure, tumors, hydrocephalus, infections\n\nFocus: Reversible",
+        "x": 454,
+        "y": 247
+      },
+      {
+        "id": "l1-5",
+        "label": "Vascular and other dementias",
+        "group": "l1",
+        "notes": "Vascular (stepwise; control risk factors), frontotemporal (behavior first, younger), Lewy body (fluctuation, hallucinations, antipsychotic sensitivity), mixed\n\nFocus: Types",
+        "x": 460,
+        "y": 317
+      },
+      {
+        "id": "l1-6",
+        "label": "Dementia workup",
+        "group": "l1",
+        "notes": "Family history of changes, medication/substance review, labs (B12, thyroid, CBC), CT/MRI; treat identifiable causes\n\nFocus: Workup",
+        "x": 689,
+        "y": 256
+      },
+      {
+        "id": "l2-1",
+        "label": "Alzheimer disease",
+        "group": "l2",
+        "notes": "AD: progressive irreversible neurodegeneration; long silent phase, 4–8 year clinical course\n\nFocus: Concept",
+        "x": 461,
+        "y": 435
+      },
+      {
+        "id": "l2-2",
+        "label": "AD risk factors",
+        "group": "l2",
+        "notes": "Age (not normal aging), women, family history, cardiovascular risks and insulin resistance, head trauma\n\nFocus: Risk",
+        "x": 697,
+        "y": 488
+      },
+      {
+        "id": "l2-3",
+        "label": "Early- versus late-onset AD",
+        "group": "l2",
+        "notes": "Early onset (APP, PSEN1, PSEN2; autosomal dominant; counseling) vs late onset (ApoE4 raises risk; not predictive)\n\nFocus: Genetics",
+        "x": 904,
+        "y": 435
+      },
+      {
+        "id": "l2-4",
+        "label": "Beta-amyloid plaques",
+        "group": "l2",
+        "notes": "Beta-amyloid plaques start in the hippocampus, then spread to cortex\n\nFocus: Plaques",
+        "x": 676,
+        "y": 435
+      },
+      {
+        "id": "l2-5",
+        "label": "Tau tangles and atrophy",
+        "group": "l2",
+        "notes": "Abnormal tau → neurofibrillary tangles; synapse and neuron loss → atrophy\n\nFocus: Tangles",
+        "x": 915,
+        "y": 488
+      },
+      {
+        "id": "l2-6",
+        "label": "Acetylcholine deficiency",
+        "group": "l2",
+        "notes": "Acetylcholine deficiency is the basis for cholinesterase inhibitors\n\nFocus: ACh",
+        "x": 1162,
+        "y": 488
+      },
+      {
+        "id": "l3-1",
+        "label": "Early warning signs of AD",
+        "group": "l3",
+        "notes": "Early warning signs: job-affecting memory loss, abstract thinking, familiar tasks, language, disorientation, misplacing, mood and personality\n\nFocus: Warning signs",
+        "x": 663,
+        "y": 743
+      },
+      {
+        "id": "l3-2",
+        "label": "Normal forgetting, MCI and AD",
+        "group": "l3",
+        "notes": "Normal forgetfulness vs MCI vs AD (awareness, getting lost, recognizing people)\n\nFocus: Compare",
+        "x": 905,
+        "y": 743
+      },
+      {
+        "id": "l3-3",
+        "label": "AD spectrum",
+        "group": "l3",
+        "notes": "Preclinical → MCI (amnestic vs nonamnestic; ~15% progress) → dementia due to AD\n\nFocus: Spectrum",
+        "x": 1198,
+        "y": 752
+      },
+      {
+        "id": "l3-4",
+        "label": "Stages of AD",
+        "group": "l3",
+        "notes": "Mild, moderate (wandering, agitation, aphasia/apraxia/agnosia, incontinence begins) and severe (total care) stages\n\nFocus: Stages",
+        "x": 1421,
+        "y": 752
+      },
+      {
+        "id": "l3-5",
+        "label": "Retrogenesis",
+        "group": "l3",
+        "notes": "Retrogenesis: decline mirrors development in reverse; match activities to stage while keeping dignity\n\nFocus: Retrogenesis",
+        "x": 1648,
+        "y": 752
+      },
+      {
+        "id": "l4-1",
+        "label": "Diagnosing AD",
+        "group": "l4",
+        "notes": "Diagnosis of exclusion (labs, depression screen, imaging); definite only at autopsy\n\nFocus: Diagnosis",
+        "x": 944,
+        "y": 589
+      },
+      {
+        "id": "l4-2",
+        "label": "Cognitive screening tools",
+        "group": "l4",
+        "notes": "Mini-Cog (3 words + clock; 0–2 positive), MMSE, MoCA; repeat to track change\n\nFocus: Screening",
+        "x": 1160,
+        "y": 589
+      },
+      {
+        "id": "l4-3",
+        "label": "Drugs for cognition",
+        "group": "l4",
+        "notes": "Cholinesterase inhibitors (donepezil, rivastigmine, galantamine) and memantine (NMDA): modest, temporary slowing\n\nFocus: Drugs",
+        "x": 1402,
+        "y": 589
+      },
+      {
+        "id": "l4-4",
+        "label": "Drugs for mood and behavior",
+        "group": "l4",
+        "notes": "Depression: SSRIs, mirtazapine, trazodone; antipsychotics only for severe dangerous symptoms (mortality risk)\n\nFocus: Drugs",
+        "x": 1627,
+        "y": 589
+      },
+      {
+        "id": "l4-5",
+        "label": "Planning ahead in early AD",
+        "group": "l4",
+        "notes": "Advance directives, finances and driving decisions while capable; memory aids; day care to long-term care\n\nFocus: Planning",
+        "x": 1155,
+        "y": 642
+      },
+      {
+        "id": "l5-1",
+        "label": "Communicating in dementia",
+        "group": "l5",
+        "notes": "Communication do's (dignity, calm, simple, redirect, praise) and don'ts (argue, reason, rush, talk over, elderspeak)\n\nFocus: Communication",
+        "x": 1602,
+        "y": 471
+      },
+      {
+        "id": "l5-2",
+        "label": "Causes of behavior changes",
+        "group": "l5",
+        "notes": "Behaviors are disease responses; first look for physical causes (pain, UTI, constipation, bladder, hunger) and environment\n\nFocus: Behaviors",
+        "x": 1874,
+        "y": 454
+      },
+      {
+        "id": "l5-3",
+        "label": "Managing difficult behaviors",
+        "group": "l5",
+        "notes": "Redirection, distraction, simple tasks; no restraint threats; behavioral approaches before drugs; read body language\n\nFocus: Behaviors",
+        "x": 2092,
+        "y": 454
+      },
+      {
+        "id": "l5-4",
+        "label": "Case: agitated resident",
+        "group": "l5",
+        "notes": "Case: aide yelling at agitated resident; intervene, teach (sundowning), report\n\nFocus: Application",
+        "x": 2301,
+        "y": 418
+      },
+      {
+        "id": "l5-5",
+        "label": "Sundowning",
+        "group": "l5",
+        "notes": "Sundowning: late-day agitation; calm, quiet, daylight exposure, limit naps and caffeine, review drugs\n\nFocus: Sundowning",
+        "x": 2110,
+        "y": 401
+      },
+      {
+        "id": "l5-6",
+        "label": "Home safety and wandering",
+        "group": "l5",
+        "notes": "Home safety (falls, locks, labels); wandering (ID bracelets, Safe Return, GPS); hospitalization and delirium risk\n\nFocus: Safety",
+        "x": 2285,
+        "y": 471
+      },
+      {
+        "id": "l6-1",
+        "label": "Pain in dementia",
+        "group": "l6",
+        "notes": "Pain shown as behavior change; treat and monitor\n\nFocus: Pain",
+        "x": 2097,
+        "y": 300
+      },
+      {
+        "id": "l6-2",
+        "label": "Eating and swallowing in dementia",
+        "group": "l6",
+        "notes": "Quiet meals, finger foods, cues to chew and swallow, thickened liquids; mouth care (caries can present as agitation)\n\nFocus: Nutrition",
+        "x": 1613,
+        "y": 283
+      },
+      {
+        "id": "l6-3",
+        "label": "Infections in dementia",
+        "group": "l6",
+        "notes": "UTI and pneumonia most common and leading causes of death; behavior change, fever or cough needs prompt evaluation\n\nFocus: Infection",
+        "x": 2304,
+        "y": 300
+      },
+      {
+        "id": "l6-4",
+        "label": "Skin and elimination care",
+        "group": "l6",
+        "notes": "Skin care, repositioning; scheduled toileting; constipation prevention; delegation to UAP and LPN\n\nFocus: Skin/elimination",
+        "x": 1856,
+        "y": 292
+      },
+      {
+        "id": "l6-5",
+        "label": "Caregiver support",
+        "group": "l6",
+        "notes": "Caregiver role changes; prioritize disruptive behaviors; match expectations to stage; respite, day care, support groups, Alzheimer's Association; monitor caregiver health\n\nFocus: Caregiver",
+        "x": 2317,
+        "y": 247
+      },
+      {
+        "id": "l6-6",
+        "label": "Brain health",
+        "group": "l6",
+        "notes": "Risk reduction: no smoking or excess alcohol, mental and social activity, exercise, head protection, treat depression, control cardiovascular risks, sleep, diet\n\nFocus: Brain health",
+        "x": 952,
+        "y": 300
+      },
+      {
+        "id": "l7-1",
+        "label": "Delirium defined",
+        "group": "l7",
+        "notes": "Delirium: acute fluctuating disturbance of attention; common, dangerous, often preventable; may signal sepsis\n\nFocus: Concept",
+        "x": 467,
+        "y": 146
+      },
+      {
+        "id": "l7-2",
+        "label": "Delirium pathophysiology",
+        "group": "l7",
+        "notes": "Poor brain oxygen use; low ACh, high dopamine; cytokines; usually multifactorial; dementia is leading risk\n\nFocus: Pathophysiology",
+        "x": 664,
+        "y": 93
+      },
+      {
+        "id": "l7-3",
+        "label": "Delirium risk factors",
+        "group": "l7",
+        "notes": "Risk factors: age, dementia, dehydration, drugs (anticholinergics, opioids, benzodiazepines), withdrawal, ICU, restraints, sleep loss, sensory deficits, infection, surgery\n\nFocus: Risk",
+        "x": 927,
+        "y": 76
+      },
+      {
+        "id": "l7-4",
+        "label": "DELIRIUM mnemonic",
+        "group": "l7",
+        "notes": "DELIRIUM mnemonic for causes\n\nFocus: Causes",
+        "x": 1173,
+        "y": 76
+      },
+      {
+        "id": "l7-5",
+        "label": "Delirium types",
+        "group": "l7",
+        "notes": "Inattention, disorganized thinking; hyperactive, hypoactive (easily missed) or mixed; sudden change = delirium\n\nFocus: Signs",
+        "x": 699,
+        "y": 146
+      },
+      {
+        "id": "l7-6",
+        "label": "Confusion Assessment Method",
+        "group": "l7",
+        "notes": "CAM: acute/fluctuating + inattention + (disorganized thinking or altered LOC); then search for cause\n\nFocus: CAM",
+        "x": 918,
+        "y": 129
+      },
+      {
+        "id": "l7-7",
+        "label": "Managing delirium",
+        "group": "l7",
+        "notes": "Treat cause; reorient; glasses and hearing aids; calm environment and sleep; familiar people; early mobility; no restraints; treat basics; teach family\n\nFocus: Nursing",
+        "x": 1404,
+        "y": 76
+      },
+      {
+        "id": "l7-8",
+        "label": "Drugs for delirium",
+        "group": "l7",
+        "notes": "Drugs last resort: dexmedetomidine (ICU), low-dose antipsychotics (controversial; haloperidol effects); avoid benzodiazepines except alcohol withdrawal\n\nFocus: Drugs",
+        "x": 1633,
+        "y": 76
+      },
+      {
+        "id": "l7-9",
+        "label": "Case: post-op delirium",
+        "group": "l7",
+        "notes": "Case: post-op pneumonia patient with delirium; explain to daughter it is often reversible; family presence\n\nFocus: Application",
+        "x": 1618,
+        "y": 129
+      }
+    ],
+    "edges": [
+      {
+        "from": "l1-1",
+        "to": "l1-2"
+      },
+      {
+        "from": "l1-1",
+        "to": "l1-3"
+      },
+      {
+        "from": "l1-2",
+        "to": "l7-1"
+      },
+      {
+        "from": "l1-3",
+        "to": "l1-4"
+      },
+      {
+        "from": "l1-3",
+        "to": "l1-5"
+      },
+      {
+        "from": "l1-3",
+        "to": "l2-1"
+      },
+      {
+        "from": "l1-4",
+        "to": "l1-6"
+      },
+      {
+        "from": "l1-6",
+        "to": "l4-1"
+      },
+      {
+        "from": "l2-1",
+        "to": "l2-2"
+      },
+      {
+        "from": "l2-1",
+        "to": "l2-4"
+      },
+      {
+        "from": "l2-1",
+        "to": "l3-1"
+      },
+      {
+        "from": "l2-2",
+        "to": "l2-3"
+      },
+      {
+        "from": "l2-2",
+        "to": "l6-6"
+      },
+      {
+        "from": "l2-4",
+        "to": "l2-5"
+      },
+      {
+        "from": "l2-5",
+        "to": "l2-6"
+      },
+      {
+        "from": "l2-6",
+        "to": "l4-3"
+      },
+      {
+        "from": "l3-1",
+        "to": "l3-2"
+      },
+      {
+        "from": "l3-1",
+        "to": "l4-1"
+      },
+      {
+        "from": "l3-2",
+        "to": "l3-3"
+      },
+      {
+        "from": "l3-3",
+        "to": "l3-4"
+      },
+      {
+        "from": "l3-4",
+        "to": "l3-5"
+      },
+      {
+        "from": "l3-4",
+        "to": "l5-1"
+      },
+      {
+        "from": "l3-4",
+        "to": "l6-2"
+      },
+      {
+        "from": "l4-1",
+        "to": "l4-2"
+      },
+      {
+        "from": "l4-1",
+        "to": "l4-5"
+      },
+      {
+        "from": "l4-3",
+        "to": "l4-4"
+      },
+      {
+        "from": "l5-1",
+        "to": "l5-2"
+      },
+      {
+        "from": "l5-2",
+        "to": "l5-3"
+      },
+      {
+        "from": "l5-2",
+        "to": "l5-5"
+      },
+      {
+        "from": "l5-2",
+        "to": "l6-1"
+      },
+      {
+        "from": "l5-3",
+        "to": "l5-4"
+      },
+      {
+        "from": "l5-3",
+        "to": "l5-6"
+      },
+      {
+        "from": "l5-3",
+        "to": "l6-5"
+      },
+      {
+        "from": "l6-1",
+        "to": "l6-3"
+      },
+      {
+        "from": "l6-2",
+        "to": "l6-4"
+      },
+      {
+        "from": "l7-1",
+        "to": "l7-2"
+      },
+      {
+        "from": "l7-1",
+        "to": "l7-5"
+      },
+      {
+        "from": "l7-2",
+        "to": "l7-3"
+      },
+      {
+        "from": "l7-3",
+        "to": "l7-4"
+      },
+      {
+        "from": "l7-4",
+        "to": "l7-7"
+      },
+      {
+        "from": "l7-5",
+        "to": "l7-6"
+      },
+      {
+        "from": "l7-7",
+        "to": "l7-8"
+      },
+      {
+        "from": "l7-7",
+        "to": "l7-9"
+      }
+    ],
+    "sequence": [
+      "l1-1",
+      "l1-2",
+      "l1-3",
+      "l1-4",
+      "l1-5",
+      "l1-6",
+      "l2-1",
+      "l2-2",
+      "l2-3",
+      "l2-4",
+      "l2-5",
+      "l2-6",
+      "l3-1",
+      "l3-2",
+      "l3-3",
+      "l3-4",
+      "l3-5",
+      "l4-1",
+      "l4-2",
+      "l4-3",
+      "l4-4",
+      "l4-5",
+      "l5-1",
+      "l5-2",
+      "l5-3",
+      "l5-4",
+      "l5-5",
+      "l5-6",
+      "l6-1",
+      "l6-2",
+      "l6-3",
+      "l6-4",
+      "l6-5",
+      "l6-6",
+      "l7-1",
+      "l7-2",
+      "l7-3",
+      "l7-4",
+      "l7-5",
+      "l7-6",
+      "l7-7",
+      "l7-8",
+      "l7-9"
+    ]
+  }
+}

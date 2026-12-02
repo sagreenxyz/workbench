@@ -1,0 +1,103 @@
+L1.1 Diabetes defined
+L1.2 Normal insulin secretion
+L1.3 Insulin-dependent tissues
+L1.4 Counterregulatory hormones
+L1.5 C-peptide
+L1.6 Type 1 diabetes
+L1.7 Type 2 diabetes
+L1.8 Type 2 risk and metabolic syndrome
+L1.9 Prediabetes
+L1.10 Gestational diabetes
+L2.1 Type 1 manifestations
+L2.2 Type 2 manifestations
+L2.3 Diagnostic criteria
+L2.4 Hemoglobin A1C
+L2.5 CGM, fructosamine and antibodies
+L2.6 Management goals and ABCs
+L2.7 Initial diabetes workup
+L3.1 Who needs insulin
+L3.2 Insulin types by action
+L3.3 Inhaled insulin
+L3.4 Premixed and concentrated insulin
+L3.5 Basal-bolus therapy
+L3.6 Mealtime insulin timing
+L3.7 Mixing rules for insulins
+L3.8 Insulin regimens
+L3.9 Cloudy insulins
+L3.10 Insulin storage
+L4.1 Oral agent targets
+L4.2 Metformin
+L4.3 Metformin precautions
+L4.4 Sulfonylureas
+L4.5 Meglitinides
+L4.6 DPP-4 inhibitors
+L4.7 SGLT2 inhibitors
+L4.8 TZDs and other oral agents
+L4.9 GLP-1 agonists
+L4.10 Pramlintide
+L4.11 Drugs affecting glucose
+L4.12 Agents for frail older adults
+L5.1 Insulin routes
+L5.2 Injection sites and absorption
+L5.3 Insulin injection steps
+L5.4 Insulin syringes and needles
+L5.5 Insulin pens and pumps
+L5.6 Pump interruption and DKA
+L5.7 Allergy and lipodystrophy
+L5.8 Somogyi versus dawn phenomenon
+L5.9 Insulin therapy follow-up
+L6.1 Nutrition goals
+L6.2 Nutrient recommendations
+L6.3 Diet by diabetes type
+L6.4 Alcohol and hypoglycemia
+L6.5 Meal planning methods
+L6.6 Exercise recommendations
+L6.7 Exercise hypoglycemia
+L6.8 Glucose checks before exercise
+L7.1 Blood glucose monitoring
+L7.2 Fingerstick technique
+L7.3 Meter troubleshooting
+L7.4 Continuous glucose monitoring
+L7.5 Pancreas transplant
+L7.6 Islet cell transplant
+L8.1 Diabetes nursing assessment
+L8.2 Diabetes care goals
+L8.3 Diabetes screening
+L8.4 Preventing type 2
+L8.5 Sick-day rules
+L8.6 Diabetes in the hospital
+L8.7 Diabetes care team roles
+L8.8 Diabetes self-management teaching
+L8.9 Essential self-care checks
+L9.1 Hyperglycemia versus hypoglycemia
+L9.2 Diabetic ketoacidosis
+L9.3 DKA pathophysiology
+L9.4 DKA signs and labs
+L9.5 DKA fluid resuscitation
+L9.6 Potassium in DKA
+L9.7 Insulin infusion in DKA
+L9.8 Evaluating DKA recovery
+L9.9 Hyperosmolar hyperglycemic state
+L9.10 HHS treatment
+L10.1 Hypoglycemia defined
+L10.2 Hypoglycemia symptoms
+L10.3 Hypoglycemia unawareness
+L10.4 Causes of hypoglycemia
+L10.5 Rule of 15
+L10.6 After treating a low
+L10.7 Unconscious hypoglycemia
+L10.8 Glucagon teaching
+L11.1 Chronic complications overview
+L11.2 Annual complication screening
+L11.3 Macrovascular disease
+L11.4 Diabetic retinopathy
+L11.5 Diabetic nephropathy
+L11.6 Sensory neuropathy
+L11.7 Autonomic neuropathy
+L12.1 Foot ulcer risk
+L12.2 Foot ulcers and Charcot foot
+L12.3 Diabetic foot care
+L12.4 Diabetic skin conditions
+L12.5 Infection risk in diabetes
+L12.6 Diabetes distress and eating
+L12.7 Diabetes in older adults

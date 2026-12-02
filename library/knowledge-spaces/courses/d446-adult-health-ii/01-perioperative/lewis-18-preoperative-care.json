@@ -1,0 +1,643 @@
+{
+  "format": "workbench-knowledge-space",
+  "version": 1,
+  "space": {
+    "id": "kst-d446-lewis-18",
+    "title": "Lewis Ch 18: Preoperative Care",
+    "description": "D446 Adult Health II, Section 1: Perioperative. The knowledge units for Lewis chapter 18, Preoperative Care, in 8 lectures (the sections of this map, in the order of the Lewis Study Notes). Each concept's notes give the unit's full wording.",
+    "groups": [
+      {
+        "id": "l1",
+        "label": "Surgery Basics and the Nursing Role"
+      },
+      {
+        "id": "l2",
+        "label": "Psychosocial Assessment"
+      },
+      {
+        "id": "l3",
+        "label": "Health History, Medications and Allergies"
+      },
+      {
+        "id": "l4",
+        "label": "Review of Systems"
+      },
+      {
+        "id": "l5",
+        "label": "Physical Exam and Diagnostic Studies"
+      },
+      {
+        "id": "l6",
+        "label": "Preoperative Teaching"
+      },
+      {
+        "id": "l7",
+        "label": "Informed Consent"
+      },
+      {
+        "id": "l8",
+        "label": "Day of Surgery"
+      }
+    ],
+    "items": [
+      {
+        "id": "l1-1",
+        "label": "Perioperative phases",
+        "group": "l1",
+        "notes": "Perioperative period: preoperative, intraoperative, postoperative phases\n\nFocus: Concept",
+        "x": 40,
+        "y": 76
+      },
+      {
+        "id": "l1-2",
+        "label": "Purposes of surgery",
+        "group": "l1",
+        "notes": "Purposes of surgery: diagnosis, cure, palliation, prevention, cosmetic, exploration\n\nFocus: Concept",
+        "x": 259,
+        "y": 76
+      },
+      {
+        "id": "l1-3",
+        "label": "Surgical suffixes",
+        "group": "l1",
+        "notes": "Suffixes: -ectomy, -lysis, -rrhaphy, -oscopy, -ostomy, -otomy, -plasty\n\nFocus: Terms",
+        "x": 54,
+        "y": 129
+      },
+      {
+        "id": "l1-4",
+        "label": "Surgical settings and urgency",
+        "group": "l1",
+        "notes": "Elective vs emergency; inpatient vs ambulatory (advantages: lower infection risk, cost)\n\nFocus: Settings",
+        "x": 257,
+        "y": 129
+      },
+      {
+        "id": "l1-5",
+        "label": "Preoperative interview",
+        "group": "l1",
+        "notes": "Preop interview purposes: health info and allergies, clarify surgery and anesthesia, emotional readiness\n\nFocus: Nursing",
+        "x": 252,
+        "y": 199
+      },
+      {
+        "id": "l1-6",
+        "label": "Preoperative assessment goals",
+        "group": "l1",
+        "notes": "Assessment goal: identify risk factors for safety; baseline data, drugs, site, culture, verify consent\n\nFocus: Nursing",
+        "x": 472,
+        "y": 182
+      },
+      {
+        "id": "l2-1",
+        "label": "Stress and recovery",
+        "group": "l2",
+        "notes": "Stress response helps but excessive stress slows recovery\n\nFocus: Concept",
+        "x": 489,
+        "y": 1148
+      },
+      {
+        "id": "l2-2",
+        "label": "Psychosocial concerns",
+        "group": "l2",
+        "notes": "Psychosocial areas: situational changes, unknowns, body image, past experiences, knowledge deficit\n\nFocus: Assessment",
+        "x": 721,
+        "y": 1148
+      },
+      {
+        "id": "l2-3",
+        "label": "Preoperative anxiety",
+        "group": "l2",
+        "notes": "Anxiety impairs cognition; information, amnesia explanation, music/imagery help; report excessive anxiety\n\nFocus: Anxiety",
+        "x": 978,
+        "y": 1148
+      },
+      {
+        "id": "l2-4",
+        "label": "Religious and cultural conflicts",
+        "group": "l2",
+        "notes": "Religious or cultural conflicts (e.g., Jehovah's Witness blood refusal): record and communicate\n\nFocus: Culture",
+        "x": 976,
+        "y": 1201
+      },
+      {
+        "id": "l2-5",
+        "label": "Common surgical fears",
+        "group": "l2",
+        "notes": "Fears of death, pain, mutilation, anesthesia, life disruption and nursing responses; report sense of impending death\n\nFocus: Fears",
+        "x": 1224,
+        "y": 1148
+      },
+      {
+        "id": "l2-6",
+        "label": "Supporting hope",
+        "group": "l2",
+        "notes": "Support hope as a key coping method\n\nFocus: Hope",
+        "x": 1495,
+        "y": 1148
+      },
+      {
+        "id": "l3-1",
+        "label": "Surgical and family history",
+        "group": "l3",
+        "notes": "Past surgeries and complications, reproductive history, family history (malignant hyperthermia)\n\nFocus: History",
+        "x": 710,
+        "y": 717
+      },
+      {
+        "id": "l3-2",
+        "label": "Medications needing adjustment",
+        "group": "l3",
+        "notes": "Drugs needing adjustment: anticoagulants, antiplatelets, antihypertensives, insulin, antidepressants, corticosteroids\n\nFocus: Medications",
+        "x": 978,
+        "y": 823
+      },
+      {
+        "id": "l3-3",
+        "label": "Anticoagulant plans and herbals",
+        "group": "l3",
+        "notes": "Anticoagulant plans (continue, hold, bridge); herbs and supplements raise bleeding risk\n\nFocus: Medications",
+        "x": 1221,
+        "y": 766
+      },
+      {
+        "id": "l3-4",
+        "label": "Substance use history",
+        "group": "l3",
+        "notes": "Ask frankly about tobacco, alcohol, drugs; alcohol affects liver and withdrawal risk\n\nFocus: Substance use",
+        "x": 973,
+        "y": 717
+      },
+      {
+        "id": "l3-5",
+        "label": "Allergy versus intolerance",
+        "group": "l3",
+        "notes": "Intolerance vs true allergy; allergy band; bisulfite in local anesthetics\n\nFocus: Allergies",
+        "x": 962,
+        "y": 770
+      },
+      {
+        "id": "l3-6",
+        "label": "Latex allergy screening",
+        "group": "l3",
+        "notes": "Screen for latex allergy; risk factors include health workers and banana/avocado/chestnut allergy\n\nFocus: Latex",
+        "x": 1224,
+        "y": 836
+      },
+      {
+        "id": "l4-1",
+        "label": "Purpose of the ROS",
+        "group": "l4",
+        "notes": "ROS guides exam and test selection\n\nFocus: ROS",
+        "x": 982,
+        "y": 322
+      },
+      {
+        "id": "l4-2",
+        "label": "Cardiac, respiratory and neuro review",
+        "group": "l4",
+        "notes": "Cardiovascular (consult, ECG), respiratory (URI may postpone surgery), neuro baseline (delirium risk)\n\nFocus: Systems",
+        "x": 1221,
+        "y": 305
+      },
+      {
+        "id": "l4-3",
+        "label": "Renal and hepatic disease",
+        "group": "l4",
+        "notes": "Renal (drug elimination, labs) and hepatic (anesthetic metabolism, clotting) disease\n\nFocus: Systems",
+        "x": 1215,
+        "y": 76
+      },
+      {
+        "id": "l4-4",
+        "label": "Skin, musculoskeletal and immune",
+        "group": "l4",
+        "notes": "Skin, musculoskeletal (positioning, spinal anesthesia), immune (infection, steroids)\n\nFocus: Systems",
+        "x": 1215,
+        "y": 129
+      },
+      {
+        "id": "l4-5",
+        "label": "Diabetes on surgery day",
+        "group": "l4",
+        "notes": "Diabetes: clarify day-of insulin/oral dose, check glucose\n\nFocus: Endocrine",
+        "x": 1220,
+        "y": 199
+      },
+      {
+        "id": "l4-6",
+        "label": "Fluids, electrolytes and BMI",
+        "group": "l4",
+        "notes": "Fluid and electrolytes (bowel prep, diuretics, fasting); BMI extremes and padding\n\nFocus: Fluids/nutrition",
+        "x": 1210,
+        "y": 252
+      },
+      {
+        "id": "l5-1",
+        "label": "Required H&P",
+        "group": "l5",
+        "notes": "Documented H&P required before surgery; report findings promptly\n\nFocus: H&P",
+        "x": 1253,
+        "y": 941
+      },
+      {
+        "id": "l5-2",
+        "label": "ASA physical status",
+        "group": "l5",
+        "notes": "ASA physical status P1–P6; E for emergency\n\nFocus: Risk",
+        "x": 1485,
+        "y": 941
+      },
+      {
+        "id": "l5-3",
+        "label": "Focused preop exam",
+        "group": "l5",
+        "notes": "Focused preop assessment by system (dentures, pregnancy, jaundice, pressure points, baseline SpO2)\n\nFocus: Assessment",
+        "x": 1482,
+        "y": 994
+      },
+      {
+        "id": "l5-4",
+        "label": "Common preop tests",
+        "group": "l5",
+        "notes": "Common preop tests and what each assesses (CBC, BMP, coags, ECG, CXR, hCG, type and crossmatch)\n\nFocus: Tests",
+        "x": 1482,
+        "y": 1047
+      },
+      {
+        "id": "l5-5",
+        "label": "Matching tests to patients",
+        "group": "l5",
+        "notes": "Match tests to patient: aspirin → coags, diuretic → K, childbearing age → hCG, DM → glucose; MRSA screen\n\nFocus: Tests",
+        "x": 1711,
+        "y": 1047
+      },
+      {
+        "id": "l6-1",
+        "label": "Value of preop teaching",
+        "group": "l6",
+        "notes": "Teaching reduces fear and complications; balance amount; document and share\n\nFocus: Teaching",
+        "x": 1222,
+        "y": 616
+      },
+      {
+        "id": "l6-2",
+        "label": "Types of preop information",
+        "group": "l6",
+        "notes": "Sensory, procedural and process information\n\nFocus: Teaching",
+        "x": 1462,
+        "y": 423
+      },
+      {
+        "id": "l6-3",
+        "label": "Postop exercises and devices",
+        "group": "l6",
+        "notes": "Deep breathing, coughing, early ambulation, incentive spirometer, PCA, pain scale, tubes and drains\n\nFocus: Teaching",
+        "x": 1480,
+        "y": 476
+      },
+      {
+        "id": "l6-4",
+        "label": "ASA fasting guidelines",
+        "group": "l6",
+        "notes": "ASA fasting: clear liquids 2 h, breast milk 4 h, formula/light meal 6 h, regular meal ≥ 8 h; report recent intake\n\nFocus: Fasting",
+        "x": 1476,
+        "y": 546
+      },
+      {
+        "id": "l6-5",
+        "label": "Ambulatory surgery teaching",
+        "group": "l6",
+        "notes": "Ambulatory teaching: arrival, what to bring, responsible adult driver, discharge safety\n\nFocus: Ambulatory",
+        "x": 1485,
+        "y": 599
+      },
+      {
+        "id": "l7-1",
+        "label": "Elements of valid consent",
+        "group": "l7",
+        "notes": "Valid consent: adequate disclosure, understanding before sedation, voluntary\n\nFocus: Consent",
+        "x": 713,
+        "y": 1319
+      },
+      {
+        "id": "l7-2",
+        "label": "Consent roles and withdrawal",
+        "group": "l7",
+        "notes": "Surgeon obtains consent; RN witnesses and advocates; consent can be withdrawn any time\n\nFocus: Role",
+        "x": 986,
+        "y": 1372
+      },
+      {
+        "id": "l7-3",
+        "label": "Consent for special patients",
+        "group": "l7",
+        "notes": "Minors, unconscious, incompetent patients; emancipated minors\n\nFocus: Special cases",
+        "x": 955,
+        "y": 1319
+      },
+      {
+        "id": "l7-4",
+        "label": "Emergency consent",
+        "group": "l7",
+        "notes": "True emergencies: next of kin or treatment without consent with documentation\n\nFocus: Emergency",
+        "x": 1234,
+        "y": 1389
+      },
+      {
+        "id": "l7-5",
+        "label": "When understanding is lacking",
+        "group": "l7",
+        "notes": "Patient doesn't understand: hold sedation, notify surgeon, advocate; patient may waive information\n\nFocus: Application",
+        "x": 1224,
+        "y": 1319
+      },
+      {
+        "id": "l8-1",
+        "label": "Chart and site marking",
+        "group": "l8",
+        "notes": "Chart complete: consent, labs, H&P, site marked by surgeon\n\nFocus: Verification",
+        "x": 1721,
+        "y": 1490
+      },
+      {
+        "id": "l8-2",
+        "label": "Day-of-surgery preparation",
+        "group": "l8",
+        "notes": "Gown, remove polish/makeup/jewelry/dentures, ID and allergy bands, hearing aids stay, void before meds\n\nFocus: Preparation",
+        "x": 1952,
+        "y": 1490
+      },
+      {
+        "id": "l8-3",
+        "label": "Fall risk after premedication",
+        "group": "l8",
+        "notes": "Fall risk after sedating preop drugs\n\nFocus: Safety",
+        "x": 2204,
+        "y": 1490
+      },
+      {
+        "id": "l8-4",
+        "label": "Preoperative drug classes",
+        "group": "l8",
+        "notes": "Preop drug classes: antibiotics (30–60 min before incision), anticholinergics, antiemetics, benzodiazepines, beta-blockers, H2 blockers, opioids\n\nFocus: Drugs",
+        "x": 1215,
+        "y": 1543
+      },
+      {
+        "id": "l8-5",
+        "label": "Checklist, handoff and transport",
+        "group": "l8",
+        "notes": "Preop checklist complete before sedation; SBAR handoff and transport\n\nFocus: Checklist",
+        "x": 1968,
+        "y": 1543
+      },
+      {
+        "id": "l8-6",
+        "label": "Culturally competent care",
+        "group": "l8",
+        "notes": "Culturally competent care; qualified interpreter\n\nFocus: Culture",
+        "x": 1216,
+        "y": 1490
+      },
+      {
+        "id": "l8-7",
+        "label": "Older adult considerations",
+        "group": "l8",
+        "notes": "Reduced reserve, sensory and cognitive changes, warmth, advance directives, discharge support\n\nFocus: Older adults",
+        "x": 1465,
+        "y": 1490
+      }
+    ],
+    "edges": [
+      {
+        "from": "l1-1",
+        "to": "l1-2"
+      },
+      {
+        "from": "l1-1",
+        "to": "l1-4"
+      },
+      {
+        "from": "l1-1",
+        "to": "l1-5"
+      },
+      {
+        "from": "l1-5",
+        "to": "l1-6"
+      },
+      {
+        "from": "l1-5",
+        "to": "l2-1"
+      },
+      {
+        "from": "l1-6",
+        "to": "l3-1"
+      },
+      {
+        "from": "l1-6",
+        "to": "l7-1"
+      },
+      {
+        "from": "l2-1",
+        "to": "l2-2"
+      },
+      {
+        "from": "l2-2",
+        "to": "l2-3"
+      },
+      {
+        "from": "l2-2",
+        "to": "l2-4"
+      },
+      {
+        "from": "l2-3",
+        "to": "l2-5"
+      },
+      {
+        "from": "l2-3",
+        "to": "l6-1"
+      },
+      {
+        "from": "l2-4",
+        "to": "l8-6"
+      },
+      {
+        "from": "l2-5",
+        "to": "l2-6"
+      },
+      {
+        "from": "l3-1",
+        "to": "l3-2"
+      },
+      {
+        "from": "l3-1",
+        "to": "l3-4"
+      },
+      {
+        "from": "l3-1",
+        "to": "l3-5"
+      },
+      {
+        "from": "l3-1",
+        "to": "l4-1"
+      },
+      {
+        "from": "l3-2",
+        "to": "l3-3"
+      },
+      {
+        "from": "l3-2",
+        "to": "l8-4"
+      },
+      {
+        "from": "l3-5",
+        "to": "l3-6"
+      },
+      {
+        "from": "l4-1",
+        "to": "l4-2"
+      },
+      {
+        "from": "l4-1",
+        "to": "l4-3"
+      },
+      {
+        "from": "l4-1",
+        "to": "l4-4"
+      },
+      {
+        "from": "l4-1",
+        "to": "l4-5"
+      },
+      {
+        "from": "l4-1",
+        "to": "l4-6"
+      },
+      {
+        "from": "l4-1",
+        "to": "l5-1"
+      },
+      {
+        "from": "l4-2",
+        "to": "l8-7"
+      },
+      {
+        "from": "l5-1",
+        "to": "l5-2"
+      },
+      {
+        "from": "l5-1",
+        "to": "l5-3"
+      },
+      {
+        "from": "l5-1",
+        "to": "l5-4"
+      },
+      {
+        "from": "l5-4",
+        "to": "l5-5"
+      },
+      {
+        "from": "l5-4",
+        "to": "l8-1"
+      },
+      {
+        "from": "l6-1",
+        "to": "l6-2"
+      },
+      {
+        "from": "l6-1",
+        "to": "l6-3"
+      },
+      {
+        "from": "l6-1",
+        "to": "l6-4"
+      },
+      {
+        "from": "l6-1",
+        "to": "l6-5"
+      },
+      {
+        "from": "l7-1",
+        "to": "l7-2"
+      },
+      {
+        "from": "l7-1",
+        "to": "l7-3"
+      },
+      {
+        "from": "l7-2",
+        "to": "l7-5"
+      },
+      {
+        "from": "l7-2",
+        "to": "l8-1"
+      },
+      {
+        "from": "l7-3",
+        "to": "l7-4"
+      },
+      {
+        "from": "l8-1",
+        "to": "l8-2"
+      },
+      {
+        "from": "l8-1",
+        "to": "l8-5"
+      },
+      {
+        "from": "l8-2",
+        "to": "l8-3"
+      }
+    ],
+    "sequence": [
+      "l1-1",
+      "l1-2",
+      "l1-3",
+      "l1-4",
+      "l1-5",
+      "l1-6",
+      "l2-1",
+      "l2-2",
+      "l2-3",
+      "l2-4",
+      "l2-5",
+      "l2-6",
+      "l3-1",
+      "l3-2",
+      "l3-3",
+      "l3-4",
+      "l3-5",
+      "l3-6",
+      "l4-1",
+      "l4-2",
+      "l4-3",
+      "l4-4",
+      "l4-5",
+      "l4-6",
+      "l5-1",
+      "l5-2",
+      "l5-3",
+      "l5-4",
+      "l5-5",
+      "l6-1",
+      "l6-2",
+      "l6-3",
+      "l6-4",
+      "l6-5",
+      "l7-1",
+      "l7-2",
+      "l7-3",
+      "l7-4",
+      "l7-5",
+      "l8-1",
+      "l8-2",
+      "l8-3",
+      "l8-4",
+      "l8-5",
+      "l8-6",
+      "l8-7"
+    ]
+  }
+}

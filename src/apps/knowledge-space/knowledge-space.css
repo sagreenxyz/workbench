@@ -684,3 +684,4 @@ button.ks-dsm-rowh { cursor: pointer; }
 }
 .ks-present-select[hidden] { display: none; }
 .ks-present-toggle[aria-pressed="true"] { color: var(--fg-strong); border-color: var(--accent); }
+.ks-tree-count { margin-left: auto; padding: 0 6px; font-size: 11px; color: var(--fg-muted); border: 1px solid var(--border); border-radius: 8px; }

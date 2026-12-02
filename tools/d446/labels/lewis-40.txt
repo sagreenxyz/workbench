@@ -1,0 +1,42 @@
+L1.1 Infective endocarditis
+L1.2 IE risk factors
+L1.3 Vegetations and emboli
+L1.4 IE manifestations
+L1.5 Diagnosing IE
+L2.1 IE antibiotic therapy
+L2.2 Surgery for IE
+L2.3 IE prophylaxis
+L2.4 IE nursing assessment
+L2.5 IE patient teaching
+L3.1 Acute pericarditis
+L3.2 Pericarditis pain and rub
+L3.3 Pericarditis diagnosis and treatment
+L3.4 Cardiac tamponade
+L3.5 Pericardiocentesis
+L3.6 Constrictive pericarditis
+L4.1 Myocarditis
+L4.2 Myocarditis diagnosis and treatment
+L4.3 Myocarditis nursing care
+L4.4 Rheumatic fever
+L4.5 Jones criteria
+L4.6 Rheumatic fever treatment
+L5.1 Stenosis versus regurgitation
+L5.2 Mitral stenosis
+L5.3 Mitral regurgitation
+L5.4 Mitral valve prolapse
+L5.5 Aortic stenosis
+L5.6 Aortic regurgitation
+L5.7 Right-sided valve disease
+L6.1 Valve disease diagnostics
+L6.2 Conservative valve care
+L6.3 Valvuloplasty and repair
+L6.4 Mechanical versus biologic valves
+L6.5 Valve disease nursing care
+L7.1 Types of cardiomyopathy
+L7.2 Dilated cardiomyopathy
+L7.3 Managing dilated cardiomyopathy
+L7.4 Hypertrophic cardiomyopathy
+L7.5 Treating hypertrophic cardiomyopathy
+L7.6 Restrictive cardiomyopathy
+L7.7 Cardiomyopathy teaching
+L7.8 Case: valve damage from IE

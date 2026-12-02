@@ -1,0 +1,51 @@
+L1.1 Cancer incidence and deaths
+L1.2 Defective proliferation and differentiation
+L1.3 Oncogenes and tumor suppressors
+L1.4 Stages of carcinogenesis
+L1.5 Latent period and tumor size
+L1.6 Angiogenesis and metastasis
+L2.1 Immune surveillance and escape
+L2.2 Tumor markers
+L2.3 Uses of tumor markers
+L2.4 Benign versus malignant
+L2.5 Naming tumors by tissue
+L2.6 Grading and staging
+L3.1 Cancer prevention teaching
+L3.2 CAUTION warning signs
+L3.3 Diagnosing cancer
+L3.4 Waiting for a diagnosis
+L3.5 Treatment goals
+L3.6 Roles of cancer surgery
+L4.1 How chemotherapy works
+L4.2 Cell cycle-nonspecific drugs
+L4.3 Cell cycle-specific drugs
+L4.4 Safe chemotherapy handling
+L4.5 Chemotherapy routes
+L4.6 Irritants, vesicants and extravasation
+L4.7 Pattern of side effects
+L5.1 Radiation dosing and fractionation
+L5.2 Radiosensitivity
+L5.3 Radiation simulation and planning
+L5.4 External beam versus brachytherapy
+L5.5 Radiation safety: ALARA
+L6.1 Myelosuppression and nadir
+L6.2 Neutropenia care
+L6.3 Thrombocytopenia and anemia care
+L6.4 Cancer-related fatigue
+L6.5 Nausea and bowel changes
+L6.6 Mucositis care
+L6.7 Skin and hair effects
+L6.8 Organ toxicities
+L6.9 Reproductive and late effects
+L7.1 Immunotherapy
+L7.2 Targeted therapy
+L7.3 Biologic therapy side effects
+L7.4 Hormone therapy
+L7.5 Hematopoietic growth factors
+L7.6 Stem cell transplant
+L8.1 Nutrition and cachexia
+L8.2 SVC syndrome and cord compression
+L8.3 Metabolic oncologic emergencies
+L8.4 Cancer pain management
+L8.5 Coping with cancer
+L8.6 Older adults and ethics

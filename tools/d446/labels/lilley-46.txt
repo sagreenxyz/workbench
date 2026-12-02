@@ -1,0 +1,32 @@
+L1.1 Cell cycle-nonspecific drugs
+L1.2 How alkylation works
+L1.3 Alkylating agent classes
+L1.4 Cisplatin-carboplatin mix-ups
+L2.1 Cisplatin toxicity
+L2.2 Carboplatin
+L2.3 Cyclophosphamide
+L2.4 Busulfan and mechlorethamine
+L2.5 Alkylating agent interactions
+L2.6 Case: cisplatin ototoxicity
+L3.1 Antitumor antibiotic mechanisms
+L3.2 Anthracycline cardiotoxicity
+L3.3 Bleomycin and other antibiotics
+L3.4 Cardiac monitoring
+L3.5 Antitumor antibiotic safety
+L4.1 Hydroxyurea
+L4.2 Imatinib and other TKIs
+L4.3 Bevacizumab
+L4.4 Other miscellaneous antineoplastics
+L5.1 Hormonal therapy for breast cancer
+L5.2 Hormonal therapy for prostate cancer
+L5.3 Hormonal therapy nursing care
+L6.1 Infiltration versus extravasation
+L6.2 Extravasation response steps
+L6.3 Extravasation antidotes
+L6.4 Safe handling and spills
+L6.5 Case: chemotherapy spill
+L7.1 Antineoplastic baseline assessment
+L7.2 Danger counts and nadir
+L7.3 Monitoring during infusion
+L7.4 What to report on chemotherapy
+L7.5 Self-care teaching

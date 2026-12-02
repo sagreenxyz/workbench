@@ -1,0 +1,41 @@
+L1.1 OR zones and attire
+L1.2 Holding area and OR design
+L1.3 Circulating and scrub nurses
+L1.4 Surgical team members
+L2.1 Holding area assessment
+L2.2 Invalid consent
+L2.3 Patient identification and checks
+L2.4 Nursing activities across surgery
+L2.5 Sterile setup and counts
+L2.6 Safe transfer to the OR bed
+L3.1 Surgical positions
+L3.2 Preventing positioning injury
+L3.3 Grounding pad and fire risk
+L3.4 Skin preparation
+L3.5 SBAR handoffs and SCIP
+L3.6 Universal Protocol and WHO checklist
+L4.1 Surgical hand scrub
+L4.2 Sterile gown and gloves
+L4.3 Aseptic principles
+L4.4 Bloodborne pathogen protection
+L5.1 Sedation continuum
+L5.2 Choosing the anesthesia type
+L5.3 Types of anesthesia
+L5.4 Indications for general anesthesia
+L5.5 Phases of general anesthesia
+L5.6 Drugs by phase and reversal
+L6.1 IV induction agents
+L6.2 Inhalation agents
+L6.3 ETT versus LMA
+L6.4 Anesthesia adjunct drugs
+L6.5 Neuromuscular blocking agents
+L7.1 How local anesthetics work
+L7.2 Local anesthetic systemic toxicity
+L7.3 Local and regional techniques
+L7.4 Spinal versus epidural
+L7.5 Spinal and epidural complications
+L8.1 Older adults in the OR
+L8.2 Intraoperative anaphylaxis
+L8.3 Malignant hyperthermia basics
+L8.4 Early signs of MH
+L8.5 MH treatment

@@ -1,0 +1,30 @@
+L1.1 Hemostasis and the cascade
+L1.2 Extrinsic and intrinsic pathways
+L1.3 Fibrinolysis and hemophilia
+L1.4 Coagulation modifier classes
+L1.5 Heparin
+L1.6 Enoxaparin and fondaparinux
+L1.7 Warfarin
+L1.8 Direct oral anticoagulants
+L1.9 Argatroban
+L1.10 Heparin-induced thrombocytopenia
+L1.11 Warfarin interactions
+L2.1 Antiplatelet purpose
+L2.2 Aspirin as antiplatelet
+L2.3 ADP receptor inhibitors
+L2.4 Cilostazol and vorapaxar
+L2.5 GP IIb/IIIa inhibitors
+L2.6 Alteplase
+L2.7 Thrombolytic contraindications
+L2.8 Thrombolytic monitoring
+L2.9 Antifibrinolytics
+L2.10 Desmopressin
+L3.1 Bleeding risk history
+L3.2 Baseline coagulation labs
+L3.3 Signs of bleeding
+L3.4 Subcutaneous anticoagulant technique
+L3.5 IV heparin administration
+L3.6 Oral anticoagulant administration
+L3.7 Anticoagulation outcomes
+L3.8 Bleeding precautions teaching
+L3.9 Warfarin teaching

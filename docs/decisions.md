@@ -2,6 +2,12 @@
 
 Newest first. Each entry records what we chose, the alternatives, and why.
 
+## 2026-12-02 · D446 Adult Health II knowledge units become 51 Library maps
+**Chose:** the course's knowledge-unit inventory (51 assigned Lewis and Lilley chapters, 369 lectures, 2,263 units) is converted into one map per chapter under `library/knowledge-spaces/courses/d446-adult-health-ii/<section>/`, following the course's seven sections. In each map a lecture is a section, a unit is a concept (a hand-written 2–6 word name as the label, the unit's full wording and its focus tag as the notes), and the unit prerequisites are the links. The teaching order is the lecture order, adjusted only where a prerequisite comes later. One link to a missing unit was dropped and 32 links already implied by others were removed. The maps were laid out by the app's own auto layout. The source (with the Study Notes document ids removed), the names and the converter are in `tools/d446/` so the maps can be rebuilt. Ids are `kst-d446-<book>-<chapter>`.
+**Why a course folder:** these maps follow a syllabus (chapter by chapter, in the course's sections), unlike the topic maps under `nursing/<body system>/`; mixing them would scatter a course across body-system folders and bury the topic maps.
+**Also:** Library folders holding more than 8 maps start collapsed (with a count) until opened; the sidebar remembers what the user opens or closes.
+**Not yet:** pedagogical rationale, glossaries and challenges for these maps. Because they're kept in a public repo, they're visible to anyone.
+
 ## 2026-12-01 · Knowledge Spaces' Present mode is a development preview
 **Chose:** Present mode in Knowledge Spaces is a development tool: it shows the designer how the presentation design behaves (sequence, sections, rationale, challenges and their placement, narration, auto-play) while the map is being built. It is not the production presentation. A separate **Present** tool will deliver the finished presentation, and a **Compile** tool will generate a stand-alone presentation exportable as a web page or other formats.
 **Implications:** design-facing extras in Present mode (rationale callouts, the map view toggle, development toggles) don't need to be production-polished. Presentation behavior that the production tools will need (challenge placement, narration and auto-play settings, the slide sequence) should stay as data on the space or in clearly separable code, so Present and Compile can reuse it instead of reimplementing it.

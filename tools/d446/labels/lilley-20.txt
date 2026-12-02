@@ -1,0 +1,28 @@
+L1.1 Nicotinic versus muscarinic receptors
+L1.2 PNS versus SNS anatomy
+L1.3 Direct-acting cholinergics
+L1.4 Cholinesterase inhibitors
+L1.5 Muscarinic effects
+L2.1 Bethanechol
+L2.2 Pilocarpine, carbachol, cevimeline
+L2.3 Pyridostigmine
+L2.4 Edrophonium and physostigmine
+L2.5 Cholinergic contraindications
+L2.6 Mechanical obstruction warning
+L3.1 Cholinergic adverse effects
+L3.2 Cholinergic toxicity (SLUDGE)
+L3.3 Cholinergic crisis
+L3.4 What to report on cholinergics
+L3.5 Cholinergic interactions
+L4.1 Cholinesterase inhibitors for AD
+L4.2 Donepezil
+L4.3 Galantamine, rivastigmine, memantine
+L4.4 Anti-amyloid antibodies
+L4.5 Ginkgo biloba
+L4.6 AD drug teaching
+L5.1 Cholinergic baseline assessment
+L5.2 Giving cholinergic drugs
+L5.3 Fall prevention on cholinergics
+L5.4 Cholinergic outcomes
+L5.5 Supporting families in AD
+L5.6 Case: donepezil teaching

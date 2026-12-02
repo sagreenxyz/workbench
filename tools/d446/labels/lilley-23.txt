@@ -1,0 +1,30 @@
+L1.1 Angina defined
+L1.2 Types of angina
+L1.3 Antianginal strategies
+L1.4 Nitrate mechanism
+L1.5 Sublingual nitroglycerin use
+L1.6 Nitrate ointment and patch
+L1.7 IV and oral nitrates
+L1.8 Nitrate adverse effects
+L1.9 Nitrate tolerance
+L1.10 Nitrates and PDE-5 inhibitors
+L2.1 Beta blockers for angina
+L2.2 Beta blocker choices
+L2.3 Beta blocker adverse effects
+L2.4 Masked hypoglycemia
+L2.5 Hold parameters and tapering
+L2.6 CCB classes
+L2.7 CCBs for vasospastic angina
+L2.8 CCB adverse effects
+L2.9 CCB interactions
+L2.10 Ranolazine
+L3.1 Chest pain assessment
+L3.2 Screening before nitrates
+L3.3 Checks before BBs and CCBs
+L3.4 Giving nitrates safely
+L3.5 Nitrates and defibrillation
+L3.6 Angina diary and NTG supply
+L3.7 Patch and isosorbide teaching
+L3.8 BB and CCB teaching
+L3.9 Lifestyle and safety teaching
+L3.10 Antianginal outcomes

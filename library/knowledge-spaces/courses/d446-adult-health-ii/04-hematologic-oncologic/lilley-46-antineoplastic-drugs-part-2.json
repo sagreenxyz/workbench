@@ -1,0 +1,465 @@
+{
+  "format": "workbench-knowledge-space",
+  "version": 1,
+  "space": {
+    "id": "kst-d446-lilley-46",
+    "title": "Lilley Ch 46: Antineoplastic Drugs Part 2: Cell Cycle-Nonspecific and Miscellaneous Drugs",
+    "description": "D446 Adult Health II, Section 4: Hematologic/Oncologic. The knowledge units for Lilley chapter 46, Antineoplastic Drugs Part 2: Cell Cycle-Nonspecific and Miscellaneous Drugs, in 7 lectures (the sections of this map, in the order of the Lilley Study Notes). Each concept's notes give the unit's full wording.",
+    "groups": [
+      {
+        "id": "l1",
+        "label": "Cell cycle–nonspecific drugs: alkylating agents"
+      },
+      {
+        "id": "l2",
+        "label": "Alkylating drug profiles, toxicities and interactions"
+      },
+      {
+        "id": "l3",
+        "label": "Cytotoxic antibiotics (antitumor antibiotics)"
+      },
+      {
+        "id": "l4",
+        "label": "Miscellaneous antineoplastics"
+      },
+      {
+        "id": "l5",
+        "label": "Hormonal antineoplastics"
+      },
+      {
+        "id": "l6",
+        "label": "Extravasation and safe handling of chemotherapy"
+      },
+      {
+        "id": "l7",
+        "label": "Nursing assessment, monitoring and patient teaching"
+      }
+    ],
+    "items": [
+      {
+        "id": "l1-1",
+        "label": "Cell cycle-nonspecific drugs",
+        "group": "l1",
+        "notes": "Cell cycle-nonspecific drugs kill dividing and resting cells: useful for slow-growing tumors\n\nFocus: Concept",
+        "x": 40,
+        "y": 76
+      },
+      {
+        "id": "l1-2",
+        "label": "How alkylation works",
+        "group": "l1",
+        "notes": "Alkylation: covalent DNA bonds and cross-links block replication; mechlorethamine is the prototype\n\nFocus: Mechanism",
+        "x": 281,
+        "y": 85
+      },
+      {
+        "id": "l1-3",
+        "label": "Alkylating agent classes",
+        "group": "l1",
+        "notes": "Nitrogen mustards, nitrosoureas (cross into brain), miscellaneous (platinum, busulfan, temozolomide)\n\nFocus: Classes",
+        "x": 527,
+        "y": 85
+      },
+      {
+        "id": "l1-4",
+        "label": "Cisplatin-carboplatin mix-ups",
+        "group": "l1",
+        "notes": "Cisplatin and carboplatin look-alike names: fatal overdoses; double-check orders\n\nFocus: Safety",
+        "x": 786,
+        "y": 76
+      },
+      {
+        "id": "l2-1",
+        "label": "Cisplatin toxicity",
+        "group": "l2",
+        "notes": "Nephrotoxicity (dose-limiting), ototoxicity, neuropathy, severe emesis; IV hydration, amifostine; no aluminum needles\n\nFocus: Cisplatin",
+        "x": 800,
+        "y": 659
+      },
+      {
+        "id": "l2-2",
+        "label": "Carboplatin",
+        "group": "l2",
+        "notes": "Less kidney and nerve damage, more marrow suppression\n\nFocus: Carboplatin",
+        "x": 1058,
+        "y": 536
+      },
+      {
+        "id": "l2-3",
+        "label": "Cyclophosphamide",
+        "group": "l2",
+        "notes": "Prodrug for cancers, transplant, rheumatoid disease; hemorrhagic cystitis: fluids 3 L/day, void often, check urine\n\nFocus: Cyclophosphamide",
+        "x": 792,
+        "y": 536
+      },
+      {
+        "id": "l2-4",
+        "label": "Busulfan and mechlorethamine",
+        "group": "l2",
+        "notes": "Signature toxicities: busulfan pulmonary fibrosis; mechlorethamine strong vesicant\n\nFocus: Toxicity",
+        "x": 798,
+        "y": 589
+      },
+      {
+        "id": "l2-5",
+        "label": "Alkylating agent interactions",
+        "group": "l2",
+        "notes": "Cisplatin + aminoglycosides → kidney failure; additive marrow suppression\n\nFocus: Interactions",
+        "x": 1044,
+        "y": 589
+      },
+      {
+        "id": "l2-6",
+        "label": "Case: cisplatin ototoxicity",
+        "group": "l2",
+        "notes": "Case W.S.: tinnitus and dizziness on cisplatin = ototoxicity: stop and report\n\nFocus: Application",
+        "x": 1014,
+        "y": 659
+      },
+      {
+        "id": "l3-1",
+        "label": "Antitumor antibiotic mechanisms",
+        "group": "l3",
+        "notes": "Intercalate DNA, inhibit topoisomerase II, generate free radicals; anthracyclines (-rubicin), bleomycin (cycle-specific)\n\nFocus: Mechanism",
+        "x": 286,
+        "y": 194
+      },
+      {
+        "id": "l3-2",
+        "label": "Anthracycline cardiotoxicity",
+        "group": "l3",
+        "notes": "Cumulative cardiotoxicity: track lifetime dose, ejection fraction, dexrazoxane; severe vesicant, central line\n\nFocus: Doxorubicin",
+        "x": 515,
+        "y": 264
+      },
+      {
+        "id": "l3-3",
+        "label": "Bleomycin and other antibiotics",
+        "group": "l3",
+        "notes": "Bleomycin pulmonary fibrosis (baseline PFTs); mitomycin, mitoxantrone, dactinomycin toxicities\n\nFocus: Toxicity",
+        "x": 538,
+        "y": 194
+      },
+      {
+        "id": "l3-4",
+        "label": "Cardiac monitoring",
+        "group": "l3",
+        "notes": "Heart: sounds, BP, pulse, dyspnea; report 2 lb/day or 5 lb/week gain\n\nFocus: Monitoring",
+        "x": 792,
+        "y": 211
+      },
+      {
+        "id": "l3-5",
+        "label": "Antitumor antibiotic safety",
+        "group": "l3",
+        "notes": "Digoxin level interactions; never say just 'rubicin'\n\nFocus: Safety",
+        "x": 769,
+        "y": 264
+      },
+      {
+        "id": "l4-1",
+        "label": "Hydroxyurea",
+        "group": "l4",
+        "notes": "Oral S-phase inhibitor for CML; hold for platelets < 100,000 or WBC < 2,000\n\nFocus: Hydroxyurea",
+        "x": 307,
+        "y": 553
+      },
+      {
+        "id": "l4-2",
+        "label": "Imatinib and other TKIs",
+        "group": "l4",
+        "notes": "Oral BCR-ABL TKI for CML; fluid retention, CYP450 interactions; ceritinib QTc and empty-stomach dosing\n\nFocus: Imatinib",
+        "x": 275,
+        "y": 606
+      },
+      {
+        "id": "l4-3",
+        "label": "Bevacizumab",
+        "group": "l4",
+        "notes": "Anti-VEGF: HTN, DVT, GI perforation, proteinuria, poor wound healing; infusion rate calculation\n\nFocus: Bevacizumab",
+        "x": 305,
+        "y": 659
+      },
+      {
+        "id": "l4-4",
+        "label": "Other miscellaneous antineoplastics",
+        "group": "l4",
+        "notes": "Sipuleucel-T, mitotane (adrenal insufficiency, CNS depression), octreotide for carcinoid\n\nFocus: Other",
+        "x": 283,
+        "y": 712
+      },
+      {
+        "id": "l5-1",
+        "label": "Hormonal therapy for breast cancer",
+        "group": "l5",
+        "notes": "Hormone-receptor-positive tumors only: SERMs (tamoxifen), aromatase inhibitors, fulvestrant, progestins, androgens\n\nFocus: Breast",
+        "x": 259,
+        "y": 365
+      },
+      {
+        "id": "l5-2",
+        "label": "Hormonal therapy for prostate cancer",
+        "group": "l5",
+        "notes": "Antiandrogens (bicalutamide), GnRH agonists (leuprolide: first-week flare)\n\nFocus: Prostate",
+        "x": 281,
+        "y": 435
+      },
+      {
+        "id": "l5-3",
+        "label": "Hormonal therapy nursing care",
+        "group": "l5",
+        "notes": "Menopausal and mood symptoms, edema, cardiac history; body image; contraception and fertility\n\nFocus: Nursing",
+        "x": 521,
+        "y": 400
+      },
+      {
+        "id": "l6-1",
+        "label": "Infiltration versus extravasation",
+        "group": "l6",
+        "notes": "Infiltration vs extravasation; signs: pain, redness, swelling, slowed infusion, no blood return; severe vesicants\n\nFocus: Recognition",
+        "x": 797,
+        "y": 365
+      },
+      {
+        "id": "l6-2",
+        "label": "Extravasation response steps",
+        "group": "l6",
+        "notes": "Stop, leave cannula, aspirate, antidote, heat or cold per drug, elevate, mark, notify, document\n\nFocus: Response",
+        "x": 1021,
+        "y": 365
+      },
+      {
+        "id": "l6-3",
+        "label": "Extravasation antidotes",
+        "group": "l6",
+        "notes": "Mechlorethamine: sodium thiosulfate + cold; anthracyclines: dexrazoxane + cold; vinca/etoposide: hyaluronidase + warm\n\nFocus: Antidotes",
+        "x": 1264,
+        "y": 378
+      },
+      {
+        "id": "l6-4",
+        "label": "Safe handling and spills",
+        "group": "l6",
+        "notes": "Handler PPE (gown, double gloves); spill kit never paper towels; body fluids hazardous ~48 h\n\nFocus: Safety",
+        "x": 1021,
+        "y": 435
+      },
+      {
+        "id": "l6-5",
+        "label": "Case: chemotherapy spill",
+        "group": "l6",
+        "notes": "Case W.S. spill: wash skin, contain with spill kit, report exposure\n\nFocus: Application",
+        "x": 1258,
+        "y": 431
+      },
+      {
+        "id": "l7-1",
+        "label": "Antineoplastic baseline assessment",
+        "group": "l7",
+        "notes": "History, BSA measurements, exam, labs; drug-specific baselines (hearing, PFTs, ejection fraction, urine, ECG)\n\nFocus: Baseline",
+        "x": 1022,
+        "y": 112
+      },
+      {
+        "id": "l7-2",
+        "label": "Danger counts and nadir",
+        "group": "l7",
+        "notes": "WBC < 2,000 and ANC < 500 danger; nadir 10–28 days, earlier with each course\n\nFocus: Monitoring",
+        "x": 1260,
+        "y": 76
+      },
+      {
+        "id": "l7-3",
+        "label": "Monitoring during infusion",
+        "group": "l7",
+        "notes": "During infusion: VS, I&O, hearing, neuropathy, IV site\n\nFocus: Monitoring",
+        "x": 1254,
+        "y": 129
+      },
+      {
+        "id": "l7-4",
+        "label": "What to report on chemotherapy",
+        "group": "l7",
+        "notes": "Report fever ≥ 38°C, mouth sores, bleeding, prolonged GI symptoms, chest pain, weight gain\n\nFocus: Teaching",
+        "x": 1499,
+        "y": 76
+      },
+      {
+        "id": "l7-5",
+        "label": "Self-care teaching",
+        "group": "l7",
+        "notes": "Avoid aspirin/ibuprofen, fluids 3 L/day, diarrhea and constipation care, daily weights, alopecia planning\n\nFocus: Teaching",
+        "x": 1688,
+        "y": 85
+      }
+    ],
+    "edges": [
+      {
+        "from": "l1-1",
+        "to": "l1-2"
+      },
+      {
+        "from": "l1-1",
+        "to": "l3-1"
+      },
+      {
+        "from": "l1-1",
+        "to": "l4-1"
+      },
+      {
+        "from": "l1-1",
+        "to": "l4-2"
+      },
+      {
+        "from": "l1-1",
+        "to": "l4-3"
+      },
+      {
+        "from": "l1-1",
+        "to": "l4-4"
+      },
+      {
+        "from": "l1-1",
+        "to": "l5-1"
+      },
+      {
+        "from": "l1-1",
+        "to": "l5-2"
+      },
+      {
+        "from": "l1-2",
+        "to": "l1-3"
+      },
+      {
+        "from": "l1-3",
+        "to": "l1-4"
+      },
+      {
+        "from": "l1-3",
+        "to": "l2-1"
+      },
+      {
+        "from": "l1-3",
+        "to": "l2-3"
+      },
+      {
+        "from": "l1-3",
+        "to": "l2-4"
+      },
+      {
+        "from": "l2-1",
+        "to": "l2-2"
+      },
+      {
+        "from": "l2-1",
+        "to": "l2-5"
+      },
+      {
+        "from": "l2-1",
+        "to": "l2-6"
+      },
+      {
+        "from": "l2-1",
+        "to": "l7-1"
+      },
+      {
+        "from": "l3-1",
+        "to": "l3-2"
+      },
+      {
+        "from": "l3-1",
+        "to": "l3-3"
+      },
+      {
+        "from": "l3-2",
+        "to": "l3-4"
+      },
+      {
+        "from": "l3-2",
+        "to": "l3-5"
+      },
+      {
+        "from": "l3-2",
+        "to": "l6-1"
+      },
+      {
+        "from": "l3-2",
+        "to": "l7-1"
+      },
+      {
+        "from": "l5-1",
+        "to": "l5-3"
+      },
+      {
+        "from": "l5-2",
+        "to": "l5-3"
+      },
+      {
+        "from": "l6-1",
+        "to": "l6-2"
+      },
+      {
+        "from": "l6-1",
+        "to": "l6-4"
+      },
+      {
+        "from": "l6-2",
+        "to": "l6-3"
+      },
+      {
+        "from": "l6-4",
+        "to": "l6-5"
+      },
+      {
+        "from": "l7-1",
+        "to": "l7-2"
+      },
+      {
+        "from": "l7-1",
+        "to": "l7-3"
+      },
+      {
+        "from": "l7-2",
+        "to": "l7-4"
+      },
+      {
+        "from": "l7-4",
+        "to": "l7-5"
+      }
+    ],
+    "sequence": [
+      "l1-1",
+      "l1-2",
+      "l1-3",
+      "l1-4",
+      "l2-1",
+      "l2-2",
+      "l2-3",
+      "l2-4",
+      "l2-5",
+      "l2-6",
+      "l3-1",
+      "l3-2",
+      "l3-3",
+      "l3-4",
+      "l3-5",
+      "l4-1",
+      "l4-2",
+      "l4-3",
+      "l4-4",
+      "l5-1",
+      "l5-2",
+      "l5-3",
+      "l6-1",
+      "l6-2",
+      "l6-3",
+      "l6-4",
+      "l6-5",
+      "l7-1",
+      "l7-2",
+      "l7-3",
+      "l7-4",
+      "l7-5"
+    ]
+  }
+}

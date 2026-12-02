@@ -37,6 +37,8 @@ class KnowledgeSpaceApp {
   private localFolder: LocalFolder | null = null;
   /** Folded sidebar sections and folders ("section:library", "lib:nursing/endocrine"…). */
   private collapsed = new Set<string>();
+  /** Big folders the user has opened (they start collapsed). */
+  private opened = new Set<string>();
   private restoring = false;
   private status: { size: StatusItem; states: StatusItem; mode: StatusItem };
 
@@ -71,6 +73,7 @@ class KnowledgeSpaceApp {
       },
     });
     this.collapsed = new Set(ctx.storage.get<string[]>("sidebarCollapsed", []));
+    this.opened = new Set(ctx.storage.get<string[]>("sidebarOpened", []));
     this.store.onChange(() => {
       this.renderList();
       this.renderLibrary();
@@ -169,6 +172,25 @@ class KnowledgeSpaceApp {
     this.ctx.storage.set("sidebarCollapsed", [...this.collapsed]);
   }
 
+  /** Big folders start collapsed until opened; after that the user's choice is remembered. */
+  private static readonly AUTO_COLLAPSE = 8;
+  private folderCollapsed(key: string, count: number): boolean {
+    if (this.collapsed.has(key)) return true;
+    return count > KnowledgeSpaceApp.AUTO_COLLAPSE && !this.opened.has(key);
+  }
+
+  private toggleFolder(key: string, count: number): void {
+    if (this.folderCollapsed(key, count)) {
+      this.collapsed.delete(key);
+      if (count > KnowledgeSpaceApp.AUTO_COLLAPSE) this.opened.add(key);
+    } else {
+      this.collapsed.add(key);
+      this.opened.delete(key);
+    }
+    this.ctx.storage.set("sidebarCollapsed", [...this.collapsed]);
+    this.ctx.storage.set("sidebarOpened", [...this.opened]);
+  }
+
   /** A foldable sidebar section heading. */
   private sectionHeader(key: string, label: string, tooltip?: string): HTMLElement {
     const head = document.createElement("button");
@@ -201,6 +223,11 @@ class KnowledgeSpaceApp {
     tree.className = "ks-tree";
     tree.setAttribute("role", "tree");
     const shown = new Set<string>();
+    const counts = new Map<string, number>();
+    for (const e of entries) e.folders.forEach((_, d) => {
+      const path = e.folders.slice(0, d + 1).join("/");
+      counts.set(path, (counts.get(path) ?? 0) + 1);
+    });
     for (const e of entries) {
       // Folder rows for any folders not shown yet.
       let hidden = false;
@@ -212,17 +239,25 @@ class KnowledgeSpaceApp {
           const row = document.createElement("button");
           row.className = "ks-tree-folder";
           row.style.paddingLeft = `${14 + depth * 14}px`;
-          const open = !this.collapsed.has(key);
+          const count = counts.get(path) ?? 0;
+          const open = !this.folderCollapsed(key, count);
           row.setAttribute("aria-expanded", String(open));
           row.append(iconEl(open ? icons.chevronDown : icons.chevronRight, "icon"), iconEl(open ? icons.folderOpen : icons.folder, "icon"), document.createTextNode(name));
+          if (!open) {
+            const n = document.createElement("span");
+            n.className = "ks-tree-count";
+            n.textContent = String(count);
+            row.append(n);
+          }
+          row.title = `${count} map${count === 1 ? "" : "s"}`;
           row.addEventListener("click", () => {
-            this.toggleCollapsed(key);
+            this.toggleFolder(key, count);
             if (prefix === "lib") this.renderLibrary();
             else this.renderFolder();
           });
           tree.append(row);
         }
-        if (this.collapsed.has(key)) hidden = true;
+        if (this.folderCollapsed(key, counts.get(path) ?? 0)) hidden = true;
       });
       if (hidden) continue;
       const state = this.entryState(e);

@@ -1,0 +1,1104 @@
+{
+  "format": "workbench-knowledge-space",
+  "version": 1,
+  "space": {
+    "id": "kst-d446-lewis-38",
+    "title": "Lewis Ch 38: Heart Failure",
+    "description": "D446 Adult Health II, Section 2: Cardiovascular. The knowledge units for Lewis chapter 38, Heart Failure, in 15 lectures (the sections of this map, in the order of the Lewis Study Notes). Each concept's notes give the unit's full wording.",
+    "groups": [
+      {
+        "id": "l1",
+        "label": "Overview and Causes"
+      },
+      {
+        "id": "l2",
+        "label": "Types of HF"
+      },
+      {
+        "id": "l3",
+        "label": "Compensatory Mechanisms"
+      },
+      {
+        "id": "l4",
+        "label": "Classification and ADHF"
+      },
+      {
+        "id": "l5",
+        "label": "Chronic HF Manifestations"
+      },
+      {
+        "id": "l6",
+        "label": "Complications"
+      },
+      {
+        "id": "l7",
+        "label": "Diagnostics"
+      },
+      {
+        "id": "l8",
+        "label": "ADHF Care"
+      },
+      {
+        "id": "l9",
+        "label": "ADHF Drug Therapy"
+      },
+      {
+        "id": "l10",
+        "label": "Chronic HFrEF Drugs"
+      },
+      {
+        "id": "l11",
+        "label": "Chronic HF Care, Devices and Nutrition"
+      },
+      {
+        "id": "l12",
+        "label": "Nursing Management"
+      },
+      {
+        "id": "l13",
+        "label": "Intra-Aortic Balloon Pump"
+      },
+      {
+        "id": "l14",
+        "label": "End-Stage and Palliative Care"
+      },
+      {
+        "id": "l15",
+        "label": "VADs, Transplant and Case Study"
+      }
+    ],
+    "items": [
+      {
+        "id": "l1-1",
+        "label": "Heart failure defined",
+        "group": "l1",
+        "notes": "Heart failure is a syndrome in which the heart can't pump enough blood for tissue O2 needs, causing poor perfusion, impaired gas exchange, fluid imbalance and lower function.\n\nFocus: Overview",
+        "x": 40,
+        "y": 1082
+      },
+      {
+        "id": "l1-2",
+        "label": "LVEF and HF",
+        "group": "l1",
+        "notes": "LVEF is the percentage of end-diastolic volume ejected; HF is a defect in systolic function (HFrEF) and/or diastolic filling (HFpEF).\n\nFocus: Overview",
+        "x": 276,
+        "y": 1135
+      },
+      {
+        "id": "l1-3",
+        "label": "Primary causes of HF",
+        "group": "l1",
+        "notes": "Hypertension and CAD are the primary causes; others are cardiomyopathy, valve disease, congenital defects, myocarditis, dysrhythmias, toxins (alcohol, chemotherapy). Anything that disturbs preload, afterload, contractility or HR can cause HF.\n\nFocus: Causes",
+        "x": 249,
+        "y": 1082
+      },
+      {
+        "id": "l1-4",
+        "label": "Precipitating causes",
+        "group": "l1",
+        "notes": "Precipitating causes raise workload and tip compensated HF into ADHF: infection, dysrhythmias (AF), anemia, fluid overload, PE, thyroid disease, sleep apnea, uncontrolled BP, and nonadherence to drugs or diet.\n\nFocus: Precipitants",
+        "x": 472,
+        "y": 1082
+      },
+      {
+        "id": "l2-1",
+        "label": "HFrEF",
+        "group": "l2",
+        "notes": "HFrEF (systolic): LV can't eject; LVEF usually under 40% (normal 55–65%; 41–49% is mildly reduced). Causes: MI, hypertension, cardiomyopathy, valve disease. Several therapies lower mortality.\n\nFocus: HFrEF",
+        "x": 516,
+        "y": 827
+      },
+      {
+        "id": "l2-2",
+        "label": "Left-sided backward failure",
+        "group": "l2",
+        "notes": "LV failure backs blood into the LA and pulmonary veins; high capillary pressure pushes fluid into the interstitium and then alveoli once lymphatics are overwhelmed: pulmonary congestion and edema.\n\nFocus: HFrEF",
+        "x": 688,
+        "y": 827
+      },
+      {
+        "id": "l2-3",
+        "label": "HFpEF",
+        "group": "l2",
+        "notes": "HFpEF (diastolic): a stiff LV can't relax and fill; about half of HF, mainly from hypertension (also older age, women, diabetes, obesity). Diagnosis needs HF signs, normal LVEF and diastolic dysfunction on echo.\n\nFocus: HFpEF",
+        "x": 515,
+        "y": 880
+      },
+      {
+        "id": "l2-4",
+        "label": "Right-sided HF",
+        "group": "l2",
+        "notes": "Right-sided HF backs fluid into the body: JVD, peripheral edema, hepatomegaly, ascites, weight gain. Most common cause is left-sided HF; others are RV infarction, PE, cor pulmonale. Left = lungs, right = rest of the body.\n\nFocus: Right-sided",
+        "x": 965,
+        "y": 827
+      },
+      {
+        "id": "l2-5",
+        "label": "Biventricular failure",
+        "group": "l2",
+        "notes": "Biventricular failure combines congestion with low CO: hypotension, poor renal perfusion, poor exercise tolerance, dysrhythmias.\n\nFocus: Biventricular",
+        "x": 1184,
+        "y": 827
+      },
+      {
+        "id": "l3-1",
+        "label": "RAAS activation in HF",
+        "group": "l3",
+        "notes": "Low renal perfusion activates RAAS: angiotensin II constricts vessels and retains Na and water; aldosterone retains Na, wastes K and causes myocardial fibrosis.\n\nFocus: Neurohormonal",
+        "x": 248,
+        "y": 726
+      },
+      {
+        "id": "l3-2",
+        "label": "ADH and the SNS in HF",
+        "group": "l3",
+        "notes": "ADH raises water reabsorption (congestion, hyponatremia); the SNS raises HR and contractility but chronically raises O2 demand on a weak heart.\n\nFocus: Neurohormonal",
+        "x": 463,
+        "y": 673
+      },
+      {
+        "id": "l3-3",
+        "label": "Dilation and hypertrophy",
+        "group": "l3",
+        "notes": "Dilation (Frank-Starling) and hypertrophy help briefly but fail: overstretched fibers stop responding, thick muscle needs more O2 and becomes ischemic and dysrhythmic.\n\nFocus: Adaptation",
+        "x": 697,
+        "y": 673
+      },
+      {
+        "id": "l3-4",
+        "label": "Ventricular remodeling",
+        "group": "l3",
+        "notes": "Ventricular remodeling (spherical, fibrotic heart, falling EF) is driven by chronic RAAS/SNS, endothelin and cytokines; it is slowed by ACE inhibitors, ARNI, beta blockers, aldosterone antagonists and CRT.\n\nFocus: Remodeling",
+        "x": 940,
+        "y": 673
+      },
+      {
+        "id": "l3-5",
+        "label": "Natriuretic peptides",
+        "group": "l3",
+        "notes": "ANP and BNP (from stretched atria and ventricles) cause natriuresis, diuresis and vasodilation and inhibit renin, aldosterone and ADH; high BNP tracks fluid retention and mortality.\n\nFocus: Counterregulation",
+        "x": 473,
+        "y": 726
+      },
+      {
+        "id": "l3-6",
+        "label": "Compensated versus decompensated",
+        "group": "l3",
+        "notes": "Compensated HF: mechanisms still maintain adequate CO. Decompensated HF: they no longer can, and perfusion fails.\n\nFocus: Compensation",
+        "x": 1179,
+        "y": 691
+      },
+      {
+        "id": "l4-1",
+        "label": "HF stages and NYHA classes",
+        "group": "l4",
+        "notes": "ACC/AHA stages (A at risk, B structural disease without symptoms, C symptoms, D refractory) only move forward; NYHA classes I–IV describe activity limitation and can improve.\n\nFocus: Classification",
+        "x": 250,
+        "y": 230
+      },
+      {
+        "id": "l4-2",
+        "label": "Acute decompensated HF",
+        "group": "l4",
+        "notes": "ADHF is a sudden worsening of HF symptoms needing rapid escalation and admission, the most common cause of hospitalization in older Americans.\n\nFocus: ADHF",
+        "x": 1407,
+        "y": 247
+      },
+      {
+        "id": "l4-3",
+        "label": "Lung fluid progression",
+        "group": "l4",
+        "notes": "Lung fluid progresses from lymphatic compensation to interstitial then alveolar edema (falling PaO2, rising PaCO2, respiratory acidosis).\n\nFocus: Pulmonary edema",
+        "x": 1657,
+        "y": 247
+      },
+      {
+        "id": "l4-4",
+        "label": "Pulmonary edema signs",
+        "group": "l4",
+        "notes": "Pulmonary edema: dyspnea, orthopnea, PND, RR >30, accessory muscles, frothy pink sputum, crackles and wheezes, tachycardia with S3/S4, cool pale skin; hypotension signals severe LV dysfunction or shock. Absent crackles don't rule out ADHF.\n\nFocus: Pulmonary edema",
+        "x": 1885,
+        "y": 247
+      },
+      {
+        "id": "l4-5",
+        "label": "ADHF hemodynamic profiles",
+        "group": "l4",
+        "notes": "ADHF profiles: warm-wet (congested, perfusing; most common), warm-dry, cold-dry (low CO, hypotension) and cold-wet (congested and poorly perfused: confusion, low urine output, shock).\n\nFocus: Profiles",
+        "x": 2122,
+        "y": 230
+      },
+      {
+        "id": "l5-1",
+        "label": "Left- and right-sided signs",
+        "group": "l5",
+        "notes": "Left-sided signs: S3/S4, crackles, displaced PMI, pulsus alternans, dry cough, confusion. Right-sided signs: JVD, dependent edema, ascites, hepatomegaly, RUQ pain, anorexia, weight gain.\n\nFocus: Manifestations",
+        "x": 1162,
+        "y": 1082
+      },
+      {
+        "id": "l5-2",
+        "label": "Dyspnea, orthopnea and PND",
+        "group": "l5",
+        "notes": "Dyspnea is the most common symptom; orthopnea (ask how many pillows), PND, chronic dry cough (rule out ACE inhibitor cough), fatigue (early), tachycardia, palpitations (AF most common).\n\nFocus: Symptoms",
+        "x": 1411,
+        "y": 1082
+      },
+      {
+        "id": "l5-3",
+        "label": "Edema and weight gain",
+        "group": "l5",
+        "notes": "Edema in dependent areas (sacral and scrotal if in bed); not all edema is HF. Weight is the most reliable sign of fluid change; cardiac cachexia can hide behind edema.\n\nFocus: Signs",
+        "x": 1416,
+        "y": 1152
+      },
+      {
+        "id": "l5-4",
+        "label": "Other chronic HF signs",
+        "group": "l5",
+        "notes": "Nocturia (renal perfusion improves supine), cool mottled skin, dizziness or syncope (low CO, drug hypotension), confusion, sleep apnea, and depression in about 1 in 5 (doubles mortality; screen everyone).\n\nFocus: Other effects",
+        "x": 1656,
+        "y": 1091
+      },
+      {
+        "id": "l6-1",
+        "label": "Pleural effusion and hepatomegaly",
+        "group": "l6",
+        "notes": "Pleural effusion (pulmonary pressure) and hepatomegaly (systemic venous congestion leading to liver dysfunction and cirrhosis).\n\nFocus: Backward pressure",
+        "x": 1183,
+        "y": 502
+      },
+      {
+        "id": "l6-2",
+        "label": "Atrial fibrillation in HF",
+        "group": "l6",
+        "notes": "Atrial fibrillation loses atrial kick and forms atrial thrombi (stroke): anticoagulate and control rate. VT/VF cause sudden death; ICD for LVEF ≤35% with NYHA II–III.\n\nFocus: Dysrhythmias",
+        "x": 1660,
+        "y": 572
+      },
+      {
+        "id": "l6-3",
+        "label": "Ventricular dyssynchrony",
+        "group": "l6",
+        "notes": "Remodeling makes the ventricles contract out of sync; CRT (biventricular pacing) improves outcomes, often combined with an ICD.\n\nFocus: Dyssynchrony",
+        "x": 1165,
+        "y": 572
+      },
+      {
+        "id": "l6-4",
+        "label": "Cardiorenal syndrome",
+        "group": "l6",
+        "notes": "Cardiorenal syndrome: low CO lowers GFR (rising creatinine and BUN), and Na/water retention worsens both. Anemia (low erythropoietin) worsens HF in a vicious cycle. Trend renal labs during diuresis.\n\nFocus: Cardiorenal",
+        "x": 466,
+        "y": 572
+      },
+      {
+        "id": "l7-1",
+        "label": "HF diagnostic workup",
+        "group": "l7",
+        "notes": "Workup aims to confirm HF and find the cause: history and exam, labs (electrolytes, renal, liver, thyroid, CBC), chest x-ray (cardiomegaly, congestion), ECG, and echocardiogram (LVEF separates HFrEF from HFpEF; valves, walls).\n\nFocus: Diagnosis",
+        "x": 706,
+        "y": 1082
+      },
+      {
+        "id": "l7-2",
+        "label": "BNP in HF",
+        "group": "l7",
+        "notes": "BNP/NT-proBNP rise with the degree of LV failure; know the chronic baseline; also raised by PE, renal failure, ACS and nesiritide.\n\nFocus: BNP",
+        "x": 742,
+        "y": 1135
+      },
+      {
+        "id": "l7-3",
+        "label": "Stabilizing ADHF",
+        "group": "l7",
+        "notes": "ADHF care stabilizes breathing, volume and perfusion (high Fowler's, BiPAP, hourly VS and urine output, monitoring); chronic care slows progression with drugs, devices, self-management and palliative care.\n\nFocus: Management overview",
+        "x": 959,
+        "y": 1082
+      },
+      {
+        "id": "l8-1",
+        "label": "ADHF goals",
+        "group": "l8",
+        "notes": "ADHF goals: relieve symptoms and optimize volume; support oxygenation and perfusion; treat the cause; prevent complications and plan discharge.\n\nFocus: Goals",
+        "x": 1923,
+        "y": 774
+      },
+      {
+        "id": "l8-2",
+        "label": "Volume overload signs",
+        "group": "l8",
+        "notes": "Volume overload signs: edema, JVD, hepatojugular reflux, S3, crackles, hypoxia, worsening renal function. Stable patients: VS and SpO2 at least every 4 h, I&O, daily weights; unstable: continuous ECG, hourly VS and urine output, hemodynamic monitoring.\n\nFocus: Monitoring",
+        "x": 2115,
+        "y": 774
+      },
+      {
+        "id": "l8-3",
+        "label": "High Fowler's position",
+        "group": "l8",
+        "notes": "High Fowler's with legs dangling pools blood in the legs, reducing venous return and easing breathing.\n\nFocus: Positioning",
+        "x": 2356,
+        "y": 844
+      },
+      {
+        "id": "l8-4",
+        "label": "Hemodynamic monitoring in ADHF",
+        "group": "l8",
+        "notes": "A PA catheter measures CO and PAWP (LA filling pressure; may reach 30 in ADHF); therapy aims to raise CO and lower PAWP.\n\nFocus: Hemodynamics",
+        "x": 2337,
+        "y": 774
+      },
+      {
+        "id": "l8-5",
+        "label": "Oxygen and BiPAP",
+        "group": "l8",
+        "notes": "O2 for hypoxemia; BiPAP for severe pulmonary edema (improves oxygenation and lowers preload); intubate if that fails. Airway and oxygenation come first.\n\nFocus: Ventilation",
+        "x": 2613,
+        "y": 844
+      },
+      {
+        "id": "l8-6",
+        "label": "Ultrafiltration and support devices",
+        "group": "l8",
+        "notes": "Ultrafiltration when diuretics fail; dialysis with renal failure; IABP, VAD or ECMO for refractory HF or cardiogenic shock.\n\nFocus: Other therapies",
+        "x": 2828,
+        "y": 827
+      },
+      {
+        "id": "l9-1",
+        "label": "IV loop diuretics",
+        "group": "l9",
+        "notes": "IV loop diuretics are first line for volume overload (less preload and congestion); effective if urine output rises, symptoms ease and weight falls; monitor K and Mg.\n\nFocus: Diuretics",
+        "x": 2374,
+        "y": 945
+      },
+      {
+        "id": "l9-2",
+        "label": "IV vasodilators in ADHF",
+        "group": "l9",
+        "notes": "IV nitroglycerin (mainly venous, less preload; BP every 5–10 min) and nitroprusside (arterial and venous; ICU, arterial line, thiocyanate toxicity) only if not hypotensive.\n\nFocus: Vasodilators",
+        "x": 2597,
+        "y": 945
+      },
+      {
+        "id": "l9-3",
+        "label": "Nesiritide and morphine",
+        "group": "l9",
+        "notes": "Nesiritide (recombinant BNP) lowers PAWP and dyspnea but causes hypotension; morphine lowers preload, afterload and anxiety but risks respiratory depression. All ADHF vasodilators can drop BP.\n\nFocus: Vasodilators",
+        "x": 2834,
+        "y": 945
+      },
+      {
+        "id": "l9-4",
+        "label": "Positive inotropes",
+        "group": "l9",
+        "notes": "Short-term positive inotropes for low CO despite adequate volume: dopamine, dobutamine, milrinone (also vasodilates), digoxin; continuous cardiac monitoring, watch dysrhythmias and IV extravasation.\n\nFocus: Inotropes",
+        "x": 3084,
+        "y": 945
+      },
+      {
+        "id": "l10-1",
+        "label": "ACE inhibitors in HF",
+        "group": "l10",
+        "notes": "ACE inhibitors (first line) lower afterload and slow remodeling: hypotension, cough, hyperkalemia, angioedema, renal insufficiency. ARBs if ACE inhibitors aren't tolerated.\n\nFocus: RAAS blockade",
+        "x": 1183,
+        "y": 1253
+      },
+      {
+        "id": "l10-2",
+        "label": "ARNI",
+        "group": "l10",
+        "notes": "ARNI (sacubitril/valsartan): neprilysin inhibition raises natriuretic peptides while valsartan blocks angiotensin II; lowers death and admission in symptomatic HFrEF.\n\nFocus: RAAS blockade",
+        "x": 1470,
+        "y": 1253
+      },
+      {
+        "id": "l10-3",
+        "label": "Aldosterone antagonists",
+        "group": "l10",
+        "notes": "Spironolactone and eplerenone improve survival: monitor K and renal function, avoid high-K foods, watch gynecomastia.\n\nFocus: Aldosterone",
+        "x": 1412,
+        "y": 1306
+      },
+      {
+        "id": "l10-4",
+        "label": "Beta blockers in HFrEF",
+        "group": "l10",
+        "notes": "Only metoprolol succinate, bisoprolol and carvedilol lower HFrEF mortality: start low, increase every 2 weeks to the highest tolerated dose; watch worsening HF, hypotension, bradycardia.\n\nFocus: Beta blockers",
+        "x": 1174,
+        "y": 1306
+      },
+      {
+        "id": "l10-5",
+        "label": "Ivabradine and other add-ons",
+        "group": "l10",
+        "notes": "Ivabradine (HR ≥70 in sinus rhythm), hydralazine/isosorbide dinitrate (especially Black patients), SGLT2 inhibitors (dapagliflozin; lower CV death; watch dehydration and UTIs), digoxin (symptoms only; keep level under 0.9).\n\nFocus: Add-ons",
+        "x": 1424,
+        "y": 1359
+      },
+      {
+        "id": "l10-6",
+        "label": "Mortality-reducing drugs",
+        "group": "l10",
+        "notes": "Mortality-reducing HFrEF drugs: ACEI/ARB/ARNI, the three beta blockers, aldosterone antagonists, SGLT2 inhibitors, BiDil in Black patients. Diuretics and digoxin treat symptoms only.\n\nFocus: Summary",
+        "x": 1649,
+        "y": 1309
+      },
+      {
+        "id": "l11-1",
+        "label": "Chronic HF goals",
+        "group": "l11",
+        "notes": "Chronic HF goals: control symptoms, lower mortality and admissions, minimize side effects; treat the cause, maximize CO, protect target organs. O2 by pulse oximetry, rest periods, cardiac rehab.\n\nFocus: Goals",
+        "x": 1191,
+        "y": 401
+      },
+      {
+        "id": "l11-2",
+        "label": "Chronic diuretic therapy",
+        "group": "l11",
+        "notes": "Chronic diuretics at the lowest effective dose: loop (furosemide; low K, ototoxicity) or thiazide (milder; low K). Watch dehydration, hypotension, renal effects; resistance may need higher doses or combinations.\n\nFocus: Diuretics",
+        "x": 2595,
+        "y": 401
+      },
+      {
+        "id": "l11-3",
+        "label": "CRT and ICD",
+        "group": "l11",
+        "notes": "With LVEF ≤35% on optimal drugs: CRT adds an LV lead (via the coronary sinus) so both ventricles contract together; ICD prevents sudden death; often combined.\n\nFocus: Devices",
+        "x": 1920,
+        "y": 348
+      },
+      {
+        "id": "l11-4",
+        "label": "Remote HF monitoring",
+        "group": "l11",
+        "notes": "Remote monitoring of HR trends, HR variability, thoracic impedance (lung fluid) and implanted PA pressure sensors gives early warning of ADHF and cuts admissions.\n\nFocus: Remote monitoring",
+        "x": 2117,
+        "y": 348
+      },
+      {
+        "id": "l11-5",
+        "label": "Sodium restriction in HF",
+        "group": "l11",
+        "notes": "Sodium usually limited to 2 g/day: no added salt, avoid canned and processed foods, read labels; fluid restriction mainly in stage D.\n\nFocus: Nutrition",
+        "x": 1653,
+        "y": 401
+      },
+      {
+        "id": "l11-6",
+        "label": "Daily weights",
+        "group": "l11",
+        "notes": "Daily weights: same time before breakfast after voiding, same scale and clothes; call for a gain of 3 lb in 2 days or 3–5 lb in a week.\n\nFocus: Daily weights",
+        "x": 1918,
+        "y": 401
+      },
+      {
+        "id": "l12-1",
+        "label": "HF nursing assessment",
+        "group": "l12",
+        "notes": "Review every drug, especially OTC NSAIDs, decongestants and high-sodium products; assess history, Na intake, pillows, PND, edema, weight, JVD, S3, crackles, mental status and labs (Na, K, BUN, creatinine, BNP).\n\nFocus: Assessment",
+        "x": 1654,
+        "y": 673
+      },
+      {
+        "id": "l12-2",
+        "label": "HF care goals",
+        "group": "l12",
+        "notes": "Goals: fewer symptoms and less edema, better exercise tolerance, adherence to evidence-based drugs and devices, no complications. Treat stage A risk factors aggressively.\n\nFocus: Planning",
+        "x": 1917,
+        "y": 673
+      },
+      {
+        "id": "l12-3",
+        "label": "HF self-management",
+        "group": "l12",
+        "notes": "HF is progressive; plans center on quality of life; control depends on self-management (weights, diet, exercise, recognizing decompensation, drugs); address precipitants; avoid fragmented care; build support.\n\nFocus: Principles",
+        "x": 2121,
+        "y": 673
+      },
+      {
+        "id": "l12-4",
+        "label": "HF drug teaching",
+        "group": "l12",
+        "notes": "Teach drug actions and toxicity, full-minute pulse, when to hold beta blockers and digoxin, signs of low or high K; telehealth scales and cuffs allow early adjustments; exercise tailored to the patient.\n\nFocus: Teaching",
+        "x": 2371,
+        "y": 673
+      },
+      {
+        "id": "l12-5",
+        "label": "When to call the provider",
+        "group": "l12",
+        "notes": "Call the provider for the weight gain threshold, breathlessness with activity or lying flat, night dyspnea, dry cough lying down, swelling, dizziness or fainting, or face swelling on ACE inhibitors. Screen cognition and involve caregivers.\n\nFocus: Teaching",
+        "x": 2592,
+        "y": 673
+      },
+      {
+        "id": "l13-1",
+        "label": "Mechanical circulatory support",
+        "group": "l13",
+        "notes": "Mechanical circulatory support lowers cardiac work and raises perfusion when drugs aren't enough: short term (IABP, ECMO) or long term (VADs) as a bridge or destination therapy.\n\nFocus: MCS",
+        "x": 3069,
+        "y": 230
+      },
+      {
+        "id": "l13-2",
+        "label": "IABP placement",
+        "group": "l13",
+        "notes": "The IABP balloon sits in the descending thoracic aorta (below the left subclavian, above the renal arteries), inserted via the femoral artery and filled with helium.\n\nFocus: IABP setup",
+        "x": 3322,
+        "y": 239
+      },
+      {
+        "id": "l13-3",
+        "label": "Counterpulsation timing",
+        "group": "l13",
+        "notes": "It inflates at the start of diastole (dicrotic notch) and deflates just before systole. Inflation raises diastolic and coronary perfusion pressure; deflation lowers afterload and O2 demand and raises SV. Inflate feeds the coronaries; deflate unloads the LV.\n\nFocus: Counterpulsation",
+        "x": 3531,
+        "y": 239
+      },
+      {
+        "id": "l13-4",
+        "label": "IABP indications",
+        "group": "l13",
+        "notes": "Indications: cardiogenic shock, MI complications (VSD, mitral dysfunction), refractory angina, bridge to transplant, high-risk procedures. Contraindications: aortic insufficiency or aneurysm, severe PVD, coagulopathy, irreversible brain damage.\n\nFocus: Indications",
+        "x": 3760,
+        "y": 239
+      },
+      {
+        "id": "l13-5",
+        "label": "IABP nursing care",
+        "group": "l13",
+        "notes": "Check perfusion to all limbs and hourly urine output (a displaced balloon can occlude renal or left subclavian arteries); HOB ≤45°, don't flex the cannulated hip; watch for balloon leak (blood in the catheter), bleeding, low platelets, infection and VTE.\n\nFocus: Complications",
+        "x": 3941,
+        "y": 239
+      },
+      {
+        "id": "l13-6",
+        "label": "IABP weaning",
+        "group": "l13",
+        "notes": "Wean 1:1 → 1:2 → 1:3, and keep pumping until removal to prevent clots on the catheter. Improper timing raises afterload and O2 demand.\n\nFocus: Weaning",
+        "x": 4132,
+        "y": 239
+      },
+      {
+        "id": "l14-1",
+        "label": "Stage D options",
+        "group": "l14",
+        "notes": "Stage D options: chronic inotropes, mechanical circulatory support (bridge or destination therapy), palliative care and hospice (with ICD deactivation), transplant. Repeated ADHF admissions predict end stage.\n\nFocus: Stage D",
+        "x": 486,
+        "y": 981
+      },
+      {
+        "id": "l14-2",
+        "label": "Palliative care in HF",
+        "group": "l14",
+        "notes": "Palliative care can start early alongside life-prolonging therapy: aggressive symptom management, avoiding futile treatment, emotional and spiritual support, recognizing hospice readiness.\n\nFocus: Palliative care",
+        "x": 713,
+        "y": 981
+      },
+      {
+        "id": "l14-3",
+        "label": "Hospice in HF",
+        "group": "l14",
+        "notes": "Hospice: life expectancy ≤6 months, optimal treatment given, NYHA IV. Barriers: hard-to-predict prognosis, reluctance to accept DNR, not seeing HF as terminal.\n\nFocus: Hospice",
+        "x": 968,
+        "y": 981
+      },
+      {
+        "id": "l14-4",
+        "label": "Decisional capacity",
+        "group": "l14",
+        "notes": "Decisional capacity needs understanding, deliberation, free choice and communication; consistent yes/no answers may suffice. Test capacity rather than assume it's absent; next of kin decide only if the patient can't.\n\nFocus: Ethics",
+        "x": 1184,
+        "y": 981
+      },
+      {
+        "id": "l15-1",
+        "label": "Ventricular assist devices",
+        "group": "l15",
+        "notes": "A VAD diverts blood from the LA or LV through a pump to the aorta; more mobile than an IABP. Indications: failure to wean from bypass, post-cardiotomy shock, bridge to recovery or transplant, NYHA IV despite therapy.\n\nFocus: VAD",
+        "x": 3291,
+        "y": 129
+      },
+      {
+        "id": "l15-2",
+        "label": "Total artificial heart",
+        "group": "l15",
+        "notes": "The total artificial heart bridges to or replaces transplant (no immunosuppression, but infection, thrombus, stroke and lifelong anticoagulation).\n\nFocus: VAD",
+        "x": 3545,
+        "y": 76
+      },
+      {
+        "id": "l15-3",
+        "label": "MCS nursing care",
+        "group": "l15",
+        "notes": "MCS nursing: frequent hemodynamic and perfusion checks; watch bleeding, tamponade, ventricular failure, infection, dysrhythmias, renal failure, hemolysis, VTE; home VAD patients need equipment teaching and a caregiver always present.\n\nFocus: MCS nursing",
+        "x": 3550,
+        "y": 129
+      },
+      {
+        "id": "l15-4",
+        "label": "Heart transplant candidates",
+        "group": "l15",
+        "notes": "Heart transplant for end-stage HF refractory to care; contraindications include active infection, age over 70, severe vascular, lung or limiting disease; relative: obesity, nonadherence, substance use, no support.\n\nFocus: Transplant",
+        "x": 687,
+        "y": 129
+      },
+      {
+        "id": "l15-5",
+        "label": "Donor matching",
+        "group": "l15",
+        "notes": "Matching by size, ABO, antibodies and HLA (UNOS); donor heart on ice ideally under 4 h. First-year deaths: infection and acute rejection; long term: cancer and cardiac allograft vasculopathy.\n\nFocus: Transplant",
+        "x": 961,
+        "y": 129
+      },
+      {
+        "id": "l15-6",
+        "label": "Post-transplant care",
+        "group": "l15",
+        "notes": "Lifelong immunosuppression (corticosteroids, tacrolimus, mycophenolate) and surveillance endomyocardial biopsies (weekly, then monthly, then yearly).\n\nFocus: Transplant",
+        "x": 1181,
+        "y": 129
+      },
+      {
+        "id": "l15-7",
+        "label": "Case: ADHF",
+        "group": "l15",
+        "notes": "J.E.: ADHF from respiratory infection and nonadherence (EF 20%, crackles, edema, 11-lb gain): high Fowler's, O2, diuresis with K monitoring, BP checks during NTG titration, then a medication system and home support.\n\nFocus: Case study",
+        "x": 2871,
+        "y": 129
+      }
+    ],
+    "edges": [
+      {
+        "from": "l1-1",
+        "to": "l1-2"
+      },
+      {
+        "from": "l1-1",
+        "to": "l1-3"
+      },
+      {
+        "from": "l1-1",
+        "to": "l3-1"
+      },
+      {
+        "from": "l1-1",
+        "to": "l4-1"
+      },
+      {
+        "from": "l1-2",
+        "to": "l2-1"
+      },
+      {
+        "from": "l1-2",
+        "to": "l2-3"
+      },
+      {
+        "from": "l1-3",
+        "to": "l1-4"
+      },
+      {
+        "from": "l1-4",
+        "to": "l11-5"
+      },
+      {
+        "from": "l2-1",
+        "to": "l2-2"
+      },
+      {
+        "from": "l2-1",
+        "to": "l7-1"
+      },
+      {
+        "from": "l2-2",
+        "to": "l2-4"
+      },
+      {
+        "from": "l2-2",
+        "to": "l4-3"
+      },
+      {
+        "from": "l2-3",
+        "to": "l7-1"
+      },
+      {
+        "from": "l2-4",
+        "to": "l2-5"
+      },
+      {
+        "from": "l2-4",
+        "to": "l5-1"
+      },
+      {
+        "from": "l2-4",
+        "to": "l6-1"
+      },
+      {
+        "from": "l3-1",
+        "to": "l3-2"
+      },
+      {
+        "from": "l3-1",
+        "to": "l3-5"
+      },
+      {
+        "from": "l3-1",
+        "to": "l6-4"
+      },
+      {
+        "from": "l3-2",
+        "to": "l3-3"
+      },
+      {
+        "from": "l3-2",
+        "to": "l10-4"
+      },
+      {
+        "from": "l3-3",
+        "to": "l3-4"
+      },
+      {
+        "from": "l3-4",
+        "to": "l3-6"
+      },
+      {
+        "from": "l3-4",
+        "to": "l6-3"
+      },
+      {
+        "from": "l3-4",
+        "to": "l10-1"
+      },
+      {
+        "from": "l3-5",
+        "to": "l3-6"
+      },
+      {
+        "from": "l3-5",
+        "to": "l7-2"
+      },
+      {
+        "from": "l3-5",
+        "to": "l10-2"
+      },
+      {
+        "from": "l3-6",
+        "to": "l4-2"
+      },
+      {
+        "from": "l4-1",
+        "to": "l12-2"
+      },
+      {
+        "from": "l4-1",
+        "to": "l14-1"
+      },
+      {
+        "from": "l4-2",
+        "to": "l4-3"
+      },
+      {
+        "from": "l4-2",
+        "to": "l8-1"
+      },
+      {
+        "from": "l4-3",
+        "to": "l4-4"
+      },
+      {
+        "from": "l4-4",
+        "to": "l4-5"
+      },
+      {
+        "from": "l4-4",
+        "to": "l8-2"
+      },
+      {
+        "from": "l5-1",
+        "to": "l5-2"
+      },
+      {
+        "from": "l5-1",
+        "to": "l5-3"
+      },
+      {
+        "from": "l5-2",
+        "to": "l5-4"
+      },
+      {
+        "from": "l5-2",
+        "to": "l6-2"
+      },
+      {
+        "from": "l5-2",
+        "to": "l12-1"
+      },
+      {
+        "from": "l5-3",
+        "to": "l11-6"
+      },
+      {
+        "from": "l6-2",
+        "to": "l11-3"
+      },
+      {
+        "from": "l6-3",
+        "to": "l11-3"
+      },
+      {
+        "from": "l7-1",
+        "to": "l7-3"
+      },
+      {
+        "from": "l7-3",
+        "to": "l11-1"
+      },
+      {
+        "from": "l8-1",
+        "to": "l8-2"
+      },
+      {
+        "from": "l8-2",
+        "to": "l8-3"
+      },
+      {
+        "from": "l8-2",
+        "to": "l8-4"
+      },
+      {
+        "from": "l8-2",
+        "to": "l9-1"
+      },
+      {
+        "from": "l8-3",
+        "to": "l8-5"
+      },
+      {
+        "from": "l8-3",
+        "to": "l15-7"
+      },
+      {
+        "from": "l8-5",
+        "to": "l8-6"
+      },
+      {
+        "from": "l8-6",
+        "to": "l13-1"
+      },
+      {
+        "from": "l9-1",
+        "to": "l9-2"
+      },
+      {
+        "from": "l9-1",
+        "to": "l11-2"
+      },
+      {
+        "from": "l9-1",
+        "to": "l15-7"
+      },
+      {
+        "from": "l9-2",
+        "to": "l9-3"
+      },
+      {
+        "from": "l9-3",
+        "to": "l9-4"
+      },
+      {
+        "from": "l10-1",
+        "to": "l10-2"
+      },
+      {
+        "from": "l10-1",
+        "to": "l10-3"
+      },
+      {
+        "from": "l10-2",
+        "to": "l10-6"
+      },
+      {
+        "from": "l10-3",
+        "to": "l10-6"
+      },
+      {
+        "from": "l10-4",
+        "to": "l10-5"
+      },
+      {
+        "from": "l10-4",
+        "to": "l12-4"
+      },
+      {
+        "from": "l10-5",
+        "to": "l10-6"
+      },
+      {
+        "from": "l11-3",
+        "to": "l11-4"
+      },
+      {
+        "from": "l11-5",
+        "to": "l11-6"
+      },
+      {
+        "from": "l11-6",
+        "to": "l12-5"
+      },
+      {
+        "from": "l12-1",
+        "to": "l12-2"
+      },
+      {
+        "from": "l12-2",
+        "to": "l12-3"
+      },
+      {
+        "from": "l12-3",
+        "to": "l12-4"
+      },
+      {
+        "from": "l12-4",
+        "to": "l12-5"
+      },
+      {
+        "from": "l12-5",
+        "to": "l15-7"
+      },
+      {
+        "from": "l13-1",
+        "to": "l13-2"
+      },
+      {
+        "from": "l13-1",
+        "to": "l15-1"
+      },
+      {
+        "from": "l13-2",
+        "to": "l13-3"
+      },
+      {
+        "from": "l13-3",
+        "to": "l13-4"
+      },
+      {
+        "from": "l13-4",
+        "to": "l13-5"
+      },
+      {
+        "from": "l13-5",
+        "to": "l13-6"
+      },
+      {
+        "from": "l14-1",
+        "to": "l14-2"
+      },
+      {
+        "from": "l14-1",
+        "to": "l15-4"
+      },
+      {
+        "from": "l14-2",
+        "to": "l14-3"
+      },
+      {
+        "from": "l14-3",
+        "to": "l14-4"
+      },
+      {
+        "from": "l15-1",
+        "to": "l15-2"
+      },
+      {
+        "from": "l15-1",
+        "to": "l15-3"
+      },
+      {
+        "from": "l15-4",
+        "to": "l15-5"
+      },
+      {
+        "from": "l15-5",
+        "to": "l15-6"
+      }
+    ],
+    "sequence": [
+      "l1-1",
+      "l1-2",
+      "l1-3",
+      "l1-4",
+      "l2-1",
+      "l2-2",
+      "l2-3",
+      "l2-4",
+      "l2-5",
+      "l3-1",
+      "l3-2",
+      "l3-3",
+      "l3-4",
+      "l3-5",
+      "l3-6",
+      "l4-1",
+      "l4-2",
+      "l4-3",
+      "l4-4",
+      "l4-5",
+      "l5-1",
+      "l5-2",
+      "l5-3",
+      "l5-4",
+      "l6-1",
+      "l6-2",
+      "l6-3",
+      "l6-4",
+      "l7-1",
+      "l7-2",
+      "l7-3",
+      "l8-1",
+      "l8-2",
+      "l8-3",
+      "l8-4",
+      "l8-5",
+      "l8-6",
+      "l9-1",
+      "l9-2",
+      "l9-3",
+      "l9-4",
+      "l10-1",
+      "l10-2",
+      "l10-3",
+      "l10-4",
+      "l10-5",
+      "l10-6",
+      "l11-1",
+      "l11-2",
+      "l11-3",
+      "l11-4",
+      "l11-5",
+      "l11-6",
+      "l12-1",
+      "l12-2",
+      "l12-3",
+      "l12-4",
+      "l12-5",
+      "l13-1",
+      "l13-2",
+      "l13-3",
+      "l13-4",
+      "l13-5",
+      "l13-6",
+      "l14-1",
+      "l14-2",
+      "l14-3",
+      "l14-4",
+      "l15-1",
+      "l15-2",
+      "l15-3",
+      "l15-4",
+      "l15-5",
+      "l15-6",
+      "l15-7"
+    ]
+  }
+}

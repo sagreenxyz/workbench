@@ -1,0 +1,25 @@
+L1.1 How adrenergic blockers work
+L1.2 Effects of alpha and beta blockade
+L1.3 Adrenergic blocker classes
+L2.1 Alpha blocker mechanism
+L2.2 Alpha blocker uses
+L2.3 First-dose phenomenon
+L2.4 Alpha blocker cautions
+L2.5 Phentolamine
+L2.6 Tamsulosin
+L3.1 Cardioselective versus nonselective
+L3.2 Beta blocker uses
+L3.3 Beta blocker contraindications
+L3.4 Tapering beta blockers
+L3.5 Beta blocker adverse effects
+L3.6 Beta blocker overdose and interactions
+L4.1 Atenolol, carvedilol, esmolol
+L4.2 Labetalol and metoprolol
+L4.3 Propranolol and sotalol
+L4.4 Metoprolol formulation errors
+L5.1 Adrenergic blocker assessment
+L5.2 Pulse and BP hold parameters
+L5.3 Orthostatic and comfort teaching
+L5.4 Beta blocker teaching
+L5.5 Adrenergic blocker outcomes
+L5.6 Case: propranolol in asthma

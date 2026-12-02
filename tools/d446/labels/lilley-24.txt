@@ -1,0 +1,23 @@
+L1.1 Heart failure defined
+L1.2 Systolic versus diastolic dysfunction
+L1.3 Causes of HF
+L1.4 HF stages and classes
+L1.5 Inotropic, chronotropic, dromotropic
+L1.6 First-line HFrEF drugs
+L1.7 ACE inhibitors and ARBs in HF
+L1.8 Sacubitril/valsartan
+L1.9 Beta blockers in HF
+L1.10 Aldosterone antagonists in HF
+L1.11 SGLT2 inhibitors in HF
+L2.1 Hydralazine/isosorbide dinitrate
+L2.2 Dobutamine
+L2.3 Milrinone
+L2.4 Ivabradine
+L2.5 Digoxin actions and uses
+L2.6 Digoxin therapeutic range
+L2.7 Digoxin toxicity
+L2.8 Digoxin toxicity risk factors
+L2.9 Digoxin immune fab
+L2.10 Before giving digoxin
+L2.11 HF drug baseline assessment
+L2.12 HF drug teaching

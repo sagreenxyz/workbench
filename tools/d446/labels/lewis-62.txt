@@ -1,0 +1,60 @@
+L1.1 Stroke defined
+L1.2 FAST and onset time
+L1.3 Cerebral blood flow needs
+L1.4 Nonmodifiable stroke risk
+L1.5 Modifiable stroke risk
+L1.6 Stroke prevention teaching
+L2.1 Transient ischemic attack
+L2.2 Carotid versus vertebrobasilar signs
+L2.3 ABCD2 score
+L2.4 Thrombotic versus embolic stroke
+L2.5 Intracerebral versus subarachnoid hemorrhage
+L2.6 Hemorrhage by site
+L2.7 SAH complications
+L3.1 Deficits by artery
+L3.2 Left versus right brain stroke
+L3.3 Motor deficits
+L3.4 Aphasia versus dysarthria
+L3.5 Affect, cognition and perception
+L3.6 Elimination after stroke
+L3.7 Case: emotional lability
+L4.1 Onset time and noncontrast CT
+L4.2 Vascular imaging
+L4.3 Stroke labs and cardiac tests
+L4.4 Drugs to prevent recurrence
+L4.5 Procedures to prevent recurrence
+L4.6 Stroke centers and timelines
+L5.1 Initial ischemic stroke care
+L5.2 Blood pressure targets
+L5.3 Fluids, glucose and ICP
+L5.4 tPA for ischemic stroke
+L5.5 Bleeding on tPA
+L5.6 Mechanical thrombectomy
+L5.7 Antithrombotics after stroke
+L6.1 Initial hemorrhagic stroke care
+L6.2 Surgery for hemorrhage
+L6.3 Preventing vasospasm
+L6.4 SAH nursing care
+L6.5 Nimodipine
+L6.6 Early rehabilitation
+L7.1 Stroke assessment and NIHSS
+L7.2 Airway in stroke
+L7.3 Neuro and cardiovascular monitoring
+L7.4 Positioning and ROM
+L7.5 Skin protection
+L7.6 Bowel care after stroke
+L7.7 Bladder care after stroke
+L7.8 Dysphagia screening and feeding
+L8.1 Communicating with aphasia
+L8.2 Right brain stroke care
+L8.3 Left brain stroke care
+L8.4 Homonymous hemianopsia
+L8.5 Safety with perceptual deficits
+L8.6 Family coping
+L9.1 Stroke rehabilitation planning
+L9.2 Rehabilitation team
+L9.3 Recovery and mobility training
+L9.4 Therapy approaches
+L9.5 Emotional recovery
+L9.6 Caregivers and sexuality
+L9.7 Case: hemorrhage into tumor

@@ -1,0 +1,44 @@
+L1.1 Seizure, convulsion and epilepsy
+L1.2 Causes of seizures
+L1.3 Diagnosing epilepsy
+L1.4 ILAE seizure classification
+L1.5 Treating a single seizure
+L2.1 Goals of AED therapy
+L2.2 Never stopping AEDs abruptly
+L2.3 Choosing an AED
+L2.4 How AEDs work
+L2.5 AED therapeutic ranges
+L2.6 Interpreting drug levels
+L3.1 Status epilepticus
+L3.2 Treating status epilepticus
+L3.3 Case: diazepam dose
+L3.4 Seizure first aid
+L3.5 Prophylactic AEDs
+L4.1 Phenytoin uses
+L4.2 Phenytoin toxicity
+L4.3 Phenytoin kinetics
+L4.4 IV phenytoin safety
+L4.5 Fosphenytoin
+L4.6 Phenobarbital and primidone
+L5.1 Carbamazepine uses
+L5.2 Carbamazepine warnings
+L5.3 Oxcarbazepine
+L5.4 Valproate warnings
+L5.5 Valproate interactions
+L5.6 Ethosuximide
+L6.1 Newer AEDs
+L6.2 Lamotrigine
+L6.3 Levetiracetam
+L6.4 Topiramate
+L6.5 Gabapentin and pregabalin
+L6.6 Other newer AEDs
+L7.1 AED class adverse effects
+L7.2 AEDs and suicidality
+L7.3 AED interactions
+L7.4 AEDs in pregnancy
+L7.5 AED look-alike names
+L8.1 AED baseline assessment
+L8.2 Giving AEDs
+L8.3 AED teaching
+L8.4 Living with epilepsy
+L8.5 Home safety with epilepsy

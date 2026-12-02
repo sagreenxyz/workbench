@@ -1,0 +1,31 @@
+L1.1 Sedatives, hypnotics and GABA
+L1.2 Sleep architecture
+L1.3 Hypnotics and REM sleep
+L2.1 Benzodiazepine actions and uses
+L2.2 Benzodiazepine durations
+L2.3 Benzodiazepine adverse effects
+L2.4 Opioid-benzodiazepine warning
+L2.5 Flumazenil
+L2.6 Benzodiazepine profiles and interactions
+L3.1 Zolpidem and eszopiclone
+L3.2 Complex sleep behaviors
+L3.3 Ramelteon
+L3.4 Orexin antagonists
+L3.5 OTC and herbal sleep aids
+L4.1 Barbiturate actions and uses
+L4.2 Barbiturate overdose and withdrawal
+L4.3 Barbiturate enzyme induction
+L4.4 Barbiturate monitoring
+L5.1 Types of muscle relaxants
+L5.2 Muscle relaxant uses
+L5.3 Muscle relaxant adverse effects
+L5.4 Muscle relaxant profiles
+L6.1 Sleep history
+L6.2 Baseline for CNS depressants
+L6.3 Drug-specific checks
+L7.1 Nursing problems with CNS depressants
+L7.2 Giving CNS depressants safely
+L7.3 Sleep hygiene
+L7.4 Outcomes and case
+L8.1 Cultural considerations
+L8.2 Comparing CNS depressant classes

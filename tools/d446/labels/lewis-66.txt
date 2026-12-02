@@ -1,0 +1,39 @@
+L1.1 Functions of bone
+L1.2 Cortical versus cancellous bone
+L1.3 Bone cells and remodeling
+L1.4 Parts of a long bone
+L1.5 Adult red marrow sites
+L2.1 Bones by shape
+L2.2 Joint classifications
+L2.3 Synovial joint types
+L2.4 Movement terms
+L3.1 Types of cartilage
+L3.2 Types of muscle
+L3.3 Skeletal muscle function
+L3.4 Neuromuscular junction
+L3.5 Tendons, ligaments, fascia, bursae
+L4.1 Bone loss with aging
+L4.2 Joint changes with aging
+L4.3 Muscle and nerve changes
+L5.1 Key musculoskeletal symptoms
+L5.2 Past history and injuries
+L5.3 Drugs with musculoskeletal effects
+L5.4 Functional pattern assessment
+L5.5 Musculoskeletal family history
+L6.1 Inspection and palpation
+L6.2 Range of motion
+L6.3 Muscle strength grading
+L6.4 Limb measurements
+L6.5 Special tests
+L7.1 Soft-tissue and joint findings
+L7.2 Hand deformities
+L7.3 Spine and limb deformities
+L7.4 Abnormal gaits
+L7.5 Paresthesia under a cast
+L8.1 Synovial fluid analysis
+L8.2 Musculoskeletal blood tests
+L8.3 Autoimmune markers
+L9.1 Musculoskeletal imaging
+L9.2 Neurodiagnostic studies
+L9.3 Arthrocentesis and arthroscopy
+L9.4 Case: gout

@@ -1,0 +1,574 @@
+{
+  "format": "workbench-knowledge-space",
+  "version": 1,
+  "space": {
+    "id": "kst-d446-lewis-19",
+    "title": "Lewis Ch 19: Intraoperative Care",
+    "description": "D446 Adult Health II, Section 1: Perioperative. The knowledge units for Lewis chapter 19, Intraoperative Care, in 8 lectures (the sections of this map, in the order of the Lewis Study Notes). Each concept's notes give the unit's full wording.",
+    "groups": [
+      {
+        "id": "l1",
+        "label": "OR Environment and Surgical Team"
+      },
+      {
+        "id": "l2",
+        "label": "Nursing Management Before and During Surgery"
+      },
+      {
+        "id": "l3",
+        "label": "Positioning, Electrosurgery and Safety Checks"
+      },
+      {
+        "id": "l4",
+        "label": "Scrubbing and Aseptic Technique"
+      },
+      {
+        "id": "l5",
+        "label": "Anesthesia Techniques and Phases"
+      },
+      {
+        "id": "l6",
+        "label": "General Anesthesia Drugs"
+      },
+      {
+        "id": "l7",
+        "label": "Local, Regional, Spinal and Epidural Anesthesia"
+      },
+      {
+        "id": "l8",
+        "label": "Older Adults and Crisis Events"
+      }
+    ],
+    "items": [
+      {
+        "id": "l1-1",
+        "label": "OR zones and attire",
+        "group": "l1",
+        "notes": "Three OR zones (unrestricted, semi-restricted, restricted) with attire rules; clean vs contaminated flow\n\nFocus: Environment",
+        "x": 42,
+        "y": 541
+      },
+      {
+        "id": "l1-2",
+        "label": "Holding area and OR design",
+        "group": "l1",
+        "notes": "Holding area/AOD unit; OR design for infection prevention (positive pressure, filtered air)\n\nFocus: Environment",
+        "x": 245,
+        "y": 541
+      },
+      {
+        "id": "l1-3",
+        "label": "Circulating and scrub nurses",
+        "group": "l1",
+        "notes": "Circulating (nonsterile) vs scrub (sterile) nurse roles; counts, documentation, handoff\n\nFocus: Team",
+        "x": 265,
+        "y": 594
+      },
+      {
+        "id": "l1-4",
+        "label": "Surgical team members",
+        "group": "l1",
+        "notes": "Surgeon, assistant, RNFA, ACP (anesthesiologist, CRNA, AA), LPN/surgical tech under RN supervision\n\nFocus: Team",
+        "x": 503,
+        "y": 603
+      },
+      {
+        "id": "l2-1",
+        "label": "Holding area assessment",
+        "group": "l2",
+        "notes": "Assess, answer general questions, interpreter, caregivers in holding; chart review\n\nFocus: Before",
+        "x": 498,
+        "y": 387
+      },
+      {
+        "id": "l2-2",
+        "label": "Invalid consent",
+        "group": "l2",
+        "notes": "Invalid consent (e.g., blood consent unsigned, incompetent patient): do not proceed, notify surgeon\n\nFocus: Safety",
+        "x": 773,
+        "y": 317
+      },
+      {
+        "id": "l2-3",
+        "label": "Patient identification and checks",
+        "group": "l2",
+        "notes": "Identify, last intake, valuables, preop drugs given, cover hair; complementary therapies\n\nFocus: Admission",
+        "x": 743,
+        "y": 370
+      },
+      {
+        "id": "l2-4",
+        "label": "Nursing activities across surgery",
+        "group": "l2",
+        "notes": "Nursing activities before, during and after surgery\n\nFocus: Activities",
+        "x": 991,
+        "y": 370
+      },
+      {
+        "id": "l2-5",
+        "label": "Sterile setup and counts",
+        "group": "l2",
+        "notes": "Equipment checks, sterile setup, counts; retained item is a sentinel event; scrub touches sterile only\n\nFocus: Room prep",
+        "x": 501,
+        "y": 440
+      },
+      {
+        "id": "l2-6",
+        "label": "Safe transfer to the OR bed",
+        "group": "l2",
+        "notes": "Lock wheels, enough staff, someone on each side until strap secured; bariatric planning\n\nFocus: Transfer",
+        "x": 736,
+        "y": 440
+      },
+      {
+        "id": "l3-1",
+        "label": "Surgical positions",
+        "group": "l3",
+        "notes": "Positions (supine, prone, lithotomy) after induction; access for surgery and airway\n\nFocus: Positioning",
+        "x": 1012,
+        "y": 541
+      },
+      {
+        "id": "l3-2",
+        "label": "Preventing positioning injury",
+        "group": "l3",
+        "notes": "Prevent nerve, pressure and joint injury; anesthesia hides discomfort; position changes shift blood\n\nFocus: Safety",
+        "x": 1244,
+        "y": 594
+      },
+      {
+        "id": "l3-3",
+        "label": "Grounding pad and fire risk",
+        "group": "l3",
+        "notes": "Grounding pad on well-vascularized muscle; fire risk assessment\n\nFocus: Electrosurgery",
+        "x": 1228,
+        "y": 664
+      },
+      {
+        "id": "l3-4",
+        "label": "Skin preparation",
+        "group": "l3",
+        "notes": "Clean to dirty; flammable alcohol preps must dry; avoid pooling\n\nFocus: Skin prep",
+        "x": 1502,
+        "y": 638
+      },
+      {
+        "id": "l3-5",
+        "label": "SBAR handoffs and SCIP",
+        "group": "l3",
+        "notes": "SBAR handoffs; SCIP: antibiotic 30–60 min before incision, warming, compression devices\n\nFocus: Communication",
+        "x": 1236,
+        "y": 541
+      },
+      {
+        "id": "l3-6",
+        "label": "Universal Protocol and WHO checklist",
+        "group": "l3",
+        "notes": "Universal Protocol and site marking; WHO checklist sign in, time out, sign out\n\nFocus: Verification",
+        "x": 1482,
+        "y": 568
+      },
+      {
+        "id": "l4-1",
+        "label": "Surgical hand scrub",
+        "group": "l4",
+        "notes": "Wet scrub distal to proximal, hands above elbows; alcohol-based rub after prewash\n\nFocus: Scrub",
+        "x": 515,
+        "y": 1054
+      },
+      {
+        "id": "l4-2",
+        "label": "Sterile gown and gloves",
+        "group": "l4",
+        "notes": "Sterile gown and double gloves\n\nFocus: Attire",
+        "x": 746,
+        "y": 1054
+      },
+      {
+        "id": "l4-3",
+        "label": "Aseptic principles",
+        "group": "l4",
+        "notes": "Aseptic principles: sterile field items, gown sterile chest to table, tabletop only, wide margins, package edges, strike-through\n\nFocus: Asepsis",
+        "x": 1011,
+        "y": 1054
+      },
+      {
+        "id": "l4-4",
+        "label": "Bloodborne pathogen protection",
+        "group": "l4",
+        "notes": "Bloodborne pathogen protection: precautions, engineering controls, PPE\n\nFocus: Safety",
+        "x": 1246,
+        "y": 1054
+      },
+      {
+        "id": "l5-1",
+        "label": "Sedation continuum",
+        "group": "l5",
+        "notes": "Sedation continuum: minimal, moderate, deep, general\n\nFocus: Concept",
+        "x": 40,
+        "y": 936
+      },
+      {
+        "id": "l5-2",
+        "label": "Choosing the anesthesia type",
+        "group": "l5",
+        "notes": "ACP chooses with surgeon and patient; patient refusal is the absolute contraindication; ASA class\n\nFocus: Selection",
+        "x": 255,
+        "y": 936
+      },
+      {
+        "id": "l5-3",
+        "label": "Types of anesthesia",
+        "group": "l5",
+        "notes": "Moderate sedation, MAC, general, local, regional anesthesia\n\nFocus: Techniques",
+        "x": 514,
+        "y": 945
+      },
+      {
+        "id": "l5-4",
+        "label": "Indications for general anesthesia",
+        "group": "l5",
+        "notes": "Indications for general anesthesia\n\nFocus: General",
+        "x": 751,
+        "y": 936
+      },
+      {
+        "id": "l5-5",
+        "label": "Phases of general anesthesia",
+        "group": "l5",
+        "notes": "Pre-induction/induction, maintenance, emergence: ACP and nurse roles\n\nFocus: Phases",
+        "x": 1011,
+        "y": 936
+      },
+      {
+        "id": "l5-6",
+        "label": "Drugs by phase and reversal",
+        "group": "l5",
+        "notes": "Drug classes by phase; reversal agents (neostigmine, naloxone, flumazenil, sugammadex)\n\nFocus: Drugs",
+        "x": 1251,
+        "y": 936
+      },
+      {
+        "id": "l6-1",
+        "label": "IV induction agents",
+        "group": "l6",
+        "notes": "Methohexital, etomidate, propofol, ketamine: advantages and adverse effects\n\nFocus: IV agents",
+        "x": 761,
+        "y": 782
+      },
+      {
+        "id": "l6-2",
+        "label": "Inhalation agents",
+        "group": "l6",
+        "notes": "Nitrous oxide, desflurane, isoflurane, sevoflurane; all depress respiration and BP and trigger MH\n\nFocus: Inhalation",
+        "x": 767,
+        "y": 835
+      },
+      {
+        "id": "l6-3",
+        "label": "ETT versus LMA",
+        "group": "l6",
+        "notes": "ETT vs LMA; insertion and removal complications\n\nFocus: Airway",
+        "x": 1262,
+        "y": 765
+      },
+      {
+        "id": "l6-4",
+        "label": "Anesthesia adjunct drugs",
+        "group": "l6",
+        "notes": "Antiemetics, benzodiazepines, opioids, dexmedetomidine; synergistic sedation\n\nFocus: Adjuncts",
+        "x": 988,
+        "y": 782
+      },
+      {
+        "id": "l6-5",
+        "label": "Neuromuscular blocking agents",
+        "group": "l6",
+        "notes": "Succinylcholine (MH trigger) vs nondepolarizing NMBAs; reversal and residual paralysis\n\nFocus: NMBAs",
+        "x": 1237,
+        "y": 818
+      },
+      {
+        "id": "l7-1",
+        "label": "How local anesthetics work",
+        "group": "l7",
+        "notes": "Local anesthetics block sodium flow; uses, advantages, disadvantages\n\nFocus: Local",
+        "x": 735,
+        "y": 216
+      },
+      {
+        "id": "l7-2",
+        "label": "Local anesthetic systemic toxicity",
+        "group": "l7",
+        "notes": "LAST: confusion, metallic taste, oral numbness → seizures, dysrhythmias\n\nFocus: Safety",
+        "x": 986,
+        "y": 76
+      },
+      {
+        "id": "l7-3",
+        "label": "Local and regional techniques",
+        "group": "l7",
+        "notes": "EMLA timing, ask about reactions, epinephrine additive effects, nerve blocks, Bier block; emergency equipment ready\n\nFocus: Nursing",
+        "x": 1010,
+        "y": 199
+      },
+      {
+        "id": "l7-4",
+        "label": "Spinal versus epidural",
+        "group": "l7",
+        "notes": "Spinal (CSF, fast, full block) vs epidural (epidural space, slower, dose-dependent block); interspaces L2–L5\n\nFocus: Neuraxial",
+        "x": 998,
+        "y": 146
+      },
+      {
+        "id": "l7-5",
+        "label": "Spinal and epidural complications",
+        "group": "l7",
+        "notes": "Hypotension, bradycardia, high block (arm tingling, apnea), post-dural headache, urinary retention\n\nFocus: Complications",
+        "x": 1254,
+        "y": 138
+      },
+      {
+        "id": "l8-1",
+        "label": "Older adults in the OR",
+        "group": "l8",
+        "notes": "Altered drug handling, delirium, sensory deficits, fragile skin, joint injury, hypothermia risk\n\nFocus: Older adults",
+        "x": 999,
+        "y": 1172
+      },
+      {
+        "id": "l8-2",
+        "label": "Intraoperative anaphylaxis",
+        "group": "l8",
+        "notes": "Anaphylaxis triggers (anesthetics, antibiotics, blood, latex); masked under anesthesia\n\nFocus: Crisis",
+        "x": 1231,
+        "y": 1172
+      },
+      {
+        "id": "l8-3",
+        "label": "Malignant hyperthermia basics",
+        "group": "l8",
+        "notes": "Malignant hyperthermia: genetic, triggered by succinylcholine and volatile agents\n\nFocus: MH",
+        "x": 1478,
+        "y": 1172
+      },
+      {
+        "id": "l8-4",
+        "label": "Early signs of MH",
+        "group": "l8",
+        "notes": "Early signs: tachycardia, rising end-tidal CO2, rigidity; high temperature is late\n\nFocus: MH",
+        "x": 1707,
+        "y": 1181
+      },
+      {
+        "id": "l8-5",
+        "label": "MH treatment",
+        "group": "l8",
+        "notes": "Treatment: dantrolene, stop triggers, 100% O2, active cooling; family history and genetic teaching\n\nFocus: MH",
+        "x": 1897,
+        "y": 1181
+      }
+    ],
+    "edges": [
+      {
+        "from": "l1-1",
+        "to": "l1-2"
+      },
+      {
+        "from": "l1-1",
+        "to": "l1-3"
+      },
+      {
+        "from": "l1-3",
+        "to": "l1-4"
+      },
+      {
+        "from": "l1-3",
+        "to": "l2-1"
+      },
+      {
+        "from": "l1-3",
+        "to": "l2-5"
+      },
+      {
+        "from": "l1-3",
+        "to": "l4-1"
+      },
+      {
+        "from": "l2-1",
+        "to": "l2-2"
+      },
+      {
+        "from": "l2-1",
+        "to": "l2-3"
+      },
+      {
+        "from": "l2-3",
+        "to": "l2-4"
+      },
+      {
+        "from": "l2-4",
+        "to": "l3-5"
+      },
+      {
+        "from": "l2-5",
+        "to": "l2-6"
+      },
+      {
+        "from": "l2-6",
+        "to": "l3-1"
+      },
+      {
+        "from": "l3-1",
+        "to": "l3-2"
+      },
+      {
+        "from": "l3-1",
+        "to": "l3-3"
+      },
+      {
+        "from": "l3-3",
+        "to": "l3-4"
+      },
+      {
+        "from": "l3-5",
+        "to": "l3-6"
+      },
+      {
+        "from": "l4-1",
+        "to": "l4-2"
+      },
+      {
+        "from": "l4-2",
+        "to": "l4-3"
+      },
+      {
+        "from": "l4-3",
+        "to": "l4-4"
+      },
+      {
+        "from": "l5-1",
+        "to": "l5-2"
+      },
+      {
+        "from": "l5-2",
+        "to": "l5-3"
+      },
+      {
+        "from": "l5-3",
+        "to": "l5-4"
+      },
+      {
+        "from": "l5-3",
+        "to": "l6-1"
+      },
+      {
+        "from": "l5-3",
+        "to": "l6-2"
+      },
+      {
+        "from": "l5-3",
+        "to": "l7-1"
+      },
+      {
+        "from": "l5-4",
+        "to": "l5-5"
+      },
+      {
+        "from": "l5-5",
+        "to": "l5-6"
+      },
+      {
+        "from": "l5-5",
+        "to": "l6-3"
+      },
+      {
+        "from": "l6-1",
+        "to": "l6-4"
+      },
+      {
+        "from": "l6-2",
+        "to": "l8-1"
+      },
+      {
+        "from": "l6-4",
+        "to": "l6-5"
+      },
+      {
+        "from": "l6-4",
+        "to": "l8-2"
+      },
+      {
+        "from": "l6-5",
+        "to": "l8-3"
+      },
+      {
+        "from": "l7-1",
+        "to": "l7-2"
+      },
+      {
+        "from": "l7-1",
+        "to": "l7-3"
+      },
+      {
+        "from": "l7-1",
+        "to": "l7-4"
+      },
+      {
+        "from": "l7-4",
+        "to": "l7-5"
+      },
+      {
+        "from": "l8-3",
+        "to": "l8-4"
+      },
+      {
+        "from": "l8-4",
+        "to": "l8-5"
+      }
+    ],
+    "sequence": [
+      "l1-1",
+      "l1-2",
+      "l1-3",
+      "l1-4",
+      "l2-1",
+      "l2-2",
+      "l2-3",
+      "l2-4",
+      "l2-5",
+      "l2-6",
+      "l3-1",
+      "l3-2",
+      "l3-3",
+      "l3-4",
+      "l3-5",
+      "l3-6",
+      "l4-1",
+      "l4-2",
+      "l4-3",
+      "l4-4",
+      "l5-1",
+      "l5-2",
+      "l5-3",
+      "l5-4",
+      "l5-5",
+      "l5-6",
+      "l6-1",
+      "l6-2",
+      "l6-3",
+      "l6-4",
+      "l6-5",
+      "l7-1",
+      "l7-2",
+      "l7-3",
+      "l7-4",
+      "l7-5",
+      "l8-1",
+      "l8-2",
+      "l8-3",
+      "l8-4",
+      "l8-5"
+    ]
+  }
+}

@@ -1,0 +1,692 @@
+{
+  "format": "workbench-knowledge-space",
+  "version": 1,
+  "space": {
+    "id": "kst-d446-lewis-33",
+    "title": "Lewis Ch 33: Assessment: Hematologic System",
+    "description": "D446 Adult Health II, Section 4: Hematologic/Oncologic. The knowledge units for Lewis chapter 33, Assessment: Hematologic System, in 9 lectures (the sections of this map, in the order of the Lewis Study Notes). Each concept's notes give the unit's full wording.",
+    "groups": [
+      {
+        "id": "l1",
+        "label": "Blood, bone marrow and plasma"
+      },
+      {
+        "id": "l2",
+        "label": "Erythrocytes and iron metabolism"
+      },
+      {
+        "id": "l3",
+        "label": "Leukocytes and immune defense"
+      },
+      {
+        "id": "l4",
+        "label": "Platelets, coagulation and fibrinolysis"
+      },
+      {
+        "id": "l5",
+        "label": "Spleen, lymphatic system, liver and the effects of aging"
+      },
+      {
+        "id": "l6",
+        "label": "Subjective assessment: the hematologic health history"
+      },
+      {
+        "id": "l7",
+        "label": "Physical assessment and abnormal findings"
+      },
+      {
+        "id": "l8",
+        "label": "CBC, coagulation and other blood studies"
+      },
+      {
+        "id": "l9",
+        "label": "Biopsies, molecular studies and imaging"
+      }
+    ],
+    "items": [
+      {
+        "id": "l1-1",
+        "label": "Functions of blood",
+        "group": "l1",
+        "notes": "Blood transports, regulates (fluid, acid-base, temperature) and protects; 5–6 L, 55% plasma, 45% cells\n\nFocus: Function",
+        "x": 40,
+        "y": 471
+      },
+      {
+        "id": "l1-2",
+        "label": "Bone marrow and stem cells",
+        "group": "l1",
+        "notes": "Red marrow in flat bones and long bone ends (posterior iliac crest biopsy); one stem cell → myeloid and lymphoid lines\n\nFocus: Hematopoiesis",
+        "x": 236,
+        "y": 524
+      },
+      {
+        "id": "l1-3",
+        "label": "Hematopoietic growth factors",
+        "group": "l1",
+        "notes": "Growth factors: erythropoietin (kidney, hypoxia), G-CSF/GM-CSF, thrombopoietin (liver)\n\nFocus: Regulation",
+        "x": 503,
+        "y": 507
+      },
+      {
+        "id": "l1-4",
+        "label": "Plasma and plasma proteins",
+        "group": "l1",
+        "notes": "Plasma vs serum; albumin (oncotic pressure), globulins, fibrinogen; liver makes most proteins\n\nFocus: Plasma",
+        "x": 237,
+        "y": 471
+      },
+      {
+        "id": "l1-5",
+        "label": "Kidney and liver links",
+        "group": "l1",
+        "notes": "Kidney disease → anemia; liver disease → bleeding and low platelets\n\nFocus: Integration",
+        "x": 737,
+        "y": 493
+      },
+      {
+        "id": "l2-1",
+        "label": "Red cells and hemoglobin",
+        "group": "l2",
+        "notes": "Biconcave, anucleate; hemoglobin = heme + globin; O2 on iron, CO2 on globin, buffering\n\nFocus: RBC",
+        "x": 492,
+        "y": 625
+      },
+      {
+        "id": "l2-2",
+        "label": "Erythropoiesis",
+        "group": "l2",
+        "notes": "Hypoxia → EPO → RBCs; 120-day life; nutrients (iron, B12, folate) and hormones needed\n\nFocus: Erythropoiesis",
+        "x": 758,
+        "y": 625
+      },
+      {
+        "id": "l2-3",
+        "label": "Reticulocyte count",
+        "group": "l2",
+        "notes": "Reticulocyte count (0.5–2%) shows marrow response\n\nFocus: Erythropoiesis",
+        "x": 981,
+        "y": 625
+      },
+      {
+        "id": "l2-4",
+        "label": "Red cell breakdown",
+        "group": "l2",
+        "notes": "Macrophages remove old RBCs; heme → bilirubin (jaundice if excess); iron recycled\n\nFocus: Hemolysis",
+        "x": 742,
+        "y": 678
+      },
+      {
+        "id": "l2-5",
+        "label": "Iron metabolism",
+        "group": "l2",
+        "notes": "Absorbed 1–2 mg/day in duodenum; transferrin carries; ferritin/hemosiderin store; hepcidin regulates; blood loss is the main loss\n\nFocus: Iron",
+        "x": 989,
+        "y": 678
+      },
+      {
+        "id": "l2-6",
+        "label": "Iron studies",
+        "group": "l2",
+        "notes": "Iron studies in deficiency: low ferritin, iron, saturation; high TIBC; saturation = iron ÷ TIBC × 100\n\nFocus: Labs",
+        "x": 1253,
+        "y": 678
+      },
+      {
+        "id": "l3-1",
+        "label": "Types of leukocytes",
+        "group": "l3",
+        "notes": "Granulocytes (neutrophils, eosinophils, basophils) vs agranulocytes (lymphocytes, monocytes, NK)\n\nFocus: WBC",
+        "x": 510,
+        "y": 1174
+      },
+      {
+        "id": "l3-2",
+        "label": "Leukocyte roles and percentages",
+        "group": "l3",
+        "notes": "Roles and normal %: neutrophils (bacteria), lymphocytes (B/T/NK), monocytes, eosinophils (allergy, parasites), basophils (histamine)\n\nFocus: WBC",
+        "x": 740,
+        "y": 1174
+      },
+      {
+        "id": "l3-3",
+        "label": "Segs, bands and left shift",
+        "group": "l3",
+        "notes": "Segs vs bands; 'shift to the left' in severe infection\n\nFocus: WBC",
+        "x": 960,
+        "y": 1244
+      },
+      {
+        "id": "l3-4",
+        "label": "Macrophages and dendritic cells",
+        "group": "l3",
+        "notes": "Macrophages (Kupffer, alveolar, osteoclasts) and dendritic cells present antigen\n\nFocus: WBC",
+        "x": 953,
+        "y": 1174
+      },
+      {
+        "id": "l4-1",
+        "label": "Platelet production",
+        "group": "l4",
+        "notes": "Megakaryocytes → platelets (8–11 days); one-third stored in spleen; need count and function\n\nFocus: Platelets",
+        "x": 744,
+        "y": 779
+      },
+      {
+        "id": "l4-2",
+        "label": "Steps of hemostasis",
+        "group": "l4",
+        "notes": "Steps: vascular spasm, platelet plug (vWF adhesion, ADP/TXA2 aggregation), clotting cascade, fibrinolysis\n\nFocus: Hemostasis",
+        "x": 975,
+        "y": 779
+      },
+      {
+        "id": "l4-3",
+        "label": "Coagulation pathways",
+        "group": "l4",
+        "notes": "Intrinsic (XII, XI, IX, VIII; aPTT), extrinsic (tissue factor + VII; PT/INR), common (X, V, II → thrombin, I → fibrin, XIII)\n\nFocus: Cascade",
+        "x": 1220,
+        "y": 779
+      },
+      {
+        "id": "l4-4",
+        "label": "Natural anticoagulants and fibrinolysis",
+        "group": "l4",
+        "notes": "Natural anticoagulants (antithrombin, proteins C and S); fibrinolysis: plasminogen → plasmin → FSPs, D-dimer\n\nFocus: Regulation",
+        "x": 1454,
+        "y": 779
+      },
+      {
+        "id": "l4-5",
+        "label": "Platelet versus factor bleeding",
+        "group": "l4",
+        "notes": "Skin/mucosa bleeding = platelet problem; joint/muscle bleeding = factor problem\n\nFocus: Pattern",
+        "x": 1223,
+        "y": 832
+      },
+      {
+        "id": "l5-1",
+        "label": "Spleen functions",
+        "group": "l5",
+        "notes": "Filters old RBCs and encapsulated bacteria (vaccines after splenectomy), stores platelets and blood\n\nFocus: Spleen",
+        "x": 986,
+        "y": 1345
+      },
+      {
+        "id": "l5-2",
+        "label": "Lymphatic system",
+        "group": "l5",
+        "notes": "Returns fluid via thoracic duct; nodes filter pathogens; lymphedema when blocked\n\nFocus: Lymph",
+        "x": 982,
+        "y": 1398
+      },
+      {
+        "id": "l5-3",
+        "label": "Liver roles in hematology",
+        "group": "l5",
+        "notes": "Makes clotting factors, thrombopoietin, transferrin, hepcidin; processes bilirubin; stores iron\n\nFocus: Liver",
+        "x": 494,
+        "y": 1398
+      },
+      {
+        "id": "l5-4",
+        "label": "Hematologic aging",
+        "group": "l5",
+        "notes": "Less marrow reserve; low Hgb not automatically iron deficiency; more clotting, VTE risk\n\nFocus: Aging",
+        "x": 514,
+        "y": 1345
+      },
+      {
+        "id": "l5-5",
+        "label": "Infection signs in older adults",
+        "group": "l5",
+        "notes": "Older adults may show infection only as confusion or fatigue, without high WBC or fever\n\nFocus: Safety",
+        "x": 732,
+        "y": 1345
+      },
+      {
+        "id": "l6-1",
+        "label": "Hematologic history",
+        "group": "l6",
+        "notes": "Past conditions, genetic disorders, prior transfusions and reactions; beliefs about transfusion\n\nFocus: History",
+        "x": 262,
+        "y": 216
+      },
+      {
+        "id": "l6-2",
+        "label": "Medication history",
+        "group": "l6",
+        "notes": "Medications: anticoagulants, antiplatelets, marrow-suppressing drugs, prior alkylating agents, OTC and herbs\n\nFocus: History",
+        "x": 514,
+        "y": 76
+      },
+      {
+        "id": "l6-3",
+        "label": "Surgeries affecting absorption",
+        "group": "l6",
+        "notes": "Surgery affecting absorption: gastrectomy/ileal resection (B12), bypass/duodenal resection (iron); splenectomy, valves\n\nFocus: History",
+        "x": 1230,
+        "y": 199
+      },
+      {
+        "id": "l6-4",
+        "label": "Lifestyle and bleeding history",
+        "group": "l6",
+        "notes": "Alcohol and smoking effects; diet (iron, B12, folate); bleeding in stool, urine, emesis; fatigue, bone pain, paresthesias\n\nFocus: Patterns",
+        "x": 504,
+        "y": 129
+      },
+      {
+        "id": "l6-5",
+        "label": "Exposures and menstrual history",
+        "group": "l6",
+        "notes": "Exposures (benzene, pesticides, radiation); menstrual history; coping with bleeding fears\n\nFocus: Patterns",
+        "x": 493,
+        "y": 199
+      },
+      {
+        "id": "l7-1",
+        "label": "Lymph node assessment",
+        "group": "l7",
+        "notes": "Lymph node technique and sequence; tender = infection, hard fixed painless = cancer; > 1 cm abnormal\n\nFocus: Exam",
+        "x": 1212,
+        "y": 1227
+      },
+      {
+        "id": "l7-2",
+        "label": "Liver and spleen palpation",
+        "group": "l7",
+        "notes": "Liver and spleen normally not palpable; splenomegaly causes; palpate gently\n\nFocus: Exam",
+        "x": 1207,
+        "y": 1174
+      },
+      {
+        "id": "l7-3",
+        "label": "Skin and mucosa findings",
+        "group": "l7",
+        "notes": "Skin and mucosa: pallor (check conjunctiva in dark skin), jaundice, petechiae, purpura, smooth red tongue, gum bleeding\n\nFocus: Exam",
+        "x": 1458,
+        "y": 1174
+      },
+      {
+        "id": "l7-4",
+        "label": "Signs of anemia",
+        "group": "l7",
+        "notes": "Anemia signs: tachycardia, orthostatic hypotension, low SpO2; neuro and bone findings\n\nFocus: Exam",
+        "x": 1488,
+        "y": 1227
+      },
+      {
+        "id": "l7-5",
+        "label": "Case: pancytopenia",
+        "group": "l7",
+        "notes": "Case A.J.: pancytopenia → marrow problem; priorities: falls, O2, bleeding and infection precautions\n\nFocus: Application",
+        "x": 1701,
+        "y": 1201
+      },
+      {
+        "id": "l8-1",
+        "label": "CBC reference ranges",
+        "group": "l8",
+        "notes": "Reference ranges: Hgb, Hct (≈ 3 × Hgb), RBC, WBC, platelets\n\nFocus: CBC",
+        "x": 970,
+        "y": 1003
+      },
+      {
+        "id": "l8-2",
+        "label": "Red cell indices",
+        "group": "l8",
+        "notes": "Indices: low MCV microcytic (iron), high MCV macrocytic (B12/folate); MCH/MCHC; reticulocytes\n\nFocus: CBC",
+        "x": 1489,
+        "y": 950
+      },
+      {
+        "id": "l8-3",
+        "label": "Differential and ANC",
+        "group": "l8",
+        "notes": "Differential; ANC = WBC × (% segs + % bands); < 1,000 neutropenia, < 500 severe\n\nFocus: WBC",
+        "x": 1226,
+        "y": 950
+      },
+      {
+        "id": "l8-4",
+        "label": "Platelet count and bleeding risk",
+        "group": "l8",
+        "notes": "Spontaneous bleeding risk below ~10,000–20,000 platelets; watch for intracranial bleeding\n\nFocus: Safety",
+        "x": 1204,
+        "y": 1056
+      },
+      {
+        "id": "l8-5",
+        "label": "Coagulation studies",
+        "group": "l8",
+        "notes": "PT/INR (extrinsic, warfarin), aPTT (intrinsic, heparin), ACT, fibrinogen, D-dimer, FSPs, AT III\n\nFocus: Coagulation",
+        "x": 1701,
+        "y": 950
+      },
+      {
+        "id": "l8-6",
+        "label": "Other blood studies",
+        "group": "l8",
+        "notes": "Bilirubin types, haptoglobin, Coombs, B12/folate/homocysteine/MMA, electrophoresis, LDH, SPEP\n\nFocus: Other",
+        "x": 977,
+        "y": 950
+      },
+      {
+        "id": "l8-7",
+        "label": "ABO and Rh typing",
+        "group": "l8",
+        "notes": "ABO antigens and antibodies; Rh and RhD immune globulin\n\nFocus: Blood groups",
+        "x": 1231,
+        "y": 1003
+      },
+      {
+        "id": "l9-1",
+        "label": "Bone marrow biopsy",
+        "group": "l9",
+        "notes": "Bone marrow biopsy at posterior iliac crest: consent, timeout, analgesia; sharp pain on aspiration\n\nFocus: Procedure",
+        "x": 508,
+        "y": 370
+      },
+      {
+        "id": "l9-2",
+        "label": "After marrow biopsy",
+        "group": "l9",
+        "notes": "After marrow biopsy: pressure dressing, lie on site if oozing, monitor bleeding and infection\n\nFocus: Safety",
+        "x": 1474,
+        "y": 370
+      },
+      {
+        "id": "l9-3",
+        "label": "Molecular studies",
+        "group": "l9",
+        "notes": "Flow cytometry, FISH, PCR (Philadelphia chromosome)\n\nFocus: Molecular",
+        "x": 747,
+        "y": 317
+      },
+      {
+        "id": "l9-4",
+        "label": "LP and lymph node biopsy",
+        "group": "l9",
+        "notes": "Lumbar puncture and lymph node biopsy (needle vs excisional) care\n\nFocus: Procedure",
+        "x": 1455,
+        "y": 317
+      },
+      {
+        "id": "l9-5",
+        "label": "Hematologic imaging",
+        "group": "l9",
+        "notes": "CT contrast, MRI metal screen, PET (glucose, no dextrose), bone scan; Bence Jones 24-h urine\n\nFocus: Imaging",
+        "x": 737,
+        "y": 370
+      }
+    ],
+    "edges": [
+      {
+        "from": "l1-1",
+        "to": "l1-2"
+      },
+      {
+        "from": "l1-1",
+        "to": "l1-4"
+      },
+      {
+        "from": "l1-1",
+        "to": "l6-1"
+      },
+      {
+        "from": "l1-2",
+        "to": "l1-3"
+      },
+      {
+        "from": "l1-2",
+        "to": "l2-1"
+      },
+      {
+        "from": "l1-2",
+        "to": "l3-1"
+      },
+      {
+        "from": "l1-2",
+        "to": "l5-4"
+      },
+      {
+        "from": "l1-2",
+        "to": "l9-1"
+      },
+      {
+        "from": "l1-3",
+        "to": "l1-5"
+      },
+      {
+        "from": "l1-3",
+        "to": "l2-2"
+      },
+      {
+        "from": "l1-3",
+        "to": "l4-1"
+      },
+      {
+        "from": "l1-4",
+        "to": "l1-5"
+      },
+      {
+        "from": "l1-4",
+        "to": "l5-3"
+      },
+      {
+        "from": "l2-1",
+        "to": "l2-2"
+      },
+      {
+        "from": "l2-1",
+        "to": "l2-4"
+      },
+      {
+        "from": "l2-1",
+        "to": "l7-4"
+      },
+      {
+        "from": "l2-1",
+        "to": "l8-1"
+      },
+      {
+        "from": "l2-2",
+        "to": "l2-3"
+      },
+      {
+        "from": "l2-4",
+        "to": "l2-5"
+      },
+      {
+        "from": "l2-4",
+        "to": "l5-1"
+      },
+      {
+        "from": "l2-4",
+        "to": "l8-6"
+      },
+      {
+        "from": "l2-5",
+        "to": "l2-6"
+      },
+      {
+        "from": "l2-5",
+        "to": "l6-3"
+      },
+      {
+        "from": "l2-6",
+        "to": "l8-2"
+      },
+      {
+        "from": "l3-1",
+        "to": "l3-2"
+      },
+      {
+        "from": "l3-1",
+        "to": "l8-1"
+      },
+      {
+        "from": "l3-2",
+        "to": "l3-3"
+      },
+      {
+        "from": "l3-2",
+        "to": "l3-4"
+      },
+      {
+        "from": "l3-2",
+        "to": "l5-2"
+      },
+      {
+        "from": "l3-3",
+        "to": "l8-3"
+      },
+      {
+        "from": "l4-1",
+        "to": "l4-2"
+      },
+      {
+        "from": "l4-1",
+        "to": "l5-1"
+      },
+      {
+        "from": "l4-1",
+        "to": "l8-1"
+      },
+      {
+        "from": "l4-2",
+        "to": "l4-3"
+      },
+      {
+        "from": "l4-2",
+        "to": "l4-5"
+      },
+      {
+        "from": "l4-3",
+        "to": "l4-4"
+      },
+      {
+        "from": "l4-4",
+        "to": "l8-5"
+      },
+      {
+        "from": "l4-5",
+        "to": "l7-3"
+      },
+      {
+        "from": "l5-1",
+        "to": "l7-2"
+      },
+      {
+        "from": "l5-2",
+        "to": "l7-1"
+      },
+      {
+        "from": "l5-4",
+        "to": "l5-5"
+      },
+      {
+        "from": "l6-1",
+        "to": "l6-2"
+      },
+      {
+        "from": "l6-1",
+        "to": "l6-4"
+      },
+      {
+        "from": "l6-1",
+        "to": "l6-5"
+      },
+      {
+        "from": "l7-1",
+        "to": "l9-4"
+      },
+      {
+        "from": "l7-3",
+        "to": "l7-5"
+      },
+      {
+        "from": "l7-4",
+        "to": "l7-5"
+      },
+      {
+        "from": "l8-1",
+        "to": "l8-2"
+      },
+      {
+        "from": "l8-1",
+        "to": "l8-4"
+      },
+      {
+        "from": "l8-1",
+        "to": "l8-7"
+      },
+      {
+        "from": "l8-4",
+        "to": "l9-2"
+      },
+      {
+        "from": "l9-1",
+        "to": "l9-2"
+      },
+      {
+        "from": "l9-1",
+        "to": "l9-3"
+      },
+      {
+        "from": "l9-1",
+        "to": "l9-5"
+      }
+    ],
+    "sequence": [
+      "l1-1",
+      "l1-2",
+      "l1-3",
+      "l1-4",
+      "l1-5",
+      "l2-1",
+      "l2-2",
+      "l2-3",
+      "l2-4",
+      "l2-5",
+      "l2-6",
+      "l3-1",
+      "l3-2",
+      "l3-3",
+      "l3-4",
+      "l4-1",
+      "l4-2",
+      "l4-3",
+      "l4-4",
+      "l4-5",
+      "l5-1",
+      "l5-2",
+      "l5-3",
+      "l5-4",
+      "l5-5",
+      "l6-1",
+      "l6-2",
+      "l6-3",
+      "l6-4",
+      "l6-5",
+      "l7-1",
+      "l7-2",
+      "l7-3",
+      "l7-4",
+      "l7-5",
+      "l8-1",
+      "l8-2",
+      "l8-3",
+      "l8-4",
+      "l8-5",
+      "l8-6",
+      "l8-7",
+      "l9-1",
+      "l9-2",
+      "l9-3",
+      "l9-4",
+      "l9-5"
+    ]
+  }
+}

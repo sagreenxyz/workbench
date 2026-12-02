@@ -1,0 +1,1029 @@
+{
+  "format": "workbench-knowledge-space",
+  "version": 1,
+  "space": {
+    "id": "kst-d446-lewis-54",
+    "title": "Lewis Ch 54: Endocrine Problems",
+    "description": "D446 Adult Health II, Section 3: Endocrine. The knowledge units for Lewis chapter 54, Endocrine Problems, in 10 lectures (the sections of this map, in the order of the Lewis Study Notes). Each concept's notes give the unit's full wording.",
+    "groups": [
+      {
+        "id": "l1",
+        "label": "Anterior pituitary problems"
+      },
+      {
+        "id": "l2",
+        "label": "Pituitary surgery"
+      },
+      {
+        "id": "l3",
+        "label": "SIADH and diabetes insipidus"
+      },
+      {
+        "id": "l4",
+        "label": "Goiter, thyroiditis and hyperthyroidism"
+      },
+      {
+        "id": "l5",
+        "label": "Thyrotoxicosis and thyroid surgery"
+      },
+      {
+        "id": "l6",
+        "label": "Hypothyroidism, thyroid cancer and MEN"
+      },
+      {
+        "id": "l7",
+        "label": "Hyperparathyroidism and hypoparathyroidism"
+      },
+      {
+        "id": "l8",
+        "label": "Cushing syndrome"
+      },
+      {
+        "id": "l9",
+        "label": "Addison disease and corticosteroid therapy"
+      },
+      {
+        "id": "l10",
+        "label": "Hyperaldosteronism and pheochromocytoma"
+      }
+    ],
+    "items": [
+      {
+        "id": "l1-1",
+        "label": "Pituitary adenomas",
+        "group": "l1",
+        "notes": "Most pituitary problems come from benign adenomas: hormone excess plus mass effect\n\nFocus: Concept",
+        "x": 54,
+        "y": 76
+      },
+      {
+        "id": "l1-2",
+        "label": "Acromegaly",
+        "group": "l1",
+        "notes": "GH excess after growth plates close: enlarged hands, feet, face, soft tissue\n\nFocus: Acromegaly",
+        "x": 312,
+        "y": 76
+      },
+      {
+        "id": "l1-3",
+        "label": "Diagnosing acromegaly",
+        "group": "l1",
+        "notes": "IGF-1 and GH during OGTT (GH fails to fall); MRI/CT; visual fields\n\nFocus: Diagnosis",
+        "x": 526,
+        "y": 94
+      },
+      {
+        "id": "l1-4",
+        "label": "Treating acromegaly",
+        "group": "l1",
+        "notes": "Hypophysectomy is treatment of choice; sleep apnea, DM, heart problems may persist\n\nFocus: Treatment",
+        "x": 790,
+        "y": 94
+      },
+      {
+        "id": "l1-5",
+        "label": "Prolactinoma",
+        "group": "l1",
+        "notes": "Galactorrhea, infertility, amenorrhea, impotence; dopamine agonists (cabergoline, bromocriptine) first\n\nFocus: Prolactinoma",
+        "x": 308,
+        "y": 129
+      },
+      {
+        "id": "l1-6",
+        "label": "Hypopituitarism",
+        "group": "l1",
+        "notes": "Mass signs (headache, vision loss) plus missing-hormone pictures: ACTH, FSH/LH, GH, TSH\n\nFocus: Hypopituitarism",
+        "x": 300,
+        "y": 182
+      },
+      {
+        "id": "l1-7",
+        "label": "Pituitary hormone replacement",
+        "group": "l1",
+        "notes": "Lifelong replacement: corticosteroids, thyroid hormone, sex hormones, somatropin\n\nFocus: Treatment",
+        "x": 544,
+        "y": 147
+      },
+      {
+        "id": "l2-1",
+        "label": "Transsphenoidal hypophysectomy",
+        "group": "l2",
+        "notes": "Transsphenoidal hypophysectomy; total removal requires lifelong hormone replacement; grief over fertility\n\nFocus: Surgery",
+        "x": 1055,
+        "y": 112
+      },
+      {
+        "id": "l2-2",
+        "label": "Post-hypophysectomy monitoring",
+        "group": "l2",
+        "notes": "Neuro and visual checks hourly × 24 h; HOB ≥ 30°; strict I&O\n\nFocus: Postop",
+        "x": 1290,
+        "y": 112
+      },
+      {
+        "id": "l2-3",
+        "label": "CSF leak",
+        "group": "l2",
+        "notes": "CSF leak: clear nasal drainage, persistent headache; report\n\nFocus: Safety",
+        "x": 1582,
+        "y": 76
+      },
+      {
+        "id": "l2-4",
+        "label": "Activity limits after surgery",
+        "group": "l2",
+        "notes": "No vigorous coughing, sneezing, nose blowing, bending, straining; no toothbrushing ~10 days\n\nFocus: Teaching",
+        "x": 1773,
+        "y": 76
+      },
+      {
+        "id": "l2-5",
+        "label": "DI and SIADH after surgery",
+        "group": "l2",
+        "notes": "DI appears early (large dilute urine); SIADH later (~day 4, hyponatremia)\n\nFocus: Complications",
+        "x": 1525,
+        "y": 129
+      },
+      {
+        "id": "l3-1",
+        "label": "SIADH versus DI",
+        "group": "l3",
+        "notes": "SIADH (excess ADH: low output, high SG, weight gain, low Na) vs DI (low ADH or response: > 200 mL/h, SG < 1.005, high Na)\n\nFocus: Concept",
+        "x": 1806,
+        "y": 230
+      },
+      {
+        "id": "l3-2",
+        "label": "Causes of SIADH",
+        "group": "l3",
+        "notes": "Causes: small cell lung cancer, CNS disorders, drugs (carbamazepine, SSRIs, opioids), ventilation\n\nFocus: SIADH",
+        "x": 2053,
+        "y": 230
+      },
+      {
+        "id": "l3-3",
+        "label": "Hyponatremia progression",
+        "group": "l3",
+        "notes": "Hyponatremia progression: fatigue, cramps, headache → below 120 vomiting, seizures, coma\n\nFocus: SIADH",
+        "x": 2271,
+        "y": 230
+      },
+      {
+        "id": "l3-4",
+        "label": "SIADH nursing care",
+        "group": "l3",
+        "notes": "Care: daily weights, I&O; fluid restriction 800–1000 mL; HOB ≤ 10°; seizure precautions\n\nFocus: SIADH",
+        "x": 2516,
+        "y": 230
+      },
+      {
+        "id": "l3-5",
+        "label": "Severe SIADH treatment",
+        "group": "l3",
+        "notes": "Severe: 3% saline, 500 mL restriction; conivaptan or tolvaptan\n\nFocus: SIADH",
+        "x": 2718,
+        "y": 230
+      },
+      {
+        "id": "l3-6",
+        "label": "Safe sodium correction",
+        "group": "l3",
+        "notes": "Raise Na no more than 8–12 mEq/L in 24 h: osmotic demyelination\n\nFocus: Safety",
+        "x": 2949,
+        "y": 230
+      },
+      {
+        "id": "l3-7",
+        "label": "Types of diabetes insipidus",
+        "group": "l3",
+        "notes": "Central (tumor, head injury, surgery) vs nephrogenic (lithium, kidney disease) vs primary polydipsia; water deprivation test\n\nFocus: DI",
+        "x": 2021,
+        "y": 283
+      },
+      {
+        "id": "l3-8",
+        "label": "DI treatment",
+        "group": "l3",
+        "notes": "Treatment: fluid replacement titrated to output; desmopressin for central; thiazides and low sodium for nephrogenic\n\nFocus: DI",
+        "x": 2315,
+        "y": 283
+      },
+      {
+        "id": "l4-1",
+        "label": "Goiter",
+        "group": "l4",
+        "notes": "Enlarged thyroid with any hormone level; iodine deficiency, goitrogens, toxic nodular goiter\n\nFocus: Goiter",
+        "x": 95,
+        "y": 283
+      },
+      {
+        "id": "l4-2",
+        "label": "Thyroiditis",
+        "group": "l4",
+        "notes": "Subacute/acute (painful, fever), Hashimoto (autoimmune, most common hypothyroid goiter), silent postpartum\n\nFocus: Thyroiditis",
+        "x": 316,
+        "y": 353
+      },
+      {
+        "id": "l4-3",
+        "label": "Hyperthyroidism and Graves'",
+        "group": "l4",
+        "notes": "Low TSH, high T4/T3; Graves (TSH-receptor antibodies) causes ~75%\n\nFocus: Hyperthyroidism",
+        "x": 284,
+        "y": 283
+      },
+      {
+        "id": "l4-4",
+        "label": "Hyperthyroid manifestations",
+        "group": "l4",
+        "notes": "Hypermetabolic + SNS signs: tachycardia, heat intolerance, weight loss, tremor, goiter with bruit\n\nFocus: Manifestations",
+        "x": 553,
+        "y": 336
+      },
+      {
+        "id": "l4-5",
+        "label": "Ophthalmopathy and older adults",
+        "group": "l4",
+        "notes": "Ophthalmopathy (exophthalmos, lid retraction, corneal injury); older adults: apathy, AF, HF\n\nFocus: Manifestations",
+        "x": 771,
+        "y": 389
+      },
+      {
+        "id": "l4-6",
+        "label": "Antithyroid drugs",
+        "group": "l4",
+        "notes": "Methimazole (daily) vs PTU (first trimester, blocks T4 → T3); weeks to effect\n\nFocus: Drug",
+        "x": 545,
+        "y": 283
+      },
+      {
+        "id": "l4-7",
+        "label": "Iodine and beta blockers",
+        "group": "l4",
+        "notes": "Iodine (SSKI, Lugol) before thyroidectomy: straw, after meals; beta blockers for symptoms\n\nFocus: Drug",
+        "x": 778,
+        "y": 459
+      },
+      {
+        "id": "l4-8",
+        "label": "Radioactive iodine therapy",
+        "group": "l4",
+        "notes": "RAI: treatment of choice for most; pregnancy test; ~80% become hypothyroid; home radiation precautions\n\nFocus: Treatment",
+        "x": 772,
+        "y": 336
+      },
+      {
+        "id": "l4-9",
+        "label": "Nutrition in hyperthyroidism",
+        "group": "l4",
+        "notes": "4,000–5,000 kcal/day, high protein, avoid caffeine and high-fiber foods\n\nFocus: Nutrition",
+        "x": 767,
+        "y": 283
+      },
+      {
+        "id": "l5-1",
+        "label": "Thyroid storm",
+        "group": "l5",
+        "notes": "Thyroid storm: triggered by infection, surgery, trauma; fever to 106°F, severe tachycardia, delirium\n\nFocus: Emergency",
+        "x": 811,
+        "y": 560
+      },
+      {
+        "id": "l5-2",
+        "label": "Thyroid storm care",
+        "group": "l5",
+        "notes": "Storm care: ABCs, VS every 30 min, ECG, cooling, acetaminophen, calm quiet room\n\nFocus: Emergency",
+        "x": 1050,
+        "y": 666
+      },
+      {
+        "id": "l5-3",
+        "label": "Exophthalmos care",
+        "group": "l5",
+        "notes": "Exophthalmos care: artificial tears, tape lids, sodium restriction, eye ROM exercises\n\nFocus: Eyes",
+        "x": 1049,
+        "y": 560
+      },
+      {
+        "id": "l5-4",
+        "label": "Preparing for thyroidectomy",
+        "group": "l5",
+        "notes": "Thyroidectomy indications; preop euthyroid with antithyroid drugs, iodine, beta blockers\n\nFocus: Surgery",
+        "x": 1021,
+        "y": 613
+      },
+      {
+        "id": "l5-5",
+        "label": "Airway after thyroidectomy",
+        "group": "l5",
+        "notes": "Airway: O2, suction, trach tray at bedside; check for hematoma, stridor, blood behind neck\n\nFocus: Safety",
+        "x": 1276,
+        "y": 613
+      },
+      {
+        "id": "l5-6",
+        "label": "Hoarseness after thyroidectomy",
+        "group": "l5",
+        "notes": "Hoarseness 3–4 days expected; persistent = laryngeal nerve injury\n\nFocus: Postop",
+        "x": 1556,
+        "y": 560
+      },
+      {
+        "id": "l5-7",
+        "label": "Hypocalcemia after thyroidectomy",
+        "group": "l5",
+        "notes": "Hypocalcemia from parathyroid damage: tingling, Chvostek/Trousseau; calcium gluconate ready\n\nFocus: Postop",
+        "x": 1548,
+        "y": 630
+      },
+      {
+        "id": "l5-8",
+        "label": "Post-thyroidectomy positioning and teaching",
+        "group": "l5",
+        "notes": "Semi-Fowler, support head and neck; discharge: temporary hypothyroidism, adjust calories\n\nFocus: Postop",
+        "x": 1533,
+        "y": 700
+      },
+      {
+        "id": "l6-1",
+        "label": "Types of hypothyroidism",
+        "group": "l6",
+        "notes": "Primary (high TSH, low T4) vs secondary (low TSH); subclinical; Hashimoto, post-treatment, amiodarone, lithium\n\nFocus: Concept",
+        "x": 522,
+        "y": 818
+      },
+      {
+        "id": "l6-2",
+        "label": "Hypothyroid manifestations",
+        "group": "l6",
+        "notes": "Everything slows: fatigue, slow thinking, weight gain, cold intolerance, constipation, dry skin, high lipids\n\nFocus: Manifestations",
+        "x": 768,
+        "y": 818
+      },
+      {
+        "id": "l6-3",
+        "label": "Levothyroxine therapy",
+        "group": "l6",
+        "notes": "Levothyroxine: start low with heart disease, titrate by TSH every 4–6 weeks; morning on empty stomach, for life\n\nFocus: Drug",
+        "x": 785,
+        "y": 871
+      },
+      {
+        "id": "l6-4",
+        "label": "Levothyroxine monitoring",
+        "group": "l6",
+        "notes": "Report pulse > 100, chest pain, palpitations; watch glucose and anticoagulants\n\nFocus: Safety",
+        "x": 1029,
+        "y": 924
+      },
+      {
+        "id": "l6-5",
+        "label": "Myxedema coma",
+        "group": "l6",
+        "notes": "Myxedema coma: hypothermia, hypotension, hypoventilation; triggers include sedatives, cold, infection\n\nFocus: Emergency",
+        "x": 1055,
+        "y": 818
+      },
+      {
+        "id": "l6-6",
+        "label": "Hypothyroid nursing care",
+        "group": "l6",
+        "notes": "Warmth, skin care, avoid sedatives, fiber not enemas, written repeated instructions\n\nFocus: Teaching",
+        "x": 1030,
+        "y": 871
+      },
+      {
+        "id": "l6-7",
+        "label": "Thyroid cancer types",
+        "group": "l6",
+        "notes": "Thyroid cancer types (papillary, follicular, medullary, anaplastic); ultrasound, FNA; cold nodules concerning\n\nFocus: Cancer",
+        "x": 283,
+        "y": 818
+      },
+      {
+        "id": "l6-8",
+        "label": "Thyroid cancer treatment and MEN",
+        "group": "l6",
+        "notes": "Treatment: surgery, RAI, TSH suppression; MEN 1 and 2 inherited tumors\n\nFocus: Cancer",
+        "x": 520,
+        "y": 871
+      },
+      {
+        "id": "l7-1",
+        "label": "Calcium and phosphate patterns",
+        "group": "l7",
+        "notes": "Calcium and phosphate move oppositely: high Ca/low P = too much PTH; low Ca/high P = too little\n\nFocus: Concept",
+        "x": 40,
+        "y": 1025
+      },
+      {
+        "id": "l7-2",
+        "label": "Primary hyperparathyroidism",
+        "group": "l7",
+        "notes": "Primary hyperparathyroidism (adenoma): bone loss, kidney stones; high PTH, Ca > 10, P < 3\n\nFocus: Hyper",
+        "x": 284,
+        "y": 1025
+      },
+      {
+        "id": "l7-3",
+        "label": "Hypercalcemia signs",
+        "group": "l7",
+        "notes": "Hypercalcemia signs: fatigue, confusion, depressed reflexes, constipation, ulcers, stones, short QT, digoxin effect\n\nFocus: Hyper",
+        "x": 534,
+        "y": 1025
+      },
+      {
+        "id": "l7-4",
+        "label": "Hyperparathyroidism treatment",
+        "group": "l7",
+        "notes": "Parathyroidectomy; nonsurgical monitoring, mobility, fluids\n\nFocus: Treatment",
+        "x": 533,
+        "y": 1078
+      },
+      {
+        "id": "l7-5",
+        "label": "Severe hypercalcemia treatment",
+        "group": "l7",
+        "notes": "Severe hypercalcemia: saline + furosemide, bisphosphonates, cinacalcet\n\nFocus: Treatment",
+        "x": 785,
+        "y": 1025
+      },
+      {
+        "id": "l7-6",
+        "label": "Hypoparathyroidism",
+        "group": "l7",
+        "notes": "Hypoparathyroidism (post-neck surgery): tetany, laryngospasm, Chvostek/Trousseau, seizures\n\nFocus: Hypo",
+        "x": 286,
+        "y": 1095
+      },
+      {
+        "id": "l7-7",
+        "label": "IV calcium administration",
+        "group": "l7",
+        "notes": "IV calcium slowly with ECG (digoxin); calcium chloride extravasation necrosis\n\nFocus: Emergency",
+        "x": 521,
+        "y": 1148
+      },
+      {
+        "id": "l7-8",
+        "label": "Long-term calcium replacement",
+        "group": "l7",
+        "notes": "Oral calcium, magnesium, vitamin D (calcitriol); high-Ca diet, avoid oxalates; Ca 3–4×/year\n\nFocus: Long-term",
+        "x": 540,
+        "y": 1201
+      },
+      {
+        "id": "l8-1",
+        "label": "Causes of Cushing syndrome",
+        "group": "l8",
+        "notes": "Cortisol excess: steroid drugs (most common), pituitary ACTH adenoma, adrenal tumor, ectopic ACTH\n\nFocus: Concept",
+        "x": 55,
+        "y": 1319
+      },
+      {
+        "id": "l8-2",
+        "label": "Cushing appearance",
+        "group": "l8",
+        "notes": "Truncal obesity, moon face, buffalo hump, purple striae, thin skin, bruising, hirsutism\n\nFocus: Manifestations",
+        "x": 285,
+        "y": 1389
+      },
+      {
+        "id": "l8-3",
+        "label": "Cushing metabolic effects",
+        "group": "l8",
+        "notes": "Hyperglycemia, HTN, fluid retention, hypokalemia, osteoporosis, infection with blunted signs, mood changes\n\nFocus: Manifestations",
+        "x": 518,
+        "y": 1385
+      },
+      {
+        "id": "l8-4",
+        "label": "Diagnosing Cushing syndrome",
+        "group": "l8",
+        "notes": "Late-night salivary cortisol, dexamethasone suppression, 24-h urine free cortisol; ACTH level locates cause\n\nFocus: Diagnosis",
+        "x": 287,
+        "y": 1319
+      },
+      {
+        "id": "l8-5",
+        "label": "Treating Cushing syndrome",
+        "group": "l8",
+        "notes": "By cause: transsphenoidal surgery, adrenalectomy, tumor removal, drugs; taper steroid drugs, never stop suddenly\n\nFocus: Treatment",
+        "x": 513,
+        "y": 1332
+      },
+      {
+        "id": "l8-6",
+        "label": "Cushing nursing care",
+        "group": "l8",
+        "notes": "Daily VS, weight, glucose; infection and VTE watch; body image support\n\nFocus: Nursing",
+        "x": 788,
+        "y": 1332
+      },
+      {
+        "id": "l8-7",
+        "label": "Adrenalectomy care",
+        "group": "l8",
+        "notes": "Adrenalectomy: BP, fluid and electrolyte swings 24–48 h; high-dose hydrocortisone; too-fast taper → adrenal insufficiency\n\nFocus: Postop",
+        "x": 791,
+        "y": 1385
+      },
+      {
+        "id": "l9-1",
+        "label": "Primary versus secondary adrenal insufficiency",
+        "group": "l9",
+        "notes": "Primary (all adrenal hormones low, autoimmune, hyperpigmentation) vs secondary (low ACTH, often steroid suppression)\n\nFocus: Concept",
+        "x": 267,
+        "y": 1490
+      },
+      {
+        "id": "l9-2",
+        "label": "Addison manifestations",
+        "group": "l9",
+        "notes": "Weakness, weight loss, orthostatic hypotension, salt craving, bronze skin\n\nFocus: Manifestations",
+        "x": 526,
+        "y": 1490
+      },
+      {
+        "id": "l9-3",
+        "label": "Addisonian crisis",
+        "group": "l9",
+        "notes": "Addisonian crisis: shock, low Na, high K, low glucose; triggered by stress or abrupt steroid withdrawal\n\nFocus: Emergency",
+        "x": 801,
+        "y": 1560
+      },
+      {
+        "id": "l9-4",
+        "label": "Treating Addisonian crisis",
+        "group": "l9",
+        "notes": "Crisis treatment: shock care, large IV fluids, high-dose IV hydrocortisone\n\nFocus: Emergency",
+        "x": 1028,
+        "y": 1560
+      },
+      {
+        "id": "l9-5",
+        "label": "Diagnosing Addison disease",
+        "group": "l9",
+        "notes": "Cosyntropin test: little cortisol rise; high ACTH in primary; hyperkalemia, hyponatremia\n\nFocus: Diagnosis",
+        "x": 537,
+        "y": 1543
+      },
+      {
+        "id": "l9-6",
+        "label": "Adrenal hormone replacement",
+        "group": "l9",
+        "notes": "Hydrocortisone 2/3 morning, 1/3 afternoon; fludrocortisone and extra salt; DHEA for women\n\nFocus: Treatment",
+        "x": 800,
+        "y": 1613
+      },
+      {
+        "id": "l9-7",
+        "label": "Stress dosing and medical ID",
+        "group": "l9",
+        "notes": "Stress dosing, call for vomiting/diarrhea, medical ID, IM hydrocortisone kit\n\nFocus: Teaching",
+        "x": 1027,
+        "y": 1613
+      },
+      {
+        "id": "l9-8",
+        "label": "Long-term corticosteroid effects",
+        "group": "l9",
+        "notes": "Long-term corticosteroid effects and actions: glucose, infection, HTN, low K, osteoporosis, ulcers, adrenal suppression\n\nFocus: Drug",
+        "x": 776,
+        "y": 1490
+      },
+      {
+        "id": "l9-9",
+        "label": "Corticosteroid timing and tapering",
+        "group": "l9",
+        "notes": "Give in the morning with food; taper any course longer than a week\n\nFocus: Administration",
+        "x": 1030,
+        "y": 1490
+      },
+      {
+        "id": "l10-1",
+        "label": "Primary hyperaldosteronism",
+        "group": "l10",
+        "notes": "Hyperaldosteronism (Conn): HTN with hypokalemic alkalosis; high aldosterone, low renin\n\nFocus: Concept",
+        "x": 511,
+        "y": 1731
+      },
+      {
+        "id": "l10-2",
+        "label": "Treating hyperaldosteronism",
+        "group": "l10",
+        "notes": "Adrenalectomy after spironolactone/eplerenone; don't combine K supplements with K-sparing diuretics\n\nFocus: Treatment",
+        "x": 792,
+        "y": 1731
+      },
+      {
+        "id": "l10-3",
+        "label": "Pheochromocytoma",
+        "group": "l10",
+        "notes": "Pheochromocytoma: catecholamine tumor; triad headache, tachycardia, sweating with episodic severe HTN\n\nFocus: Pheo",
+        "x": 51,
+        "y": 1731
+      },
+      {
+        "id": "l10-4",
+        "label": "Diagnosing pheochromocytoma",
+        "group": "l10",
+        "notes": "24-h urine metanephrines/catecholamines; CT or MRI\n\nFocus: Diagnosis",
+        "x": 287,
+        "y": 1731
+      },
+      {
+        "id": "l10-5",
+        "label": "No abdominal palpation",
+        "group": "l10",
+        "notes": "Never palpate the abdomen: hypertensive crisis\n\nFocus: Safety",
+        "x": 276,
+        "y": 1801
+      },
+      {
+        "id": "l10-6",
+        "label": "Preparing for pheochromocytoma surgery",
+        "group": "l10",
+        "notes": "Alpha blockade 10–14 days before beta blockers, then surgery; orthostatic precautions\n\nFocus: Treatment",
+        "x": 537,
+        "y": 1784
+      },
+      {
+        "id": "l10-7",
+        "label": "Case: thyroid storm",
+        "group": "l10",
+        "notes": "Case: Graves disease in thyroid storm (R.D.)\n\nFocus: Integration",
+        "x": 1048,
+        "y": 1731
+      }
+    ],
+    "edges": [
+      {
+        "from": "l1-1",
+        "to": "l1-2"
+      },
+      {
+        "from": "l1-1",
+        "to": "l1-5"
+      },
+      {
+        "from": "l1-1",
+        "to": "l1-6"
+      },
+      {
+        "from": "l1-2",
+        "to": "l1-3"
+      },
+      {
+        "from": "l1-3",
+        "to": "l1-4"
+      },
+      {
+        "from": "l1-4",
+        "to": "l2-1"
+      },
+      {
+        "from": "l1-6",
+        "to": "l1-7"
+      },
+      {
+        "from": "l1-7",
+        "to": "l2-1"
+      },
+      {
+        "from": "l2-1",
+        "to": "l2-2"
+      },
+      {
+        "from": "l2-2",
+        "to": "l2-3"
+      },
+      {
+        "from": "l2-2",
+        "to": "l2-5"
+      },
+      {
+        "from": "l2-3",
+        "to": "l2-4"
+      },
+      {
+        "from": "l2-5",
+        "to": "l3-1"
+      },
+      {
+        "from": "l3-1",
+        "to": "l3-2"
+      },
+      {
+        "from": "l3-1",
+        "to": "l3-7"
+      },
+      {
+        "from": "l3-2",
+        "to": "l3-3"
+      },
+      {
+        "from": "l3-3",
+        "to": "l3-4"
+      },
+      {
+        "from": "l3-4",
+        "to": "l3-5"
+      },
+      {
+        "from": "l3-5",
+        "to": "l3-6"
+      },
+      {
+        "from": "l3-7",
+        "to": "l3-8"
+      },
+      {
+        "from": "l4-1",
+        "to": "l4-2"
+      },
+      {
+        "from": "l4-1",
+        "to": "l4-3"
+      },
+      {
+        "from": "l4-1",
+        "to": "l6-7"
+      },
+      {
+        "from": "l4-2",
+        "to": "l6-1"
+      },
+      {
+        "from": "l4-3",
+        "to": "l4-4"
+      },
+      {
+        "from": "l4-3",
+        "to": "l4-6"
+      },
+      {
+        "from": "l4-4",
+        "to": "l4-5"
+      },
+      {
+        "from": "l4-4",
+        "to": "l4-9"
+      },
+      {
+        "from": "l4-4",
+        "to": "l5-1"
+      },
+      {
+        "from": "l4-5",
+        "to": "l5-3"
+      },
+      {
+        "from": "l4-6",
+        "to": "l4-7"
+      },
+      {
+        "from": "l4-6",
+        "to": "l4-8"
+      },
+      {
+        "from": "l4-7",
+        "to": "l5-4"
+      },
+      {
+        "from": "l5-1",
+        "to": "l5-2"
+      },
+      {
+        "from": "l5-1",
+        "to": "l10-7"
+      },
+      {
+        "from": "l5-4",
+        "to": "l5-5"
+      },
+      {
+        "from": "l5-5",
+        "to": "l5-6"
+      },
+      {
+        "from": "l5-5",
+        "to": "l5-7"
+      },
+      {
+        "from": "l5-5",
+        "to": "l5-8"
+      },
+      {
+        "from": "l6-1",
+        "to": "l6-2"
+      },
+      {
+        "from": "l6-1",
+        "to": "l6-3"
+      },
+      {
+        "from": "l6-2",
+        "to": "l6-5"
+      },
+      {
+        "from": "l6-2",
+        "to": "l6-6"
+      },
+      {
+        "from": "l6-3",
+        "to": "l6-4"
+      },
+      {
+        "from": "l6-7",
+        "to": "l6-8"
+      },
+      {
+        "from": "l7-1",
+        "to": "l7-2"
+      },
+      {
+        "from": "l7-1",
+        "to": "l7-6"
+      },
+      {
+        "from": "l7-2",
+        "to": "l7-3"
+      },
+      {
+        "from": "l7-2",
+        "to": "l7-4"
+      },
+      {
+        "from": "l7-3",
+        "to": "l7-5"
+      },
+      {
+        "from": "l7-6",
+        "to": "l7-7"
+      },
+      {
+        "from": "l7-6",
+        "to": "l7-8"
+      },
+      {
+        "from": "l8-1",
+        "to": "l8-2"
+      },
+      {
+        "from": "l8-1",
+        "to": "l8-4"
+      },
+      {
+        "from": "l8-1",
+        "to": "l9-1"
+      },
+      {
+        "from": "l8-2",
+        "to": "l8-3"
+      },
+      {
+        "from": "l8-3",
+        "to": "l8-6"
+      },
+      {
+        "from": "l8-3",
+        "to": "l9-8"
+      },
+      {
+        "from": "l8-4",
+        "to": "l8-5"
+      },
+      {
+        "from": "l8-5",
+        "to": "l8-7"
+      },
+      {
+        "from": "l9-1",
+        "to": "l9-2"
+      },
+      {
+        "from": "l9-1",
+        "to": "l9-5"
+      },
+      {
+        "from": "l9-1",
+        "to": "l10-1"
+      },
+      {
+        "from": "l9-2",
+        "to": "l9-3"
+      },
+      {
+        "from": "l9-3",
+        "to": "l9-4"
+      },
+      {
+        "from": "l9-5",
+        "to": "l9-6"
+      },
+      {
+        "from": "l9-6",
+        "to": "l9-7"
+      },
+      {
+        "from": "l9-8",
+        "to": "l9-9"
+      },
+      {
+        "from": "l10-1",
+        "to": "l10-2"
+      },
+      {
+        "from": "l10-3",
+        "to": "l10-4"
+      },
+      {
+        "from": "l10-3",
+        "to": "l10-5"
+      },
+      {
+        "from": "l10-4",
+        "to": "l10-6"
+      }
+    ],
+    "sequence": [
+      "l1-1",
+      "l1-2",
+      "l1-3",
+      "l1-4",
+      "l1-5",
+      "l1-6",
+      "l1-7",
+      "l2-1",
+      "l2-2",
+      "l2-3",
+      "l2-4",
+      "l2-5",
+      "l3-1",
+      "l3-2",
+      "l3-3",
+      "l3-4",
+      "l3-5",
+      "l3-6",
+      "l3-7",
+      "l3-8",
+      "l4-1",
+      "l4-2",
+      "l4-3",
+      "l4-4",
+      "l4-5",
+      "l4-6",
+      "l4-7",
+      "l4-8",
+      "l4-9",
+      "l5-1",
+      "l5-2",
+      "l5-3",
+      "l5-4",
+      "l5-5",
+      "l5-6",
+      "l5-7",
+      "l5-8",
+      "l6-1",
+      "l6-2",
+      "l6-3",
+      "l6-4",
+      "l6-5",
+      "l6-6",
+      "l6-7",
+      "l6-8",
+      "l7-1",
+      "l7-2",
+      "l7-3",
+      "l7-4",
+      "l7-5",
+      "l7-6",
+      "l7-7",
+      "l7-8",
+      "l8-1",
+      "l8-2",
+      "l8-3",
+      "l8-4",
+      "l8-5",
+      "l8-6",
+      "l8-7",
+      "l9-1",
+      "l9-2",
+      "l9-3",
+      "l9-4",
+      "l9-5",
+      "l9-6",
+      "l9-7",
+      "l9-8",
+      "l9-9",
+      "l10-1",
+      "l10-2",
+      "l10-3",
+      "l10-4",
+      "l10-5",
+      "l10-6",
+      "l10-7"
+    ]
+  }
+}

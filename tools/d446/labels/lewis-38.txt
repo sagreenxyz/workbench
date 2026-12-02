@@ -1,0 +1,75 @@
+L1.1 Heart failure defined
+L1.2 LVEF and HF
+L1.3 Primary causes of HF
+L1.4 Precipitating causes
+L2.1 HFrEF
+L2.2 Left-sided backward failure
+L2.3 HFpEF
+L2.4 Right-sided HF
+L2.5 Biventricular failure
+L3.1 RAAS activation in HF
+L3.2 ADH and the SNS in HF
+L3.3 Dilation and hypertrophy
+L3.4 Ventricular remodeling
+L3.5 Natriuretic peptides
+L3.6 Compensated versus decompensated
+L4.1 HF stages and NYHA classes
+L4.2 Acute decompensated HF
+L4.3 Lung fluid progression
+L4.4 Pulmonary edema signs
+L4.5 ADHF hemodynamic profiles
+L5.1 Left- and right-sided signs
+L5.2 Dyspnea, orthopnea and PND
+L5.3 Edema and weight gain
+L5.4 Other chronic HF signs
+L6.1 Pleural effusion and hepatomegaly
+L6.2 Atrial fibrillation in HF
+L6.3 Ventricular dyssynchrony
+L6.4 Cardiorenal syndrome
+L7.1 HF diagnostic workup
+L7.2 BNP in HF
+L7.3 Stabilizing ADHF
+L8.1 ADHF goals
+L8.2 Volume overload signs
+L8.3 High Fowler's position
+L8.4 Hemodynamic monitoring in ADHF
+L8.5 Oxygen and BiPAP
+L8.6 Ultrafiltration and support devices
+L9.1 IV loop diuretics
+L9.2 IV vasodilators in ADHF
+L9.3 Nesiritide and morphine
+L9.4 Positive inotropes
+L10.1 ACE inhibitors in HF
+L10.2 ARNI
+L10.3 Aldosterone antagonists
+L10.4 Beta blockers in HFrEF
+L10.5 Ivabradine and other add-ons
+L10.6 Mortality-reducing drugs
+L11.1 Chronic HF goals
+L11.2 Chronic diuretic therapy
+L11.3 CRT and ICD
+L11.4 Remote HF monitoring
+L11.5 Sodium restriction in HF
+L11.6 Daily weights
+L12.1 HF nursing assessment
+L12.2 HF care goals
+L12.3 HF self-management
+L12.4 HF drug teaching
+L12.5 When to call the provider
+L13.1 Mechanical circulatory support
+L13.2 IABP placement
+L13.3 Counterpulsation timing
+L13.4 IABP indications
+L13.5 IABP nursing care
+L13.6 IABP weaning
+L14.1 Stage D options
+L14.2 Palliative care in HF
+L14.3 Hospice in HF
+L14.4 Decisional capacity
+L15.1 Ventricular assist devices
+L15.2 Total artificial heart
+L15.3 MCS nursing care
+L15.4 Heart transplant candidates
+L15.5 Donor matching
+L15.6 Post-transplant care
+L15.7 Case: ADHF

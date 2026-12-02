@@ -1,0 +1,52 @@
+L1.1 Insulin and glucagon
+L1.2 Other insulin actions
+L1.3 Hormones opposing insulin
+L1.4 Effects of insulin lack
+L1.5 Diagnostic criteria
+L1.6 Interpreting A1C
+L2.1 Type 1 versus type 2
+L2.2 Metabolic syndrome and risk groups
+L2.3 Gestational diabetes drugs
+L2.4 Macro- and microvascular complications
+L2.5 DKA versus HHS
+L2.6 Treating DKA and HHS
+L3.1 Type 2 treatment steps
+L3.2 Glycemic targets
+L3.3 Purpose of insulin therapy
+L3.4 Insulin safety checks
+L3.5 Insulin adverse effects
+L3.6 Drugs that change glucose
+L3.7 Concentrated insulin safety
+L4.1 Insulin types and peaks
+L4.2 Cloudy insulins
+L4.3 Rapid-acting insulin timing
+L4.4 Regular and long-acting insulins
+L4.5 Insulins never mixed
+L4.6 Premixed and combination pens
+L4.7 Sliding scale versus basal-bolus
+L4.8 Insulin pumps
+L5.1 Oral agents overview
+L5.2 Metformin
+L5.3 Metformin contraindications
+L5.4 Metformin and contrast
+L5.5 Sulfonylureas
+L5.6 Glinides
+L5.7 Pioglitazone
+L5.8 Alpha-glucosidase inhibitors
+L6.1 Incretins
+L6.2 DPP-4 inhibitors
+L6.3 GLP-1 agonists
+L6.4 GLP-1 thyroid tumor warning
+L6.5 Pramlintide
+L6.6 SGLT2 inhibitors
+L6.7 Hypoglycemia signs
+L6.8 Treating hypoglycemia
+L7.1 Antidiabetic baseline assessment
+L7.2 Drug-specific checks
+L7.3 Insulin timing with meals
+L7.4 Insulin injection technique
+L7.5 Mixing regular and NPH
+L7.6 Insulin storage
+L7.7 Confirming the patient will eat
+L7.8 Diabetes self-care teaching
+L7.9 Antidiabetic outcomes

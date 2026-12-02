@@ -1,0 +1,509 @@
+{
+  "format": "workbench-knowledge-space",
+  "version": 1,
+  "space": {
+    "id": "kst-d446-lewis-41",
+    "title": "Lewis Ch 41: Vascular Disorders",
+    "description": "D446 Adult Health II, Section 2: Cardiovascular. The knowledge units for Lewis chapter 41, Vascular Disorders, in 7 lectures (the sections of this map, in the order of the Lewis Study Notes). Each concept's notes give the unit's full wording.",
+    "groups": [
+      {
+        "id": "l1",
+        "label": "Peripheral Artery Disease: Pathophysiology and Assessment"
+      },
+      {
+        "id": "l2",
+        "label": "Peripheral Artery Disease: Treatment and Nursing Care"
+      },
+      {
+        "id": "l3",
+        "label": "Acute Arterial Ischemia, Buerger's Disease and Raynaud's"
+      },
+      {
+        "id": "l4",
+        "label": "Aortic Aneurysms"
+      },
+      {
+        "id": "l5",
+        "label": "Aortic Dissection"
+      },
+      {
+        "id": "l6",
+        "label": "Venous Thromboembolism and Anticoagulant Therapy"
+      },
+      {
+        "id": "l7",
+        "label": "Varicose Veins, Venous Insufficiency and Case Study"
+      }
+    ],
+    "items": [
+      {
+        "id": "l1-1",
+        "label": "Peripheral artery disease",
+        "group": "l1",
+        "notes": "PAD is atherosclerotic narrowing of arteries outside the heart and brain; it signals high CV risk. Strongest risk factor: tobacco; also diabetes, hypertension, lipids, age, CKD.\n\nFocus: PAD",
+        "x": 40,
+        "y": 76
+      },
+      {
+        "id": "l1-2",
+        "label": "Intermittent claudication",
+        "group": "l1",
+        "notes": "Intermittent claudication (calf, thigh or buttock pain with a predictable walking distance, relieved within about 10 min of rest) progresses to rest pain in the forefoot, worse elevated and relieved by dangling.\n\nFocus: Manifestations",
+        "x": 276,
+        "y": 76
+      },
+      {
+        "id": "l1-3",
+        "label": "PAD skin and pulse signs",
+        "group": "l1",
+        "notes": "Signs: cool, pale, shiny, hairless skin, thick nails, elevation pallor and dependent rubor, weak or absent pulses. Arterial ulcers are on toes and pressure points, deep, pale and painful; venous ulcers are at the medial ankle, shallow, red and draining.\n\nFocus: Manifestations",
+        "x": 509,
+        "y": 76
+      },
+      {
+        "id": "l1-4",
+        "label": "Critical limb ischemia",
+        "group": "l1",
+        "notes": "Critical limb ischemia: rest pain, nonhealing ulcers or gangrene, high amputation risk, often after minor trauma.\n\nFocus: Complications",
+        "x": 750,
+        "y": 76
+      },
+      {
+        "id": "l1-5",
+        "label": "Ankle-brachial index",
+        "group": "l1",
+        "notes": "ABI = highest ankle SBP ÷ highest brachial SBP: 1.00–1.40 normal, 0.91–0.99 borderline, 0.41–0.90 mild-moderate PAD, ≤0.40 severe; >1.40 means calcified arteries (unreliable).\n\nFocus: ABI",
+        "x": 522,
+        "y": 129
+      },
+      {
+        "id": "l2-1",
+        "label": "PAD risk factor control",
+        "group": "l2",
+        "notes": "Stop all tobacco (most important); control BP, glucose and lipids (high-intensity statin); ACE inhibitors; antiplatelets (aspirin or clopidogrel); cilostazol for claudication (not in HF).\n\nFocus: Medical care",
+        "x": 746,
+        "y": 283
+      },
+      {
+        "id": "l2-2",
+        "label": "Supervised walking program",
+        "group": "l2",
+        "notes": "Supervised walking: walk to moderate claudication, rest, repeat for 30–45 min at least 3 times a week to build collaterals. In critical limb ischemia don't elevate the limb; keep it warm without direct heat.\n\nFocus: Exercise",
+        "x": 526,
+        "y": 230
+      },
+      {
+        "id": "l2-3",
+        "label": "PAD revascularization",
+        "group": "l2",
+        "notes": "Angioplasty with stents (then DAPT), atherectomy, bypass grafts (fem-pop) or endarterectomy; amputation for gangrene, uncontrolled infection or unrelenting rest pain.\n\nFocus: Revascularization",
+        "x": 977,
+        "y": 230
+      },
+      {
+        "id": "l2-4",
+        "label": "Care after bypass",
+        "group": "l2",
+        "notes": "After bypass, check pulses, color, warmth, refill, sensation and movement every 15 min then hourly; loss of a pulse or new pain, pallor or numbness = graft occlusion, call the surgeon. Watch compartment syndrome; avoid sharp knee/hip flexion.\n\nFocus: Post-op",
+        "x": 1233,
+        "y": 230
+      },
+      {
+        "id": "l2-5",
+        "label": "PAD foot care",
+        "group": "l2",
+        "notes": "Teach daily foot inspection, careful washing and drying, well-fitting shoes, never barefoot, no heating pads, podiatrist nail care, no leg crossing; continue walking and smoking cessation.\n\nFocus: Foot care",
+        "x": 773,
+        "y": 230
+      },
+      {
+        "id": "l3-1",
+        "label": "Acute arterial ischemia",
+        "group": "l3",
+        "notes": "Acute arterial ischemia (embolus from AF, MI or valve disease; thrombosis; trauma) is a limb-threatening emergency.\n\nFocus: Acute ischemia",
+        "x": 280,
+        "y": 384
+      },
+      {
+        "id": "l3-2",
+        "label": "The six Ps",
+        "group": "l3",
+        "notes": "The six Ps: pain, pallor, pulselessness, paresthesia, paralysis, poikilothermia; paresthesia and paralysis mean irreversible damage is near. Notify at once, start IV heparin, restore flow (thrombolysis, embolectomy); watch reperfusion and compartment syndrome.\n\nFocus: Acute ischemia",
+        "x": 555,
+        "y": 384
+      },
+      {
+        "id": "l3-3",
+        "label": "Buerger's disease",
+        "group": "l3",
+        "notes": "Buerger's disease (thromboangiitis obliterans): inflammatory disease of small vessels in young tobacco users causing digital ulcers and gangrene; only complete tobacco cessation stops it.\n\nFocus: Buerger's",
+        "x": 760,
+        "y": 384
+      },
+      {
+        "id": "l3-4",
+        "label": "Raynaud's phenomenon",
+        "group": "l3",
+        "notes": "Raynaud's: episodic digital vasospasm from cold or stress, white → blue → red; primary (young women) or secondary (lupus, scleroderma). Keep the whole body warm, gloves, avoid smoking, caffeine and decongestants; CCBs such as nifedipine.\n\nFocus: Raynaud's",
+        "x": 43,
+        "y": 384
+      },
+      {
+        "id": "l4-1",
+        "label": "Aneurysm basics",
+        "group": "l4",
+        "notes": "An aneurysm is an outpouching of the arterial wall, most often the abdominal aorta below the renal arteries; risks: atherosclerosis, hypertension, tobacco, age, male sex, family history, Marfan.\n\nFocus: Aneurysms",
+        "x": 298,
+        "y": 485
+      },
+      {
+        "id": "l4-2",
+        "label": "True versus false aneurysms",
+        "group": "l4",
+        "notes": "True aneurysms involve all three layers (fusiform or saccular); false aneurysms (pseudoaneurysms) are contained wall breaks, e.g., after arterial puncture.\n\nFocus: Types",
+        "x": 533,
+        "y": 485
+      },
+      {
+        "id": "l4-3",
+        "label": "Aneurysm manifestations",
+        "group": "l4",
+        "notes": "Often silent. Thoracic: chest pain to the back, hoarseness, dysphagia, SVC compression. Abdominal: pulsatile periumbilical mass, bruit, back pain; emboli cause 'blue toe.'\n\nFocus: Manifestations",
+        "x": 507,
+        "y": 555
+      },
+      {
+        "id": "l4-4",
+        "label": "Aneurysm rupture",
+        "group": "l4",
+        "notes": "Rupture: severe back or flank pain, flank bruising and hemorrhagic shock. With a known AAA, sudden back pain plus hypotension: rapid response, keep flat, large-bore IVs, blood, emergency surgery. Repair is usually advised at about 5.5 cm or rapid growth.\n\nFocus: Rupture",
+        "x": 760,
+        "y": 555
+      },
+      {
+        "id": "l4-5",
+        "label": "Aneurysm diagnosis and repair",
+        "group": "l4",
+        "notes": "Diagnose with ultrasound (screening) and CT (most accurate). Small: monitor, BP control, statins, stop smoking. Open repair or EVAR (stent graft; lifelong imaging for endoleak).\n\nFocus: Repair",
+        "x": 968,
+        "y": 538
+      },
+      {
+        "id": "l4-6",
+        "label": "Care after aneurysm repair",
+        "group": "l4",
+        "notes": "After repair keep BP in range (high stresses sutures, low clots the graft); monitor ECG, temperature and wound, bowel sounds and bloody diarrhea (bowel ischemia), leg movement and sensation (spinal cord ischemia), distal pulses, and hourly urine output.\n\nFocus: Post-op",
+        "x": 1204,
+        "y": 547
+      },
+      {
+        "id": "l5-1",
+        "label": "Aortic dissection types",
+        "group": "l5",
+        "notes": "Aortic dissection: an intimal tear lets blood split the wall layers. Type A (ascending) is a surgical emergency; type B (descending) is usually managed medically first. Main risk: hypertension.\n\nFocus: Dissection",
+        "x": 515,
+        "y": 656
+      },
+      {
+        "id": "l5-2",
+        "label": "Dissection signs",
+        "group": "l5",
+        "notes": "Sudden severe tearing or ripping chest or back pain that may migrate; unequal arm BPs or pulses, new AR murmur, neurologic deficits, organ or limb ischemia; can cause tamponade or rupture. CT angiography diagnoses it.\n\nFocus: Manifestations",
+        "x": 765,
+        "y": 656
+      },
+      {
+        "id": "l5-3",
+        "label": "Dissection drug therapy",
+        "group": "l5",
+        "notes": "Lower HR and force first with IV beta blockers (HR about 60 or less), then vasodilators to SBP about 100–120 (a vasodilator alone causes reflex tachycardia); opioids for pain; quiet bed rest.\n\nFocus: Treatment",
+        "x": 971,
+        "y": 656
+      },
+      {
+        "id": "l5-4",
+        "label": "Dissection nursing care",
+        "group": "l5",
+        "notes": "Continuous BP (arterial line), HR, pulses in all limbs, neuro status, urine output and pain; new pain or pulse change suggests extension. Discharge: lifelong BP control, beta blockers, no heavy lifting, follow-up imaging.\n\nFocus: Nursing",
+        "x": 1214,
+        "y": 656
+      },
+      {
+        "id": "l6-1",
+        "label": "Superficial thrombosis versus DVT",
+        "group": "l6",
+        "notes": "VTE includes DVT and PE. Superficial thrombosis is a tender red cord with low PE risk; DVT causes unilateral leg swelling, pain and warmth (or nothing) and can embolize.\n\nFocus: VTE",
+        "x": 48,
+        "y": 757
+      },
+      {
+        "id": "l6-2",
+        "label": "Virchow's triad",
+        "group": "l6",
+        "notes": "Virchow's triad: venous stasis (immobility, travel, obesity, HF, AF), endothelial damage (surgery, trauma, IV lines, prior VTE) and hypercoagulability (cancer, estrogen, pregnancy, dehydration, smoking).\n\nFocus: Virchow's triad",
+        "x": 305,
+        "y": 757
+      },
+      {
+        "id": "l6-3",
+        "label": "VTE complications",
+        "group": "l6",
+        "notes": "PE (sudden dyspnea, chest pain, tachycardia, hypoxemia), postthrombotic syndrome, and phlegmasia cerulea dolens. Diagnose with D-dimer (negative helps rule out), duplex ultrasound (DVT) and CT pulmonary angiography (PE).\n\nFocus: Complications",
+        "x": 294,
+        "y": 810
+      },
+      {
+        "id": "l6-4",
+        "label": "VTE prevention",
+        "group": "l6",
+        "notes": "Prevent with early ambulation, leg exercises, hydration, properly fitted compression stockings or pneumatic devices, and prophylactic LMWH, heparin or a DOAC for higher-risk patients.\n\nFocus: Prevention",
+        "x": 539,
+        "y": 757
+      },
+      {
+        "id": "l6-5",
+        "label": "VTE anticoagulants",
+        "group": "l6",
+        "notes": "Heparin (aPTT, platelets; protamine), enoxaparin (renal dosing), warfarin (INR 2–3, overlap with heparin; vitamin K reversal), dabigatran (idarucizumab), apixaban/rivaroxaban (andexanet).\n\nFocus: Anticoagulants",
+        "x": 526,
+        "y": 810
+      },
+      {
+        "id": "l6-6",
+        "label": "Heparin-induced thrombocytopenia",
+        "group": "l6",
+        "notes": "Heparin-induced thrombocytopenia: platelets fall ≥50% 5–10 days into heparin: stop all heparin including flushes, notify, use a non-heparin anticoagulant (argatroban).\n\nFocus: HIT",
+        "x": 759,
+        "y": 757
+      },
+      {
+        "id": "l6-7",
+        "label": "VTE nursing care",
+        "group": "l6",
+        "notes": "Assess legs and PE signs, ambulate once anticoagulation is therapeutic, give subcut injections in the abdomen without aspirating or rubbing, and check for bleeding (gums, urine, stool, bruising, Hgb drop).\n\nFocus: Nursing",
+        "x": 763,
+        "y": 827
+      },
+      {
+        "id": "l6-8",
+        "label": "Anticoagulant teaching",
+        "group": "l6",
+        "notes": "Same time daily, never double doses, keep INR appointments, consistent vitamin K on warfarin, check new drugs and supplements, soft toothbrush and electric razor, report black stools or severe headache, walk every 1–2 h when traveling.\n\nFocus: Teaching",
+        "x": 973,
+        "y": 827
+      },
+      {
+        "id": "l7-1",
+        "label": "Varicose veins",
+        "group": "l7",
+        "notes": "Varicose veins are dilated superficial veins from weak walls and incompetent valves: aching and swelling worse standing, better elevated. Treat with compression, elevation, exercise, sclerotherapy, ablation or stripping.\n\nFocus: Varicose veins",
+        "x": 541,
+        "y": 928
+      },
+      {
+        "id": "l7-2",
+        "label": "Chronic venous insufficiency",
+        "group": "l7",
+        "notes": "Chronic venous insufficiency: edema, brown hemosiderin staining, stasis dermatitis, and venous ulcers at the medial malleolus (shallow, red, heavy drainage).\n\nFocus: Venous insufficiency",
+        "x": 767,
+        "y": 928
+      },
+      {
+        "id": "l7-3",
+        "label": "Compression and venous ulcer care",
+        "group": "l7",
+        "notes": "Compression is the cornerstone (often lifelong), but check ABI first: never compress a limb with significant arterial disease; elevate legs above the heart, walk, moist wound care, protein for healing.\n\nFocus: Venous care",
+        "x": 966,
+        "y": 981
+      },
+      {
+        "id": "l7-4",
+        "label": "Case: progressing PAD",
+        "group": "l7",
+        "notes": "PAD case: progression from claudication to night rest pain relieved by dangling, ABI 0.45 and a toe ulcer = critical limb ischemia. Protect the limb, no heat, don't elevate, stop smoking, control glucose and BP, antiplatelet and statin, refer for revascularization.\n\nFocus: Case study",
+        "x": 974,
+        "y": 928
+      }
+    ],
+    "edges": [
+      {
+        "from": "l1-1",
+        "to": "l1-2"
+      },
+      {
+        "from": "l1-1",
+        "to": "l1-5"
+      },
+      {
+        "from": "l1-1",
+        "to": "l2-1"
+      },
+      {
+        "from": "l1-1",
+        "to": "l3-1"
+      },
+      {
+        "from": "l1-1",
+        "to": "l4-1"
+      },
+      {
+        "from": "l1-2",
+        "to": "l1-3"
+      },
+      {
+        "from": "l1-2",
+        "to": "l2-2"
+      },
+      {
+        "from": "l1-3",
+        "to": "l1-4"
+      },
+      {
+        "from": "l1-3",
+        "to": "l2-5"
+      },
+      {
+        "from": "l1-3",
+        "to": "l3-3"
+      },
+      {
+        "from": "l1-3",
+        "to": "l7-2"
+      },
+      {
+        "from": "l1-4",
+        "to": "l2-3"
+      },
+      {
+        "from": "l1-4",
+        "to": "l7-4"
+      },
+      {
+        "from": "l1-5",
+        "to": "l7-3"
+      },
+      {
+        "from": "l2-1",
+        "to": "l7-4"
+      },
+      {
+        "from": "l2-3",
+        "to": "l2-4"
+      },
+      {
+        "from": "l3-1",
+        "to": "l3-2"
+      },
+      {
+        "from": "l4-1",
+        "to": "l4-2"
+      },
+      {
+        "from": "l4-1",
+        "to": "l4-3"
+      },
+      {
+        "from": "l4-1",
+        "to": "l5-1"
+      },
+      {
+        "from": "l4-3",
+        "to": "l4-4"
+      },
+      {
+        "from": "l4-4",
+        "to": "l4-5"
+      },
+      {
+        "from": "l4-5",
+        "to": "l4-6"
+      },
+      {
+        "from": "l5-1",
+        "to": "l5-2"
+      },
+      {
+        "from": "l5-2",
+        "to": "l5-3"
+      },
+      {
+        "from": "l5-3",
+        "to": "l5-4"
+      },
+      {
+        "from": "l6-1",
+        "to": "l6-2"
+      },
+      {
+        "from": "l6-1",
+        "to": "l6-3"
+      },
+      {
+        "from": "l6-2",
+        "to": "l6-4"
+      },
+      {
+        "from": "l6-3",
+        "to": "l6-5"
+      },
+      {
+        "from": "l6-5",
+        "to": "l6-6"
+      },
+      {
+        "from": "l6-5",
+        "to": "l6-7"
+      },
+      {
+        "from": "l6-7",
+        "to": "l6-8"
+      },
+      {
+        "from": "l7-1",
+        "to": "l7-2"
+      },
+      {
+        "from": "l7-2",
+        "to": "l7-3"
+      }
+    ],
+    "sequence": [
+      "l1-1",
+      "l1-2",
+      "l1-3",
+      "l1-4",
+      "l1-5",
+      "l2-1",
+      "l2-2",
+      "l2-3",
+      "l2-4",
+      "l2-5",
+      "l3-1",
+      "l3-2",
+      "l3-3",
+      "l3-4",
+      "l4-1",
+      "l4-2",
+      "l4-3",
+      "l4-4",
+      "l4-5",
+      "l4-6",
+      "l5-1",
+      "l5-2",
+      "l5-3",
+      "l5-4",
+      "l6-1",
+      "l6-2",
+      "l6-3",
+      "l6-4",
+      "l6-5",
+      "l6-6",
+      "l6-7",
+      "l6-8",
+      "l7-1",
+      "l7-2",
+      "l7-3",
+      "l7-4"
+    ]
+  }
+}

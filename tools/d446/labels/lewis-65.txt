@@ -1,0 +1,64 @@
+L1.1 Causes of SCI
+L1.2 Mechanisms of spinal injury
+L1.3 Primary cord injury
+L1.4 Secondary cord injury
+L1.5 Rising deficit from edema
+L2.1 Level and completeness of SCI
+L2.2 Anterior and central cord syndromes
+L2.3 Brown-Séquard and conus syndromes
+L2.4 ISNCSCI exam
+L2.5 ASIA Impairment Scale
+L3.1 Spinal shock
+L3.2 Neurogenic shock
+L3.3 BP goals after SCI
+L3.4 Bradycardia with turning
+L3.5 Orthostatic hypotension in SCI
+L3.6 VTE in SCI
+L4.1 Respiratory effects by level
+L4.2 Respiratory monitoring in SCI
+L4.3 GI effects of SCI
+L4.4 Skin and temperature in SCI
+L4.5 Metabolism and nutrition in SCI
+L5.1 Emergency SCI care
+L5.2 Acute SCI monitoring targets
+L5.3 SCI imaging
+L5.4 Spinal traction and stabilization
+L5.5 Halo vest care
+L5.6 Acute SCI drug therapy
+L6.1 C1-C4 injuries
+L6.2 C5-C8 injuries
+L6.3 Thoracic and lumbar injuries
+L6.4 Key levels to remember
+L7.1 Types of neurogenic bladder
+L7.2 Bladder care in spinal shock
+L7.3 Intermittent catheterization
+L7.4 Other bladder management
+L7.5 Reflexic versus areflexic bowel
+L7.6 Bowel program
+L8.1 Autonomic dysreflexia
+L8.2 Dysreflexia triggers
+L8.3 Dysreflexia signs
+L8.4 Treating dysreflexia
+L8.5 Preventing dysreflexia
+L8.6 Case: C5 injury
+L9.1 Pain after SCI
+L9.2 Pressure injury prevention in SCI
+L9.3 Spasticity
+L9.4 Coping after SCI
+L9.5 Sexuality and fertility after SCI
+L9.6 SCI in older adults
+L10.1 Spinal cord tumors
+L10.2 Cord compression treatment
+L10.3 Trigeminal neuralgia
+L10.4 Trigeminal neuralgia treatment
+L10.5 Trigeminal neuralgia care
+L10.6 Bell's palsy
+L10.7 Bell's palsy treatment and care
+L11.1 Guillain-Barré syndrome
+L11.2 GBS manifestations
+L11.3 Respiratory failure in GBS
+L11.4 GBS treatment and care
+L11.5 GBS recovery
+L11.6 CIDP
+L11.7 Tetanus
+L11.8 Tetanus immunization

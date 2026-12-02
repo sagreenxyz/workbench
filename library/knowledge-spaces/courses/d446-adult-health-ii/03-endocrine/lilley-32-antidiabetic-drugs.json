@@ -1,0 +1,725 @@
+{
+  "format": "workbench-knowledge-space",
+  "version": 1,
+  "space": {
+    "id": "kst-d446-lilley-32",
+    "title": "Lilley Ch 32: Antidiabetic Drugs",
+    "description": "D446 Adult Health II, Section 3: Endocrine. The knowledge units for Lilley chapter 32, Antidiabetic Drugs, in 7 lectures (the sections of this map, in the order of the Lilley Study Notes). Each concept's notes give the unit's full wording.",
+    "groups": [
+      {
+        "id": "l1",
+        "label": "The Pancreas and Glucose Control"
+      },
+      {
+        "id": "l2",
+        "label": "Types of Diabetes and Their Complications"
+      },
+      {
+        "id": "l3",
+        "label": "Treatment Goals and Insulin Basics"
+      },
+      {
+        "id": "l4",
+        "label": "Insulin Types, Mixing and Regimens"
+      },
+      {
+        "id": "l5",
+        "label": "Oral Antidiabetic Drugs"
+      },
+      {
+        "id": "l6",
+        "label": "Newer Agents and Treating Hypoglycemia"
+      },
+      {
+        "id": "l7",
+        "label": "Nursing Process for Diabetes Drug Therapy"
+      }
+    ],
+    "items": [
+      {
+        "id": "l1-1",
+        "label": "Insulin and glucagon",
+        "group": "l1",
+        "notes": "Insulin (beta cells) lowers glucose; glucagon (alpha cells) raises it via glycogenolysis\n\nFocus: Physiology",
+        "x": 40,
+        "y": 76
+      },
+      {
+        "id": "l1-2",
+        "label": "Other insulin actions",
+        "group": "l1",
+        "notes": "Insulin builds fat and protein and shifts K and Mg into cells\n\nFocus: Physiology",
+        "x": 270,
+        "y": 182
+      },
+      {
+        "id": "l1-3",
+        "label": "Hormones opposing insulin",
+        "group": "l1",
+        "notes": "Cortisol, epinephrine, GH oppose insulin: stress, illness, steroids raise glucose\n\nFocus: Physiology",
+        "x": 249,
+        "y": 129
+      },
+      {
+        "id": "l1-4",
+        "label": "Effects of insulin lack",
+        "group": "l1",
+        "notes": "Without insulin: glucosuria → osmotic diuresis → polyuria, polydipsia; polyphagia, weight loss\n\nFocus: Concept",
+        "x": 268,
+        "y": 76
+      },
+      {
+        "id": "l1-5",
+        "label": "Diagnostic criteria",
+        "group": "l1",
+        "notes": "FPG ≥ 126, A1C ≥ 6.5%, random ≥ 200 with symptoms, 2-h OGTT ≥ 200; confirm on repeat\n\nFocus: Diagnosis",
+        "x": 526,
+        "y": 76
+      },
+      {
+        "id": "l1-6",
+        "label": "Interpreting A1C",
+        "group": "l1",
+        "notes": "A1C reflects 2–3 months; < 5.7 normal, 5.7–6.4 prediabetes; 7% ≈ 154 mg/dL; each 1% ≈ 29–30 mg/dL\n\nFocus: Diagnosis",
+        "x": 770,
+        "y": 76
+      },
+      {
+        "id": "l2-1",
+        "label": "Type 1 versus type 2",
+        "group": "l2",
+        "notes": "Type 1 (autoimmune, insulin always, often presents in DKA) vs type 2 (resistance + secretion decline, obesity); LADA\n\nFocus: Types",
+        "x": 270,
+        "y": 283
+      },
+      {
+        "id": "l2-2",
+        "label": "Metabolic syndrome and risk groups",
+        "group": "l2",
+        "notes": "Metabolic syndrome cluster; higher-risk ethnic groups\n\nFocus: Types",
+        "x": 506,
+        "y": 283
+      },
+      {
+        "id": "l2-3",
+        "label": "Gestational diabetes drugs",
+        "group": "l2",
+        "notes": "Gestational DM: insulin only recommended drug; fetal risks; screen 6–8 weeks postpartum\n\nFocus: Types",
+        "x": 499,
+        "y": 406
+      },
+      {
+        "id": "l2-4",
+        "label": "Macro- and microvascular complications",
+        "group": "l2",
+        "notes": "Macrovascular (MI, stroke, PVD) vs microvascular (retinopathy, nephropathy, neuropathy); annual eye and kidney tests\n\nFocus: Complications",
+        "x": 501,
+        "y": 459
+      },
+      {
+        "id": "l2-5",
+        "label": "DKA versus HHS",
+        "group": "l2",
+        "notes": "DKA vs HHS: age, onset, glucose, ketones, pH, osmolality, mortality\n\nFocus: Complications",
+        "x": 531,
+        "y": 353
+      },
+      {
+        "id": "l2-6",
+        "label": "Treating DKA and HHS",
+        "group": "l2",
+        "notes": "DKA/HHS: IV fluids, electrolytes, IV regular insulin; watch K\n\nFocus: Treatment",
+        "x": 749,
+        "y": 283
+      },
+      {
+        "id": "l3-1",
+        "label": "Type 2 treatment steps",
+        "group": "l3",
+        "notes": "Type 2: lifestyle plus metformin; add a second agent if A1C not at goal in 3–6 months; smoking cessation\n\nFocus: Treatment",
+        "x": 511,
+        "y": 577
+      },
+      {
+        "id": "l3-2",
+        "label": "Glycemic targets",
+        "group": "l3",
+        "notes": "A1C ≤ 7%, fasting 80–130; looser for frail or many comorbidities\n\nFocus: Goals",
+        "x": 1009,
+        "y": 683
+      },
+      {
+        "id": "l3-3",
+        "label": "Purpose of insulin therapy",
+        "group": "l3",
+        "notes": "Recombinant human insulin replaces missing insulin; doesn't fix resistance; required in type 1\n\nFocus: Drug",
+        "x": 501,
+        "y": 630
+      },
+      {
+        "id": "l3-4",
+        "label": "Insulin safety checks",
+        "group": "l3",
+        "notes": "Check glucose before every dose; never give when hypoglycemic; high-alert, second RN check\n\nFocus: Safety",
+        "x": 754,
+        "y": 604
+      },
+      {
+        "id": "l3-5",
+        "label": "Insulin adverse effects",
+        "group": "l3",
+        "notes": "Hypoglycemia, weight gain, lipodystrophy, rare allergy\n\nFocus: Adverse",
+        "x": 749,
+        "y": 657
+      },
+      {
+        "id": "l3-6",
+        "label": "Drugs that change glucose",
+        "group": "l3",
+        "notes": "Steroids, estrogens, diuretics, thyroid drugs raise glucose; alcohol, sulfonamides, salicylates increase lows; nonselective beta-blockers mask lows\n\nFocus: Interactions",
+        "x": 977,
+        "y": 630
+      },
+      {
+        "id": "l3-7",
+        "label": "Concentrated insulin safety",
+        "group": "l3",
+        "notes": "U-500 only with a U-500 pen or syringe, triple-check; concentrated forms; usual 0.5–1 unit/kg/day\n\nFocus: Safety",
+        "x": 976,
+        "y": 577
+      },
+      {
+        "id": "l4-1",
+        "label": "Insulin types and peaks",
+        "group": "l4",
+        "notes": "Rapid, short, intermediate, long: onset, peak, duration; peak = hypoglycemia risk\n\nFocus: Insulin",
+        "x": 746,
+        "y": 784
+      },
+      {
+        "id": "l4-2",
+        "label": "Cloudy insulins",
+        "group": "l4",
+        "notes": "Only NPH and protamine premixes are cloudy\n\nFocus: Insulin",
+        "x": 1014,
+        "y": 784
+      },
+      {
+        "id": "l4-3",
+        "label": "Rapid-acting insulin timing",
+        "group": "l4",
+        "notes": "Rapid-acting within 15 min of eating (patient must eat); inhaled insulin not with smokers, asthma, COPD\n\nFocus: Insulin",
+        "x": 978,
+        "y": 837
+      },
+      {
+        "id": "l4-4",
+        "label": "Regular and long-acting insulins",
+        "group": "l4",
+        "notes": "Regular is the only IV insulin; glargine (pH 4, peakless basal); detemir not interchangeable\n\nFocus: Insulin",
+        "x": 986,
+        "y": 890
+      },
+      {
+        "id": "l4-5",
+        "label": "Insulins never mixed",
+        "group": "l4",
+        "notes": "Mixing rules: glargine, detemir, degludec, U-500 and premixes never mixed\n\nFocus: Safety",
+        "x": 1248,
+        "y": 924
+      },
+      {
+        "id": "l4-6",
+        "label": "Premixed and combination pens",
+        "group": "l4",
+        "notes": "Premixes (70/30 = 70% NPH + 30% regular); long-acting + GLP-1 combination pens\n\nFocus: Insulin",
+        "x": 1229,
+        "y": 784
+      },
+      {
+        "id": "l4-7",
+        "label": "Sliding scale versus basal-bolus",
+        "group": "l4",
+        "notes": "Sliding scale (reactive, big swings) vs basal-bolus (preferred; meal + correction boluses)\n\nFocus: Regimens",
+        "x": 1250,
+        "y": 854
+      },
+      {
+        "id": "l4-8",
+        "label": "Insulin pumps",
+        "group": "l4",
+        "notes": "Pumps (CSII) and sensor-augmented pumps\n\nFocus: Devices",
+        "x": 1518,
+        "y": 863
+      },
+      {
+        "id": "l5-1",
+        "label": "Oral agents overview",
+        "group": "l5",
+        "notes": "Oral agents need working beta cells (type 2 only); secretagogues cause lows and weight gain\n\nFocus: Concept",
+        "x": 517,
+        "y": 1025
+      },
+      {
+        "id": "l5-2",
+        "label": "Metformin",
+        "group": "l5",
+        "notes": "Metformin: first-line, less liver glucose; GI upset, B12 deficiency; take with food\n\nFocus: Drug",
+        "x": 788,
+        "y": 1025
+      },
+      {
+        "id": "l5-3",
+        "label": "Metformin contraindications",
+        "group": "l5",
+        "notes": "Metformin contraindications (CrCl < 30, alcoholism, liver disease, HF, hypoxia); lactic acidosis signs\n\nFocus: Safety",
+        "x": 973,
+        "y": 1025
+      },
+      {
+        "id": "l5-4",
+        "label": "Metformin and contrast",
+        "group": "l5",
+        "notes": "Hold metformin the day of contrast and ≥ 48 h after; restart after kidney recheck\n\nFocus: Safety",
+        "x": 1239,
+        "y": 1025
+      },
+      {
+        "id": "l5-5",
+        "label": "Sulfonylureas",
+        "group": "l5",
+        "notes": "Sulfonylureas (glipizide 30 min before breakfast): hypoglycemia, weight gain; sulfa cross-sensitivity; interactions\n\nFocus: Drug",
+        "x": 777,
+        "y": 1078
+      },
+      {
+        "id": "l5-6",
+        "label": "Glinides",
+        "group": "l5",
+        "notes": "Glinides with each meal; skip if meal skipped; not with sulfonylureas\n\nFocus: Drug",
+        "x": 1036,
+        "y": 1078
+      },
+      {
+        "id": "l5-7",
+        "label": "Pioglitazone",
+        "group": "l5",
+        "notes": "Pioglitazone: weeks to effect; black box HF; edema, weight gain, fractures; daily weights\n\nFocus: Drug",
+        "x": 781,
+        "y": 1131
+      },
+      {
+        "id": "l5-8",
+        "label": "Alpha-glucosidase inhibitors",
+        "group": "l5",
+        "notes": "Acarbose/miglitol with first bite; GI effects; treat lows with glucose, not sucrose\n\nFocus: Drug",
+        "x": 761,
+        "y": 1184
+      },
+      {
+        "id": "l6-1",
+        "label": "Incretins",
+        "group": "l6",
+        "notes": "Incretins (GLP-1, GIP) raise insulin only when glucose is up; DPP-4 breaks them down\n\nFocus: Concept",
+        "x": 307,
+        "y": 1302
+      },
+      {
+        "id": "l6-2",
+        "label": "DPP-4 inhibitors",
+        "group": "l6",
+        "notes": "DPP-4 inhibitors (sitagliptin): oral daily, modest effect, pancreatitis, digoxin level rise\n\nFocus: Drug",
+        "x": 532,
+        "y": 1302
+      },
+      {
+        "id": "l6-3",
+        "label": "GLP-1 agonists",
+        "group": "l6",
+        "notes": "GLP-1 agonists: subcut (oral semaglutide), weight loss, GI effects, pancreatitis, slowed absorption of oral drugs\n\nFocus: Drug",
+        "x": 536,
+        "y": 1355
+      },
+      {
+        "id": "l6-4",
+        "label": "GLP-1 thyroid tumor warning",
+        "group": "l6",
+        "notes": "GLP-1 black box: thyroid C-cell tumors; contraindicated with medullary thyroid cancer or MEN 2\n\nFocus: Safety",
+        "x": 758,
+        "y": 1320
+      },
+      {
+        "id": "l6-5",
+        "label": "Pramlintide",
+        "group": "l6",
+        "notes": "Pramlintide: before meals with mealtime insulin; cut insulin ~50%; not with gastroparesis; separate oral drugs 1 h\n\nFocus: Drug",
+        "x": 785,
+        "y": 1390
+      },
+      {
+        "id": "l6-6",
+        "label": "SGLT2 inhibitors",
+        "group": "l6",
+        "notes": "SGLT2 inhibitors: glycosuria, morning dose, genital infections, volume depletion; ketoacidosis, AKI, Fournier's\n\nFocus: Drug",
+        "x": 532,
+        "y": 1408
+      },
+      {
+        "id": "l6-7",
+        "label": "Hypoglycemia signs",
+        "group": "l6",
+        "notes": "Glucose < 70: early (confusion, tremor, sweating, tachycardia) to late (seizures, coma)\n\nFocus: Hypoglycemia",
+        "x": 998,
+        "y": 1302
+      },
+      {
+        "id": "l6-8",
+        "label": "Treating hypoglycemia",
+        "group": "l6",
+        "notes": "Awake: glucose tabs/gel, juice; unconscious: IV D50 or glucagon (side-lying); never feed a patient who can't swallow\n\nFocus: Treatment",
+        "x": 1241,
+        "y": 1302
+      },
+      {
+        "id": "l7-1",
+        "label": "Antidiabetic baseline assessment",
+        "group": "l7",
+        "notes": "History, med and allergy (sulfa) review; glucose, A1C, kidney and liver labs; confirm DM type\n\nFocus: Assessment",
+        "x": 755,
+        "y": 1509
+      },
+      {
+        "id": "l7-2",
+        "label": "Drug-specific checks",
+        "group": "l7",
+        "notes": "Drug-specific checks: contrast (metformin), HF (glitazones), IBD (AGIs), gastroparesis (pramlintide), thyroid cancer (GLP-1), kidney/DKA (SGLT2)\n\nFocus: Assessment",
+        "x": 994,
+        "y": 1509
+      },
+      {
+        "id": "l7-3",
+        "label": "Insulin timing with meals",
+        "group": "l7",
+        "notes": "Timing: rapid 15 min, regular 30 min, NPH 30–60 min before meals; tray on unit first\n\nFocus: Administration",
+        "x": 985,
+        "y": 1562
+      },
+      {
+        "id": "l7-4",
+        "label": "Insulin injection technique",
+        "group": "l7",
+        "notes": "Roll cloudy insulin; 90° subcut (45° if thin); insulin syringes only; rotate within an area, 2 in from umbilicus\n\nFocus: Administration",
+        "x": 1231,
+        "y": 1562
+      },
+      {
+        "id": "l7-5",
+        "label": "Mixing regular and NPH",
+        "group": "l7",
+        "notes": "Mixing regular + NPH: air into NPH, air into regular, draw regular, then NPH ('clear before cloudy'); give within 5 min\n\nFocus: Administration",
+        "x": 1488,
+        "y": 1509
+      },
+      {
+        "id": "l7-6",
+        "label": "Insulin storage",
+        "group": "l7",
+        "notes": "In-use vials room temp up to 1 month; spares refrigerated; never frozen or cold\n\nFocus: Storage",
+        "x": 1515,
+        "y": 1615
+      },
+      {
+        "id": "l7-7",
+        "label": "Confirming the patient will eat",
+        "group": "l7",
+        "notes": "Confirm the patient will eat; NPO: follow orders or call prescriber\n\nFocus: Safety",
+        "x": 1230,
+        "y": 1615
+      },
+      {
+        "id": "l7-8",
+        "label": "Diabetes self-care teaching",
+        "group": "l7",
+        "notes": "Medical ID, return demonstration, hypo vs hyper, carry glucose, sick days, exercise, Create Your Plate, foot care, log\n\nFocus: Teaching",
+        "x": 1475,
+        "y": 1562
+      },
+      {
+        "id": "l7-9",
+        "label": "Antidiabetic outcomes",
+        "group": "l7",
+        "notes": "Fasting 80–130, A1C < 7%, no highs or lows; A1C twice a year or every 3 months if not at goal\n\nFocus: Evaluation",
+        "x": 1242,
+        "y": 1509
+      }
+    ],
+    "edges": [
+      {
+        "from": "l1-1",
+        "to": "l1-2"
+      },
+      {
+        "from": "l1-1",
+        "to": "l1-3"
+      },
+      {
+        "from": "l1-1",
+        "to": "l1-4"
+      },
+      {
+        "from": "l1-1",
+        "to": "l2-1"
+      },
+      {
+        "from": "l1-1",
+        "to": "l6-1"
+      },
+      {
+        "from": "l1-2",
+        "to": "l2-6"
+      },
+      {
+        "from": "l1-4",
+        "to": "l1-5"
+      },
+      {
+        "from": "l1-5",
+        "to": "l1-6"
+      },
+      {
+        "from": "l1-6",
+        "to": "l3-2"
+      },
+      {
+        "from": "l2-1",
+        "to": "l2-2"
+      },
+      {
+        "from": "l2-1",
+        "to": "l2-3"
+      },
+      {
+        "from": "l2-1",
+        "to": "l2-4"
+      },
+      {
+        "from": "l2-1",
+        "to": "l2-5"
+      },
+      {
+        "from": "l2-1",
+        "to": "l3-1"
+      },
+      {
+        "from": "l2-1",
+        "to": "l3-3"
+      },
+      {
+        "from": "l2-1",
+        "to": "l5-1"
+      },
+      {
+        "from": "l2-5",
+        "to": "l2-6"
+      },
+      {
+        "from": "l3-2",
+        "to": "l7-9"
+      },
+      {
+        "from": "l3-3",
+        "to": "l3-4"
+      },
+      {
+        "from": "l3-3",
+        "to": "l3-5"
+      },
+      {
+        "from": "l3-3",
+        "to": "l4-1"
+      },
+      {
+        "from": "l3-4",
+        "to": "l3-7"
+      },
+      {
+        "from": "l3-5",
+        "to": "l3-6"
+      },
+      {
+        "from": "l3-5",
+        "to": "l6-7"
+      },
+      {
+        "from": "l4-1",
+        "to": "l4-2"
+      },
+      {
+        "from": "l4-1",
+        "to": "l4-3"
+      },
+      {
+        "from": "l4-1",
+        "to": "l4-4"
+      },
+      {
+        "from": "l4-1",
+        "to": "l7-3"
+      },
+      {
+        "from": "l4-2",
+        "to": "l4-6"
+      },
+      {
+        "from": "l4-4",
+        "to": "l4-5"
+      },
+      {
+        "from": "l4-4",
+        "to": "l4-7"
+      },
+      {
+        "from": "l4-5",
+        "to": "l7-5"
+      },
+      {
+        "from": "l4-7",
+        "to": "l4-8"
+      },
+      {
+        "from": "l5-1",
+        "to": "l5-2"
+      },
+      {
+        "from": "l5-1",
+        "to": "l5-5"
+      },
+      {
+        "from": "l5-1",
+        "to": "l5-7"
+      },
+      {
+        "from": "l5-1",
+        "to": "l5-8"
+      },
+      {
+        "from": "l5-1",
+        "to": "l7-1"
+      },
+      {
+        "from": "l5-2",
+        "to": "l5-3"
+      },
+      {
+        "from": "l5-3",
+        "to": "l5-4"
+      },
+      {
+        "from": "l5-5",
+        "to": "l5-6"
+      },
+      {
+        "from": "l6-1",
+        "to": "l6-2"
+      },
+      {
+        "from": "l6-1",
+        "to": "l6-3"
+      },
+      {
+        "from": "l6-1",
+        "to": "l6-6"
+      },
+      {
+        "from": "l6-3",
+        "to": "l6-4"
+      },
+      {
+        "from": "l6-3",
+        "to": "l6-5"
+      },
+      {
+        "from": "l6-7",
+        "to": "l6-8"
+      },
+      {
+        "from": "l6-8",
+        "to": "l7-8"
+      },
+      {
+        "from": "l7-1",
+        "to": "l7-2"
+      },
+      {
+        "from": "l7-3",
+        "to": "l7-4"
+      },
+      {
+        "from": "l7-3",
+        "to": "l7-7"
+      },
+      {
+        "from": "l7-4",
+        "to": "l7-5"
+      },
+      {
+        "from": "l7-4",
+        "to": "l7-6"
+      }
+    ],
+    "sequence": [
+      "l1-1",
+      "l1-2",
+      "l1-3",
+      "l1-4",
+      "l1-5",
+      "l1-6",
+      "l2-1",
+      "l2-2",
+      "l2-3",
+      "l2-4",
+      "l2-5",
+      "l2-6",
+      "l3-1",
+      "l3-2",
+      "l3-3",
+      "l3-4",
+      "l3-5",
+      "l3-6",
+      "l3-7",
+      "l4-1",
+      "l4-2",
+      "l4-3",
+      "l4-4",
+      "l4-5",
+      "l4-6",
+      "l4-7",
+      "l4-8",
+      "l5-1",
+      "l5-2",
+      "l5-3",
+      "l5-4",
+      "l5-5",
+      "l5-6",
+      "l5-7",
+      "l5-8",
+      "l6-1",
+      "l6-2",
+      "l6-3",
+      "l6-4",
+      "l6-5",
+      "l6-6",
+      "l6-7",
+      "l6-8",
+      "l7-1",
+      "l7-2",
+      "l7-3",
+      "l7-4",
+      "l7-5",
+      "l7-6",
+      "l7-7",
+      "l7-8",
+      "l7-9"
+    ]
+  }
+}

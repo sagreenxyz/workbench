@@ -1,0 +1,35 @@
+L1.1 Antigens and immune surveillance
+L1.2 B cells and antibodies
+L1.3 Immunoglobulin classes
+L1.4 T cells and other immune cells
+L1.5 Cytokines
+L2.1 Biologic response modifier classes
+L2.2 Hematopoietic drugs
+L2.3 Growth factor timing
+L2.4 Growth factor adverse effects
+L3.1 Interferon effects
+L3.2 Interferon types and uses
+L3.3 Interferon adverse effects
+L3.4 Interferon cautions and dosing
+L4.1 Monoclonal antibody basics
+L4.2 Monoclonal antibodies for cancer
+L4.3 Other monoclonal antibodies
+L4.4 Monoclonal antibody interactions
+L5.1 Aldesleukin
+L5.2 Capillary leak syndrome
+L5.3 Interleukin antagonists
+L5.4 Other immunomodulators
+L6.1 Rheumatoid arthritis
+L6.2 DMARD principles
+L6.3 Weekly methotrexate
+L6.4 Other nonbiologic DMARDs
+L6.5 DMARD contraindications
+L7.1 TNF inhibitors
+L7.2 TNF inhibitor boxed warnings
+L7.3 Abatacept
+L7.4 JAK inhibitors
+L7.5 Screening before biologics
+L8.1 BRM baseline assessment
+L8.2 Giving BRMs
+L8.3 BRM teaching
+L8.4 Case: filgrastim in lymphoma

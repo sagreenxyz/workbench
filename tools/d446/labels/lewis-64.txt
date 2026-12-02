@@ -1,0 +1,43 @@
+L1.1 Dementia defined
+L1.2 Dementia, delirium and depression
+L1.3 Causes of dementia
+L1.4 Reversible causes of dementia
+L1.5 Vascular and other dementias
+L1.6 Dementia workup
+L2.1 Alzheimer disease
+L2.2 AD risk factors
+L2.3 Early- versus late-onset AD
+L2.4 Beta-amyloid plaques
+L2.5 Tau tangles and atrophy
+L2.6 Acetylcholine deficiency
+L3.1 Early warning signs of AD
+L3.2 Normal forgetting, MCI and AD
+L3.3 AD spectrum
+L3.4 Stages of AD
+L3.5 Retrogenesis
+L4.1 Diagnosing AD
+L4.2 Cognitive screening tools
+L4.3 Drugs for cognition
+L4.4 Drugs for mood and behavior
+L4.5 Planning ahead in early AD
+L5.1 Communicating in dementia
+L5.2 Causes of behavior changes
+L5.3 Managing difficult behaviors
+L5.4 Case: agitated resident
+L5.5 Sundowning
+L5.6 Home safety and wandering
+L6.1 Pain in dementia
+L6.2 Eating and swallowing in dementia
+L6.3 Infections in dementia
+L6.4 Skin and elimination care
+L6.5 Caregiver support
+L6.6 Brain health
+L7.1 Delirium defined
+L7.2 Delirium pathophysiology
+L7.3 Delirium risk factors
+L7.4 DELIRIUM mnemonic
+L7.5 Delirium types
+L7.6 Confusion Assessment Method
+L7.7 Managing delirium
+L7.8 Drugs for delirium
+L7.9 Case: post-op delirium

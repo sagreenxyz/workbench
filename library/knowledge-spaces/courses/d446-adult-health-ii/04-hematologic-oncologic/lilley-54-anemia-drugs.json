@@ -1,0 +1,443 @@
+{
+  "format": "workbench-knowledge-space",
+  "version": 1,
+  "space": {
+    "id": "kst-d446-lilley-54",
+    "title": "Lilley Ch 54: Anemia Drugs",
+    "description": "D446 Adult Health II, Section 4: Hematologic/Oncologic. The knowledge units for Lilley chapter 54, Anemia Drugs, in 6 lectures (the sections of this map, in the order of the Lilley Study Notes). Each concept's notes give the unit's full wording.",
+    "groups": [
+      {
+        "id": "l1",
+        "label": "How red cells are made and how anemia develops"
+      },
+      {
+        "id": "l2",
+        "label": "Erythropoiesis-stimulating agents (ESAs)"
+      },
+      {
+        "id": "l3",
+        "label": "Iron therapy: physiology, indications and safety"
+      },
+      {
+        "id": "l4",
+        "label": "Oral and parenteral iron products"
+      },
+      {
+        "id": "l5",
+        "label": "Folic acid and vitamin B12"
+      },
+      {
+        "id": "l6",
+        "label": "Nursing care for patients taking anemia drugs"
+      }
+    ],
+    "items": [
+      {
+        "id": "l1-1",
+        "label": "Hematopoiesis and EPO",
+        "group": "l1",
+        "notes": "Hematopoiesis in flat bones and long-bone ends; EPO from kidneys drives erythropoiesis\n\nFocus: Physiology",
+        "x": 40,
+        "y": 76
+      },
+      {
+        "id": "l1-2",
+        "label": "Red cell life cycle",
+        "group": "l1",
+        "notes": "Reticulocytes mature in 24–36 h; RBCs live 120 days; hemoglobin = 4 heme (iron) + 4 globin\n\nFocus: Physiology",
+        "x": 269,
+        "y": 76
+      },
+      {
+        "id": "l1-3",
+        "label": "Cytoplasmic versus nuclear defects",
+        "group": "l1",
+        "notes": "Cytoplasmic defect (iron deficiency: microcytic hypochromic) vs nuclear defect (B12/folate: megaloblastic)\n\nFocus: Types",
+        "x": 457,
+        "y": 146
+      },
+      {
+        "id": "l1-4",
+        "label": "Hemolytic and chronic disease anemia",
+        "group": "l1",
+        "notes": "Hemolytic anemias (intrinsic vs extrinsic causes); anemia of chronic disease\n\nFocus: Types",
+        "x": 474,
+        "y": 76
+      },
+      {
+        "id": "l1-5",
+        "label": "Matching drug to cause",
+        "group": "l1",
+        "notes": "Match drug to cause: iron, B12, folic acid, or ESA for low EPO\n\nFocus: Principle",
+        "x": 710,
+        "y": 120
+      },
+      {
+        "id": "l2-1",
+        "label": "Epoetin and darbepoetin",
+        "group": "l2",
+        "notes": "Epoetin alfa and darbepoetin: CKD, chemotherapy, zidovudine anemia, surgery; SC or IV; response in 2–6 weeks\n\nFocus: Drug",
+        "x": 940,
+        "y": 120
+      },
+      {
+        "id": "l2-2",
+        "label": "Iron needs with ESAs",
+        "group": "l2",
+        "notes": "ESAs need adequate iron stores: give iron too\n\nFocus: Principle",
+        "x": 1187,
+        "y": 129
+      },
+      {
+        "id": "l2-3",
+        "label": "ESA black box warning",
+        "group": "l2",
+        "notes": "Black box: Hgb > 11 raises MI, stroke, thrombosis, death; hold above target (10 cancer, ~11 dialysis)\n\nFocus: Safety",
+        "x": 1181,
+        "y": 182
+      },
+      {
+        "id": "l2-4",
+        "label": "ESA adverse effects",
+        "group": "l2",
+        "notes": "Hypertension, fever, headache, rash, joint pain; uncontrolled HTN caution\n\nFocus: Adverse",
+        "x": 1190,
+        "y": 76
+      },
+      {
+        "id": "l2-5",
+        "label": "Giving ESAs",
+        "group": "l2",
+        "notes": "Don't shake or mix; check BP and Hgb before each dose; dose calculation\n\nFocus: Administration",
+        "x": 1446,
+        "y": 129
+      },
+      {
+        "id": "l3-1",
+        "label": "Iron functions and needs",
+        "group": "l3",
+        "notes": "Iron carries O2 in hemoglobin and myoglobin; women and children need most\n\nFocus: Physiology",
+        "x": 1175,
+        "y": 283
+      },
+      {
+        "id": "l3-2",
+        "label": "Iron therapy indications",
+        "group": "l3",
+        "notes": "Iron deficiency anemia and ESA support; always find the cause of loss\n\nFocus: Indications",
+        "x": 1410,
+        "y": 283
+      },
+      {
+        "id": "l3-3",
+        "label": "Iron contraindications",
+        "group": "l3",
+        "notes": "Hemochromatosis, hemolytic or non-iron anemia; oral iron with ulcers, IBD, gastritis\n\nFocus: Contraindications",
+        "x": 1638,
+        "y": 283
+      },
+      {
+        "id": "l3-4",
+        "label": "Iron adverse effects",
+        "group": "l3",
+        "notes": "GI upset, constipation, black stools (can hide melena), tooth staining\n\nFocus: Adverse",
+        "x": 1644,
+        "y": 336
+      },
+      {
+        "id": "l3-5",
+        "label": "Iron overdose",
+        "group": "l3",
+        "notes": "Iron overdose: leading fatal pediatric poisoning; > 300 mcg/dL serious; deferoxamine\n\nFocus: Safety",
+        "x": 1871,
+        "y": 336
+      },
+      {
+        "id": "l3-6",
+        "label": "Iron interactions",
+        "group": "l3",
+        "notes": "Vitamin C increases absorption; antacids, calcium, milk decrease (2 h apart); iron reduces tetracycline and quinolone absorption\n\nFocus: Interactions",
+        "x": 1656,
+        "y": 389
+      },
+      {
+        "id": "l4-1",
+        "label": "Oral iron products",
+        "group": "l4",
+        "notes": "Elemental iron differs: ferrous sulfate 20% (65 mg/324 mg), fumarate 33%, gluconate 12%; not interchangeable\n\nFocus: Oral",
+        "x": 1650,
+        "y": 490
+      },
+      {
+        "id": "l4-2",
+        "label": "Iron dextran safety",
+        "group": "l4",
+        "notes": "Iron dextran: anaphylaxis risk; 25 mg test dose, wait 1 h; epinephrine ready; Z-track IM\n\nFocus: Safety",
+        "x": 1855,
+        "y": 490
+      },
+      {
+        "id": "l4-3",
+        "label": "Other IV iron products",
+        "group": "l4",
+        "notes": "Ferric gluconate and iron sucrose (no test dose; hypotension with fast rate); ferumoxytol IV push\n\nFocus: Parenteral",
+        "x": 2053,
+        "y": 490
+      },
+      {
+        "id": "l4-4",
+        "label": "After IV iron",
+        "group": "l4",
+        "notes": "After IV iron: lie down ~30 min, watch for anaphylaxis\n\nFocus: Safety",
+        "x": 2271,
+        "y": 490
+      },
+      {
+        "id": "l5-1",
+        "label": "Folic acid",
+        "group": "l5",
+        "notes": "B9 for DNA/RNA synthesis; absorbed in duodenum; deficiency anemia, tropical sprue\n\nFocus: Folic acid",
+        "x": 754,
+        "y": 490
+      },
+      {
+        "id": "l5-2",
+        "label": "Neural tube defect prevention",
+        "group": "l5",
+        "notes": "Neural tube defect prevention: start 1 month before conception; 400–1,000 mcg/day\n\nFocus: Folic acid",
+        "x": 958,
+        "y": 490
+      },
+      {
+        "id": "l5-3",
+        "label": "Drugs causing folate deficiency",
+        "group": "l5",
+        "notes": "Drugs causing folate deficiency: OCs, steroids, sulfonamides, methotrexate, trimethoprim\n\nFocus: Interactions",
+        "x": 952,
+        "y": 630
+      },
+      {
+        "id": "l5-4",
+        "label": "Folic acid masking B12 deficiency",
+        "group": "l5",
+        "notes": "Folic acid alone can mask pernicious anemia while nerve damage progresses\n\nFocus: Safety",
+        "x": 946,
+        "y": 560
+      },
+      {
+        "id": "l5-5",
+        "label": "Vitamin B12 therapy",
+        "group": "l5",
+        "notes": "Pernicious anemia needs lifelong IM B12 (monthly after remission)\n\nFocus: B12",
+        "x": 1191,
+        "y": 569
+      },
+      {
+        "id": "l6-1",
+        "label": "Anemia drug assessment",
+        "group": "l6",
+        "notes": "History, allergies, meds; anemia signs; labs (CBC, retic, iron, B12, folate); diet recall; BP before ESAs\n\nFocus: Assessment",
+        "x": 937,
+        "y": 748
+      },
+      {
+        "id": "l6-2",
+        "label": "Giving oral iron",
+        "group": "l6",
+        "notes": "Oral iron: empty stomach with water or OJ (food if upset), no milk/antacids, swallow whole, upright 30 min, straw for liquid\n\nFocus: Administration",
+        "x": 1867,
+        "y": 748
+      },
+      {
+        "id": "l6-3",
+        "label": "Iron teaching",
+        "group": "l6",
+        "notes": "Black stools expected (report red stools or pain); constipation care; iron-rich foods; lock away from children\n\nFocus: Teaching",
+        "x": 2081,
+        "y": 748
+      },
+      {
+        "id": "l6-4",
+        "label": "Anemia drug outcomes",
+        "group": "l6",
+        "notes": "Energy and Hgb rise; ESA response 2–6 weeks with BP, chest pain, neuro, clot watch\n\nFocus: Evaluation",
+        "x": 1411,
+        "y": 748
+      },
+      {
+        "id": "l6-5",
+        "label": "Case: ESA and iron on chemo",
+        "group": "l6",
+        "notes": "Case J.T.: epoetin + ferrous sulfate on chemo; hold epoetin when Hgb reaches 11.6 (> 10 cancer threshold)\n\nFocus: Application",
+        "x": 1637,
+        "y": 748
+      }
+    ],
+    "edges": [
+      {
+        "from": "l1-1",
+        "to": "l1-2"
+      },
+      {
+        "from": "l1-2",
+        "to": "l1-3"
+      },
+      {
+        "from": "l1-2",
+        "to": "l1-4"
+      },
+      {
+        "from": "l1-2",
+        "to": "l3-1"
+      },
+      {
+        "from": "l1-3",
+        "to": "l1-5"
+      },
+      {
+        "from": "l1-3",
+        "to": "l5-1"
+      },
+      {
+        "from": "l1-4",
+        "to": "l1-5"
+      },
+      {
+        "from": "l1-5",
+        "to": "l2-1"
+      },
+      {
+        "from": "l1-5",
+        "to": "l6-1"
+      },
+      {
+        "from": "l2-1",
+        "to": "l2-2"
+      },
+      {
+        "from": "l2-1",
+        "to": "l2-3"
+      },
+      {
+        "from": "l2-1",
+        "to": "l2-4"
+      },
+      {
+        "from": "l2-2",
+        "to": "l3-2"
+      },
+      {
+        "from": "l2-3",
+        "to": "l2-5"
+      },
+      {
+        "from": "l2-3",
+        "to": "l6-4"
+      },
+      {
+        "from": "l2-4",
+        "to": "l2-5"
+      },
+      {
+        "from": "l3-1",
+        "to": "l3-2"
+      },
+      {
+        "from": "l3-2",
+        "to": "l3-3"
+      },
+      {
+        "from": "l3-2",
+        "to": "l3-4"
+      },
+      {
+        "from": "l3-2",
+        "to": "l3-6"
+      },
+      {
+        "from": "l3-2",
+        "to": "l4-1"
+      },
+      {
+        "from": "l3-4",
+        "to": "l3-5"
+      },
+      {
+        "from": "l3-5",
+        "to": "l6-3"
+      },
+      {
+        "from": "l3-6",
+        "to": "l6-2"
+      },
+      {
+        "from": "l4-1",
+        "to": "l4-2"
+      },
+      {
+        "from": "l4-2",
+        "to": "l4-3"
+      },
+      {
+        "from": "l4-3",
+        "to": "l4-4"
+      },
+      {
+        "from": "l5-1",
+        "to": "l5-2"
+      },
+      {
+        "from": "l5-1",
+        "to": "l5-3"
+      },
+      {
+        "from": "l5-1",
+        "to": "l5-4"
+      },
+      {
+        "from": "l5-4",
+        "to": "l5-5"
+      },
+      {
+        "from": "l6-2",
+        "to": "l6-3"
+      },
+      {
+        "from": "l6-4",
+        "to": "l6-5"
+      }
+    ],
+    "sequence": [
+      "l1-1",
+      "l1-2",
+      "l1-3",
+      "l1-4",
+      "l1-5",
+      "l2-1",
+      "l2-2",
+      "l2-3",
+      "l2-4",
+      "l2-5",
+      "l3-1",
+      "l3-2",
+      "l3-3",
+      "l3-4",
+      "l3-5",
+      "l3-6",
+      "l4-1",
+      "l4-2",
+      "l4-3",
+      "l4-4",
+      "l5-1",
+      "l5-2",
+      "l5-3",
+      "l5-4",
+      "l5-5",
+      "l6-1",
+      "l6-2",
+      "l6-3",
+      "l6-4",
+      "l6-5"
+    ]
+  }
+}

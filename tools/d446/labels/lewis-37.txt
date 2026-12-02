@@ -1,0 +1,91 @@
+L1.1 CAD overview
+L1.2 How atherosclerosis starts
+L1.3 Inflammatory and risk markers
+L1.4 Stages of plaque development
+L1.5 Plaque rupture and ACS
+L1.6 Collateral circulation
+L2.1 Nonmodifiable CAD risk
+L2.2 CAD in women
+L2.3 Familial hypercholesterolemia
+L2.4 Lipid risk thresholds
+L2.5 Hypertension and tobacco
+L2.6 Metabolic syndrome and inactivity
+L2.7 Psychosocial risk factors
+L2.8 Oxygen supply and demand
+L3.1 Screening for CAD risk
+L3.2 Managing high-risk patients
+L3.3 Physical activity with CAD
+L3.4 TLC diet
+L3.5 Lipid screening schedule
+L3.6 Who needs a statin
+L4.1 Statins
+L4.2 Niacin
+L4.3 Bile acid sequestrants
+L4.4 Aspirin for primary prevention
+L4.5 Prevention in older adults
+L5.1 Chronic stable angina
+L5.2 Describing angina
+L5.3 Angina location
+L5.4 Angina triggers
+L5.5 Ischemic ECG changes
+L5.6 Prinzmetal's angina
+L5.7 Microvascular angina
+L6.1 Chest pain first response
+L6.2 Angina therapy ABCDE
+L6.3 How nitrates work
+L6.4 Sublingual nitroglycerin
+L6.5 Long-acting nitrates
+L6.6 Nitrates and ED drugs
+L7.1 Beta blockers for CAD
+L7.2 ACE inhibitors for CAD
+L7.3 CCBs for angina
+L7.4 Ranolazine
+L7.5 Antiplatelet therapy
+L7.6 Anticoagulants in CAD
+L8.1 Evaluating new chest pain
+L8.2 Cardiac catheterization
+L8.3 PCI and stents
+L8.4 Dual antiplatelet therapy
+L8.5 PCI complications
+L8.6 PCI nursing care
+L9.1 CABG indications
+L9.2 Graft types
+L9.3 Less invasive surgery
+L9.4 Post-CABG ICU care
+L9.5 Post-CABG complications
+L9.6 Postoperative cognitive dysfunction
+L10.1 ACS overview
+L10.2 UA versus NSTEMI versus STEMI
+L10.3 Unstable angina
+L10.4 STEMI criteria
+L10.5 ECG leads and coronary arteries
+L10.6 MI pain
+L10.7 MI sympathetic signs
+L10.8 Myocardial healing timeline
+L11.1 Dysrhythmias after MI
+L11.2 Heart failure after MI
+L11.3 Structural complications of MI
+L11.4 Acute pericarditis after MI
+L11.5 Dressler syndrome
+L11.6 Serial ECG changes
+L11.7 Serial troponin
+L12.1 Initial ACS care
+L12.2 Triage by ECG
+L12.3 Emergent PCI for STEMI
+L12.4 Thrombolytic therapy
+L12.5 Thrombolytic contraindications
+L12.6 Acute ACS drugs
+L12.7 Long-term ACS drugs
+L13.1 ACS nursing assessment
+L13.2 Monitoring and pain relief
+L13.3 Rest and activity after MI
+L13.4 Anxiety after MI
+L13.5 ACS teaching
+L13.6 Cardiac rehabilitation
+L13.7 Sexual activity after MI
+L14.1 Sudden cardiac death
+L14.2 Predictors of SCD
+L14.3 Workup after SCD
+L14.4 ICD therapy
+L14.5 Psychosocial care after SCD
+L14.6 Case: inferolateral STEMI

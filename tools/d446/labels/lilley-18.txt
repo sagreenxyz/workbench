@@ -1,0 +1,30 @@
+L1.1 SNS versus PNS
+L1.2 Alpha receptors
+L1.3 Beta receptors
+L1.4 Dopaminergic receptors
+L1.5 Norepinephrine release and breakdown
+L2.1 Catecholamines versus noncatecholamines
+L2.2 Direct, indirect and mixed action
+L2.3 Receptor selectivity
+L2.4 Dose-dependent receptor effects
+L2.5 Receptor-effect summary
+L3.1 Adrenergic indications
+L3.2 Norepinephrine sound-alike error
+L3.3 Adrenergic contraindications
+L3.4 Adrenergic adverse effects
+L3.5 Adrenergic overdose
+L3.6 Adrenergic interactions
+L3.7 Adrenergics in older adults
+L4.1 Dobutamine and dopamine
+L4.2 Epinephrine doses
+L4.3 Norepinephrine, phenylephrine, fenoldopam
+L4.4 Midodrine and droxidopa
+L4.5 Beta-3 agonists
+L4.6 Rescue versus maintenance bronchodilators
+L5.1 Adrenergic baseline assessment
+L5.2 Drug-specific checks
+L5.3 IV vasoactive safety
+L5.4 Vasopressor extravasation
+L5.5 Inhaler teaching
+L5.6 Adrenergic outcomes
+L5.7 Case: excess stimulation

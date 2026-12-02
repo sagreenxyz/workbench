@@ -1,0 +1,619 @@
+{
+  "format": "workbench-knowledge-space",
+  "version": 1,
+  "space": {
+    "id": "kst-d446-lewis-60",
+    "title": "Lewis Ch 60: Assessment: Nervous System",
+    "description": "D446 Adult Health II, Section 6: Neurological. The knowledge units for Lewis chapter 60, Assessment: Nervous System, in 7 lectures (the sections of this map, in the order of the Lewis Study Notes). Each concept's notes give the unit's full wording.",
+    "groups": [
+      {
+        "id": "l1",
+        "label": "Cells of the nervous system and nerve impulses"
+      },
+      {
+        "id": "l2",
+        "label": "The central nervous system"
+      },
+      {
+        "id": "l3",
+        "label": "Peripheral and autonomic nervous systems, blood supply and aging"
+      },
+      {
+        "id": "l4",
+        "label": "The neurologic health history"
+      },
+      {
+        "id": "l5",
+        "label": "Physical assessment: mental status and cranial nerves"
+      },
+      {
+        "id": "l6",
+        "label": "Physical assessment: motor, cerebellar, sensory and reflexes"
+      },
+      {
+        "id": "l7",
+        "label": "Neurologic diagnostic studies"
+      }
+    ],
+    "items": [
+      {
+        "id": "l1-1",
+        "label": "CNS versus PNS",
+        "group": "l1",
+        "notes": "CNS (brain, cord, CN I–II) vs PNS (CN III–XII, spinal nerves, peripheral autonomic)\n\nFocus: Divisions",
+        "x": 40,
+        "y": 76
+      },
+      {
+        "id": "l1-2",
+        "label": "The neuron",
+        "group": "l1",
+        "notes": "Neuron: excitability, conductivity, influence; cell body, dendrites, axon\n\nFocus: Neurons",
+        "x": 260,
+        "y": 76
+      },
+      {
+        "id": "l1-3",
+        "label": "Myelin and conduction",
+        "group": "l1",
+        "notes": "Myelin speeds conduction (saltatory); unmyelinated fibers are slower\n\nFocus: Myelin",
+        "x": 459,
+        "y": 76
+      },
+      {
+        "id": "l1-4",
+        "label": "Glial cells",
+        "group": "l1",
+        "notes": "Glial cells: microglia, astrocytes (BBB, gliosis), oligodendrocytes (CNS myelin), ependymal (CSF), Schwann (PNS myelin)\n\nFocus: Glia",
+        "x": 500,
+        "y": 129
+      },
+      {
+        "id": "l1-5",
+        "label": "Nerve regeneration",
+        "group": "l1",
+        "notes": "Peripheral axons regrow in the Schwann sheath if the cell body is intact; CNS axons regenerate poorly\n\nFocus: Regeneration",
+        "x": 716,
+        "y": 129
+      },
+      {
+        "id": "l1-6",
+        "label": "Synapses and neurotransmitters",
+        "group": "l1",
+        "notes": "Action potential → synapse → neurotransmitter; excitatory (epinephrine, NE, glutamate) vs inhibitory (serotonin, GABA, dopamine); endorphins vs substance P\n\nFocus: Synapses",
+        "x": 475,
+        "y": 182
+      },
+      {
+        "id": "l2-1",
+        "label": "Spinal cord tracts",
+        "group": "l2",
+        "notes": "Gray vs white matter; ascending tracts (posterior columns, spinocerebellar, spinothalamic) and descending pyramidal tract\n\nFocus: Spinal cord",
+        "x": 242,
+        "y": 300
+      },
+      {
+        "id": "l2-2",
+        "label": "Reflex arc",
+        "group": "l2",
+        "notes": "Receptor → afferent → interneuron → efferent → muscle; maintains tone and posture\n\nFocus: Reflex arc",
+        "x": 499,
+        "y": 353
+      },
+      {
+        "id": "l2-3",
+        "label": "Upper versus lower motor neuron",
+        "group": "l2",
+        "notes": "UMN: spasticity, hyperreflexia, disuse atrophy; LMN: flaccidity, hypo/areflexia, denervation atrophy\n\nFocus: UMN vs LMN",
+        "x": 449,
+        "y": 406
+      },
+      {
+        "id": "l2-4",
+        "label": "Cerebral lobe functions",
+        "group": "l2",
+        "notes": "Lobe functions: frontal (motor, Broca), temporal (Wernicke), parietal, occipital; basal ganglia, thalamus, hypothalamus, limbic\n\nFocus: Cerebrum",
+        "x": 223,
+        "y": 353
+      },
+      {
+        "id": "l2-5",
+        "label": "Brainstem functions",
+        "group": "l2",
+        "notes": "Brainstem: CN III–XII nuclei, medullary vital centers, protective reflexes, RAS; cerebellum coordinates movement and balance\n\nFocus: Brainstem",
+        "x": 468,
+        "y": 300
+      },
+      {
+        "id": "l2-6",
+        "label": "Cerebrospinal fluid",
+        "group": "l2",
+        "notes": "CSF from choroid plexus (~500 mL/day, ~150 mL circulating), absorbed via arachnoid villi; hydrocephalus; raised ICP → herniation\n\nFocus: CSF",
+        "x": 718,
+        "y": 300
+      },
+      {
+        "id": "l3-1",
+        "label": "Spinal nerves and dermatomes",
+        "group": "l3",
+        "notes": "Dorsal (sensory) and ventral (motor) roots; dermatomes and myotomes overlap\n\nFocus: Spinal nerves",
+        "x": 475,
+        "y": 524
+      },
+      {
+        "id": "l3-2",
+        "label": "Sympathetic versus parasympathetic",
+        "group": "l3",
+        "notes": "Sympathetic (T1–L2, NE at target, fight or flight) vs parasympathetic (brainstem and S2–S4, ACh, conserve)\n\nFocus: ANS",
+        "x": 715,
+        "y": 524
+      },
+      {
+        "id": "l3-3",
+        "label": "Cerebral blood supply",
+        "group": "l3",
+        "notes": "Carotids (anterior) and vertebrobasilar (posterior); circle of Willis; ACA, MCA, PCA territories\n\nFocus: Blood supply",
+        "x": 708,
+        "y": 647
+      },
+      {
+        "id": "l3-4",
+        "label": "Blood-brain barrier",
+        "group": "l3",
+        "notes": "Fat-soluble drugs cross the blood-brain barrier easily; water-soluble and ionized drugs cross slowly\n\nFocus: BBB",
+        "x": 717,
+        "y": 594
+      },
+      {
+        "id": "l3-5",
+        "label": "Meninges and lumbar puncture site",
+        "group": "l3",
+        "notes": "Meninges; LP at L3–L5 below the cord; foramen magnum is the escape route when ICP rises; vertebral column\n\nFocus: Protection",
+        "x": 953,
+        "y": 577
+      },
+      {
+        "id": "l3-6",
+        "label": "Nervous system aging",
+        "group": "l3",
+        "notes": "Aging: slower conduction and reflexes, orthostatic hypotension, temperature risk, sensory decline, fall risk; rule out other causes first\n\nFocus: Aging",
+        "x": 950,
+        "y": 524
+      },
+      {
+        "id": "l4-1",
+        "label": "Rule out an emergency first",
+        "group": "l4",
+        "notes": "Rule out an emergency first (falling LOC); use another historian if the patient is unreliable; avoid leading questions\n\nFocus: Priority",
+        "x": 691,
+        "y": 748
+      },
+      {
+        "id": "l4-2",
+        "label": "Onset, course and family history",
+        "group": "l4",
+        "notes": "Onset and course are key; family history (Huntington, MS, migraine, PD, AD); medications with neurologic effects; prior eye surgery\n\nFocus: History",
+        "x": 942,
+        "y": 818
+      },
+      {
+        "id": "l4-3",
+        "label": "Nutrition and elimination history",
+        "group": "l4",
+        "notes": "Nutrition (swallowing; thiamine, niacin, B6, B12 deficiencies); elimination (sudden incontinence → cauda equina)\n\nFocus: Patterns",
+        "x": 1190,
+        "y": 748
+      },
+      {
+        "id": "l4-4",
+        "label": "Activity, sleep and cognition history",
+        "group": "l4",
+        "notes": "Activity, sleep, cognition (hypothetical questions; culture and education), pain, roles, sexuality, coping\n\nFocus: Patterns",
+        "x": 1178,
+        "y": 818
+      },
+      {
+        "id": "l4-5",
+        "label": "Case: new seizure and headaches",
+        "group": "l4",
+        "notes": "Case J.K.: new headaches, visual field cut and first seizure = emergency; glioblastoma on MRI\n\nFocus: Application",
+        "x": 950,
+        "y": 748
+      },
+      {
+        "id": "l5-1",
+        "label": "Order of the neuro exam",
+        "group": "l5",
+        "notes": "Six areas in fixed order: mental status, cranial nerves, motor, cerebellar, sensory, reflexes\n\nFocus: Exam order",
+        "x": 944,
+        "y": 936
+      },
+      {
+        "id": "l5-2",
+        "label": "Mental status exam",
+        "group": "l5",
+        "notes": "Appearance, LOC, orientation, memory, judgment, calculation; MMSE/MoCA baseline; CAM for delirium; mood and affect\n\nFocus: Mental status",
+        "x": 1205,
+        "y": 989
+      },
+      {
+        "id": "l5-3",
+        "label": "Cranial nerve testing",
+        "group": "l5",
+        "notes": "Function and test of CN I–XII (smell, acuity and fields, EOMs, facial sensation and corneal reflex, facial symmetry, hearing, gag, shrug, tongue)\n\nFocus: Cranial nerves",
+        "x": 1202,
+        "y": 936
+      },
+      {
+        "id": "l5-4",
+        "label": "Gag reflex and aspiration",
+        "group": "l5",
+        "notes": "Weak gag (IX, X) = aspiration risk; test cough with suctioning when intubated\n\nFocus: Safety",
+        "x": 1434,
+        "y": 989
+      },
+      {
+        "id": "l5-5",
+        "label": "Pupil assessment",
+        "group": "l5",
+        "notes": "PERRLA/PERRL; CN III compression at the tentorial notch → dilated, oval or sluggish pupil = early herniation; report immediately\n\nFocus: Pupils",
+        "x": 1458,
+        "y": 936
+      },
+      {
+        "id": "l6-1",
+        "label": "Motor strength and pronator drift",
+        "group": "l6",
+        "notes": "Strength graded 0–5 with side-to-side comparison; pronator drift = opposite-cortex weakness; tone; involuntary movements\n\nFocus: Motor",
+        "x": 1178,
+        "y": 1090
+      },
+      {
+        "id": "l6-2",
+        "label": "Cerebellar testing",
+        "group": "l6",
+        "notes": "Gait and arm swing (fall risk), finger-to-nose, heel-to-shin, rapid alternating movements; dysarthria\n\nFocus: Cerebellar",
+        "x": 721,
+        "y": 1090
+      },
+      {
+        "id": "l6-3",
+        "label": "Sensory testing",
+        "group": "l6",
+        "notes": "Eyes closed, neutral questions; light touch, pain (skip temp if intact), extinction, vibration, position, dermatome mapping\n\nFocus: Sensory",
+        "x": 728,
+        "y": 1143
+      },
+      {
+        "id": "l6-4",
+        "label": "Romberg and cortical sensation",
+        "group": "l6",
+        "notes": "Romberg (sways with eyes closed = positive; guard patient); cortical sensation (two-point, graphesthesia, stereognosis)\n\nFocus: Sensory",
+        "x": 954,
+        "y": 1143
+      },
+      {
+        "id": "l6-5",
+        "label": "Reflexes and Babinski",
+        "group": "l6",
+        "notes": "DTR grading 0–5 (2 normal); Babinski (toes up) = UMN lesion\n\nFocus: Reflexes",
+        "x": 952,
+        "y": 1090
+      },
+      {
+        "id": "l6-6",
+        "label": "Abnormal neuro findings",
+        "group": "l6",
+        "notes": "Abnormal findings and their sites: anisocoria, hemianopsia, papilledema, anosognosia, aphasia, ataxia, hemiplegia, para/tetraplegia\n\nFocus: Localization",
+        "x": 1435,
+        "y": 1094
+      },
+      {
+        "id": "l7-1",
+        "label": "Normal CSF values",
+        "group": "l7",
+        "notes": "Normal CSF: clear, no RBCs, WBC 0–5, protein 15–45, glucose 40–70, pressure 60–150 mm H2O\n\nFocus: CSF",
+        "x": 961,
+        "y": 1261
+      },
+      {
+        "id": "l7-2",
+        "label": "Before lumbar puncture",
+        "group": "l7",
+        "notes": "Before LP: baseline neuro, rule out increased ICP (herniation risk), check coags, void, position; needle at L3–L4/L4–L5\n\nFocus: LP care",
+        "x": 1192,
+        "y": 1261
+      },
+      {
+        "id": "l7-3",
+        "label": "After lumbar puncture",
+        "group": "l7",
+        "notes": "After LP: neuro and VS checks, lie flat ≥ 1 h, fluids, report leg numbness, site pain or voiding trouble\n\nFocus: LP care",
+        "x": 1444,
+        "y": 1314
+      },
+      {
+        "id": "l7-4",
+        "label": "Head CT",
+        "group": "l7",
+        "notes": "CT first for bleeding, edema, tumor, infarct; iodine contrast: kidney function, allergy, hold metformin, fluids after\n\nFocus: CT",
+        "x": 1239,
+        "y": 1314
+      },
+      {
+        "id": "l7-5",
+        "label": "MRI safety",
+        "group": "l7",
+        "notes": "MRI: more detail but slower; remove metal, screen implants, pregnancy, claustrophobia; gadolinium and kidney function\n\nFocus: MRI",
+        "x": 1479,
+        "y": 1367
+      },
+      {
+        "id": "l7-6",
+        "label": "Cerebral angiography",
+        "group": "l7",
+        "notes": "Cerebral angiography: assess stroke risk; frequent neuro/VS checks; bed rest 6 h (1 h with closure device); site bleeding\n\nFocus: Angiography",
+        "x": 1445,
+        "y": 1261
+      },
+      {
+        "id": "l7-7",
+        "label": "Other neuro imaging",
+        "group": "l7",
+        "notes": "Myelography (lie flat, fluids), PET/SPECT (no sedatives), carotid duplex and transcranial Doppler\n\nFocus: Other imaging",
+        "x": 1448,
+        "y": 1420
+      },
+      {
+        "id": "l7-8",
+        "label": "EEG, EMG and nerve conduction",
+        "group": "l7",
+        "notes": "EEG (no shock; ask about holding drugs; wash hair), EMG (hematoma check), nerve conduction, evoked potentials, MEG\n\nFocus: Electrical",
+        "x": 713,
+        "y": 1261
+      }
+    ],
+    "edges": [
+      {
+        "from": "l1-1",
+        "to": "l1-2"
+      },
+      {
+        "from": "l1-1",
+        "to": "l2-1"
+      },
+      {
+        "from": "l1-1",
+        "to": "l2-4"
+      },
+      {
+        "from": "l1-2",
+        "to": "l1-3"
+      },
+      {
+        "from": "l1-2",
+        "to": "l1-4"
+      },
+      {
+        "from": "l1-2",
+        "to": "l1-6"
+      },
+      {
+        "from": "l1-4",
+        "to": "l1-5"
+      },
+      {
+        "from": "l1-4",
+        "to": "l3-4"
+      },
+      {
+        "from": "l1-6",
+        "to": "l3-2"
+      },
+      {
+        "from": "l1-6",
+        "to": "l7-8"
+      },
+      {
+        "from": "l2-1",
+        "to": "l2-2"
+      },
+      {
+        "from": "l2-1",
+        "to": "l2-3"
+      },
+      {
+        "from": "l2-1",
+        "to": "l3-1"
+      },
+      {
+        "from": "l2-2",
+        "to": "l6-5"
+      },
+      {
+        "from": "l2-3",
+        "to": "l6-1"
+      },
+      {
+        "from": "l2-3",
+        "to": "l6-5"
+      },
+      {
+        "from": "l2-4",
+        "to": "l2-5"
+      },
+      {
+        "from": "l2-4",
+        "to": "l3-3"
+      },
+      {
+        "from": "l2-5",
+        "to": "l2-6"
+      },
+      {
+        "from": "l2-5",
+        "to": "l4-1"
+      },
+      {
+        "from": "l2-5",
+        "to": "l6-2"
+      },
+      {
+        "from": "l2-6",
+        "to": "l3-5"
+      },
+      {
+        "from": "l2-6",
+        "to": "l5-5"
+      },
+      {
+        "from": "l2-6",
+        "to": "l7-1"
+      },
+      {
+        "from": "l3-1",
+        "to": "l5-3"
+      },
+      {
+        "from": "l3-1",
+        "to": "l6-3"
+      },
+      {
+        "from": "l3-2",
+        "to": "l3-6"
+      },
+      {
+        "from": "l3-3",
+        "to": "l4-5"
+      },
+      {
+        "from": "l3-3",
+        "to": "l7-6"
+      },
+      {
+        "from": "l3-5",
+        "to": "l7-2"
+      },
+      {
+        "from": "l4-1",
+        "to": "l4-2"
+      },
+      {
+        "from": "l4-1",
+        "to": "l4-5"
+      },
+      {
+        "from": "l4-1",
+        "to": "l5-1"
+      },
+      {
+        "from": "l4-2",
+        "to": "l4-3"
+      },
+      {
+        "from": "l4-2",
+        "to": "l4-4"
+      },
+      {
+        "from": "l5-1",
+        "to": "l5-2"
+      },
+      {
+        "from": "l5-1",
+        "to": "l5-3"
+      },
+      {
+        "from": "l5-1",
+        "to": "l6-1"
+      },
+      {
+        "from": "l5-3",
+        "to": "l5-4"
+      },
+      {
+        "from": "l5-3",
+        "to": "l5-5"
+      },
+      {
+        "from": "l6-1",
+        "to": "l6-6"
+      },
+      {
+        "from": "l6-3",
+        "to": "l6-4"
+      },
+      {
+        "from": "l6-5",
+        "to": "l6-6"
+      },
+      {
+        "from": "l7-1",
+        "to": "l7-2"
+      },
+      {
+        "from": "l7-1",
+        "to": "l7-4"
+      },
+      {
+        "from": "l7-2",
+        "to": "l7-3"
+      },
+      {
+        "from": "l7-4",
+        "to": "l7-5"
+      },
+      {
+        "from": "l7-4",
+        "to": "l7-6"
+      },
+      {
+        "from": "l7-4",
+        "to": "l7-7"
+      }
+    ],
+    "sequence": [
+      "l1-1",
+      "l1-2",
+      "l1-3",
+      "l1-4",
+      "l1-5",
+      "l1-6",
+      "l2-1",
+      "l2-2",
+      "l2-3",
+      "l2-4",
+      "l2-5",
+      "l2-6",
+      "l3-1",
+      "l3-2",
+      "l3-3",
+      "l3-4",
+      "l3-5",
+      "l3-6",
+      "l4-1",
+      "l4-2",
+      "l4-3",
+      "l4-4",
+      "l4-5",
+      "l5-1",
+      "l5-2",
+      "l5-3",
+      "l5-4",
+      "l5-5",
+      "l6-1",
+      "l6-2",
+      "l6-3",
+      "l6-4",
+      "l6-5",
+      "l6-6",
+      "l7-1",
+      "l7-2",
+      "l7-3",
+      "l7-4",
+      "l7-5",
+      "l7-6",
+      "l7-7",
+      "l7-8"
+    ]
+  }
+}

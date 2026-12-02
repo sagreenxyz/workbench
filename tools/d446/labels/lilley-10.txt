@@ -1,0 +1,43 @@
+L1.1 Pain terminology
+L1.2 Pain tolerance factors
+L1.3 Acute versus chronic pain
+L1.4 Types of pain
+L1.5 Culture and pain
+L2.1 Phases of nociception
+L2.2 Gate control theory
+L2.3 A and C nerve fibers
+L2.4 Endorphins and opioid receptors
+L3.1 Patient-controlled analgesia
+L3.2 Tolerance, dependence, addiction
+L3.3 Cancer pain management
+L3.4 Breakthrough dosing with ER opioids
+L3.5 Adjuvant analgesics
+L3.6 WHO analgesic ladder
+L4.1 Opioid chemical classes
+L4.2 Agonists, partial agonists, antagonists
+L4.3 Opioid indications
+L4.4 Equianalgesic dosing
+L4.5 Opioid contraindications
+L5.1 Opioid effects by system
+L5.2 Opioid respiratory depression
+L5.3 Constipation, nausea and itching
+L5.4 Naloxone for overdose
+L5.5 Opioid withdrawal
+L5.6 Opioid interactions
+L6.1 Morphine, hydromorphone, codeine
+L6.2 Meperidine and methadone
+L6.3 Transdermal fentanyl
+L7.1 Opioid agonist-antagonists
+L7.2 Agonist-antagonist withdrawal risk
+L7.3 Naloxone use
+L7.4 Naltrexone
+L8.1 Acetaminophen
+L8.2 Acetaminophen overdose
+L8.3 Tramadol and tapentadol
+L8.4 Topical and other analgesics
+L9.1 Pain assessment
+L9.2 Pain rating scales
+L9.3 Pain at the extremes of age
+L9.4 Giving analgesics safely
+L9.5 Analgesics to avoid in cancer pain
+L9.6 Analgesic teaching

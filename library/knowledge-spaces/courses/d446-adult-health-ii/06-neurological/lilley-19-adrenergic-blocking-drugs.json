@@ -1,0 +1,362 @@
+{
+  "format": "workbench-knowledge-space",
+  "version": 1,
+  "space": {
+    "id": "kst-d446-lilley-19",
+    "title": "Lilley Ch 19: Adrenergic-Blocking Drugs",
+    "description": "D446 Adult Health II, Section 6: Neurological. The knowledge units for Lilley chapter 19, Adrenergic-Blocking Drugs, in 5 lectures (the sections of this map, in the order of the Lilley Study Notes). Each concept's notes give the unit's full wording.",
+    "groups": [
+      {
+        "id": "l1",
+        "label": "Adrenergic blockers: the basics"
+      },
+      {
+        "id": "l2",
+        "label": "Alpha blockers"
+      },
+      {
+        "id": "l3",
+        "label": "Beta blockers: actions, uses and cautions"
+      },
+      {
+        "id": "l4",
+        "label": "Key beta blocker profiles"
+      },
+      {
+        "id": "l5",
+        "label": "Nursing care for patients taking adrenergic blockers"
+      }
+    ],
+    "items": [
+      {
+        "id": "l1-1",
+        "label": "How adrenergic blockers work",
+        "group": "l1",
+        "notes": "Adrenergic blockers bind receptors without activating them; opposite of agonists\n\nFocus: Concept",
+        "x": 40,
+        "y": 748
+      },
+      {
+        "id": "l1-2",
+        "label": "Effects of alpha and beta blockade",
+        "group": "l1",
+        "notes": "α1 block → vasodilation, lower BP, miosis, better urine flow; β1 → bradycardia, less contractility; β2 → bronchoconstriction\n\nFocus: Receptors",
+        "x": 276,
+        "y": 748
+      },
+      {
+        "id": "l1-3",
+        "label": "Adrenergic blocker classes",
+        "group": "l1",
+        "notes": "α1 blockers (-osin), nonselective β (propranolol; carvedilol, labetalol also α1), cardioselective β1 (metoprolol, atenolol), ISA\n\nFocus: Classes",
+        "x": 511,
+        "y": 757
+      },
+      {
+        "id": "l2-1",
+        "label": "Alpha blocker mechanism",
+        "group": "l2",
+        "notes": "Competitive vs noncompetitive α1 block; arterial and venous dilation\n\nFocus: Mechanism",
+        "x": 515,
+        "y": 647
+      },
+      {
+        "id": "l2-2",
+        "label": "Alpha blocker uses",
+        "group": "l2",
+        "notes": "Hypertension, BPH (tamsulosin only BPH), pheochromocytoma, vasospasm, vasopressor extravasation\n\nFocus: Indications",
+        "x": 775,
+        "y": 594
+      },
+      {
+        "id": "l2-3",
+        "label": "First-dose phenomenon",
+        "group": "l2",
+        "notes": "First-dose phenomenon (give at bedtime); orthostatic hypotension; other adverse effects\n\nFocus: First dose",
+        "x": 760,
+        "y": 647
+      },
+      {
+        "id": "l2-4",
+        "label": "Alpha blocker cautions",
+        "group": "l2",
+        "notes": "Contraindicated in PVD; protein binding; additive hypotension with ED drugs and CCBs\n\nFocus: Cautions",
+        "x": 992,
+        "y": 594
+      },
+      {
+        "id": "l2-5",
+        "label": "Phentolamine",
+        "group": "l2",
+        "notes": "Phentolamine: 5–10 mg in 10 mL NS SC around extravasation site promptly; pheochromocytoma; contraindicated in MI/CAD\n\nFocus: Phentolamine",
+        "x": 1021,
+        "y": 541
+      },
+      {
+        "id": "l2-6",
+        "label": "Tamsulosin",
+        "group": "l2",
+        "notes": "Tamsulosin 0.4 mg daily: abnormal ejaculation, dizziness; no ED drugs; rise slowly\n\nFocus: Tamsulosin",
+        "x": 1028,
+        "y": 647
+      },
+      {
+        "id": "l3-1",
+        "label": "Cardioselective versus nonselective",
+        "group": "l3",
+        "notes": "Cardioselective (preferred in lung disease) vs nonselective (bronchoconstriction, PVR, glucose and lipid effects)\n\nFocus: Selectivity",
+        "x": 764,
+        "y": 199
+      },
+      {
+        "id": "l3-2",
+        "label": "Beta blocker uses",
+        "group": "l3",
+        "notes": "Angina, post-MI cardioprotection, dysrhythmias, HTN, HF, migraine (propranolol), tremor, glaucoma\n\nFocus: Indications",
+        "x": 1008,
+        "y": 76
+      },
+      {
+        "id": "l3-3",
+        "label": "Beta blocker contraindications",
+        "group": "l3",
+        "notes": "Uncompensated HF, cardiogenic shock, heart block, bradycardia, severe lung disease\n\nFocus: Contraindications",
+        "x": 1010,
+        "y": 199
+      },
+      {
+        "id": "l3-4",
+        "label": "Tapering beta blockers",
+        "group": "l3",
+        "notes": "Never stop abruptly: taper 1–2 weeks (rebound HTN, angina, MI)\n\nFocus: Boxed warning",
+        "x": 1235,
+        "y": 146
+      },
+      {
+        "id": "l3-5",
+        "label": "Beta blocker adverse effects",
+        "group": "l3",
+        "notes": "Bradycardia, fatigue, depression, impotence, AV block, HF; mask hypoglycemia except sweating\n\nFocus: Adverse",
+        "x": 998,
+        "y": 129
+      },
+      {
+        "id": "l3-6",
+        "label": "Beta blocker overdose and interactions",
+        "group": "l3",
+        "notes": "Atropine, pacemaker, vasopressors, dialysis; interactions (antacids, digoxin, diuretics, NMBs, hypoglycemics)\n\nFocus: Overdose",
+        "x": 1223,
+        "y": 76
+      },
+      {
+        "id": "l4-1",
+        "label": "Atenolol, carvedilol, esmolol",
+        "group": "l4",
+        "notes": "Atenolol (post-MI, HTN), carvedilol (HF; α and β), esmolol (short-acting IV for SVT rate)\n\nFocus: Profiles",
+        "x": 1218,
+        "y": 541
+      },
+      {
+        "id": "l4-2",
+        "label": "Labetalol and metoprolol",
+        "group": "l4",
+        "notes": "Labetalol (hypertensive emergency dosing), metoprolol (high-alert IV; post-MI 5 mg q2min × 3)\n\nFocus: Profiles",
+        "x": 1229,
+        "y": 594
+      },
+      {
+        "id": "l4-3",
+        "label": "Propranolol and sotalol",
+        "group": "l4",
+        "notes": "Propranolol (prototype; migraine, tremor; avoid asthma) and sotalol (ventricular dysrhythmias)\n\nFocus: Profiles",
+        "x": 1235,
+        "y": 647
+      },
+      {
+        "id": "l4-4",
+        "label": "Metoprolol formulation errors",
+        "group": "l4",
+        "notes": "Metoprolol succinate (XL, daily) vs tartrate (IR, twice daily) error\n\nFocus: Safety",
+        "x": 1490,
+        "y": 586
+      },
+      {
+        "id": "l5-1",
+        "label": "Adrenergic blocker assessment",
+        "group": "l5",
+        "notes": "History (lung disease, HTN, heart disease, diabetes), medication list; baseline BP lying/standing, apical pulse, breath sounds, I&O, weight, glucose\n\nFocus: Assessment",
+        "x": 1247,
+        "y": 317
+      },
+      {
+        "id": "l5-2",
+        "label": "Pulse and BP hold parameters",
+        "group": "l5",
+        "notes": "Apical pulse 1 full minute; call/hold for pulse < 60, SBP < 100 or dizziness; ECG with IV\n\nFocus: Hold parameters",
+        "x": 1505,
+        "y": 317
+      },
+      {
+        "id": "l5-3",
+        "label": "Orthostatic and comfort teaching",
+        "group": "l5",
+        "notes": "Rise slowly; avoid alcohol, heat, hot tubs, strenuous exercise; dry mouth and constipation care\n\nFocus: Alpha care",
+        "x": 989,
+        "y": 423
+      },
+      {
+        "id": "l5-4",
+        "label": "Beta blocker teaching",
+        "group": "l5",
+        "notes": "Never stop suddenly; daily weights (2 lb/day, 5 lb/week); report HF signs, pulse < 60; glucose monitoring; med list\n\nFocus: Teaching",
+        "x": 1493,
+        "y": 440
+      },
+      {
+        "id": "l5-5",
+        "label": "Adrenergic blocker outcomes",
+        "group": "l5",
+        "notes": "Lower BP and pulse, less angina, better urine flow; watch bradycardia, hypotension, bronchospasm\n\nFocus: Evaluation",
+        "x": 1728,
+        "y": 317
+      },
+      {
+        "id": "l5-6",
+        "label": "Case: propranolol in asthma",
+        "group": "l5",
+        "notes": "Case F.: propranolol in asthma → bronchospasm → switch to metoprolol; don't stop abruptly for impotence\n\nFocus: Application",
+        "x": 1474,
+        "y": 387
+      }
+    ],
+    "edges": [
+      {
+        "from": "l1-1",
+        "to": "l1-2"
+      },
+      {
+        "from": "l1-2",
+        "to": "l1-3"
+      },
+      {
+        "from": "l1-2",
+        "to": "l2-1"
+      },
+      {
+        "from": "l1-3",
+        "to": "l3-1"
+      },
+      {
+        "from": "l2-1",
+        "to": "l2-2"
+      },
+      {
+        "from": "l2-1",
+        "to": "l2-3"
+      },
+      {
+        "from": "l2-2",
+        "to": "l2-5"
+      },
+      {
+        "from": "l2-3",
+        "to": "l2-4"
+      },
+      {
+        "from": "l2-3",
+        "to": "l2-6"
+      },
+      {
+        "from": "l2-3",
+        "to": "l5-3"
+      },
+      {
+        "from": "l3-1",
+        "to": "l3-2"
+      },
+      {
+        "from": "l3-1",
+        "to": "l3-3"
+      },
+      {
+        "from": "l3-1",
+        "to": "l3-5"
+      },
+      {
+        "from": "l3-2",
+        "to": "l3-4"
+      },
+      {
+        "from": "l3-2",
+        "to": "l4-1"
+      },
+      {
+        "from": "l3-2",
+        "to": "l4-2"
+      },
+      {
+        "from": "l3-2",
+        "to": "l4-3"
+      },
+      {
+        "from": "l3-3",
+        "to": "l5-1"
+      },
+      {
+        "from": "l3-4",
+        "to": "l5-4"
+      },
+      {
+        "from": "l3-4",
+        "to": "l5-6"
+      },
+      {
+        "from": "l3-5",
+        "to": "l3-6"
+      },
+      {
+        "from": "l3-5",
+        "to": "l5-4"
+      },
+      {
+        "from": "l4-2",
+        "to": "l4-4"
+      },
+      {
+        "from": "l5-1",
+        "to": "l5-2"
+      },
+      {
+        "from": "l5-2",
+        "to": "l5-5"
+      }
+    ],
+    "sequence": [
+      "l1-1",
+      "l1-2",
+      "l1-3",
+      "l2-1",
+      "l2-2",
+      "l2-3",
+      "l2-4",
+      "l2-5",
+      "l2-6",
+      "l3-1",
+      "l3-2",
+      "l3-3",
+      "l3-4",
+      "l3-5",
+      "l3-6",
+      "l4-1",
+      "l4-2",
+      "l4-3",
+      "l4-4",
+      "l5-1",
+      "l5-2",
+      "l5-3",
+      "l5-4",
+      "l5-5",
+      "l5-6"
+    ]
+  }
+}

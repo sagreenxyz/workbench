@@ -1,0 +1,76 @@
+L1.1 Pituitary adenomas
+L1.2 Acromegaly
+L1.3 Diagnosing acromegaly
+L1.4 Treating acromegaly
+L1.5 Prolactinoma
+L1.6 Hypopituitarism
+L1.7 Pituitary hormone replacement
+L2.1 Transsphenoidal hypophysectomy
+L2.2 Post-hypophysectomy monitoring
+L2.3 CSF leak
+L2.4 Activity limits after surgery
+L2.5 DI and SIADH after surgery
+L3.1 SIADH versus DI
+L3.2 Causes of SIADH
+L3.3 Hyponatremia progression
+L3.4 SIADH nursing care
+L3.5 Severe SIADH treatment
+L3.6 Safe sodium correction
+L3.7 Types of diabetes insipidus
+L3.8 DI treatment
+L4.1 Goiter
+L4.2 Thyroiditis
+L4.3 Hyperthyroidism and Graves'
+L4.4 Hyperthyroid manifestations
+L4.5 Ophthalmopathy and older adults
+L4.6 Antithyroid drugs
+L4.7 Iodine and beta blockers
+L4.8 Radioactive iodine therapy
+L4.9 Nutrition in hyperthyroidism
+L5.1 Thyroid storm
+L5.2 Thyroid storm care
+L5.3 Exophthalmos care
+L5.4 Preparing for thyroidectomy
+L5.5 Airway after thyroidectomy
+L5.6 Hoarseness after thyroidectomy
+L5.7 Hypocalcemia after thyroidectomy
+L5.8 Post-thyroidectomy positioning and teaching
+L6.1 Types of hypothyroidism
+L6.2 Hypothyroid manifestations
+L6.3 Levothyroxine therapy
+L6.4 Levothyroxine monitoring
+L6.5 Myxedema coma
+L6.6 Hypothyroid nursing care
+L6.7 Thyroid cancer types
+L6.8 Thyroid cancer treatment and MEN
+L7.1 Calcium and phosphate patterns
+L7.2 Primary hyperparathyroidism
+L7.3 Hypercalcemia signs
+L7.4 Hyperparathyroidism treatment
+L7.5 Severe hypercalcemia treatment
+L7.6 Hypoparathyroidism
+L7.7 IV calcium administration
+L7.8 Long-term calcium replacement
+L8.1 Causes of Cushing syndrome
+L8.2 Cushing appearance
+L8.3 Cushing metabolic effects
+L8.4 Diagnosing Cushing syndrome
+L8.5 Treating Cushing syndrome
+L8.6 Cushing nursing care
+L8.7 Adrenalectomy care
+L9.1 Primary versus secondary adrenal insufficiency
+L9.2 Addison manifestations
+L9.3 Addisonian crisis
+L9.4 Treating Addisonian crisis
+L9.5 Diagnosing Addison disease
+L9.6 Adrenal hormone replacement
+L9.7 Stress dosing and medical ID
+L9.8 Long-term corticosteroid effects
+L9.9 Corticosteroid timing and tapering
+L10.1 Primary hyperaldosteronism
+L10.2 Treating hyperaldosteronism
+L10.3 Pheochromocytoma
+L10.4 Diagnosing pheochromocytoma
+L10.5 No abdominal palpation
+L10.6 Preparing for pheochromocytoma surgery
+L10.7 Case: thyroid storm

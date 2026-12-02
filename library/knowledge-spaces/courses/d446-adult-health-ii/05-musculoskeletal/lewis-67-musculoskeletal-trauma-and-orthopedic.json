@@ -1,0 +1,648 @@
+{
+  "format": "workbench-knowledge-space",
+  "version": 1,
+  "space": {
+    "id": "kst-d446-lewis-67",
+    "title": "Lewis Ch 67: Musculoskeletal Trauma and Orthopedic Surgery",
+    "description": "D446 Adult Health II, Section 5: Musculoskeletal. The knowledge units for Lewis chapter 67, Musculoskeletal Trauma and Orthopedic Surgery, in 8 lectures (the sections of this map, in the order of the Lewis Study Notes). Each concept's notes give the unit's full wording.",
+    "groups": [
+      {
+        "id": "l1",
+        "label": "Soft tissue injuries"
+      },
+      {
+        "id": "l2",
+        "label": "Fractures and how they heal"
+      },
+      {
+        "id": "l3",
+        "label": "Treating fractures: reduction, traction and immobilization"
+      },
+      {
+        "id": "l4",
+        "label": "Nursing care of the patient with a fracture"
+      },
+      {
+        "id": "l5",
+        "label": "Complications of fractures"
+      },
+      {
+        "id": "l6",
+        "label": "Common fracture types"
+      },
+      {
+        "id": "l7",
+        "label": "Amputation"
+      },
+      {
+        "id": "l8",
+        "label": "Joint surgery and joint replacement"
+      }
+    ],
+    "items": [
+      {
+        "id": "l1-1",
+        "label": "Injury prevention",
+        "group": "l1",
+        "notes": "Injury and fall prevention; calcium and vitamin D\n\nFocus: Prevention",
+        "x": 60,
+        "y": 76
+      },
+      {
+        "id": "l1-2",
+        "label": "Sprains versus strains",
+        "group": "l1",
+        "notes": "Sprain (ligament) vs strain (muscle/tendon); grades 1–3; x-ray to rule out fracture\n\nFocus: Sprain/strain",
+        "x": 274,
+        "y": 76
+      },
+      {
+        "id": "l1-3",
+        "label": "RICE",
+        "group": "l1",
+        "notes": "RICE: ice 20–30 min in the first 24–48 h, not on skin; then protected movement\n\nFocus: Treatment",
+        "x": 571,
+        "y": 76
+      },
+      {
+        "id": "l1-4",
+        "label": "Dislocation and subluxation",
+        "group": "l1",
+        "notes": "Dislocation vs subluxation: orthopedic emergency (vessel injury, avascular necrosis); prompt reduction\n\nFocus: Dislocation",
+        "x": 503,
+        "y": 129
+      },
+      {
+        "id": "l1-5",
+        "label": "Repetitive strain and carpal tunnel",
+        "group": "l1",
+        "notes": "Repetitive strain and ergonomics; carpal tunnel (median nerve, Tinel and Phalen signs, splint, release)\n\nFocus: Overuse",
+        "x": 504,
+        "y": 182
+      },
+      {
+        "id": "l1-6",
+        "label": "Other sports and overuse injuries",
+        "group": "l1",
+        "notes": "Rotator cuff, meniscus, ACL tears; shin splints, tendinitis, bursitis\n\nFocus: Injuries",
+        "x": 762,
+        "y": 76
+      },
+      {
+        "id": "l2-1",
+        "label": "Fracture classifications",
+        "group": "l2",
+        "notes": "Open vs closed, complete vs incomplete, fracture line types, displaced; pathologic fractures\n\nFocus: Classification",
+        "x": 40,
+        "y": 300
+      },
+      {
+        "id": "l2-2",
+        "label": "Fracture signs",
+        "group": "l2",
+        "notes": "Pain, deformity, swelling, loss of function, crepitation (don't test)\n\nFocus: Signs",
+        "x": 299,
+        "y": 353
+      },
+      {
+        "id": "l2-3",
+        "label": "Stages of bone healing",
+        "group": "l2",
+        "notes": "Six stages: hematoma, granulation, callus, ossification, consolidation, remodeling\n\nFocus: Healing",
+        "x": 272,
+        "y": 300
+      },
+      {
+        "id": "l2-4",
+        "label": "Factors slowing healing",
+        "group": "l2",
+        "notes": "Factors that slow healing: displacement, poor blood supply, infection, nutrition, diabetes, smoking, age\n\nFocus: Healing",
+        "x": 515,
+        "y": 300
+      },
+      {
+        "id": "l2-5",
+        "label": "Healing complications",
+        "group": "l2",
+        "notes": "Delayed union, nonunion, malunion, myositis ossificans; bone growth stimulation\n\nFocus: Complications",
+        "x": 772,
+        "y": 300
+      },
+      {
+        "id": "l3-1",
+        "label": "Fracture treatment goals",
+        "group": "l3",
+        "notes": "Reduction, immobilization, restore function\n\nFocus: Goals",
+        "x": 267,
+        "y": 454
+      },
+      {
+        "id": "l3-2",
+        "label": "Closed reduction versus ORIF",
+        "group": "l3",
+        "notes": "Closed reduction vs ORIF (early mobility; infection risk)\n\nFocus: Reduction",
+        "x": 513,
+        "y": 454
+      },
+      {
+        "id": "l3-3",
+        "label": "Skin versus skeletal traction",
+        "group": "l3",
+        "notes": "Skin (Buck's, 5–10 lb, short term) vs skeletal traction (pins, long term); countertraction\n\nFocus: Traction",
+        "x": 501,
+        "y": 524
+      },
+      {
+        "id": "l3-4",
+        "label": "Traction care",
+        "group": "l3",
+        "notes": "Traction care: weights hang free, patient centered, pin care, trapeze, exercises\n\nFocus: Nursing",
+        "x": 800,
+        "y": 507
+      },
+      {
+        "id": "l3-5",
+        "label": "Casts, splints and external fixation",
+        "group": "l3",
+        "notes": "Casts (fiberglass vs plaster), splints, elevation; external fixation and pin care\n\nFocus: Immobilization",
+        "x": 507,
+        "y": 577
+      },
+      {
+        "id": "l3-6",
+        "label": "Nutrition for bone healing",
+        "group": "l3",
+        "notes": "Protein ~1 g/kg, vitamins B/C/D, minerals, fluids 2–3 L, fiber\n\nFocus: Nutrition",
+        "x": 761,
+        "y": 454
+      },
+      {
+        "id": "l4-1",
+        "label": "Emergency fracture care",
+        "group": "l4",
+        "notes": "ABCs, control bleeding, splint as found including joints above and below, neurovascular before/after, tetanus\n\nFocus: Emergency",
+        "x": 512,
+        "y": 695
+      },
+      {
+        "id": "l4-2",
+        "label": "Neurovascular assessment",
+        "group": "l4",
+        "notes": "Neurovascular assessment: color, temperature, cap refill, pulses, edema, nerve sensation and movement, pain\n\nFocus: Assessment",
+        "x": 756,
+        "y": 748
+      },
+      {
+        "id": "l4-3",
+        "label": "Early versus late nerve signs",
+        "group": "l4",
+        "notes": "Paresthesia is early, paralysis late; report changes\n\nFocus: Safety",
+        "x": 1005,
+        "y": 748
+      },
+      {
+        "id": "l4-4",
+        "label": "Post-op fracture care",
+        "group": "l4",
+        "notes": "VS, neurovascular checks, drainage, immobility prevention\n\nFocus: Postop",
+        "x": 1009,
+        "y": 695
+      },
+      {
+        "id": "l4-5",
+        "label": "Cast care",
+        "group": "l4",
+        "notes": "Cast care do's and don'ts; report rising pain or discoloration; no elevation if compartment syndrome suspected\n\nFocus: Teaching",
+        "x": 811,
+        "y": 695
+      },
+      {
+        "id": "l4-6",
+        "label": "Weight bearing and mobility aids",
+        "group": "l4",
+        "notes": "Weight-bearing levels; canes, crutches, walkers; upper body strengthening; analgesia before PT; delegation\n\nFocus: Mobility",
+        "x": 1227,
+        "y": 695
+      },
+      {
+        "id": "l5-1",
+        "label": "Open fracture care",
+        "group": "l5",
+        "notes": "Open fractures: debridement, irrigation, antibiotics; osteomyelitis risk\n\nFocus: Infection",
+        "x": 284,
+        "y": 866
+      },
+      {
+        "id": "l5-2",
+        "label": "Compartment syndrome signs",
+        "group": "l5",
+        "notes": "Compartment syndrome causes; early signs (pain out of proportion, pain on passive stretch, paresthesia), late signs\n\nFocus: Compartment",
+        "x": 1239,
+        "y": 919
+      },
+      {
+        "id": "l5-3",
+        "label": "Compartment syndrome response",
+        "group": "l5",
+        "notes": "Notify at once, relieve pressure, limb at heart level, fasciotomy\n\nFocus: Compartment",
+        "x": 1489,
+        "y": 884
+      },
+      {
+        "id": "l5-4",
+        "label": "VTE after fracture",
+        "group": "l5",
+        "notes": "VTE risk and prevention (ankle pumps, compression, ambulation, anticoagulants)\n\nFocus: VTE",
+        "x": 1259,
+        "y": 866
+      },
+      {
+        "id": "l5-5",
+        "label": "Fat embolism syndrome",
+        "group": "l5",
+        "notes": "Fat embolism: long bone/pelvic fractures; hypoxemia, confusion, fever, petechiae; supportive care; minimal handling\n\nFocus: FES",
+        "x": 1240,
+        "y": 989
+      },
+      {
+        "id": "l5-6",
+        "label": "Rhabdomyolysis and other complications",
+        "group": "l5",
+        "notes": "Rhabdomyolysis (dark urine, AKI), hypovolemia, avascular necrosis\n\nFocus: Other",
+        "x": 1482,
+        "y": 954
+      },
+      {
+        "id": "l6-1",
+        "label": "Colles' and humeral fractures",
+        "group": "l6",
+        "notes": "Colles' fracture (silver fork, vascular compromise); humeral shaft (radial nerve, hanging cast)\n\nFocus: Upper",
+        "x": 1014,
+        "y": 1090
+      },
+      {
+        "id": "l6-2",
+        "label": "Hip fracture",
+        "group": "l6",
+        "notes": "Hip fracture: falls, osteoporosis; external rotation and shortening; early surgery; intra- vs extracapsular\n\nFocus: Hip",
+        "x": 1039,
+        "y": 1160
+      },
+      {
+        "id": "l6-3",
+        "label": "Care after hip fracture repair",
+        "group": "l6",
+        "notes": "Post-op hip care: pillow between knees, trapeze, OOB day 1; prosthesis dislocation signs; prevent next fall\n\nFocus: Hip",
+        "x": 1246,
+        "y": 1152
+      },
+      {
+        "id": "l6-4",
+        "label": "Femoral shaft and tibial fractures",
+        "group": "l6",
+        "notes": "Femoral shaft (FES, bleeding, IM rod) and tibia (compartment syndrome, open fractures)\n\nFocus: Lower",
+        "x": 1493,
+        "y": 1090
+      },
+      {
+        "id": "l6-5",
+        "label": "Vertebral fractures",
+        "group": "l6",
+        "notes": "Vertebral fractures unstable until proven otherwise; log roll, braces, kyphoplasty\n\nFocus: Spine",
+        "x": 1018,
+        "y": 1213
+      },
+      {
+        "id": "l6-6",
+        "label": "Facial and jaw fractures",
+        "group": "l6",
+        "notes": "Airway first; assume C-spine injury; wired jaw: wire cutters at bedside, mouth care, liquid diet\n\nFocus: Face/jaw",
+        "x": 767,
+        "y": 1090
+      },
+      {
+        "id": "l7-1",
+        "label": "Causes of amputation",
+        "group": "l7",
+        "notes": "PVD and diabetes cause most; trauma\n\nFocus: Causes",
+        "x": 44,
+        "y": 1314
+      },
+      {
+        "id": "l7-2",
+        "label": "Preparing for amputation",
+        "group": "l7",
+        "notes": "Level by circulation studies; closed vs open; teaching, phantom sensation, grief\n\nFocus: Preop",
+        "x": 265,
+        "y": 1314
+      },
+      {
+        "id": "l7-3",
+        "label": "Residual limb care",
+        "group": "l7",
+        "notes": "Hemorrhage watch (tourniquet at bedside); figure-eight compression or shrinker; no dangling\n\nFocus: Postop",
+        "x": 532,
+        "y": 1314
+      },
+      {
+        "id": "l7-4",
+        "label": "Phantom limb pain",
+        "group": "l7",
+        "notes": "Phantom limb pain is real: treat it\n\nFocus: Pain",
+        "x": 783,
+        "y": 1314
+      },
+      {
+        "id": "l7-5",
+        "label": "Preventing hip contracture",
+        "group": "l7",
+        "notes": "Prevent hip flexion contracture: no pillows under limb, limit sitting, prone 30 min 3–4×/day\n\nFocus: Safety",
+        "x": 758,
+        "y": 1367
+      },
+      {
+        "id": "l7-6",
+        "label": "Residual limb and prosthesis care",
+        "group": "l7",
+        "notes": "Daily skin check and washing, clean sock, exercise; prosthesis fitting, energy cost, care\n\nFocus: Teaching",
+        "x": 1022,
+        "y": 1350
+      },
+      {
+        "id": "l8-1",
+        "label": "Types of joint surgery",
+        "group": "l8",
+        "notes": "Synovectomy, osteotomy, debridement, arthroplasty, arthrodesis\n\nFocus: Types",
+        "x": 45,
+        "y": 1468
+      },
+      {
+        "id": "l8-2",
+        "label": "Total hip precautions",
+        "group": "l8",
+        "notes": "Total hip (posterior approach): no flexion > 90°, no adduction past midline, no internal rotation; abduction pillow, devices\n\nFocus: Hip",
+        "x": 278,
+        "y": 1468
+      },
+      {
+        "id": "l8-3",
+        "label": "Total knee recovery",
+        "group": "l8",
+        "notes": "Total knee: pain control drives PT; quad sets, SLR, ROM toward 90°\n\nFocus: Knee",
+        "x": 282,
+        "y": 1521
+      },
+      {
+        "id": "l8-4",
+        "label": "Other joint replacements",
+        "group": "l8",
+        "notes": "Finger, shoulder, elbow, ankle arthroplasty\n\nFocus: Other",
+        "x": 266,
+        "y": 1574
+      },
+      {
+        "id": "l8-5",
+        "label": "Arthroplasty complications",
+        "group": "l8",
+        "notes": "Infection (dental prophylaxis teaching), VTE prophylaxis 10–35 days, dislocation\n\nFocus: Complications",
+        "x": 505,
+        "y": 1468
+      },
+      {
+        "id": "l8-6",
+        "label": "Going home after replacement",
+        "group": "l8",
+        "notes": "Arm strength, care partner, home safety, subacute care\n\nFocus: Discharge",
+        "x": 787,
+        "y": 1468
+      }
+    ],
+    "edges": [
+      {
+        "from": "l1-1",
+        "to": "l1-2"
+      },
+      {
+        "from": "l1-2",
+        "to": "l1-3"
+      },
+      {
+        "from": "l1-2",
+        "to": "l1-4"
+      },
+      {
+        "from": "l1-2",
+        "to": "l1-5"
+      },
+      {
+        "from": "l1-3",
+        "to": "l1-6"
+      },
+      {
+        "from": "l2-1",
+        "to": "l2-2"
+      },
+      {
+        "from": "l2-1",
+        "to": "l2-3"
+      },
+      {
+        "from": "l2-1",
+        "to": "l3-1"
+      },
+      {
+        "from": "l2-1",
+        "to": "l5-1"
+      },
+      {
+        "from": "l2-1",
+        "to": "l5-5"
+      },
+      {
+        "from": "l2-2",
+        "to": "l4-1"
+      },
+      {
+        "from": "l2-3",
+        "to": "l2-4"
+      },
+      {
+        "from": "l2-4",
+        "to": "l2-5"
+      },
+      {
+        "from": "l2-4",
+        "to": "l3-6"
+      },
+      {
+        "from": "l3-1",
+        "to": "l3-2"
+      },
+      {
+        "from": "l3-1",
+        "to": "l3-3"
+      },
+      {
+        "from": "l3-1",
+        "to": "l3-5"
+      },
+      {
+        "from": "l3-3",
+        "to": "l3-4"
+      },
+      {
+        "from": "l3-5",
+        "to": "l4-5"
+      },
+      {
+        "from": "l4-1",
+        "to": "l4-2"
+      },
+      {
+        "from": "l4-1",
+        "to": "l6-6"
+      },
+      {
+        "from": "l4-2",
+        "to": "l4-3"
+      },
+      {
+        "from": "l4-2",
+        "to": "l4-4"
+      },
+      {
+        "from": "l4-2",
+        "to": "l6-1"
+      },
+      {
+        "from": "l4-2",
+        "to": "l6-2"
+      },
+      {
+        "from": "l4-2",
+        "to": "l6-5"
+      },
+      {
+        "from": "l4-3",
+        "to": "l5-2"
+      },
+      {
+        "from": "l4-4",
+        "to": "l4-6"
+      },
+      {
+        "from": "l4-4",
+        "to": "l5-4"
+      },
+      {
+        "from": "l5-2",
+        "to": "l5-3"
+      },
+      {
+        "from": "l5-2",
+        "to": "l5-6"
+      },
+      {
+        "from": "l5-2",
+        "to": "l6-4"
+      },
+      {
+        "from": "l5-5",
+        "to": "l6-4"
+      },
+      {
+        "from": "l6-2",
+        "to": "l6-3"
+      },
+      {
+        "from": "l7-1",
+        "to": "l7-2"
+      },
+      {
+        "from": "l7-2",
+        "to": "l7-3"
+      },
+      {
+        "from": "l7-3",
+        "to": "l7-4"
+      },
+      {
+        "from": "l7-3",
+        "to": "l7-5"
+      },
+      {
+        "from": "l7-5",
+        "to": "l7-6"
+      },
+      {
+        "from": "l8-1",
+        "to": "l8-2"
+      },
+      {
+        "from": "l8-1",
+        "to": "l8-3"
+      },
+      {
+        "from": "l8-1",
+        "to": "l8-4"
+      },
+      {
+        "from": "l8-2",
+        "to": "l8-5"
+      },
+      {
+        "from": "l8-5",
+        "to": "l8-6"
+      }
+    ],
+    "sequence": [
+      "l1-1",
+      "l1-2",
+      "l1-3",
+      "l1-4",
+      "l1-5",
+      "l1-6",
+      "l2-1",
+      "l2-2",
+      "l2-3",
+      "l2-4",
+      "l2-5",
+      "l3-1",
+      "l3-2",
+      "l3-3",
+      "l3-4",
+      "l3-5",
+      "l3-6",
+      "l4-1",
+      "l4-2",
+      "l4-3",
+      "l4-4",
+      "l4-5",
+      "l4-6",
+      "l5-1",
+      "l5-2",
+      "l5-3",
+      "l5-4",
+      "l5-5",
+      "l5-6",
+      "l6-1",
+      "l6-2",
+      "l6-3",
+      "l6-4",
+      "l6-5",
+      "l6-6",
+      "l7-1",
+      "l7-2",
+      "l7-3",
+      "l7-4",
+      "l7-5",
+      "l7-6",
+      "l8-1",
+      "l8-2",
+      "l8-3",
+      "l8-4",
+      "l8-5",
+      "l8-6"
+    ]
+  }
+}

@@ -1,0 +1,508 @@
+{
+  "format": "workbench-knowledge-space",
+  "version": 1,
+  "space": {
+    "id": "kst-d446-lilley-13",
+    "title": "Lilley Ch 13: Central Nervous System Stimulants and Related Drugs",
+    "description": "D446 Adult Health II, Section 6: Neurological. The knowledge units for Lilley chapter 13, Central Nervous System Stimulants and Related Drugs, in 7 lectures (the sections of this map, in the order of the Lilley Study Notes). Each concept's notes give the unit's full wording.",
+    "groups": [
+      {
+        "id": "l1",
+        "label": "CNS Stimulants: Actions and the Conditions They Treat"
+      },
+      {
+        "id": "l2",
+        "label": "Drugs for ADHD and Narcolepsy"
+      },
+      {
+        "id": "l3",
+        "label": "Anorexiants and Other Weight-Loss Drugs"
+      },
+      {
+        "id": "l4",
+        "label": "Migraine and Acute (Abortive) Therapy"
+      },
+      {
+        "id": "l5",
+        "label": "Preventive and Newer Migraine Therapies"
+      },
+      {
+        "id": "l6",
+        "label": "Analeptics: Respiratory Stimulants and Caffeine"
+      },
+      {
+        "id": "l7",
+        "label": "Nursing Process, Legal Duties and Case Study"
+      }
+    ],
+    "items": [
+      {
+        "id": "l1-1",
+        "label": "How CNS stimulants work",
+        "group": "l1",
+        "notes": "Stimulants increase excitatory (DA, NE, 5-HT) or reduce inhibitory signaling; sympathomimetic effects\n\nFocus: Mechanism",
+        "x": 42,
+        "y": 76
+      },
+      {
+        "id": "l1-2",
+        "label": "Stimulant drug categories",
+        "group": "l1",
+        "notes": "Amphetamines/phenidates (ADHD, narcolepsy), anorexiants, triptans, analeptics, wakefulness agents\n\nFocus: Classes",
+        "x": 288,
+        "y": 76
+      },
+      {
+        "id": "l1-3",
+        "label": "ADHD",
+        "group": "l1",
+        "notes": "ADHD types; onset 3–6, ≥ 6 months in ≥ 2 settings; stimulants help 65–75%\n\nFocus: ADHD",
+        "x": 589,
+        "y": 76
+      },
+      {
+        "id": "l1-4",
+        "label": "Narcolepsy",
+        "group": "l1",
+        "notes": "Narcolepsy: sleep attacks, sleep paralysis, hallucinations; cataplexy triggered by emotion\n\nFocus: Narcolepsy",
+        "x": 573,
+        "y": 129
+      },
+      {
+        "id": "l2-1",
+        "label": "Amphetamines and methylphenidate",
+        "group": "l2",
+        "notes": "Schedule II amphetamines (mixed salts, lisdexamfetamine) and methylphenidate; increase release and block reuptake of DA and NE\n\nFocus: Stimulants",
+        "x": 794,
+        "y": 76
+      },
+      {
+        "id": "l2-2",
+        "label": "Non-stimulants and wake-promoters",
+        "group": "l2",
+        "notes": "Atomoxetine/viloxazine (not controlled; suicidality boxed warning); modafinil/armodafinil (Schedule IV); solriamfetol\n\nFocus: Non-stimulants",
+        "x": 1047,
+        "y": 76
+      },
+      {
+        "id": "l2-3",
+        "label": "Stimulant contraindications",
+        "group": "l2",
+        "notes": "Structural heart disease, MAOI within 14 days (hypertensive crisis); caution anxiety, tics, HTN, glaucoma, substance use\n\nFocus: Contraindications",
+        "x": 1024,
+        "y": 252
+      },
+      {
+        "id": "l2-4",
+        "label": "Stimulant adverse effects",
+        "group": "l2",
+        "notes": "Tachycardia, HTN, insomnia, anorexia and growth suppression, mood changes, psychosis; tolerance and dependence; no abrupt stop\n\nFocus: Adverse",
+        "x": 1029,
+        "y": 199
+      },
+      {
+        "id": "l2-5",
+        "label": "Drug holidays",
+        "group": "l2",
+        "notes": "Drug holidays allow catch-up growth and reassessment\n\nFocus: Drug holidays",
+        "x": 1301,
+        "y": 199
+      },
+      {
+        "id": "l2-6",
+        "label": "Stimulant dosing times",
+        "group": "l2",
+        "notes": "Methylphenidate IR before breakfast and lunch (onset 30–60 min, 6–8 h); amphetamine and atomoxetine dosing\n\nFocus: Dosing",
+        "x": 1038,
+        "y": 146
+      },
+      {
+        "id": "l3-1",
+        "label": "Weight-loss drug eligibility",
+        "group": "l3",
+        "notes": "BMI ≥ 30, or ≥ 27 with comorbidity; drugs only with lifestyle change; avoid weight stigma\n\nFocus: Eligibility",
+        "x": 40,
+        "y": 230
+      },
+      {
+        "id": "l3-2",
+        "label": "Phentermine and combinations",
+        "group": "l3",
+        "notes": "Phentermine (Schedule IV) and combinations act on hypothalamus; withdrawn drugs (fen-phen)\n\nFocus: Anorexiants",
+        "x": 315,
+        "y": 230
+      },
+      {
+        "id": "l3-3",
+        "label": "Anorexiant cautions",
+        "group": "l3",
+        "notes": "Anorexiant contraindications (CVD, HTN, hyperthyroid, glaucoma, abuse, MAOI); adverse effects; morning dosing; taper\n\nFocus: Safety",
+        "x": 546,
+        "y": 239
+      },
+      {
+        "id": "l3-4",
+        "label": "Orlistat",
+        "group": "l3",
+        "notes": "Orlistat: lipase inhibitor; GI effects (oily spotting); fat < 30%; fat-soluble vitamins, multivitamin 2 h apart; malabsorption contraindication\n\nFocus: Orlistat",
+        "x": 345,
+        "y": 300
+      },
+      {
+        "id": "l3-5",
+        "label": "GLP-1 agonists for weight loss",
+        "group": "l3",
+        "notes": "GLP-1 agonists for weight loss; nursing: weekly weights, journal, BP/pulse\n\nFocus: Other",
+        "x": 289,
+        "y": 353
+      },
+      {
+        "id": "l4-1",
+        "label": "Migraine features",
+        "group": "l4",
+        "notes": "Migraine: 4–72 h, unilateral throbbing, nausea, photo/phonophobia, aura in some; triggers; low serotonin\n\nFocus: Migraine",
+        "x": 68,
+        "y": 471
+      },
+      {
+        "id": "l4-2",
+        "label": "Triptans",
+        "group": "l4",
+        "notes": "Triptans (5-HT1B/1D agonists): cranial vasoconstriction; abortive at first sign; SC fastest\n\nFocus: Triptans",
+        "x": 343,
+        "y": 471
+      },
+      {
+        "id": "l4-3",
+        "label": "Triptan contraindications",
+        "group": "l4",
+        "notes": "Triptans contraindicated in CAD, MI, stroke, uncontrolled HTN, PVD; not within 24 h of ergot or 2 weeks of MAOI; serotonin syndrome with SSRIs\n\nFocus: Safety",
+        "x": 530,
+        "y": 524
+      },
+      {
+        "id": "l4-4",
+        "label": "Triptan adverse effects",
+        "group": "l4",
+        "notes": "Tingling, flushing, chest/throat tightness; rebound headache with overuse; sumatriptan dose limits by route\n\nFocus: Adverse",
+        "x": 536,
+        "y": 471
+      },
+      {
+        "id": "l4-5",
+        "label": "Ergot alkaloids",
+        "group": "l4",
+        "notes": "Dihydroergotamine and ergotamine/caffeine second-line; never with triptan; CYP3A4 inhibitors → toxicity; caffeine boosts analgesics\n\nFocus: Ergots",
+        "x": 808,
+        "y": 524
+      },
+      {
+        "id": "l5-1",
+        "label": "Migraine prevention drugs",
+        "group": "l5",
+        "notes": "Prevention for frequent/disabling migraine: propranolol, amitriptyline, topiramate/valproate, CCBs, ARBs\n\nFocus: Prevention",
+        "x": 286,
+        "y": 625
+      },
+      {
+        "id": "l5-2",
+        "label": "CGRP antibodies and botulinum toxin",
+        "group": "l5",
+        "notes": "CGRP monoclonal antibodies (injection-site reactions); onabotulinumtoxinA every 12 weeks (spread warning)\n\nFocus: CGRP",
+        "x": 543,
+        "y": 625
+      },
+      {
+        "id": "l5-3",
+        "label": "Newer acute migraine drugs",
+        "group": "l5",
+        "notes": "Gepants (no vasoconstriction; CYP3A4 interactions), lasmiditan (no driving 8 h), neuromodulation device\n\nFocus: Newer acute",
+        "x": 766,
+        "y": 625
+      },
+      {
+        "id": "l5-4",
+        "label": "Migraine self-care teaching",
+        "group": "l5",
+        "notes": "Headache diary, triggers, dark room, treat early, avoid overuse; emergency signs\n\nFocus: Teaching",
+        "x": 768,
+        "y": 678
+      },
+      {
+        "id": "l6-1",
+        "label": "Analeptics",
+        "group": "l6",
+        "notes": "Analeptics stimulate brainstem/medulla: neonatal apnea, drug-induced or post-anesthesia respiratory depression, COPD hypercapnia\n\nFocus: Uses",
+        "x": 575,
+        "y": 779
+      },
+      {
+        "id": "l6-2",
+        "label": "Methylxanthine mechanism",
+        "group": "l6",
+        "notes": "Caffeine/theophylline inhibit phosphodiesterase (↑ cAMP); caffeine blocks adenosine\n\nFocus: Methylxanthines",
+        "x": 769,
+        "y": 779
+      },
+      {
+        "id": "l6-3",
+        "label": "Caffeine for neonatal apnea",
+        "group": "l6",
+        "notes": "Caffeine citrate for neonatal apnea (load 20 mg/kg, then 5 mg/kg/day); cautions; caffeine content in products\n\nFocus: Caffeine",
+        "x": 1022,
+        "y": 779
+      },
+      {
+        "id": "l6-4",
+        "label": "Doxapram",
+        "group": "l6",
+        "notes": "Doxapram IV: contraindicated in newborns (benzyl alcohol), seizures, head injury; monitor ABCs, DTRs, seizure precautions\n\nFocus: Doxapram",
+        "x": 822,
+        "y": 832
+      },
+      {
+        "id": "l6-5",
+        "label": "Methylxanthine interactions",
+        "group": "l6",
+        "notes": "No methylxanthines with other PDE inhibitors; additive stimulation\n\nFocus: Interactions",
+        "x": 1022,
+        "y": 832
+      },
+      {
+        "id": "l7-1",
+        "label": "Stimulant assessment",
+        "group": "l7",
+        "notes": "History (cardiac, seizures, glaucoma, psychiatric, substance use), drugs and herbs, VS, cardiac eval; growth, sleep, school performance in children\n\nFocus: Assessment",
+        "x": 1275,
+        "y": 459
+      },
+      {
+        "id": "l7-2",
+        "label": "Stimulant interactions",
+        "group": "l7",
+        "notes": "MAOI hypertensive crisis; additive stimulants; atomoxetine + CYP2D6 inhibitors; triptan + SSRI/ergot\n\nFocus: Interactions",
+        "x": 1276,
+        "y": 512
+      },
+      {
+        "id": "l7-3",
+        "label": "Giving stimulants",
+        "group": "l7",
+        "notes": "Last dose 4–6 h before bed; before meals; don't crush ER; coordinate with school; no abrupt stop\n\nFocus: Administration",
+        "x": 1290,
+        "y": 406
+      },
+      {
+        "id": "l7-4",
+        "label": "Stimulant teaching",
+        "group": "l7",
+        "notes": "Dry mouth care, limit caffeine; report palpitations, chest pain, mood changes, poor growth; secure storage; nasal spray and auto-injector technique\n\nFocus: Teaching",
+        "x": 1501,
+        "y": 415
+      },
+      {
+        "id": "l7-5",
+        "label": "Schedule II rules",
+        "group": "l7",
+        "notes": "Schedule II: new prescription each time, no refills or phone-in; never divert\n\nFocus: Legal",
+        "x": 1292,
+        "y": 353
+      },
+      {
+        "id": "l7-6",
+        "label": "Case: ADHD rebound",
+        "group": "l7",
+        "notes": "Case N.: afternoon rebound and insomnia on IR methylphenidate → timing or long-acting product; drug holidays; growth checks\n\nFocus: Application",
+        "x": 1492,
+        "y": 362
+      }
+    ],
+    "edges": [
+      {
+        "from": "l1-1",
+        "to": "l1-2"
+      },
+      {
+        "from": "l1-1",
+        "to": "l3-2"
+      },
+      {
+        "from": "l1-2",
+        "to": "l1-3"
+      },
+      {
+        "from": "l1-2",
+        "to": "l1-4"
+      },
+      {
+        "from": "l1-2",
+        "to": "l6-1"
+      },
+      {
+        "from": "l1-3",
+        "to": "l2-1"
+      },
+      {
+        "from": "l1-4",
+        "to": "l2-2"
+      },
+      {
+        "from": "l2-1",
+        "to": "l2-2"
+      },
+      {
+        "from": "l2-1",
+        "to": "l2-3"
+      },
+      {
+        "from": "l2-1",
+        "to": "l2-4"
+      },
+      {
+        "from": "l2-1",
+        "to": "l2-6"
+      },
+      {
+        "from": "l2-1",
+        "to": "l7-5"
+      },
+      {
+        "from": "l2-3",
+        "to": "l7-1"
+      },
+      {
+        "from": "l2-3",
+        "to": "l7-2"
+      },
+      {
+        "from": "l2-4",
+        "to": "l2-5"
+      },
+      {
+        "from": "l2-4",
+        "to": "l7-3"
+      },
+      {
+        "from": "l3-1",
+        "to": "l3-2"
+      },
+      {
+        "from": "l3-1",
+        "to": "l3-4"
+      },
+      {
+        "from": "l3-1",
+        "to": "l3-5"
+      },
+      {
+        "from": "l3-2",
+        "to": "l3-3"
+      },
+      {
+        "from": "l4-1",
+        "to": "l4-2"
+      },
+      {
+        "from": "l4-1",
+        "to": "l5-1"
+      },
+      {
+        "from": "l4-2",
+        "to": "l4-3"
+      },
+      {
+        "from": "l4-2",
+        "to": "l4-4"
+      },
+      {
+        "from": "l4-3",
+        "to": "l4-5"
+      },
+      {
+        "from": "l4-3",
+        "to": "l5-3"
+      },
+      {
+        "from": "l4-3",
+        "to": "l7-2"
+      },
+      {
+        "from": "l4-4",
+        "to": "l5-4"
+      },
+      {
+        "from": "l5-1",
+        "to": "l5-2"
+      },
+      {
+        "from": "l5-1",
+        "to": "l5-4"
+      },
+      {
+        "from": "l6-1",
+        "to": "l6-2"
+      },
+      {
+        "from": "l6-1",
+        "to": "l6-4"
+      },
+      {
+        "from": "l6-2",
+        "to": "l6-3"
+      },
+      {
+        "from": "l6-2",
+        "to": "l6-5"
+      },
+      {
+        "from": "l7-3",
+        "to": "l7-4"
+      },
+      {
+        "from": "l7-3",
+        "to": "l7-6"
+      },
+      {
+        "from": "l7-5",
+        "to": "l7-6"
+      }
+    ],
+    "sequence": [
+      "l1-1",
+      "l1-2",
+      "l1-3",
+      "l1-4",
+      "l2-1",
+      "l2-2",
+      "l2-3",
+      "l2-4",
+      "l2-5",
+      "l2-6",
+      "l3-1",
+      "l3-2",
+      "l3-3",
+      "l3-4",
+      "l3-5",
+      "l4-1",
+      "l4-2",
+      "l4-3",
+      "l4-4",
+      "l4-5",
+      "l5-1",
+      "l5-2",
+      "l5-3",
+      "l5-4",
+      "l6-1",
+      "l6-2",
+      "l6-3",
+      "l6-4",
+      "l6-5",
+      "l7-1",
+      "l7-2",
+      "l7-3",
+      "l7-4",
+      "l7-5",
+      "l7-6"
+    ]
+  }
+}

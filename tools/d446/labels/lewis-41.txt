@@ -1,0 +1,36 @@
+L1.1 Peripheral artery disease
+L1.2 Intermittent claudication
+L1.3 PAD skin and pulse signs
+L1.4 Critical limb ischemia
+L1.5 Ankle-brachial index
+L2.1 PAD risk factor control
+L2.2 Supervised walking program
+L2.3 PAD revascularization
+L2.4 Care after bypass
+L2.5 PAD foot care
+L3.1 Acute arterial ischemia
+L3.2 The six Ps
+L3.3 Buerger's disease
+L3.4 Raynaud's phenomenon
+L4.1 Aneurysm basics
+L4.2 True versus false aneurysms
+L4.3 Aneurysm manifestations
+L4.4 Aneurysm rupture
+L4.5 Aneurysm diagnosis and repair
+L4.6 Care after aneurysm repair
+L5.1 Aortic dissection types
+L5.2 Dissection signs
+L5.3 Dissection drug therapy
+L5.4 Dissection nursing care
+L6.1 Superficial thrombosis versus DVT
+L6.2 Virchow's triad
+L6.3 VTE complications
+L6.4 VTE prevention
+L6.5 VTE anticoagulants
+L6.6 Heparin-induced thrombocytopenia
+L6.7 VTE nursing care
+L6.8 Anticoagulant teaching
+L7.1 Varicose veins
+L7.2 Chronic venous insufficiency
+L7.3 Compression and venous ulcer care
+L7.4 Case: progressing PAD

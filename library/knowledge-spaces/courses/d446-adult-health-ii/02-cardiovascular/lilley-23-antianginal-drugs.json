@@ -1,0 +1,435 @@
+{
+  "format": "workbench-knowledge-space",
+  "version": 1,
+  "space": {
+    "id": "kst-d446-lilley-23",
+    "title": "Lilley Ch 23: Antianginal Drugs",
+    "description": "D446 Adult Health II, Section 2: Cardiovascular. The knowledge units for Lilley chapter 23, Antianginal Drugs, in 3 lectures (the sections of this map, in the order of the Lilley Study Notes). Each concept's notes give the unit's full wording.",
+    "groups": [
+      {
+        "id": "l1",
+        "label": "Angina and Nitrates"
+      },
+      {
+        "id": "l2",
+        "label": "Beta-Blockers, Calcium Channel Blockers and Ranolazine"
+      },
+      {
+        "id": "l3",
+        "label": "Antianginal Drugs: Nursing Process and Teaching"
+      }
+    ],
+    "items": [
+      {
+        "id": "l1-1",
+        "label": "Angina defined",
+        "group": "l1",
+        "notes": "Angina is ischemic chest pain when myocardial O2 demand exceeds supply\n\nFocus: Concept",
+        "x": 40,
+        "y": 76
+      },
+      {
+        "id": "l1-2",
+        "label": "Types of angina",
+        "group": "l1",
+        "notes": "Types: chronic stable (exertion, relieved by rest/NTG), unstable (ACS emergency), vasospastic/Prinzmetal (CCBs first)\n\nFocus: Concept",
+        "x": 233,
+        "y": 129
+      },
+      {
+        "id": "l1-3",
+        "label": "Antianginal strategies",
+        "group": "l1",
+        "notes": "Drugs raise supply (coronary dilation) or cut demand (HR, contractility, preload, afterload)\n\nFocus: Concept",
+        "x": 215,
+        "y": 76
+      },
+      {
+        "id": "l1-4",
+        "label": "Nitrate mechanism",
+        "group": "l1",
+        "notes": "Nitrates dilate mainly veins (lower preload) and also coronary arteries\n\nFocus: Drug",
+        "x": 447,
+        "y": 76
+      },
+      {
+        "id": "l1-5",
+        "label": "Sublingual nitroglycerin use",
+        "group": "l1",
+        "notes": "SL NTG: 1 dose every 5 min up to 3; call 911 if not better 5 min after first dose; dark glass bottle\n\nFocus: Administration",
+        "x": 661,
+        "y": 235
+      },
+      {
+        "id": "l1-6",
+        "label": "Nitrate ointment and patch",
+        "group": "l1",
+        "notes": "Ointment and patch: measure, clean hairless skin, rotate, remove old dose, gloves; remove patch before MRI or defibrillation\n\nFocus: Administration",
+        "x": 665,
+        "y": 129
+      },
+      {
+        "id": "l1-7",
+        "label": "IV and oral nitrates",
+        "group": "l1",
+        "notes": "IV NTG: pump, frequent BP, non-PVC tubing; oral isosorbide for prevention, don't crush ER\n\nFocus: Administration",
+        "x": 689,
+        "y": 76
+      },
+      {
+        "id": "l1-8",
+        "label": "Nitrate adverse effects",
+        "group": "l1",
+        "notes": "Headache (acetaminophen), dizziness, flushing, orthostatic hypotension, reflex tachycardia\n\nFocus: Adverse",
+        "x": 677,
+        "y": 182
+      },
+      {
+        "id": "l1-9",
+        "label": "Nitrate tolerance",
+        "group": "l1",
+        "notes": "Tolerance: daily nitrate-free interval of about 8–12 hours\n\nFocus: Concept",
+        "x": 932,
+        "y": 121
+      },
+      {
+        "id": "l1-10",
+        "label": "Nitrates and PDE-5 inhibitors",
+        "group": "l1",
+        "notes": "Never combine nitrates with PDE-5 inhibitors (sildenafil, tadalafil, vardenafil): severe hypotension\n\nFocus: Safety",
+        "x": 925,
+        "y": 174
+      },
+      {
+        "id": "l2-1",
+        "label": "Beta blockers for angina",
+        "group": "l2",
+        "notes": "Beta-blockers lower HR, contractility and BP and lengthen diastole for coronary filling\n\nFocus: Drug",
+        "x": 430,
+        "y": 336
+      },
+      {
+        "id": "l2-2",
+        "label": "Beta blocker choices",
+        "group": "l2",
+        "notes": "Cardioselective (metoprolol, atenolol) vs carvedilol (alpha-1 + beta); metoprolol tartrate (IR) vs succinate (ER, HF) not interchangeable\n\nFocus: Drug",
+        "x": 683,
+        "y": 406
+      },
+      {
+        "id": "l2-3",
+        "label": "Beta blocker adverse effects",
+        "group": "l2",
+        "notes": "Bradycardia, hypotension, fatigue, heart block, bronchospasm (nonselective), sexual dysfunction, early HF worsening\n\nFocus: Adverse",
+        "x": 682,
+        "y": 459
+      },
+      {
+        "id": "l2-4",
+        "label": "Masked hypoglycemia",
+        "group": "l2",
+        "notes": "Masks hypoglycemia (sweating remains); diabetic patients check glucose more often\n\nFocus: Safety",
+        "x": 914,
+        "y": 406
+      },
+      {
+        "id": "l2-5",
+        "label": "Hold parameters and tapering",
+        "group": "l2",
+        "notes": "Hold for apical pulse < 60 or SBP < 90–100 (per parameters); taper over 1–2 weeks, never stop suddenly\n\nFocus: Safety",
+        "x": 919,
+        "y": 512
+      },
+      {
+        "id": "l2-6",
+        "label": "CCB classes",
+        "group": "l2",
+        "notes": "CCB classes: diltiazem (slows HR, AV), dihydropyridines amlodipine/nifedipine (vasodilation, reflex tachycardia), verapamil (HR, constipation)\n\nFocus: Drug",
+        "x": 467,
+        "y": 389
+      },
+      {
+        "id": "l2-7",
+        "label": "CCBs for vasospastic angina",
+        "group": "l2",
+        "notes": "CCBs are drugs of choice for vasospastic angina\n\nFocus: Drug",
+        "x": 681,
+        "y": 336
+      },
+      {
+        "id": "l2-8",
+        "label": "CCB adverse effects",
+        "group": "l2",
+        "notes": "CCBs: hypotension, bradycardia/AV block, peripheral edema, headache, constipation; don't crush ER\n\nFocus: Adverse",
+        "x": 684,
+        "y": 529
+      },
+      {
+        "id": "l2-9",
+        "label": "CCB interactions",
+        "group": "l2",
+        "notes": "Grapefruit and CYP3A4 inhibitors; additive with beta-blockers and digoxin; diltiazem/verapamil worsen decompensated HF\n\nFocus: Interactions",
+        "x": 932,
+        "y": 459
+      },
+      {
+        "id": "l2-10",
+        "label": "Ranolazine",
+        "group": "l2",
+        "notes": "Ranolazine: add-on for chronic angina; little HR/BP effect; QT prolongation; CYP3A interactions\n\nFocus: Drug",
+        "x": 1179,
+        "y": 459
+      },
+      {
+        "id": "l3-1",
+        "label": "Chest pain assessment",
+        "group": "l3",
+        "notes": "Chest pain assessment: onset, location, intensity, duration, triggers, relief; VS, ECG, cardiac history\n\nFocus: Assessment",
+        "x": 433,
+        "y": 630
+      },
+      {
+        "id": "l3-2",
+        "label": "Screening before nitrates",
+        "group": "l3",
+        "notes": "Ask about erectile dysfunction drugs, alcohol, other vasodilators before nitrates\n\nFocus: Assessment",
+        "x": 1134,
+        "y": 770
+      },
+      {
+        "id": "l3-3",
+        "label": "Checks before BBs and CCBs",
+        "group": "l3",
+        "notes": "Apical pulse and BP before beta-blockers and CCBs; hold per parameters\n\nFocus: Assessment",
+        "x": 1141,
+        "y": 630
+      },
+      {
+        "id": "l3-4",
+        "label": "Giving nitrates safely",
+        "group": "l3",
+        "notes": "Nitrates: patient seated or lying for first dose; remove old patch/ointment, gloves, rotate sites\n\nFocus: Administration",
+        "x": 919,
+        "y": 770
+      },
+      {
+        "id": "l3-5",
+        "label": "Nitrates and defibrillation",
+        "group": "l3",
+        "notes": "Remove patches and wipe ointment before defibrillation or cardioversion\n\nFocus: Safety",
+        "x": 1135,
+        "y": 876
+      },
+      {
+        "id": "l3-6",
+        "label": "Angina diary and NTG supply",
+        "group": "l3",
+        "notes": "Angina diary; carry SL NTG always; know when to call 911\n\nFocus: Teaching",
+        "x": 916,
+        "y": 700
+      },
+      {
+        "id": "l3-7",
+        "label": "Patch and isosorbide teaching",
+        "group": "l3",
+        "notes": "Patch: same time daily, nitrate-free period, don't cut; isosorbide early headache expected\n\nFocus: Teaching",
+        "x": 1148,
+        "y": 700
+      },
+      {
+        "id": "l3-8",
+        "label": "BB and CCB teaching",
+        "group": "l3",
+        "notes": "BB/CCB: check pulse, don't stop suddenly, report dizziness, swelling, slow pulse, dyspnea; no grapefruit\n\nFocus: Teaching",
+        "x": 1372,
+        "y": 630
+      },
+      {
+        "id": "l3-9",
+        "label": "Lifestyle and safety teaching",
+        "group": "l3",
+        "notes": "Change position slowly; avoid alcohol and heat; quit smoking, heart-healthy diet, exercise, stress management\n\nFocus: Teaching",
+        "x": 923,
+        "y": 630
+      },
+      {
+        "id": "l3-10",
+        "label": "Antianginal outcomes",
+        "group": "l3",
+        "notes": "Fewer, shorter, milder attacks; better activity tolerance; no serious adverse effects\n\nFocus: Evaluation",
+        "x": 1146,
+        "y": 823
+      }
+    ],
+    "edges": [
+      {
+        "from": "l1-1",
+        "to": "l1-2"
+      },
+      {
+        "from": "l1-1",
+        "to": "l1-3"
+      },
+      {
+        "from": "l1-2",
+        "to": "l2-7"
+      },
+      {
+        "from": "l1-2",
+        "to": "l3-1"
+      },
+      {
+        "from": "l1-3",
+        "to": "l1-4"
+      },
+      {
+        "from": "l1-3",
+        "to": "l2-1"
+      },
+      {
+        "from": "l1-3",
+        "to": "l2-6"
+      },
+      {
+        "from": "l1-4",
+        "to": "l1-5"
+      },
+      {
+        "from": "l1-4",
+        "to": "l1-6"
+      },
+      {
+        "from": "l1-4",
+        "to": "l1-7"
+      },
+      {
+        "from": "l1-4",
+        "to": "l1-8"
+      },
+      {
+        "from": "l1-5",
+        "to": "l3-6"
+      },
+      {
+        "from": "l1-6",
+        "to": "l1-9"
+      },
+      {
+        "from": "l1-6",
+        "to": "l3-4"
+      },
+      {
+        "from": "l1-8",
+        "to": "l1-10"
+      },
+      {
+        "from": "l1-8",
+        "to": "l3-4"
+      },
+      {
+        "from": "l1-8",
+        "to": "l3-9"
+      },
+      {
+        "from": "l1-9",
+        "to": "l3-7"
+      },
+      {
+        "from": "l1-10",
+        "to": "l3-2"
+      },
+      {
+        "from": "l2-1",
+        "to": "l2-2"
+      },
+      {
+        "from": "l2-1",
+        "to": "l2-3"
+      },
+      {
+        "from": "l2-3",
+        "to": "l2-4"
+      },
+      {
+        "from": "l2-3",
+        "to": "l2-5"
+      },
+      {
+        "from": "l2-3",
+        "to": "l2-9"
+      },
+      {
+        "from": "l2-5",
+        "to": "l3-3"
+      },
+      {
+        "from": "l2-6",
+        "to": "l2-7"
+      },
+      {
+        "from": "l2-6",
+        "to": "l2-8"
+      },
+      {
+        "from": "l2-8",
+        "to": "l2-9"
+      },
+      {
+        "from": "l2-8",
+        "to": "l3-3"
+      },
+      {
+        "from": "l2-9",
+        "to": "l2-10"
+      },
+      {
+        "from": "l2-9",
+        "to": "l3-8"
+      },
+      {
+        "from": "l3-3",
+        "to": "l3-8"
+      },
+      {
+        "from": "l3-4",
+        "to": "l3-5"
+      },
+      {
+        "from": "l3-6",
+        "to": "l3-10"
+      }
+    ],
+    "sequence": [
+      "l1-1",
+      "l1-2",
+      "l1-3",
+      "l1-4",
+      "l1-5",
+      "l1-6",
+      "l1-7",
+      "l1-8",
+      "l1-9",
+      "l1-10",
+      "l2-1",
+      "l2-2",
+      "l2-3",
+      "l2-4",
+      "l2-5",
+      "l2-6",
+      "l2-7",
+      "l2-8",
+      "l2-9",
+      "l2-10",
+      "l3-1",
+      "l3-2",
+      "l3-3",
+      "l3-4",
+      "l3-5",
+      "l3-6",
+      "l3-7",
+      "l3-8",
+      "l3-9",
+      "l3-10"
+    ]
+  }
+}
