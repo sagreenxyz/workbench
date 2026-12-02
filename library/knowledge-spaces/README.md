@@ -44,7 +44,7 @@ Topic maps are grouped first by discipline (`nursing/`), then by body system. A 
 
 ## D446 Adult Health II
 
-One map per assigned Lewis and Lilley chapter, built from the course's knowledge-unit inventory (2,263 units). Each lecture is a section, each knowledge unit a concept with a short name (its full wording is in the notes), and the unit prerequisites are the links. These maps don't have pedagogical rationale, glossaries or challenges yet. Lilley Ch 28 (Diuretic Drugs) is also assigned in Section 7 (Renal) but appears once, under Cardiovascular. The source and the converter are in `tools/d446/` in the Workbench repo.
+One map per assigned Lewis and Lilley chapter, built from the course's knowledge-unit inventory (2,263 units). Each lecture is a section, each knowledge unit a concept with a short name (its full wording is in the notes), and the unit prerequisites are the links. These maps don't have pedagogical rationale, glossaries or challenges yet. Lilley Ch 28 (Diuretic Drugs) is also assigned in Section 7 (Renal) but appears once, under Cardiovascular. The source and the converter are in `tools/d446/` in the Workbench repo. These 51 maps are kept only in the repo (`library/knowledge-spaces/courses/`), not copied into the claude.ai Project, because of their size; open them from the app's Library.
 
 ### Section 1: Perioperative
 
