@@ -2,6 +2,15 @@
 
 Newest first. Each entry records what we chose, the alternatives, and why.
 
+## 2026-12-02 · Present arranges the map for each slide
+**Chose:** Present no longer draws the map at its saved Design positions. For each slide the map is rearranged (`GraphCanvas.setSlideArrangement`, used only by Present; the saved positions are untouched):
+- **The open section** is laid out on its own with auto layout (its concepts and the links among them only), so its concepts sit close together instead of spread across the whole map.
+- **The folded sections** are placed in presentation order: earlier sections before the open one and later sections after it. Two arrangements are tried and the one that can be shown larger in the slide's map pane is kept (ties favour the first): (a) along the flow (left and right of it for a left-to-right map, above and below for top-to-bottom), in columns layered by the links between sections so those links point forward; (b) across the flow, in rows on either side, read in order.
+- **Links** whose target isn't ahead in the flow direction leave and enter across it (top and bottom of the boxes on a left-to-right map), so they don't loop around.
+- The Design view frames the whole arranged map; the focused view (**M**) still zooms to the concept and its neighbours. Overview, review and summary slides keep the existing compact layout of all folded sections.
+**Why:** on the saved layout the open section often sat in one corner with long gaps between its concepts, and folded sections sat wherever their concepts had been, so slides were small and hard to read. Arranging per slide keeps the current section large and shows where it sits in the sequence.
+**Alternatives:** a fixed arrangement (always columns beside the open section), rejected because a tall map pane then shrinks a wide map; zooming into the saved layout, rejected because the saved layout isn't compact per section.
+
 ## 2026-12-02 · Present expands the slide's own section and folds the rest
 **Chose:** on every slide, in both map views, the section the slide is about is expanded and every other section is folded, whatever is folded in Design mode. A concept or challenge slide expands its concept's section, and a section slide its own. Slides about no single section (overview, reviews, summary) show every section folded. The focused view (**M**) differs only in also zooming to the concept and dimming unrelated concepts. Design mode's folding is left as it was: it's a working aid for the designer, not part of the presentation.
 **Why:** the learner sees the concepts being discussed in full and the rest of the map as labeled sections, so a large map stays readable without losing where the current section sits.

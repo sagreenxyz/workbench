@@ -1,4 +1,4 @@
-import { isDigression, orderedGroups, orientationOf, type KsGroup, type KsItem, type KsSpace } from "./model";
+import { autoLayout, isDigression, orderedGroups, orientationOf, type KsGroup, type KsItem, type KsSpace } from "./model";
 import { LINE_HEIGHT, nodeSize, textWidth } from "./measure";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
@@ -100,6 +100,8 @@ export class GraphCanvas {
   private needsFit = true;
   private focusIds: Set<string> | null = null;
   private foldOverride: Set<string> | null = null;
+  /** Present's arrangement: the open section laid out compactly, folded sections around it in order. */
+  private slideArrange = false;
   private cb: CanvasCallbacks;
   /** Manual double-click detection: re-rendering on the first click replaces the element. */
   private lastClick = { key: "", at: 0 };
@@ -171,6 +173,15 @@ export class GraphCanvas {
     this.foldOverride = groupIds ? new Set(groupIds) : null;
   }
 
+  /**
+   * Arrange the map for a slide instead of using the saved positions: concepts of the open
+   * section(s) get a compact layout of their own, and folded sections are placed around them
+   * in presentation order (earlier sections before, later sections after, in the map's direction).
+   */
+  setSlideArrangement(on: boolean): void {
+    this.slideArrange = on;
+  }
+
   // ------------------------------------------------------------ view graph
 
   private foldedGroups(space: KsSpace): Set<string> {
@@ -212,6 +223,146 @@ export class GraphCanvas {
     }
     // Everything folded: lay the section nodes out compactly instead of at their members' spread.
     if (foldedMembers.size > 1 && [...this.nodes.values()].every((n) => n.group)) this.compactFoldedLayout(space, tb);
+    else if (this.slideArrange && foldedMembers.size) this.slideLayout(space, tb);
+  }
+
+  /** See setSlideArrangement. Moves view nodes only; the saved positions are untouched. */
+  private slideLayout(space: KsSpace, tb: boolean): void {
+    const open = [...this.nodes.values()].filter((n) => n.item);
+    const foldedNodes = [...this.nodes.values()].filter((n) => n.group);
+    if (!open.length) return;
+
+    // 1. The open concepts: auto layout on just them and the links among them.
+    const ids = new Set(open.map((n) => n.key));
+    const gids = new Set(open.map((n) => n.item!.group).filter((g): g is string => !!g));
+    const sub: KsSpace = {
+      ...space,
+      items: open.map((n) => ({ ...n.item! })),
+      edges: space.edges.filter((e) => ids.has(e.from) && ids.has(e.to)),
+      groups: (space.groups ?? []).filter((g) => gids.has(g.id)),
+      sequence: space.sequence.filter((id) => ids.has(id)),
+    };
+    autoLayout(sub, { size: (it) => nodeSize(it.label) });
+    const placed = new Map(sub.items.map((it) => [it.id, it]));
+    for (const n of open) {
+      const it = placed.get(n.key)!;
+      n.x = it.x;
+      n.y = it.y;
+    }
+    // Block extent, including the section box's padding and header.
+    const bx0 = Math.min(...open.map((n) => n.x)) - 14, by0 = Math.min(...open.map((n) => n.y)) - 36;
+    const bx1 = Math.max(...open.map((n) => n.x + n.w)) + 14, by1 = Math.max(...open.map((n) => n.y + n.h)) + 14;
+
+    // 2. Folded sections in presentation order, split around the open one.
+    const rank = new Map(orderedGroups(space).map((g, i) => [g.id, i]));
+    const rk = (n: ViewNode) => rank.get(n.group!.id) ?? 0;
+    const ownRank = Math.min(...[...gids].map((g) => rank.get(g) ?? Infinity));
+    const sorted = [...foldedNodes].sort((a, b) => rk(a) - rk(b));
+    const before = sorted.filter((n) => rk(n) < ownRank);
+    const after = sorted.filter((n) => rk(n) >= ownRank);
+
+    // Work in flow coordinates: m runs along the prerequisite direction, c across it.
+    const em = (n: ViewNode) => (tb ? n.h : n.w);
+    const ec = (n: ViewNode) => (tb ? n.w : n.h);
+    const block = tb ? { m0: by0, m1: by1, c0: bx0, c1: bx1 } : { m0: bx0, m1: bx1, c0: by0, c1: by1 };
+    const groupOf = new Map(space.items.map((it) => [it.id, it.group]));
+    /** Layers of sections by the links between them (a section after the latest one it builds on). */
+    const layers = (ns: ViewNode[]): ViewNode[][] => {
+      const byG = new Map(ns.map((n) => [n.group!.id, n]));
+      const preds = new Map(ns.map((n) => [n.group!.id, new Set<string>()]));
+      for (const e of space.edges) {
+        const a = groupOf.get(e.from), b = groupOf.get(e.to);
+        if (a && b && a !== b && byG.has(a) && byG.has(b) && (rank.get(a) ?? 0) < (rank.get(b) ?? 0)) preds.get(b)!.add(a);
+      }
+      const L = new Map<string, number>();
+      for (const n of ns) L.set(n.group!.id, Math.max(-1, ...[...preds.get(n.group!.id)!].map((p) => L.get(p)!)) + 1);
+      const out: ViewNode[][] = [];
+      for (const n of ns) (out[L.get(n.group!.id)!] ??= []).push(n);
+      return out.filter(Boolean);
+    };
+    const split = <T,>(xs: T[], size: number): T[][] => {
+      const out: T[][] = [];
+      for (let i = 0; i < xs.length; i += size) out.push(xs.slice(i, i + size));
+      return out;
+    };
+    type Spot = { n: ViewNode; m: number; c: number };
+    const GAP = 18;
+    const blockC = block.c1 - block.c0, blockM = block.m1 - block.m0;
+
+    /** A: sections before and after the open one along the flow, in columns by their links. */
+    const inFlow = (): Spot[] => {
+      const spots: Spot[] = [];
+      const maxPer = Math.max(4, Math.floor((blockC + GAP) / ((tb ? 170 : H) + GAP)));
+      const cols = (ns: ViewNode[]) => layers(ns).flatMap((col) => split(col, maxPer));
+      const cc = (block.c0 + block.c1) / 2;
+      const placeCol = (col: ViewNode[], mStart: number, alignEnd: boolean) => {
+        const len = col.reduce((s, n) => s + ec(n), 0) + (col.length - 1) * GAP;
+        const depth = Math.max(...col.map(em));
+        let c = cc - len / 2;
+        for (const n of col) {
+          spots.push({ n, m: alignEnd ? mStart + depth - em(n) : mStart, c });
+          c += ec(n) + GAP;
+        }
+        return depth;
+      };
+      const STEP = tb ? 56 : 64, NEAR = tb ? 60 : 80;
+      let m = block.m0 - NEAR;
+      for (const col of cols(before).reverse()) {
+        const depth = Math.max(...col.map(em));
+        m -= depth;
+        placeCol(col, m, true);
+        m -= STEP;
+      }
+      m = block.m1 + NEAR;
+      for (const col of cols(after)) m += placeCol(col, m, false) + STEP;
+      return spots;
+    };
+
+    /** B: earlier sections in rows on one side of the open section, later ones on the other. */
+    const alongside = (): Spot[] => {
+      const spots: Spot[] = [];
+      const maxM = Math.max(...foldedNodes.map(em));
+      const perRow = Math.max(2, Math.floor((Math.max(blockM, 2 * maxM) + GAP) / (maxM + GAP)));
+      const mc = (block.m0 + block.m1) / 2;
+      const placeRow = (row: ViewNode[], c: number) => {
+        const len = row.reduce((s, n) => s + em(n), 0) + (row.length - 1) * GAP;
+        let m = mc - len / 2;
+        for (const n of row) {
+          spots.push({ n, m, c });
+          m += em(n) + GAP;
+        }
+        return Math.max(...row.map(ec));
+      };
+      const ROW = 26, NEAR = 44;
+      let c = block.c0 - NEAR;
+      for (const row of split(before, perRow).reverse()) {
+        const h = Math.max(...row.map(ec));
+        c -= h;
+        placeRow(row, c);
+        c -= ROW;
+      }
+      c = block.c1 + NEAR;
+      for (const row of split(after, perRow)) c += placeRow(row, c) + ROW;
+      return spots;
+    };
+
+    // Keep whichever arrangement can be shown larger in this pane (ties favour the flow).
+    const W = this.el.clientWidth || 800, Hp = this.el.clientHeight || 600;
+    const scale = (spots: Spot[]) => {
+      let m0 = block.m0, m1 = block.m1, c0 = block.c0, c1 = block.c1;
+      for (const s of spots) {
+        m0 = Math.min(m0, s.m); m1 = Math.max(m1, s.m + em(s.n));
+        c0 = Math.min(c0, s.c); c1 = Math.max(c1, s.c + ec(s.n));
+      }
+      const [w, h] = tb ? [c1 - c0, m1 - m0] : [m1 - m0, c1 - c0];
+      return Math.min((W - 64) / w, (Hp - 64) / h);
+    };
+    const a = inFlow(), b = alongside();
+    const best = scale(b) > scale(a) * 1.1 ? b : a;
+    for (const s of best) {
+      s.n.x = Math.round(tb ? s.c : s.m);
+      s.n.y = Math.round(tb ? s.m : s.c);
+    }
   }
 
   /**
@@ -276,10 +427,13 @@ export class GraphCanvas {
       if (folded.has(g.id)) continue;
       const members = space.items.filter((i) => i.group === g.id);
       if (!members.length) continue;
-      const x0 = Math.min(...members.map((m) => m.x)) - 14;
-      const y0 = Math.min(...members.map((m) => m.y)) - 36;
-      const x1 = Math.max(...members.map((m) => m.x + nodeWidth(m.label))) + 14;
-      const y1 = Math.max(...members.map((m) => m.y + nodeSize(m.label).h)) + 14;
+      // From the drawn nodes, which may be arranged for a slide rather than at saved positions.
+      const vn = members.map((m) => this.nodes.get(m.id)).filter((n): n is ViewNode => !!n);
+      if (!vn.length) continue;
+      const x0 = Math.min(...vn.map((n) => n.x)) - 14;
+      const y0 = Math.min(...vn.map((n) => n.y)) - 36;
+      const x1 = Math.max(...vn.map((n) => n.x + n.w)) + 14;
+      const y1 = Math.max(...vn.map((n) => n.y + n.h)) + 14;
       this.groupBoxes.push({ x0, y0, x1, y1 });
       const box = el("g", { class: "ks-group" });
       box.dataset.group = g.id;
@@ -418,6 +572,9 @@ export class GraphCanvas {
   }
 
   private edgeGeometry(a: ViewNode, b: ViewNode, tb: boolean): { d: string; arrow: string } {
+    // Slide arrangements put some sections across the flow (above or beside the open one):
+    // a link whose target isn't ahead along the flow leaves and enters across it instead of looping.
+    if (this.slideArrange && (tb ? b.y < a.y + a.h + 16 : b.x < a.x + a.w + 16)) return this.crossGeometry(a, b, tb);
     if (tb) {
       const x1 = a.x + a.w / 2, y1 = a.y + a.h;
       const x2 = b.x + b.w / 2, y2 = b.y;
@@ -433,6 +590,29 @@ export class GraphCanvas {
     return {
       d: `M${x1},${y1} C${x1 + dx},${y1} ${x2 - dx},${y2} ${x2 - 2},${y2}`,
       arrow: `M${x2 - 9},${y2 - 5} L${x2},${y2} L${x2 - 9},${y2 + 5} z`,
+    };
+  }
+
+  private crossGeometry(a: ViewNode, b: ViewNode, tb: boolean): { d: string; arrow: string } {
+    if (!tb) {
+      const down = b.y + b.h / 2 >= a.y + a.h / 2;
+      const x1 = a.x + a.w / 2, y1 = down ? a.y + a.h : a.y;
+      const x2 = b.x + Math.min(b.w / 2, 40), y2 = down ? b.y : b.y + b.h;
+      const s = down ? 1 : -1;
+      const dy = Math.max(24, Math.abs(y2 - y1) / 2);
+      return {
+        d: `M${x1},${y1} C${x1},${y1 + s * dy} ${x2},${y2 - s * dy} ${x2},${y2 - s * 2}`,
+        arrow: `M${x2 - 5},${y2 - s * 9} L${x2},${y2} L${x2 + 5},${y2 - s * 9} z`,
+      };
+    }
+    const right = b.x + b.w / 2 >= a.x + a.w / 2;
+    const x1 = right ? a.x + a.w : a.x, y1 = a.y + a.h / 2;
+    const x2 = right ? b.x : b.x + b.w, y2 = b.y + Math.min(b.h / 2, 22);
+    const s = right ? 1 : -1;
+    const dx = Math.max(30, Math.abs(x2 - x1) / 2);
+    return {
+      d: `M${x1},${y1} C${x1 + s * dx},${y1} ${x2 - s * dx},${y2} ${x2 - s * 2},${y2}`,
+      arrow: `M${x2 - s * 9},${y2 - 5} L${x2},${y2} L${x2 - s * 9},${y2 + 5} z`,
     };
   }
 

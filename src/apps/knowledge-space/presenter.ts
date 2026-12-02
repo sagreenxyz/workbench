@@ -202,6 +202,7 @@ export class Presenter {
     this.setupTermPopups();
 
     this.canvas = new GraphCanvas({ editable: false, autoFit: true });
+    this.canvas.setSlideArrangement(true);
 
     this.overlay.addEventListener("keydown", (e) => {
       const k = e.key;
@@ -671,7 +672,8 @@ export class Presenter {
       }
       text.append(ol);
       const map = h("div", "ks-slide-map");
-      this.canvas.setFocus(s.items.length > 14 ? members : null);
+      // The arranged slide map is compact, so the design view frames all of it.
+      this.canvas.setFocus(!design && s.items.length > 14 ? members : null);
       this.canvas.setData(s, { highlight: design ? { ready: new Set(members) } : { mastered: before, ready: new Set(members), dimOthers: true } });
       map.append(this.canvas.el);
       el.classList.add("ks-slide-item");
@@ -708,10 +710,8 @@ export class Presenter {
       const map = h("div", "ks-slide-map");
       // Large maps: frame the concept and its direct neighbours so labels stay readable.
       const neighbours = [slide.id, ...prereqs, ...(rel.dependents.get(slide.id) ?? []).filter((d) => shown.has(d))];
-      // Design view frames the concept's whole section (or its neighbours if ungrouped), with the rest of the map around it.
-      const own = s.items.find((i) => i.id === slide.id)?.group;
-      const section = own ? s.items.filter((i) => i.group === own).map((i) => i.id) : neighbours;
-      this.canvas.setFocus(s.items.length > 14 ? (design ? section : neighbours) : null);
+      // Design view frames the whole arranged map: the concept's section, compact, with the folded sections around it.
+      this.canvas.setFocus(!design && s.items.length > 14 ? neighbours : null);
       this.canvas.setData(s, { highlight: design ? { current: slide.id } : { mastered: before, current: slide.id, dimOthers: true } });
       map.append(this.canvas.el);
       el.append(text, map);
