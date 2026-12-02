@@ -21,6 +21,7 @@
 - **Sidebar**: each app gets one persistent sidebar view, and only the active app's view is shown.
 - **Editor area**: one shared tab strip. Tabs from different apps can sit side by side.
 - **Panel**: an Output log that every app can write to.
+- **Layout buttons**: at the right of the tab strip, toggles for the sidebar, the Output panel and, when the active tab has one, its side panel (`TabLifecycle.sidePanel`).
 - **Status bar**: items belong to an app and show only while that app's tab is active, unless an item is marked `global`.
 - **Overlays**: the command palette and quick pick, dialogs, prompts and toasts. These are owned by the shell and offered to apps through the API.
 
@@ -91,7 +92,7 @@ export const myApp: SubApp = {
 
 `ctx.shell` provides:
 - Sidebar: `setSidebarView`, `revealApp`
-- Tabs: `openTab`, `getTab`, `listTabs`
+- Tabs: `openTab`, `getTab`, `listTabs` (a tab's lifecycle can expose a right-hand `sidePanel` for the shell's toggle button)
 - Commands: `registerCommand`, `executeCommand`
 - Status bar: `createStatusItem`
 - Output and toasts: `log`, `notify`

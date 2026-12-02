@@ -107,6 +107,20 @@ export interface TabLifecycle {
   canClose?(): boolean | Promise<boolean>;
   /** Tab was closed; release resources. */
   dispose?(): void;
+  /**
+   * A side panel on the right of the tab (an inspector, properties…). When given, the shell shows a
+   * "Toggle Side Panel" button beside the tabs and enables its command (Mod+Alt+B) while this tab is active.
+   */
+  sidePanel?: SidePanelControl;
+}
+
+export interface SidePanelControl {
+  /** Whether the panel is showing now. The shell reads this whenever it redraws the button. */
+  readonly visible: boolean;
+  /** Show or hide the panel. */
+  setVisible(visible: boolean): void;
+  /** Name used in the button's tooltip, e.g. "Inspector". Defaults to "Side Panel". */
+  title?: string;
 }
 
 export interface TabHandle {

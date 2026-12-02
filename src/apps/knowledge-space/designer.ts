@@ -64,6 +64,9 @@ export class Designer {
   private statsCache: { key: string; stats: StructureStats } | null = null;
   private canvas: GraphCanvas;
   private inspector: HTMLElement;
+  private body!: HTMLElement;
+  /** Whether the side panel (inspector) is showing; toggled from the shell's layout button or Ctrl+Alt+B. */
+  private inspectorShown = true;
   private modeButtons: Record<Mode, HTMLButtonElement>;
   private undoBtn!: HTMLButtonElement;
   private redoBtn!: HTMLButtonElement;
@@ -196,9 +199,25 @@ export class Designer {
     });
     this.loadProgress();
     body.append(this.practice.el, this.canvas.el, this.matrix.el, this.glossary.el, sash, this.inspector);
+    this.body = body;
+    // On narrow screens the panel floats over the map, so it starts hidden there (not remembered).
+    const narrow = window.matchMedia("(max-width: 760px)").matches;
+    this.setInspectorVisible(narrow ? false : this.ctx.storage.get("inspectorVisible", true), false);
     host.append(toolbar, body);
 
     this.setMode("design");
+  }
+
+  get inspectorVisible(): boolean {
+    return this.inspectorShown;
+  }
+
+  /** Show or hide the side panel. The map keeps its view; the choice is remembered on wide screens. */
+  setInspectorVisible(visible: boolean, save = true): void {
+    this.inspectorShown = visible;
+    this.body.classList.toggle("ks-no-inspector", !visible);
+    if (save && !window.matchMedia("(max-width: 760px)").matches) this.ctx.storage.set("inspectorVisible", visible);
+    if (visible && save) this.renderInspector();
   }
 
   /** The side panel can be dragged wider or narrower; the width is remembered. */

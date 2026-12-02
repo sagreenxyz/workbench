@@ -1,7 +1,7 @@
 # Roadmap
 
 ## Now: v0.1 (shipped)
-- Shell: activity bar, sidebar, tabs, Output panel, status bar, command palette, light/dark theme, resizable sidebar and panel, saved layout.
+- Shell: activity bar, sidebar, tabs, Output panel, status bar, command palette, light/dark theme, resizable sidebar and panel, saved layout. Layout buttons beside the tabs show or hide the sidebar (Ctrl+B), the Output panel (Ctrl+J) and the active tab's side panel (Ctrl+Alt+B).
 - Text Editor: included in the workspace AI export (all files, including unsaved edits). Explorer (create, rename, delete, folders), CodeMirror tabs with syntax highlighting, save, unsaved-changes prompt, drafts that survive reload, Go to File, Go to Line, word wrap, import from computer (picker or drag-and-drop), download.
 - Knowledge Spaces:
   - **Design mode:** draw concepts and prerequisite links; loops are blocked; redundant links are flagged; undo and redo. Boxes size to their full, wrapped label, and **Auto layout** packs the map compactly (size-aware layers, tighter section lanes, fewer crossings).
@@ -15,7 +15,7 @@
   - **Matrix (DSM) mode** (Alt+M): a concept and section dependency structure matrix with gap shading. It reports sequence-quality metrics (average and longest gap, section switches, split sections, backward section links, minimum stages). An optimizer with three goals previews changes. Apply is undoable and, by default, rearranges the map to follow the new order. A session roadmap can be copied as Markdown.
   - **Glossary** (Alt+G): terms with definitions stored in the space JSON. In Present mode, defined terms in notes are underlined, with a definition popup on hover, tap or Tab, plus closing glossary slides. Glossary mode is a table editor with issue flags, suggested terms, bulk add, export, and AI prompts that generate the whole glossary from the notes or define selected terms. In Design, each concept lists its terms, and *Define selected text* adds one.
   - **Pedagogical rationale:** write why the map is organized as it is, why each section's concepts belong together and where the section sits, and why each concept comes when it does. It shows on slides (toggle with W), travels with exports and the AI round trip, and missing pieces are flagged. Guide and worked example (coagulation) in `docs/pedagogical-rationale.md`.
-  - **Resizable side panel:** drag its left edge; double-click to reset.
+  - **Resizable side panel:** drag its left edge; double-click to reset. Hide or show it with the layout button beside the tabs (Ctrl+Alt+B); on narrow screens it floats over the map.
   - **Digressions:** optional enrichment items that core concepts never depend on. They're drawn dashed and left out of goal statistics, and their slides can be shown or skipped while presenting (D). See `decisions.md`.
   - **Import and export:** JSON files, plus a sample domain.
   - **Library:** the maps kept in the Project (mirrored in the repo) are listed by body system in the sidebar (Open from Library…, Alt+O). A map is downloaded from the site only when you open it. Badges show whether a map is already added or differs from your copy. It includes 51 D446 Adult Health II chapter maps (one per assigned Lewis and Lilley chapter, built from the course's knowledge units), in a course folder that starts collapsed.
@@ -30,7 +30,6 @@
   - Assessment: probabilistic (stochastic KST) placement, spaced review of mastered concepts, and per-question statistics.
   - DSM: suggest sections by clustering; session breaks as slides in Present mode.
   - Rationale check: flag "why here" text that names a concept no longer before or after it, after reordering.
-  - An inspector on small screens (currently hidden below 760px wide).
   - D446 maps: add pedagogical rationale, glossaries and challenges, and links between related chapters (e.g. Lewis disease chapters and Lilley drug chapters).
 - **Present tool (production):** delivers the finished presentation built from a knowledge space. Knowledge Spaces' Present mode stays as the designer's preview.
 - **Compile tool:** generates a stand-alone presentation from a knowledge space, exportable as a web page and other formats (such as PDF).

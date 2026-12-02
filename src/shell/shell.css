@@ -174,9 +174,27 @@ body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
 
 /* ---------- editor area & tabs ---------- */
 .wb-editor { flex: 1; min-height: 0; display: flex; flex-direction: column; position: relative; }
-.wb-tabstrip {
+.wb-tabbar {
   height: var(--tab-height);
   flex: none;
+  display: flex;
+  background: var(--bg-sunken);
+  position: relative;
+  z-index: 1;
+}
+.wb-layout-controls {
+  flex: none;
+  display: flex; align-items: center; gap: 2px;
+  padding: 0 6px;
+  border-left: 1px solid var(--border);
+}
+.wb-layout-btn[hidden] { display: none; }
+.wb-layout-btn .pane { fill: none; }
+.wb-layout-btn.on .pane { fill: currentColor; opacity: 0.55; }
+.wb-layout-btn.on { color: var(--fg); }
+.wb-tabstrip {
+  height: var(--tab-height);
+  flex: 1; min-width: 0;
   display: flex;
   background: var(--bg-sunken);
   overflow-x: auto;
@@ -184,7 +202,6 @@ body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
   scrollbar-width: none;
 }
 .wb-tabstrip::-webkit-scrollbar { display: none; }
-.wb-tabstrip:empty { display: none; }
 .wb-tab {
   flex: none;
   display: flex;

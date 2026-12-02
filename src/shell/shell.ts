@@ -5,6 +5,7 @@ import type {
   Command,
   ShellAPI,
   SidebarView,
+  SidePanelControl,
   StatusItem,
   StatusItemOptions,
   SubApp,
@@ -179,6 +180,7 @@ export class Shell {
   private sidebarActions!: HTMLElement;
   private sidebarBody!: HTMLElement;
   private tabStrip!: HTMLElement;
+  private layoutBtns!: { left: HTMLButtonElement; bottom: HTMLButtonElement; right: HTMLButtonElement };
   private tabBodies!: HTMLElement;
   private watermark!: HTMLElement;
   private outputEl!: HTMLElement;
@@ -224,7 +226,10 @@ export class Shell {
         <div class="wb-sash wb-sash-v" title="Drag to resize"></div>
         <section class="wb-workarea">
           <div class="wb-editor">
-            <div class="wb-tabstrip" role="tablist"></div>
+            <div class="wb-tabbar">
+              <div class="wb-tabstrip" role="tablist"></div>
+              <div class="wb-layout-controls" role="group" aria-label="Layout"></div>
+            </div>
             <div class="wb-tabbodies"></div>
             <div class="wb-watermark"></div>
           </div>
@@ -248,6 +253,7 @@ export class Shell {
     this.sidebarActions = q(".wb-sidebar-actions");
     this.sidebarBody = q(".wb-sidebar-body");
     this.tabStrip = q(".wb-tabstrip");
+    this.buildLayoutControls(q(".wb-layout-controls"));
     this.tabBodies = q(".wb-tabbodies");
     this.watermark = q(".wb-watermark");
     this.outputEl = q(".wb-output");
@@ -274,6 +280,42 @@ export class Shell {
     this.setupSash(q(".wb-sash-v"), "x");
     this.setupSash(q(".wb-sash-h"), "y");
     this.applyLayout();
+  }
+
+  /** VS Code-style buttons at the right of the tab bar: sidebar, Output panel and the active tab's side panel. */
+  private buildLayoutControls(host: HTMLElement): void {
+    const mk = (icon: string, cmd: string) => {
+      const b = this.iconButton(icon, "", () => this.executeCommand(cmd));
+      b.classList.add("wb-layout-btn");
+      return b;
+    };
+    this.layoutBtns = {
+      left: mk(icons.layoutLeft, "shell.toggleSidebar"),
+      bottom: mk(icons.layoutBottom, "shell.togglePanel"),
+      right: mk(icons.layoutRight, "shell.toggleSidePanel"),
+    };
+    host.append(this.layoutBtns.left, this.layoutBtns.bottom, this.layoutBtns.right);
+  }
+
+  /** The active tab's side panel, if it has one. */
+  private activeSidePanel(): SidePanelControl | undefined {
+    return this.tabs.find((t) => t.id === this.activeTabId)?.lifecycle.sidePanel;
+  }
+
+  private refreshLayoutControls(): void {
+    if (!this.layoutBtns) return;
+    const set = (b: HTMLButtonElement, on: boolean, name: string, key: string) => {
+      const title = `${on ? "Hide" : "Show"} ${name} (${formatBinding(key)})`;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-pressed", String(on));
+      b.title = title;
+      b.setAttribute("aria-label", title);
+    };
+    set(this.layoutBtns.left, this.layout.sidebarVisible, "Sidebar", "Mod+B");
+    set(this.layoutBtns.bottom, this.layout.panelVisible, "Output Panel", "Mod+J");
+    const side = this.activeSidePanel();
+    this.layoutBtns.right.hidden = !side;
+    if (side) set(this.layoutBtns.right, side.visible, side.title ?? "Side Panel", "Mod+Alt+B");
   }
 
   private activityButton(icon: string, title: string, onClick: () => void): HTMLButtonElement {
@@ -323,6 +365,7 @@ export class Shell {
   }
 
   private applyLayout(save = true): void {
+    this.refreshLayoutControls();
     this.root.style.setProperty("--sidebar-width", `${this.layout.sidebarWidth}px`);
     this.root.style.setProperty("--panel-height", `${this.layout.panelHeight}px`);
     this.root.classList.toggle("sidebar-hidden", !this.layout.sidebarVisible);
@@ -659,6 +702,14 @@ export class Shell {
       this.applyLayout();
     } });
     reg({ id: "shell.togglePanel", title: "Toggle Output Panel", category: "View", keybinding: "Mod+J", run: () => this.setPanelVisible(!this.layout.panelVisible) });
+    reg({ id: "shell.toggleSidePanel", title: "Toggle Side Panel", category: "View", keybinding: "Mod+Alt+B",
+      when: () => !!this.activeSidePanel(),
+      run: () => {
+        const side = this.activeSidePanel();
+        if (!side) return this.overlays.toast("This tab has no side panel.");
+        side.setVisible(!side.visible);
+        this.refreshLayoutControls();
+      } });
     reg({ id: "shell.toggleTheme", title: "Toggle Light/Dark Theme", category: "Preferences", run: () => this.setTheme(this.theme === "dark" ? "light" : "dark") });
     reg({ id: "shell.closeTab", title: "Close Tab", category: "View", keybinding: "Alt+W", run: async () => {
       if (this.activeTabId) await this.closeTab(this.activeTabId);
@@ -765,6 +816,7 @@ export class Shell {
   }
 
   refreshStatus(): void {
+    this.refreshLayoutControls();
     if (!this.statusLeft) return;
     const activeApp = this.tabs.find((t) => t.id === this.activeTabId)?.appId;
     const visible = this.statusItems

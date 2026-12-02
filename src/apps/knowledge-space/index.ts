@@ -456,6 +456,13 @@ class KnowledgeSpaceApp {
         const designer = new Designer(this.ctx, this.store, space, el, tab, () => this.updateStatus());
         this.designers.set(id, designer);
         return {
+          sidePanel: {
+            title: "Side Panel",
+            get visible() {
+              return designer.inspectorVisible;
+            },
+            setVisible: (v: boolean) => designer.setInspectorVisible(v),
+          },
           onShow: () => {
             this.activeId = id;
             this.ctx.storage.set("activeSpace", id);

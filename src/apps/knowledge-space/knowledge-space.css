@@ -285,7 +285,11 @@ p.ks-builds-label { margin: 0 0 18px; }
 .ks-present-title { flex: 1; text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 8px; }
 
 @media (max-width: 760px) {
-  .ks-inspector { display: none; }
+  .ks-body { position: relative; }
+  .ks-inspector {
+    position: absolute; top: 0; right: 0; bottom: 0; z-index: 20;
+    max-width: 88%; box-shadow: -6px 0 18px rgba(0, 0, 0, 0.25);
+  }
   .ks-slide-item { flex-direction: column; padding: 4vh 5vw 2vh; }
   .ks-slide-text { flex: none; max-height: 50%; justify-content: flex-start; }
 }
@@ -374,6 +378,8 @@ p.ks-builds-label { margin: 0 0 18px; }
 }
 .ks-inspector-sash:hover, .ks-inspector-sash.active { background: var(--accent); }
 .ks-inspector { min-width: 220px; }
+.ks-body.ks-no-inspector > .ks-inspector,
+.ks-body.ks-no-inspector > .ks-inspector-sash { display: none; }
 @media (max-width: 760px) { .ks-inspector-sash { display: none; } }
 
 /* ---------- section slides ---------- */

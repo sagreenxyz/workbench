@@ -3,6 +3,10 @@ const svg = (body: string) =>
   `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
 
 export const icons = {
+  /** Layout toggles: the `pane` part is filled by CSS (`.on .pane`) while that pane is visible. */
+  layoutLeft: svg('<rect x="3" y="4" width="18" height="16" rx="2"/><path class="pane" d="M3.8 4.8h5.2v14.4H3.8z" stroke="none"/><path d="M9 4v16"/>'),
+  layoutBottom: svg('<rect x="3" y="4" width="18" height="16" rx="2"/><path class="pane" d="M3.8 14h16.4v5.2H3.8z" stroke="none"/><path d="M3 14h18"/>'),
+  layoutRight: svg('<rect x="3" y="4" width="18" height="16" rx="2"/><path class="pane" d="M15 4.8h5.2v14.4H15z" stroke="none"/><path d="M15 4v16"/>'),
   files: svg('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/>'),
   file: svg('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/>'),
   newFile: svg('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 11v6M9 14h6"/>'),
