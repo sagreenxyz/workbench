@@ -84,7 +84,7 @@ export class Presenter {
   private digToggle!: HTMLButtonElement;
   private includeRationale = true;
   private whyToggle!: HTMLButtonElement;
-  /** "design": the map as laid out in Design mode, with every section expanded. "focus": zoomed, dimmed and folded per slide. */
+  /** "design": the map as laid out in Design mode, with the slide's own section expanded. "focus": also zoomed to the concept and dimmed. */
   private mapView: "design" | "focus" = "design";
   private mapToggle!: HTMLButtonElement;
   private includeChallenges = true;
@@ -618,12 +618,15 @@ export class Presenter {
 
     const design = this.mapView === "design";
     if (slide.kind !== "item") this.canvas.setFocus(null);
-    // Folding: overview and summary show every group folded; a concept or section slide
-    // unfolds only its own group, so large maps stay readable.
+    // Folding (both map views, whatever is folded in Design mode): the section a slide is about
+    // is expanded and every other section is folded. Slides about no one section (title,
+    // overview, reviews, summary) show every section folded.
     const allGroups = (s.groups ?? []).map((g) => g.id);
-    const ownGroup = slide.kind === "item" ? s.items.find((i) => i.id === slide.id)?.group : slide.kind === "section" ? slide.groupId : undefined;
-    // Design view shows every section expanded, whatever is folded in Design mode.
-    this.canvas.setFold(!design && allGroups.length ? allGroups.filter((g) => g !== ownGroup) : []);
+    const ownGroup =
+      slide.kind === "item" || slide.kind === "challenge" ? s.items.find((i) => i.id === slide.id)?.group
+      : slide.kind === "section" ? slide.groupId
+      : undefined;
+    this.canvas.setFold(allGroups.filter((g) => g !== ownGroup));
     if (slide.kind === "title") {
       el.append(h("p", "ks-kicker", "Knowledge map"), h("h1", "", s.title || "Untitled"));
       if (s.description) {
