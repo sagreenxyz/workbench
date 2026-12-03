@@ -2,6 +2,20 @@
 
 Newest first. Each entry records what we chose, the alternatives, and why.
 
+## 2026-12-03 · Presentations live in the map file as scenes with a script
+**Chose:** the next phase after developing and sequencing content is a presentation of **scenes**, each with a narration script split into beats and cues (reveal, highlight, map focus, answer, transitions) that can be played live and later rendered to video in the browser. Format and phases: `docs/presentation-plan.md`.
+- **One file:** the presentation is an optional `presentation` section of the same JSON as the content. Only recorded audio is kept beside it.
+- **References, not copies:** scene elements point to content (`item:<id>.notes#<n>`, `group:<id>.rationale`…) and may override text for that scene. Each scene stores a fingerprint of its source; changed content is flagged, deleted content leaves the scene orphaned and flagged. Regenerating rebuilds scenes not edited by hand and keeps splits, merges, order and hand-written scenes.
+- **Scene size:** one scene per sequence step by default; the designer can split a scene at a beat or merge neighbouring scenes.
+- **Cues are attached to script beats, not clock times.** Timestamps come from an estimated speaking rate, measured browser speech, or (later) real audio lengths.
+- **Narration:** the first draft is the notes as written, made speakable; an AI prompt can revise it and its reply is merged back by id. Placement ("why now") notes are design commentary and left out of the draft.
+- **Voice:** browser text to speech for now. A Python script will later produce the voiceover from an exported script; stable beat ids (`<scene>/<beat>`) and an audio manifest (file and length per beat) are the contract.
+- **Video:** made in the browser. The player is a function of time and draws each scene as one SVG, so live playback and frame-by-frame export (WebCodecs) share one renderer. Until the voiceover exists, videos are silent with captions.
+- **The map:** every scene keeps a map element for now; free-form scenes are an open question to revisit.
+**Why:** content and presentation must not drift apart, and the designer asked for development and presentation in one file. References keep one source of truth; flags make drift visible instead of silent. Anchoring cues to the script lets timing survive a change of voice or speed, which matters because the voice will change from browser speech to a generated voiceover.
+**Alternatives:** a separate presentation file pointing at the map (rejected by the designer: two files to keep together); copying content into scenes (simpler, but edits to concepts wouldn't reach the presentation); absolute timestamps on cues (breaks whenever narration timing changes); recording the screen for video (the browser's speech can't be captured, and real-time capture is slow and imprecise).
+**Builds on** the 2026-12-01 plan for a production Present tool and a Compile tool: the scene player becomes the production presentation, Knowledge Spaces' current Present mode stays the designer's preview, and stand-alone HTML export is the Compile tool.
+
 ## 2026-12-02 · Present arranges the map for each slide
 **Chose:** Present no longer draws the map at its saved Design positions. For each slide the map is rearranged (`GraphCanvas.setSlideArrangement`, used only by Present; the saved positions are untouched):
 - **The open section** is laid out on its own with auto layout (its concepts and the links among them only), so its concepts sit close together instead of spread across the whole map.

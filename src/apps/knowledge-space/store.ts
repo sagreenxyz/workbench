@@ -3,6 +3,7 @@ import { nodeSize } from "./measure";
 import { autoLayout, emptySpace, normalizeSequence, redundantEdges, tidyGroups, uid, type KsGlossaryEntry, type KsGroup, type KsSpace } from "./model";
 import { sampleSpace } from "./sample";
 import { parseChallenges } from "./challenges";
+import { parsePresentation } from "./presentation";
 
 /** All knowledge spaces, persisted as one list in the app's storage. */
 export class SpaceStore {
@@ -254,6 +255,8 @@ export function parseSpace(text: string, newId: string): ParseResult {
     sequence: Array.isArray(data.sequence) ? data.sequence.map(String).filter((id) => ids.has(id)) : [],
     updated: Date.now(),
   };
+  const presentation = parsePresentation(data.presentation, warnings);
+  if (presentation) space.presentation = presentation;
   const seq = normalizeSequence(space);
   if (seq.length !== items.length) {
     const inLoop = items.filter((i) => !seq.includes(i.id)).map((i) => `"${i.label}" (${i.id})`);

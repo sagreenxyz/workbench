@@ -38,6 +38,7 @@ import { PracticeView } from "./practice";
 import { nodeSize } from "./measure";
 import { entryIssues, glossaryAIPrompt, glossaryBuildPrompt, glossaryUsage, GlossaryMatcher, mergeGlossary, parseGlossaryText, suggestTerms } from "./glossary";
 import { challengeBuildPrompt, challengeIssues, CHALLENGE_TYPES, convertChallenge, itemsWithoutChallenges, mergeChallenges, newChallenge, renderChallenge, typeLabel } from "./challenges";
+import { formatDuration, generatePresentation, presentationStats, sceneStatuses, sceneTitle } from "./presentation";
 import { GOALS, optimizeSequence, planSessions, sectionMatrix, sequenceMetrics, type Goal, type SequenceMetrics } from "./dsm";
 
 /** Real box sizes (wrapped labels) for layout. */
@@ -1135,6 +1136,7 @@ export class Designer {
     }
 
     this.renderChallengeOverview();
+    this.renderPresentationOverview();
 
     const seqSec = this.section("Instruction sequence");
     seqSec.append(h("p", "ks-help", "The order Present mode teaches in. Every step comes after its prerequisites. Digressions (italic) are optional."));
@@ -1461,6 +1463,90 @@ export class Designer {
   }
 
   /** Overview: challenge coverage, AI generation and pasting AI results. */
+  /** Presentation (scenes) summary, with Generate / Update draft. The Storyboard editor comes later. */
+  private renderPresentationOverview(): void {
+    const s = this.space;
+    const sec = this.section("Presentation");
+    const stats = presentationStats(s);
+    if (!stats) {
+      sec.append(h("p", "ks-help", "Turn this map into scenes with a narration script: one scene per step, the notes as narration, bullets revealed as they're spoken, challenges where Present shows them. It's saved in this map's file."));
+      const gen = h("button", "wb-button primary", "Generate draft presentation");
+      gen.addEventListener("click", () => this.generatePresentation());
+      sec.append(gen);
+      return;
+    }
+    sec.append(h("p", "ks-help", `${stats.scenes} scenes · ${stats.beats} narration beats · about ${formatDuration(stats.ms)} at ${s.presentation?.settings?.wpm ?? 150} words a minute.`));
+    if (stats.changed || stats.orphaned) {
+      const parts = [];
+      if (stats.changed) parts.push(`${stats.changed} scene${stats.changed === 1 ? "'s" : "s'"} content changed since it was built`);
+      if (stats.orphaned) parts.push(`${stats.orphaned} scene${stats.orphaned === 1 ? " points" : "s point"} to content that's gone`);
+      sec.append(h("div", "ks-note", parts.join("; ") + ". Update the draft to rebuild scenes you haven't edited by hand."));
+    }
+    const row = h("div", "ks-row");
+    const upd = h("button", "wb-button" + (stats.changed ? " primary" : ""), "Update draft");
+    upd.title = "Rebuild scenes whose content changed (unless edited by hand) and add scenes for new concepts, sections and challenges. Your order, splits, merges and own scenes are kept.";
+    upd.addEventListener("click", () => this.generatePresentation());
+    const del = h("button", "wb-button", "Remove…");
+    del.title = "Delete this map's presentation (undoable)";
+    del.addEventListener("click", () => void this.removePresentation());
+    row.append(upd, del);
+    sec.append(row);
+    // The scene list, read-only for now.
+    const statuses = sceneStatuses(s);
+    const det = h("details", "ks-details");
+    det.append(h("summary", "", `Scenes (${stats.scenes})`));
+    const ol = h("ol", "ks-scene-list");
+    for (const sc of s.presentation!.scenes) {
+      const li = h("li", "ks-scene-row");
+      const st = statuses.get(sc.id) ?? "ok";
+      li.append(h("span", `ks-scene-kind ks-scene-k-${sc.kind}`, sc.kind), h("span", "ks-scene-title", sceneTitle(s, sc)), h("span", "ks-scene-beats", String(sc.script.length)));
+      li.title = `${sc.script.length} beat${sc.script.length === 1 ? "" : "s"}` + (st === "changed" ? " · content changed since built" : st === "orphaned" ? " · its content is gone" : "") + (sc.edited ? " · edited by hand" : "");
+      if (st !== "ok") li.append(h("span", `ks-scene-flag ks-scene-${st}`, st));
+      ol.append(li);
+    }
+    det.append(ol);
+    sec.append(det);
+  }
+
+  /** Generate the presentation draft, or bring it up to date (one undo step). */
+  generatePresentation(): void {
+    const s = this.space;
+    const first = !s.presentation;
+    const { presentation, report } = generatePresentation(s);
+    if (!first && !report.added && !report.rebuilt) {
+      const kept = report.keptEdited ? ` ${report.keptEdited} scene${report.keptEdited === 1 ? " was" : "s were"} edited by hand and left as they are.` : "";
+      this.ctx.shell.notify(`The presentation is up to date.${kept}`, "info");
+      return;
+    }
+    this.snapshot();
+    s.presentation = presentation;
+    this.store.save(s, { notify: true });
+    const bits = first
+      ? [`${presentation.scenes.length} scenes`]
+      : [report.added && `${report.added} added`, report.rebuilt && `${report.rebuilt} rebuilt`, report.keptEdited && `${report.keptEdited} edited by hand left as they are`, report.orphaned && `${report.orphaned} orphaned`].filter(Boolean);
+    this.ctx.shell.notify(`${first ? "Presentation draft" : "Presentation updated"}: ${bits.join(", ")}.`, "info");
+    this.ctx.shell.log(`${s.title}: presentation ${first ? "generated" : "updated"} (${presentation.scenes.length} scenes; added ${report.added}, rebuilt ${report.rebuilt}, unchanged ${report.unchanged}, edited kept ${report.keptEdited}, orphaned ${report.orphaned}).`);
+    this.renderInspector();
+  }
+
+  private async removePresentation(): Promise<void> {
+    const s = this.space;
+    if (!s.presentation) return;
+    const choice = await this.ctx.shell.dialog({
+      title: "Remove the presentation?",
+      message: `This deletes the ${s.presentation.scenes.length} scenes and their narration from "${s.title}". The map's content isn't affected. You can undo this.`,
+      buttons: [
+        { id: "remove", label: "Remove", primary: true },
+        { id: "cancel", label: "Cancel" },
+      ],
+    });
+    if (choice !== "remove") return;
+    this.snapshot();
+    delete s.presentation;
+    this.store.save(s, { notify: true });
+    this.renderInspector();
+  }
+
   private renderChallengeOverview(): void {
     const s = this.space;
     const sec = this.section("Challenges");

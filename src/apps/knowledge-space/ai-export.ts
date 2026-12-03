@@ -13,7 +13,7 @@ export const CONTINUE_INSTRUCTIONS = fenced(continueDoc);
 
 /** The JSON Workbench exports and imports. */
 export function spaceJson(space: KsSpace): string {
-  const { id, title, description, items, edges, sequence, groups, orientation, glossary, rationale, challengePlacement } = space;
+  const { id, title, description, items, edges, sequence, groups, orientation, glossary, rationale, challengePlacement, presentation } = space;
   return JSON.stringify(
     {
       format: "workbench-knowledge-space",
@@ -48,6 +48,7 @@ export function spaceJson(space: KsSpace): string {
         edges,
         sequence,
         ...(glossary?.length ? { glossary: glossary.map(({ id, term, definition, aliases }) => ({ id, term, definition, ...(aliases?.length ? { aliases } : {}) })) } : {}),
+        ...(presentation ? { presentation } : {}),
       },
     },
     null,
@@ -75,6 +76,10 @@ export function spaceToMarkdown(space: KsSpace): string {
     lines.push(`- Challenges are shown in Present mode ${where}`);
   }
   if (space.rationale?.trim()) lines.push(`- Organizing rationale: ${space.rationale.trim().replace(/\s*\n\s*/g, " ")}`);
+  if (space.presentation) {
+    const p = space.presentation;
+    lines.push(`- Presentation: ${p.scenes.length} scenes with ${p.scenes.reduce((n, s) => n + s.script.length, 0)} narration beats (the \`presentation\` section of the JSON; its scenes refer to concept, section and challenge ids, so keep those ids stable)`);
+  }
   lines.push(
     `- ${space.items.length - digressions} core concepts · ${digressions} digressions · ${space.edges.length} prerequisite links`,
     `- Core structure (digressions excluded): ${states} knowledge states · ${paths} learning paths`,

@@ -113,6 +113,96 @@ export interface KsSpace {
   rationale?: string;
   /** When Present mode shows challenges: after each concept (default), after each section, or at the end. */
   challengePlacement?: ChallengePlacement;
+  /** Scenes with a narration script and cues, built from this content. See docs/presentation-plan.md. */
+  presentation?: KsPresentation;
+}
+
+// ------------------------------------------------------------ presentation (scenes)
+
+export type SceneKind = "title" | "overview" | "section" | "concept" | "challenge" | "review" | "summary" | "custom";
+export type SceneLayout = "map-right" | "map-full" | "text";
+export type ElementType = "heading" | "text" | "bullet" | "list" | "callout" | "challenge" | "map";
+export type CueAction = "reveal" | "hide" | "highlight" | "focus" | "answer";
+export type TransitionType = "cut" | "fade" | "slide";
+
+export interface KsTransition {
+  type: TransitionType;
+  ms?: number;
+}
+
+/** What a scene covers. Regeneration, split and merge work from this. */
+export interface KsSceneSource {
+  /** Concept ids, in sequence order (one by default; several after a merge). */
+  items?: string[];
+  /** Notes parts of those concepts ("<item>#<n>", 1-based), when a concept is split across scenes. */
+  parts?: string[];
+  /** Section id, for section openers and section reviews. */
+  group?: string;
+  /** "<item id>/<challenge id>" for a challenge scene. */
+  challenge?: string;
+  /** For generated scenes: the plan key they came from (e.g. "concept:i2"). */
+  key?: string;
+}
+
+export interface KsElement {
+  id: string;
+  type: ElementType;
+  /** Live content, e.g. "item:i2.notes#3", "group:g1.label", "space.title", "challenge:i2/c1". */
+  ref?: string;
+  /** Text written for this scene; overrides the ref's text when both are present. */
+  text?: string;
+  /** A label for callouts ("Why these belong together"). */
+  label?: string;
+  /** Starts hidden; shown by a "reveal" cue. */
+  hidden?: boolean;
+  /** Map elements: the concept or section ids to frame. */
+  focus?: string[];
+}
+
+export interface KsCue {
+  do: CueAction;
+  /** Element id, for reveal, hide and answer. */
+  target?: string;
+  /** Concept or section ids, for highlight and focus. */
+  targets?: string[];
+  /** When in the beat: "start" (default), "end", or a 0-based word index. */
+  at?: "start" | "end" | number;
+}
+
+export interface KsBeat {
+  /** Stable within the scene; "<scene id>/<beat id>" names the beat's audio. */
+  id: string;
+  /** What's spoken. */
+  text: string;
+  cues?: KsCue[];
+  /** Silence after the beat, in milliseconds. */
+  pause?: number;
+}
+
+export interface KsScene {
+  id: string;
+  kind: SceneKind;
+  source: KsSceneSource;
+  /** Fingerprint of the source content when the scene was built; a mismatch means "changed". */
+  hash?: string;
+  /** Edited by hand: regeneration flags it instead of rebuilding it. */
+  edited?: boolean;
+  layout?: SceneLayout;
+  elements: KsElement[];
+  script: KsBeat[];
+  /** How the scene enters; defaults to the presentation's transition. */
+  transition?: KsTransition;
+}
+
+export interface KsPresentation {
+  version: 1;
+  settings?: {
+    aspect?: "16:9" | "4:3" | "1:1";
+    /** Speaking rate used to estimate timings. */
+    wpm?: number;
+    transition?: KsTransition;
+  };
+  scenes: KsScene[];
 }
 
 export type ChallengePlacement = "concept" | "section" | "end";

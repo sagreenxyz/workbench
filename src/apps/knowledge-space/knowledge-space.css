@@ -691,3 +691,16 @@ button.ks-dsm-rowh { cursor: pointer; }
 .ks-present-select[hidden] { display: none; }
 .ks-present-toggle[aria-pressed="true"] { color: var(--fg-strong); border-color: var(--accent); }
 .ks-tree-count { margin-left: auto; padding: 0 6px; font-size: 11px; color: var(--fg-muted); border: 1px solid var(--border); border-radius: 8px; }
+
+/* Presentation (scenes) overview in the Design side panel */
+.ks-scene-list { list-style: none; margin: 6px 0 0; padding: 0; max-height: 320px; overflow: auto; counter-reset: scene; }
+.ks-scene-row { display: flex; align-items: center; gap: 6px; padding: 3px 2px; font-size: 12px; border-bottom: 1px solid var(--border); counter-increment: scene; }
+.ks-scene-row::before { content: counter(scene); min-width: 22px; text-align: right; color: var(--fg-muted); font-variant-numeric: tabular-nums; }
+.ks-scene-kind { flex: none; font-size: 10px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--fg-muted); min-width: 58px; }
+.ks-scene-k-section { color: var(--accent); }
+.ks-scene-k-challenge, .ks-scene-k-review { color: var(--warning); }
+.ks-scene-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ks-scene-beats { flex: none; color: var(--fg-muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+.ks-scene-flag { flex: none; font-size: 10px; padding: 0 5px; border-radius: 8px; border: 1px solid currentColor; }
+.ks-scene-flag.ks-scene-changed { color: var(--warning); }
+.ks-scene-flag.ks-scene-orphaned { color: var(--danger); }

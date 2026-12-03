@@ -61,6 +61,7 @@ src/
       glossary-view.ts    Glossary mode table editor
       challenges.ts       challenges: parsing, checks, the interactive card, AI prompt and merge
       practice.ts         Practice mode: fringe-based practice and the placement check
+      presentation.ts     presentations: scenes, script beats and cues from content; generate, regenerate, status, parse (no DOM)
       sample.ts           sample domain shown on first run
       library.ts          Library (downloads files on demand) and local folders
       library-index.ts    index entry for a map file (no browser APIs; also used by vite.config.ts)

@@ -1,0 +1,159 @@
+# Presentations from knowledge spaces
+
+Knowledge Spaces already covers developing content (concepts, links, notes, glossary, rationale, challenges) and sequencing it. This plan adds the next phase: turning that content into a **presentation made of scenes**, each with a narration script and timed cues (reveals, highlights, map moves, transitions), which can be played live and, later, rendered to video in the browser.
+
+Decisions behind it are in `decisions.md` (2026-12-03). This document holds the data format and the phases.
+
+## Principles
+
+1. **One file.** The presentation is an optional `presentation` section inside the same map file as the content. Recorded audio is the only thing kept beside it (see Voiceover).
+2. **Scenes point to content; they don't copy it.** A scene element says "concept i2's notes, part 3", not the text. Editing a concept updates its scenes. A scene can override text for itself only; the original stays the source.
+3. **Changes are flagged, never silently overwritten.** Each scene stores a fingerprint of the content it was built from. If that content changes, the scene shows as *changed*; scenes pointing to deleted content show as *orphaned*. Regenerating updates scenes you haven't edited by hand and leaves edited ones alone (still flagged).
+4. **Cues are attached to the script, not to clock times.** Timestamps are worked out: from an estimated speaking rate while drafting, from the browser's speech when read aloud, and from real audio lengths once a voiceover exists. Changing voice or speed keeps everything in sync.
+5. **The player is a function of time.** It draws "the presentation at time t". Live playback advances t in real time; video export steps t frame by frame. Each scene is drawn as one SVG, so live and video look the same and cues land on exact frames.
+6. **Beat ids are a contract.** Every beat has a stable id (`<scene id>/<beat id>`). The script export and the future Python voiceover script use these ids.
+
+## Data format
+
+```jsonc
+"presentation": {
+  "version": 1,
+  "settings": {
+    "aspect": "16:9",          // "16:9" | "4:3" | "1:1"
+    "wpm": 150,                // speaking rate for estimated timings
+    "transition": { "type": "fade", "ms": 400 }
+  },
+  "scenes": [
+    {
+      "id": "sc-concept-i2",
+      "kind": "concept",       // title | overview | section | concept | challenge | review | summary | custom
+      "source": { "items": ["i2"] },   // what the scene covers (see below)
+      "hash": "1f3a…",          // fingerprint of that content when the scene was built
+      "edited": true,           // set when edited by hand; regenerate won't rebuild it
+      "layout": "map-right",    // map-right | map-full | text
+      "elements": [
+        { "id": "h", "type": "heading", "ref": "item:i2.label" },
+        { "id": "i2-n1", "type": "text", "ref": "item:i2.notes#1" },
+        { "id": "i2-n2", "type": "bullet", "ref": "item:i2.notes#2", "hidden": true },
+        { "id": "map", "type": "map", "focus": ["i2"] }
+      ],
+      "script": [
+        { "id": "i2-n1", "text": "Injured vessels constrict right away, slowing blood loss.",
+          "cues": [{ "do": "highlight", "targets": ["i2"] }] },
+        { "id": "i2-n2", "text": "This works alone only for small vessels.",
+          "cues": [{ "do": "reveal", "target": "i2-n2" }] }
+      ],
+      "transition": { "type": "fade", "ms": 400 }
+    }
+  ]
+}
+```
+
+### Source
+
+`source` says what content a scene covers. It's how regeneration, split and merge work.
+
+| Field | Meaning |
+|---|---|
+| `items` | Concept ids, in sequence order. One by default; several after a merge. |
+| `parts` | Optional: which notes parts of those concepts, as `"<item>#<n>"`. Set after splitting a concept across scenes. |
+| `group` | A section id (section opener and section review scenes). |
+| `challenge` | `"<item id>/<challenge id>"` for a challenge scene. |
+| `key` | Generated scenes only: the plan key the scene came from (`title`, `overview`, `section:<group>:<n>`, `concept:<item>`, `challenge:<item>/<challenge>`, `review:<group or end>`, `summary`). Regeneration matches on it. |
+
+### Elements
+
+| Type | Shows | Typical ref |
+|---|---|---|
+| `heading` | Scene heading | `item:<id>.label`, `group:<id>.label`, `space.title` |
+| `text` | A paragraph | `item:<id>.notes#<n>`, `space.description` |
+| `bullet` | One bullet | `item:<id>.notes#<n>` |
+| `list` | A list (for example, a section's concepts) | `text` lines |
+| `callout` | A labelled box (rationale and similar) | `group:<id>.rationale`, `space.rationale` |
+| `challenge` | A question, then its answer and explanation | `challenge:<item>/<challenge>` |
+| `map` | The map, arranged as in Present; `focus` lists concept or section ids | — |
+
+An element either has a `ref` (live content) or its own `text` (written for the scene). If it has both, `text` is an override and the ref is kept so changes can still be flagged. `hidden: true` means it starts hidden and is shown by a cue.
+
+**Notes parts.** A concept's notes are split the same way Present renders them: each paragraph (lines separated by a blank line) and each bullet (`- `, `* `, `• `) is one part, numbered from 1. `item:i2.notes#3` is the third part.
+
+### Script and cues
+
+- `script` is a list of **beats**, about one sentence or bullet each. A beat has an `id`, `text` (what's spoken) and optional `cues`.
+- A **cue** has `do` and a target:
+  - `reveal` / `hide` an element (`target`);
+  - `highlight` concepts or sections on the map (`targets`);
+  - `focus` the map on concepts or sections (`targets`);
+  - `answer` shows a challenge element's answer (`target`).
+- `at` says when in the beat the cue fires: `"start"` (default), `"end"`, or a word index (0-based) within the beat's text.
+- A beat can have `pause` (milliseconds of silence after it), for example to let a viewer think before an answer is shown.
+- The scene's `transition` is how it enters. Types: `cut`, `fade`, `slide`.
+
+### Timing
+
+Duration of a beat = speaking time + its `pause`. Speaking time is estimated from the word count and `settings.wpm` until something better is known: measured browser speech, or a voiceover manifest (below). A scene lasts as long as its beats plus its transition. Timestamps for every cue follow from that, so they are never stored by hand.
+
+## Generating the draft
+
+**Generate draft presentation** builds scenes from what's already in the map:
+
+- **Title:** the map's title and description.
+- **Overview:** a "big picture" scene listing the sections, with the map's rationale as a callout.
+- **Section openers:** one per section the first time the sequence enters it, with its label and "why these belong together" rationale.
+- **Concepts:** one scene per concept in teaching order (digressions included, marked optional). Paragraphs are shown from the start; bullets start hidden and are revealed as their beat begins. The concept is highlighted on the map at the first beat.
+- **Challenges:** placed as `challengePlacement` says (after each concept, each section, or at the end, with review scenes). A challenge scene reads the scenario and question, pauses, then shows the answer and explanation, so it works in a video as well as live.
+- **Summary:** the sections and number of concepts covered.
+
+The narration is the notes as written, made speakable (bullets become sentences, symbols like → are spoken as words). The "why now" and "why it comes here" placement notes are design commentary and are left out; they can be added to a scene by hand.
+
+**Running it again** keeps the structure you've made (splits, merges, hand-written scenes, order) and:
+
+- rebuilds scenes whose content changed and that you haven't edited;
+- leaves edited scenes alone but flags them as changed;
+- adds scenes for new concepts, sections and challenges in their place in the sequence;
+- keeps scenes whose content was deleted, flagged as orphaned, until you delete them.
+
+**AI round trip.** A "Copy prompt to write narration" command sends the scenes, elements and beats with their ids; the reply is JSON with revised beats and cues, merged by id with a report of anything skipped. This matches how challenges and the glossary work.
+
+## Split and merge (scene size)
+
+- **Split:** cut a scene at a beat. Beats and elements from that point move into a new scene; `source.parts` records which notes parts each half covers.
+- **Merge:** join neighbouring scenes. Scripts are joined in order, elements combined (ids stay unique because concept element ids are prefixed with the concept id), and the map focuses on all merged concepts.
+- A merged scene whose concepts aren't next to each other in the sequence, or that crosses a section boundary, is flagged, not blocked.
+- Both are single undo steps, and regeneration keeps them.
+
+## Voiceover (later)
+
+Narration starts as the browser's text to speech, which can't be recorded into a file. Later a Python script will make the voiceover:
+
+1. The app exports a **script file**: every beat's id (`<scene>/<beat>`) and text, plus voice settings.
+2. The Python script writes one audio file per beat and a **manifest**:
+   ```json
+   { "version": 1, "beats": [ { "id": "sc-concept-i2/i2-n1", "file": "sc-concept-i2/i2-n1.wav", "ms": 3820 } ] }
+   ```
+3. The app imports the manifest and uses the real lengths for all timings. Video export mixes the audio files in at their beat times.
+
+Audio files stay beside the map file rather than inside it, so the JSON stays small.
+
+## Video (in the browser)
+
+The player draws each frame as an SVG (the map is already SVG; text is wrapped with the map's own measuring), turns it into an image, draws it on a canvas and encodes it with the browser's video encoder (WebCodecs), faster than real time; a real-time recording is the fallback where WebCodecs isn't available. Until the voiceover exists, videos are silent with captions (burned in, or as a separate VTT file).
+
+## Phases
+
+**Status:** phase 1 shipped 2026-12-03 (`src/apps/knowledge-space/presentation.ts`; Design side panel → Presentation).
+
+| Phase | Delivers |
+|---|---|
+| 1 | This data format; the presentation section survives import, export, the Library and the AI export; the draft generator with regeneration, changed and orphaned flags; a summary and Generate button in the Design side panel |
+| 2 | Storyboard mode: scene list, stage preview, script with cue markers, element and cue editing, split and merge |
+| 3 | Time-based player in Present: browser speech, cues, transitions, auto-play from the script |
+| 4 | Narration AI round trip; script export; timeline view with estimated timestamps; captions file |
+| 5 | Video export in the browser (silent, with captions) |
+| 6 | Python voiceover: script export contract, manifest import, real timings, audio mixed into video |
+| Later | Stand-alone HTML export; free-form scenes without the map (open question); images (tied to the image-storage decision) |
+
+## Open questions
+
+- **The map in every scene.** For now every scene keeps a map element. Whether some scenes should be free-form (text, images or diagrams without the map) is to be revisited.
+- **Images.** Inside one JSON file they'd make it large; this waits on the image-storage decision.
