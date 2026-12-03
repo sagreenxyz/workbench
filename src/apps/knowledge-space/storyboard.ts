@@ -10,6 +10,7 @@ import { fitStage, SceneStage } from "./stage";
 import { mergeNarration, narrationPrompt, scopeScenes, type NarrationLength, type NarrationScope, type NarrationTone } from "./narration-ai";
 import { captionsVtt, scriptMarkdown, voiceoverScript } from "./script-export";
 import { buildTimeline, clock } from "./timeline";
+import { codecName, exportVideo, subPresentation, videoSupported, type VideoSize } from "./video";
 import {
   addCustomScene, beatMs, DEFAULT_TRANSITION, DEFAULT_WPM, deleteScene, elementText, formatDuration, markEdited, mergeWithNext,
   moveScene, rebuildScene, refreshCustomHash, resolveRef, sceneNotes, sceneStateAt, sceneStatuses, sceneTitle, splitScene,
@@ -325,6 +326,88 @@ export class StoryboardView {
       window.setTimeout(() => this.playing && this.playFrom(i + 1), beat.pause ?? 250);
     };
     this.narrator.speak([beat.text], after);
+  }
+
+  /** The video being made, if any. */
+  private videoAbort: AbortController | null = null;
+
+  /** Make an MP4 of some scenes (from the side panel or the command palette), with progress and Cancel. */
+  async makeVideo(scope?: NarrationScope): Promise<void> {
+    if (this.videoAbort) return this.host.notify("A video is already being made.", "info");
+    if (!videoSupported()) return this.host.notify("This browser can't make videos. Try Chrome, Edge or Firefox.", "error");
+    const live = this.host.space;
+    if (!live.presentation?.scenes.length) return this.host.notify("Generate a presentation first.", "info");
+    const sc = scope ?? (this.host.pref("videoScope", "all") as NarrationScope);
+    // Work on a copy, so edits made while the video is being made don't change it halfway.
+    const space = structuredClone(live);
+    const scenes = scopeScenes(space, sc, this.sceneId);
+    if (!scenes.length) return this.host.notify("Select a scene first.", "info");
+    const part = sc === "all" ? "" : sc === "scene" ? ` - scene ${space.presentation!.scenes.indexOf(scenes[0]) + 1}` : ` - scenes ${space.presentation!.scenes.indexOf(scenes[0]) + 1}-${space.presentation!.scenes.indexOf(scenes[scenes.length - 1]) + 1}`;
+    const filename = `${(space.title || "presentation").replace(/[\\/:*?"<>|]+/g, "-")}${part}.mp4`;
+    const ctrl = new AbortController();
+    this.videoAbort = ctrl;
+    // Long videos go straight to a file where the browser allows it (Chrome, Edge), instead of memory.
+    let writable: WritableStream | undefined;
+    const picker = (window as unknown as { showSaveFilePicker?: (o: unknown) => Promise<{ createWritable(): Promise<WritableStream> }> }).showSaveFilePicker;
+    if (picker) {
+      try {
+        const fh = await picker({ suggestedName: filename, types: [{ description: "MP4 video", accept: { "video/mp4": [".mp4"] } }] });
+        writable = await fh.createWritable();
+      } catch (err) {
+        if ((err as Error).name === "AbortError") {
+          this.videoAbort = null;
+          return;
+        }
+      }
+    }
+    const box = h("div", "ks-video-progress");
+    box.setAttribute("role", "status");
+    const row = h("div", "ks-video-progress-row");
+    const label = h("span", "", "Making video…");
+    const cancel = h("button", "wb-button", "Cancel");
+    cancel.addEventListener("click", () => ctrl.abort());
+    row.append(label, cancel);
+    const bar = h("div", "ks-video-bar");
+    const fill = bar.appendChild(h("div"));
+    box.append(h("strong", "", `Video: ${filename}`), bar, row);
+    this.el.append(box);
+    const startedAt = performance.now();
+    try {
+      const r = await exportVideo(
+        space,
+        subPresentation(space.presentation!, scenes),
+        this.el.closest(".wb") as HTMLElement ?? document.body,
+        { size: Number(this.host.pref("videoSize", "1080")) as VideoSize, burnCaptions: this.host.pref<string>("videoBurn", "0") === "1", writable },
+        (pr) => {
+          fill.style.width = `${(pr.done * 100).toFixed(1)}%`;
+          label.textContent = `Scene ${pr.scene + 1} of ${pr.scenes} · ${clock(pr.t)} of ${clock(pr.total)}`;
+        },
+        ctrl.signal,
+      );
+      if (r.blob) {
+        const url = URL.createObjectURL(r.blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.append(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 60000);
+      }
+      const secs = ((performance.now() - startedAt) / 1000).toFixed(0);
+      const size = r.bytes ? `${(r.bytes / 1048576).toFixed(1)} MB, ` : "";
+      this.host.log(`${space.title}: video ${filename}: ${clock(r.ms)}, ${r.width}×${r.height}, ${codecName(r.codec)}, ${size}${r.frames} frames, made in ${secs} s.`);
+      this.host.notify(`Video saved: ${filename} (${clock(r.ms)}, ${size}${codecName(r.codec)}).`, "info");
+    } catch (err) {
+      if ((err as Error).name === "AbortError") this.host.notify("Video cancelled.", "info");
+      else {
+        this.host.log(`${space.title}: video failed: ${(err as Error).stack ?? err}`);
+        this.host.notify(`Couldn't make the video: ${(err as Error).message}`, "error");
+      }
+    } finally {
+      box.remove();
+      this.videoAbort = null;
+    }
   }
 
   stopSpeaking(): void {
@@ -786,7 +869,7 @@ export class StoryboardView {
   private renderNarrationPanel(sec: HTMLElement): void {
     const space = this.host.space;
     const p = space.presentation!;
-    sec.append(h("p", "ks-help", "An AI rewrites the narration as natural speech, keeping your facts and what's on screen. Copy the prompt into any AI chat, then paste its reply below."));
+    sec.append(h("p", "ks-help", "An AI rewrites the narration as natural speech, keeping your facts, and can tighten the on-screen wording to match. Copy the prompt into any AI chat, then paste its reply below."));
     const scope = h("select", "wb-input");
     const sec2 = scopeScenes(space, "section", this.sceneId);
     scope.append(
@@ -814,6 +897,14 @@ export class StoryboardView {
     const row = h("div", "ks-row");
     row.append(tone, length);
     sec.append(field("Tone and length", row));
+    const screenBox = h("input");
+    screenBox.type = "checkbox";
+    screenBox.checked = this.host.pref<string>("narrationScreen", "1") === "1";
+    screenBox.addEventListener("change", () => this.host.setPref("narrationScreen", screenBox.checked ? "1" : "0"));
+    const screenLabel = h("label", "ks-check");
+    screenLabel.title = "The AI may reword headings, paragraphs, bullets and callouts (not questions or the map). The map's text stays the source; Use the map's text puts it back.";
+    screenLabel.append(screenBox, document.createTextNode(" Also reword on-screen text"));
+    sec.append(screenLabel);
     const copy = h("button", "wb-button primary", "Copy prompt…");
     copy.addEventListener("click", () => {
       const scenes = scopeScenes(space, scope.value as NarrationScope, this.sceneId);
@@ -821,7 +912,7 @@ export class StoryboardView {
       this.host.share({
         title: "Copy AI prompt to revise the narration",
         message: `${scenes.length} scene${scenes.length === 1 ? "" : "s"}. Paste it into any AI chat, then paste the JSON it returns into Add narration from AI.`,
-        text: narrationPrompt(space, scenes, { audience: audience.value, tone: tone.value as NarrationTone, length: length.value as NarrationLength }),
+        text: narrationPrompt(space, scenes, { audience: audience.value, tone: tone.value as NarrationTone, length: length.value as NarrationLength, screen: screenBox.checked }),
         filename: `${space.title || "presentation"} - narration prompt.txt`,
       });
     });
@@ -838,7 +929,7 @@ export class StoryboardView {
       // Try on a copy first, so a reply that changes nothing doesn't leave an empty undo step.
       let trial;
       try {
-        trial = mergeNarration(structuredClone(space), area.value);
+        trial = mergeNarration(structuredClone(space), area.value, { screen: screenBox.checked });
       } catch (err) {
         this.host.notify(`Couldn't read the narration: ${(err as Error).message}`, "error");
         return;
@@ -850,12 +941,12 @@ export class StoryboardView {
       this.stopSpeaking();
       this.host.beginEdit();
       this.editing = false;
-      const r = mergeNarration(space, area.value);
+      const r = mergeNarration(space, area.value, { screen: screenBox.checked });
       for (const w of r.warnings) this.host.log(`${space.title}: ${w}`);
-      this.host.log(`${space.title}: narration from AI: ${r.scenes} scene${r.scenes === 1 ? "" : "s"}, ${r.beats} beats${r.restored ? `, ${r.restored} cue${r.restored === 1 ? "" : "s"} restored` : ""}.`);
+      this.host.log(`${space.title}: narration from AI: ${r.scenes} scene${r.scenes === 1 ? "" : "s"}, ${r.beats} beats${r.reworded ? `, ${r.reworded} on-screen element${r.reworded === 1 ? "" : "s"} reworded` : ""}${r.restored ? `, ${r.restored} cue${r.restored === 1 ? "" : "s"} restored` : ""}.`);
       this.host.changed(true);
       this.render();
-      this.host.notify(`New narration for ${r.scenes} scene${r.scenes === 1 ? "" : "s"}.${r.warnings.length ? ` ${r.warnings.length} note${r.warnings.length === 1 ? "" : "s"} in Output.` : ""} Undo to go back.`, "info");
+      this.host.notify(`New narration for ${r.scenes} scene${r.scenes === 1 ? "" : "s"}${r.reworded ? `, ${r.reworded} on-screen element${r.reworded === 1 ? "" : "s"} reworded` : ""}.${r.warnings.length ? ` ${r.warnings.length} note${r.warnings.length === 1 ? "" : "s"} in Output.` : ""} Undo to go back.`, "info");
     });
     paste.append(area, apply);
     sec.append(paste);
@@ -879,6 +970,44 @@ export class StoryboardView {
     btn("Captions", "Subtitles timed to the presentation (WebVTT)", () =>
       this.host.share({ title: "Captions", text: captionsVtt(space), filename: `${name}.vtt`, mimeType: "text/vtt" }));
     sec.append(row);
+    // Video
+    const p = space.presentation!;
+    const vid = h("div", "ks-video-opts");
+    vid.append(h("h4", "ks-subhead", "Video (MP4)"));
+    if (!videoSupported()) {
+      vid.append(h("p", "ks-help", "This browser can't make videos. Try Chrome, Edge or Firefox."));
+      sec.append(vid);
+      return;
+    }
+    const scope = h("select", "wb-input");
+    const sec2 = scopeScenes(space, "section", this.sceneId);
+    scope.append(
+      new Option(`Whole presentation (${p.scenes.length} scenes)`, "all"),
+      new Option(`This section (${sec2.length} scene${sec2.length === 1 ? "" : "s"})`, "section"),
+      new Option("This scene", "scene"),
+    );
+    scope.value = this.host.pref("videoScope", "all");
+    if (!this.sceneId) scope.value = "all";
+    scope.addEventListener("change", () => this.host.setPref("videoScope", scope.value));
+    vid.append(field("Scenes", scope));
+    const size = h("select", "wb-input");
+    size.append(new Option("1080p (1920×1080)", "1080"), new Option("720p (1280×720)", "720"));
+    size.value = this.host.pref("videoSize", "1080");
+    size.addEventListener("change", () => this.host.setPref("videoSize", size.value));
+    vid.append(field("Size", size));
+    const burn = h("input");
+    burn.type = "checkbox";
+    burn.checked = this.host.pref<string>("videoBurn", "0") === "1";
+    burn.addEventListener("change", () => this.host.setPref("videoBurn", burn.checked ? "1" : "0"));
+    const burnLabel = h("label", "ks-check");
+    burnLabel.title = "Draw the captions into the picture. Either way the video has a captions track that players can switch on.";
+    burnLabel.append(burn, document.createTextNode(" Burn in captions"));
+    vid.append(burnLabel);
+    const make = h("button", "wb-button primary", "Make video…");
+    make.title = "Silent for now (the voiceover comes later), with captions; made in this browser, faster than real time";
+    make.addEventListener("click", () => void this.makeVideo(scope.value as NarrationScope));
+    vid.append(make, h("p", "ks-help", "Silent, with a captions track. Uses this theme. Keep this tab open while it's made."));
+    sec.append(vid);
   }
 
   private renderSettingsPanel(sec: HTMLElement): void {

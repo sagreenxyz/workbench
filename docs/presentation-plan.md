@@ -10,7 +10,7 @@ Decisions behind it are in `decisions.md` (2026-12-03). This document holds the 
 2. **Scenes point to content; they don't copy it.** A scene element says "concept i2's notes, part 3", not the text. Editing a concept updates its scenes. A scene can override text for itself only; the original stays the source.
 3. **Changes are flagged, never silently overwritten.** Each scene stores a fingerprint of the content it was built from. If that content changes, the scene shows as *changed*; scenes pointing to deleted content show as *orphaned*. Regenerating updates scenes you haven't edited by hand and leaves edited ones alone (still flagged).
 4. **Cues are attached to the script, not to clock times.** Timestamps are worked out: from an estimated speaking rate while drafting, from the browser's speech when read aloud, and from real audio lengths once a voiceover exists. Changing voice or speed keeps everything in sync.
-5. **The player is a function of time.** It draws "the presentation at time t". Live playback advances t in real time; video export steps t frame by frame. Each scene is drawn as one SVG, so live and video look the same and cues land on exact frames.
+5. **The player is a function of time.** It draws "the presentation at time t". Live playback advances t in real time; video export steps t frame by frame. The player and the video draw scenes with the same stage, so they look the same and cues land on exact frames.
 6. **Beat ids are a contract.** Every beat has a stable id (`<scene id>/<beat id>`). The script export and the future Python voiceover script use these ids.
 
 ## Data format
@@ -151,18 +151,18 @@ The Knowledge Spaces mode where presentations are edited (Alt+S, or **Storyboard
 - **Transitions:** the old scene stays underneath while the new one fades or slides in over the transition's length; a cut switches at once.
 - **Controls:** play/pause (Space or K), previous/next beat (← →, J L), previous/next scene (Shift+← →, Page Up/Down), Home/End, a timeline bar with a mark at every scene (bigger for section openers) that seeks on click and names the scene on hover, the time, the scene's name, read aloud (S) with speed, captions (C, remembered), exit (Esc, or leaving full screen). The controls and pointer hide after a few seconds of playing without the mouse moving.
 - **Challenges** play as in a video: the question, a pause to think, then the answer. Pause the player to think longer.
-- **Rendering:** the player and Storyboard draw scenes with the same stage (`stage.ts`, HTML at 1600×900 scaled to fit). The video export (phase 5) will add an SVG/canvas painter for the same scene states; the timeline and the player's clock don't change for that.
+- **Rendering:** the player and Storyboard draw scenes with the same stage (`stage.ts`, HTML at 1600×900 scaled to fit). The video export snapshots the same stage (see Video).
 
 ## Narration with AI
 
-The draft narration is the notes as written. In Storyboard's side panel (nothing selected in the script), **Narration with AI** rewrites it for speaking:
+The draft narration is the notes as written. In Storyboard's side panel (nothing selected in the script), **Narration with AI** rewrites it for speaking and, if allowed, tightens what's on screen:
 
-1. Choose the scope (this scene, this section, or the whole presentation), the audience, the tone (conversational, warm or formal) and the length (keep, tighten or expand), then **Copy prompt…**. The prompt (`docs/ai-prompt-narration.md`) carries each scene's on-screen text, the concept notes, any question, and the current script with its beat ids and cues.
+1. Choose the scope (this scene, this section, or the whole presentation), the audience, the tone (conversational, warm or formal), the length (keep, tighten or expand) and whether to **also reword on-screen text** (on by default), then **Copy prompt…**. The prompt (`docs/ai-prompt-narration.md`) carries each scene's on-screen text, the concept notes, any question, and the current script with its beat ids and cues.
 2. Paste it into any AI chat, then paste the reply into **Add narration from AI** and choose **Use this narration**.
 
-The AI changes **narration only**: what is said, how it's split into beats, and where cues fall within the words. It may split a beat (new ids), spell out abbreviations, move a cue to a word (`at`), and must not add facts, reveal an answer before its `answer` cue, or change what's on screen. Merging checks the reply before anything changes: unknown scenes are skipped, cues that point at nothing are dropped, word cues are clamped to the beat, a beat that keeps its id keeps its pause, and any reveal or answer cue the reply lost is put back at the end of the scene's last beat. Changed scenes are marked edited, so regeneration won't overwrite them. It's one undo step, and the notes about what was fixed go to Output.
+The AI changes what is said, how it's split into beats, and where cues fall within the words. It may split a beat (new ids), spell out abbreviations and move a cue to a word (`at`). With rewording on, it may also return new wording for headings, paragraphs, bullets, lists and callouts (an `onScreen` list per scene, only the elements it changes); questions, answers and the map stay as they are, and it can't add, remove or reorder elements. It must not add facts or reveal an answer before its `answer` cue. Merging checks the reply before anything changes: unknown scenes are skipped, cues that point at nothing are dropped, word cues are clamped to the beat, a beat that keeps its id keeps its pause, and any reveal or answer cue the reply lost is put back at the end of the scene's last beat. Changed scenes are marked edited, so regeneration won't overwrite them. It's one undo step, and the notes about what was fixed go to Output.
 
-Whether the AI may also reword the on-screen text is open; for now the screen stays tied to the map.
+Reworded text is stored as the element's own `text`, with its `ref` kept, so the map's text stays the source: *Use the map's text* on the element puts it back, changes to the map still flag the scene, and *Rebuild from content* returns the whole scene to the draft. With rewording off, any `onScreen` in a reply is skipped with a note.
 
 ## Exports
 
@@ -193,11 +193,19 @@ Audio files stay beside the map file rather than inside it, so the JSON stays sm
 
 ## Video (in the browser)
 
-The player draws each frame as an SVG (the map is already SVG; text is wrapped with the map's own measuring), turns it into an image, draws it on a canvas and encodes it with the browser's video encoder (WebCodecs), faster than real time; a real-time recording is the fallback where WebCodecs isn't available. Until the voiceover exists, videos are silent with captions (burned in, or as a separate VTT file).
+Storyboard's side panel → Export → **Video (MP4)**, or *Export Presentation Video (MP4)…* in the command palette: choose the scenes (whole presentation, this section or this scene), the size (1080p or 720p) and whether to burn in captions, then **Make video…**. It's made in the browser, much faster than real time (an 8½-minute section took about 9 seconds in testing), with a progress bar and Cancel.
+
+- **Same look as the player.** For each distinct scene state (a scene after each cue), `video.ts` renders the player's stage (`stage.ts`) off screen, copies every element's computed style inline, and draws it as an image (the stage inside an SVG `foreignObject`) at the output size. So the video uses the same layout, fonts and theme as Storyboard and the player, and no second renderer has to be kept in step.
+- **Frames are composited on a canvas:** a reveal, hide or highlight fades in over 350 ms (a cross-fade from the state before), scene transitions fade or slide as in the player, and burned-in captions are drawn at the bottom.
+- **Encoding:** WebCodecs through Mediabunny, into an MP4. H.264 where the browser has it, else VP9, AV1 or VP8. Frames are only as frequent as needed: one per frame during motion, otherwise a still lasts until the next change (at most a second, so seeking stays accurate), which keeps files small (about 10 MB for 8½ minutes at 720p).
+- **Captions:** always included as a WebVTT subtitle track players can switch on; optionally burned in too.
+- **Saving:** where the browser allows it (Chrome, Edge) you pick the file first and the video is written straight to it, so long videos don't have to fit in memory; elsewhere it's built in memory and downloaded.
+- **Silent** until the voiceover (phase 6) supplies audio; timings are the estimates (or the measured ones once a voiceover exists).
+- **Limits:** the browser must support WebCodecs (Chrome, Edge, Firefox; Safari blocks reading back the stage image). The stage is 16:9 for now, so `settings.aspect` doesn't affect videos yet. Keep the tab open while it's being made.
 
 ## Phases
 
-**Status:** phase 1 shipped 2026-12-03 (`src/apps/knowledge-space/presentation.ts`; Design side panel → Presentation). Phase 2 shipped 2026-12-03 (`storyboard.ts`; Storyboard mode). Phase 3 shipped 2026-12-03 (`timeline.ts`, `stage.ts`, `player.ts`; ▶ Play). Phase 4 shipped 2026-12-03 (`narration-ai.ts`, `script-export.ts`, `docs/ai-prompt-narration.md`; Storyboard side panel → Narration with AI, Export). Scenes are drawn as HTML for now; the SVG/canvas painter moves to phase 5, where video needs it.
+**Status:** phase 1 shipped 2026-12-03 (`src/apps/knowledge-space/presentation.ts`; Design side panel → Presentation). Phase 2 shipped 2026-12-03 (`storyboard.ts`; Storyboard mode). Phase 3 shipped 2026-12-03 (`timeline.ts`, `stage.ts`, `player.ts`; ▶ Play). Phase 4 shipped 2026-12-03 (`narration-ai.ts`, `script-export.ts`, `docs/ai-prompt-narration.md`; Storyboard side panel → Narration with AI, Export); the AI may reword on-screen text too since the same day. Phase 5 shipped 2026-12-03 (`video.ts`; Storyboard side panel → Export → Video).
 
 | Phase | Delivers |
 |---|---|
@@ -205,7 +213,7 @@ The player draws each frame as an SVG (the map is already SVG; text is wrapped w
 | 2 | Storyboard mode: scene list, stage preview, script with cue markers, element and cue editing, split and merge |
 | 3 | Time-based player in Present: browser speech, cues, transitions, auto-play from the script |
 | 4 | Narration AI round trip; script export; timeline view with estimated timestamps; captions file |
-| 5 | Video export in the browser (silent, with captions), with an SVG/canvas painter for the stage |
+| 5 | Video export in the browser (silent, with captions), snapshotting the player's stage |
 | 6 | Python voiceover: script export contract, manifest import, real timings, audio mixed into video |
 | Later | Stand-alone HTML export; free-form scenes without the map (open question); images (tied to the image-storage decision) |
 

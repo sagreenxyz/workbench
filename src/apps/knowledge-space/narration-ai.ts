@@ -1,14 +1,20 @@
 /**
  * Narration with AI: a prompt with the chosen scenes (what's on screen, the notes, the current script)
- * and the merge of the AI's reply back into the presentation, by scene and beat id. Only the script
- * changes; reveal and answer cues the reply drops are restored. Rules: docs/ai-prompt-narration.md.
+ * and the merge of the AI's reply back into the presentation, by scene and beat id. The script changes,
+ * and, when allowed, the on-screen wording (stored as element text overrides; refs are kept). Reveal and
+ * answer cues the reply drops are restored. Rules: docs/ai-prompt-narration.md.
  */
 import narrationDoc from "../../../docs/ai-prompt-narration.md?raw";
 import type { CueAction, KsBeat, KsCue, KsScene, KsSpace } from "./model";
 import { elementText, markEdited, refreshCustomHash, sceneTitle } from "./presentation";
 import { extractJson } from "./store";
 
-export const NARRATION_INSTRUCTIONS = /````text\n([\s\S]*?)\n````/.exec(narrationDoc)?.[1] ?? narrationDoc;
+const BLOCKS = [...narrationDoc.matchAll(/````text\n([\s\S]*?)\n````/g)].map((m) => m[1]);
+export const NARRATION_INSTRUCTIONS = BLOCKS[0] ?? narrationDoc;
+/** Added when the AI may reword on-screen text. */
+export const SCREEN_ALLOWED = BLOCKS[1] ?? "";
+/** Added when it may not. */
+export const SCREEN_LOCKED = BLOCKS[2] ?? "";
 
 export type NarrationScope = "scene" | "section" | "all";
 export type NarrationTone = "conversational" | "warm" | "formal";
@@ -18,6 +24,8 @@ export interface NarrationOptions {
   audience?: string;
   tone?: NarrationTone;
   length?: NarrationLength;
+  /** Let the AI reword on-screen text too (default true). */
+  screen?: boolean;
 }
 
 const TONE: Record<NarrationTone, string> = {
@@ -85,12 +93,15 @@ export function narrationPrompt(space: KsSpace, scenes: KsScene[], opts: Narrati
     `- Audience: ${opts.audience?.trim() || "learners new to this topic"}.`,
     `- Tone: ${TONE[opts.tone ?? "conversational"]}.`,
     `- Length: ${LENGTH[opts.length ?? "keep"]}.`,
+    `- On-screen text: ${opts.screen === false ? "leave it as it is" : "you may reword it (see below)"}.`,
   ].join("\n");
   return [
     NARRATION_INSTRUCTIONS.trim(),
     "",
     `## My choices`,
     choices,
+    "",
+    (opts.screen === false ? SCREEN_LOCKED : SCREEN_ALLOWED).trim(),
     "",
     `## The presentation: ${space.title}`,
     space.description ? space.description.trim() : "",
@@ -107,6 +118,8 @@ export interface NarrationReport {
   beats: number;
   /** Reveal and answer cues the reply dropped, put back. */
   restored: number;
+  /** On-screen elements reworded. */
+  reworded: number;
   warnings: string[];
 }
 
@@ -120,13 +133,13 @@ const str = (v: unknown) => (v == null ? "" : String(v).trim());
  * are restored on the beat with the same id (or the same position); a beat that keeps its id keeps its
  * pause unless the reply sets one. Throws if the reply has no usable scenes list.
  */
-export function mergeNarration(space: KsSpace, replyText: string): NarrationReport {
+export function mergeNarration(space: KsSpace, replyText: string, opts: { screen?: boolean } = {}): NarrationReport {
   const p = space.presentation;
   if (!p) throw new Error("this map has no presentation");
   const raw = extractJson(replyText) as Record<string, unknown> | unknown[];
   const list = Array.isArray(raw) ? raw : (raw as Record<string, unknown>)?.scenes;
   if (!Array.isArray(list)) throw new Error('expected an object like { "scenes": [ { "id": …, "script": [ … ] } ] }');
-  const report: NarrationReport = { scenes: 0, beats: 0, restored: 0, warnings: [] };
+  const report: NarrationReport = { scenes: 0, beats: 0, restored: 0, reworded: 0, warnings: [] };
   const mapIds = new Set([...space.items.map((i) => i.id), ...(space.groups ?? []).map((g) => g.id)]);
   for (const entry of list) {
     const x = (entry ?? {}) as Record<string, unknown>;
@@ -136,8 +149,25 @@ export function mergeNarration(space: KsSpace, replyText: string): NarrationRepo
       report.warnings.push(`No scene has the id "${id}"; it was skipped.`);
       continue;
     }
-    if (!Array.isArray(x.script)) {
+    const screen = Array.isArray(x.onScreen) ? (x.onScreen as unknown[]) : null;
+    if (!Array.isArray(x.script) && !screen) {
       report.warnings.push(`Scene "${id}" has no script list; it was skipped.`);
+      continue;
+    }
+    let changed = false;
+    if (screen) {
+      if (opts.screen === false) report.warnings.push(`Scene "${id}": the reply reworded on-screen text, which wasn't allowed; that part was skipped.`);
+      else {
+        const n = rewordScreen(space, scene, screen, report);
+        if (n) changed = true;
+      }
+    }
+    if (!Array.isArray(x.script)) {
+      if (changed) {
+        markEdited(scene);
+        refreshCustomHash(space, scene);
+        report.scenes++;
+      }
       continue;
     }
     const elIds = new Set(scene.elements.map((e) => e.id));
@@ -188,7 +218,12 @@ export function mergeNarration(space: KsSpace, replyText: string): NarrationRepo
       beats.push({ id: bid, text, ...(cues.length ? { cues } : {}), ...(pause ? { pause } : {}) });
     });
     if (!beats.length) {
-      report.warnings.push(`Scene "${id}" had no usable beats; it was left as it was.`);
+      report.warnings.push(`Scene "${id}" had no usable beats; its script was left as it was.`);
+      if (changed) {
+        markEdited(scene);
+        refreshCustomHash(space, scene);
+        report.scenes++;
+      }
       continue;
     }
     // Put back reveal and answer cues the reply dropped.
@@ -209,4 +244,45 @@ export function mergeNarration(space: KsSpace, replyText: string): NarrationRepo
     report.beats += beats.length;
   }
   return report;
+}
+
+/** Apply reworded on-screen text to a scene's elements; returns how many changed. */
+function rewordScreen(space: KsSpace, scene: KsScene, list: unknown[], report: NarrationReport): number {
+  let n = 0;
+  for (const e of list) {
+    const ex = (e ?? {}) as Record<string, unknown>;
+    const eid = str(ex.id);
+    const el = scene.elements.find((x) => x.id === eid);
+    if (!el) {
+      report.warnings.push(`Scene "${scene.id}": no element "${eid}" is on screen; its new text was skipped.`);
+      continue;
+    }
+    if (el.type === "map" || el.type === "challenge") {
+      report.warnings.push(`Scene "${scene.id}": "${eid}" is ${el.type === "map" ? "the map" : "a question"}, which can't be reworded; skipped.`);
+      continue;
+    }
+    let touched = false;
+    if (typeof ex.text === "string") {
+      const text = el.type === "list"
+        ? ex.text.split("\n").map((l) => l.trim()).filter(Boolean).join("\n")
+        : ex.text.replace(/\s+/g, " ").trim();
+      if (!text) report.warnings.push(`Scene "${scene.id}": the new text for "${eid}" was empty; it was skipped.`);
+      else if (text !== elementText(space, el)) {
+        el.text = text;
+        touched = true;
+      }
+    }
+    if (typeof ex.label === "string" && el.type === "callout") {
+      const label = ex.label.trim();
+      if (label && label !== el.label) {
+        el.label = label;
+        touched = true;
+      }
+    }
+    if (touched) {
+      n++;
+      report.reworded++;
+    }
+  }
+  return n;
 }

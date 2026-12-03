@@ -1008,6 +1008,17 @@ export class Designer {
     this.playBtn.hidden = !this.space.presentation?.scenes.length;
   }
 
+  /** Make an MP4 of the whole presentation (Storyboard's side panel offers parts of it). */
+  makeVideo(): void {
+    if (!this.space.presentation?.scenes.length) {
+      this.ctx.shell.notify("This map has no presentation yet. Generate a draft in Storyboard (Alt+S) first.");
+      return;
+    }
+    this.store.flush();
+    if (this.mode !== "storyboard") this.setMode("storyboard");
+    void this.storyboard.makeVideo("all");
+  }
+
   /** Play the presentation's scenes full screen, from a scene or the start. */
   playPresentation(fromSceneId?: string): void {
     if (!this.space.presentation?.scenes.length) {

@@ -68,6 +68,7 @@ src/
       player.ts           the scene player: full-screen playback on the timeline, transitions, read aloud, captions
       narration-ai.ts     narration AI round trip: scope, prompt, checked merge of the reply (no DOM)
       script-export.ts    exports: script markdown, voiceover script JSON, WebVTT captions (no DOM)
+      video.ts            video export: snapshots the stage per scene state, composites frames, encodes MP4 (WebCodecs via Mediabunny)
       sample.ts           sample domain shown on first run
       library.ts          Library (downloads files on demand) and local folders
       library-index.ts    index entry for a map file (no browser APIs; also used by vite.config.ts)
@@ -127,5 +128,6 @@ See `src/shell/types.ts` for the full, commented contract.
 ## Build and deploy
 
 - `npm run dev` runs a local dev server. `npm run build` typechecks and builds into `dist/`.
+- Runtime dependencies: CodeMirror 6 (text editor) and Mediabunny (MP4 muxing for the video export), both bundled.
 - The build is a self-contained `dist/index.html` (`vite-plugin-singlefile`, `base: "./"`) plus the Library's map files under `dist/library/`, which the app downloads on demand.
 - `.github/workflows/deploy.yml` builds and deploys to GitHub Pages on every push to `main`.

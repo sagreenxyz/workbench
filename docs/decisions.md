@@ -2,6 +2,15 @@
 
 Newest first. Each entry records what we chose, the alternatives, and why.
 
+## 2026-12-03 · Videos snapshot the player's stage; the AI may reword on-screen text
+**Chose:** presentation phase 5, video export in the browser (`video.ts`; Storyboard side panel → Export → Video, and the command palette). Details in `docs/presentation-plan.md` (Video).
+- **Snapshot the stage instead of a second renderer.** Each distinct scene state is rendered by the same `stage.ts` the player and Storyboard use, its computed styles are inlined, and it's drawn to a canvas through an SVG `foreignObject`. Fades, transitions and burned-in captions are composited on the canvas. This replaces the plan's SVG/canvas painter: a separate painter would have had to reproduce the map, text wrapping and theme exactly and be kept in step forever; snapshotting gets identical output for free. The cost is that Safari can't read the image back (it treats `foreignObject` images as cross-origin), so videos need Chrome, Edge or Firefox.
+- **Mediabunny** (MPL-2.0, about 230 KB in the bundle) muxes the MP4, including a WebVTT captions track, and writes straight to a picked file where the File System Access API exists. WebCodecs does the encoding: H.264 first, then VP9, AV1, VP8.
+- **Variable frame rate.** Stills last until the next change (at most one second); only fades and transitions get every frame. An 8½-minute section came out at about 10 MB (720p) in about 9 seconds.
+- **No real-time recording fallback** (MediaRecorder): every browser that can read the stage image back also has WebCodecs, so it would never be used.
+**Also, revising phase 4:** the narration AI may reword on-screen text (headings, paragraphs, bullets, lists, callouts; not questions or the map), on by default with a toggle. Reworded text is stored as the element's own `text` with its `ref` kept, so the map stays the source of truth: changes to the map still flag the scene, *Use the map's text* restores an element, and *Rebuild from content* restores the scene. The designer asked for it; the earlier narration-only rule was a default while that was open.
+**Alternatives:** recording the player in real time (slow, imprecise, and can't capture browser speech); a hand-written canvas painter (see above); a server-side renderer (no server).
+
 ## 2026-12-03 · Narration with AI changes narration only; exports use the timeline
 **Chose:** presentation phase 4. Storyboard's side panel copies a narration prompt (`docs/ai-prompt-narration.md`) for a scene, a section or the whole presentation, and merges the AI's reply back. It also exports the script (`.md`), the voiceover script (`voiceover.json`) and captions (`.vtt`). Details in `docs/presentation-plan.md`.
 - **Narration only.** The AI rewrites what is said, how it's split into beats and where cues fall, but not the on-screen elements, which stay tied to the map. Letting it reword the screen is an open question; keeping it out means the map stays the single source of what's shown.

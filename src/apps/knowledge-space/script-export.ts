@@ -3,7 +3,7 @@
  * script (JSON, the contract with the future Python voiceover tool), and captions (WebVTT). Timings
  * come from the timeline: estimates unless measured lengths are given. No browser APIs here.
  */
-import type { KsSpace } from "./model";
+import type { KsPresentation, KsSpace } from "./model";
 import { DEFAULT_WPM, elementText, sceneTitle } from "./presentation";
 import { buildTimeline, clock, type Timeline } from "./timeline";
 
@@ -85,24 +85,42 @@ export function captionBlocks(text: string, width = 42): string[] {
   return blocks;
 }
 
-/** WebVTT captions: each beat's narration while it's spoken, in blocks of up to two lines. */
-export function captionsVtt(space: KsSpace, measured?: ReadonlyMap<string, number>, tl?: Timeline): string {
-  const p = space.presentation!;
-  const timeline = tl ?? buildTimeline(p, measured);
-  const out = ["WEBVTT", "", `NOTE ${space.title.replace(/-->/g, "→")} (timings estimated unless measured)`, ""];
-  let n = 0;
+export interface CaptionCue {
+  start: number;
+  end: number;
+  text: string;
+}
+
+/** Caption cues: each beat's narration while it's spoken, in blocks of up to two lines, timed proportionally. */
+export function captionCues(p: KsPresentation, tl: Timeline): CaptionCue[] {
+  const out: CaptionCue[] = [];
   p.scenes.forEach((s, i) => {
     s.script.forEach((b, j) => {
-      const tb = timeline.scenes[i].beats[j];
+      const tb = tl.scenes[i]?.beats[j];
+      if (!tb) return;
       const blocks = captionBlocks(b.text);
       const total = blocks.reduce((k, x) => k + x.length, 0) || 1;
       let t = tb.start;
       for (const block of blocks) {
         const len = ((tb.speechEnd - tb.start) * block.length) / total;
-        out.push(String(++n), `${vttTime(t)} --> ${vttTime(t + len)}`, block.replace(/-->/g, "→"), "");
+        out.push({ start: t, end: t + len, text: block });
         t += len;
       }
     });
   });
+  return out;
+}
+
+/** WebVTT from caption cues. `note` adds a NOTE block after the header. */
+export function vttFromCues(cues: CaptionCue[], note?: string): string {
+  const out = ["WEBVTT", ""];
+  if (note) out.push(`NOTE ${note.replace(/-->/g, "→")}`, "");
+  cues.forEach((c, n) => out.push(String(n + 1), `${vttTime(c.start)} --> ${vttTime(c.end)}`, c.text.replace(/-->/g, "→"), ""));
   return out.join("\n");
+}
+
+/** WebVTT captions: each beat's narration while it's spoken, in blocks of up to two lines. */
+export function captionsVtt(space: KsSpace, measured?: ReadonlyMap<string, number>, tl?: Timeline): string {
+  const p = space.presentation!;
+  return vttFromCues(captionCues(p, tl ?? buildTimeline(p, measured)), `${space.title} (timings estimated unless measured)`);
 }

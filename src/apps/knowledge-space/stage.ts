@@ -1,7 +1,7 @@
 /**
  * Draws one scene at a given state on a 1600×900 stage (scaled to fit by the caller with fitStage).
  * Shared by Storyboard's preview and the scene player, so both look the same. HTML for now; the video
- * export (phase 5) adds a painter for the same input. See docs/presentation-plan.md.
+ * export (video.ts) snapshots this same stage, so videos look the same too. See docs/presentation-plan.md.
  */
 import { GraphCanvas } from "./canvas";
 import { isDigression, orderedGroups } from "./model";
@@ -30,6 +30,7 @@ export class SceneStage {
   private mapKey = "";
   private lastScene = "";
   private lastVisible = new Set<string>();
+  private pendingFit = false;
 
   constructor() {
     this.canvas.setSlideArrangement(true);
@@ -148,7 +149,15 @@ export class SceneStage {
     this.canvas.setFocus(null);
     this.canvas.setData(space, { highlight: hl });
     // Refit after layout: the canvas keeps its size between scenes, so it won't refit by itself.
-    requestAnimationFrame(() => this.canvas.fit(1.4));
+    this.pendingFit = true;
+    requestAnimationFrame(() => this.settle());
+  }
+
+  /** Do any pending map fit now (the video painter can't wait for an animation frame). */
+  settle(): void {
+    if (!this.pendingFit) return;
+    this.pendingFit = false;
+    this.canvas.fit(1.4);
   }
 }
 
