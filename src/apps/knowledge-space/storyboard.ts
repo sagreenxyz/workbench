@@ -4,9 +4,9 @@
  * the selected scene's properties and elements (renderPanel). Data rules live in presentation.ts.
  */
 import { icons, iconEl } from "../../shell/icons";
-import { GraphCanvas } from "./canvas";
-import { isDigression, orderedGroups } from "./model";
+import { orderedGroups } from "./model";
 import type { CueAction, ElementType, KsBeat, KsCue, KsElement, KsScene, KsSpace, SceneLayout, TransitionType } from "./model";
+import { fitStage, SceneStage } from "./stage";
 import {
   addCustomScene, beatMs, DEFAULT_TRANSITION, DEFAULT_WPM, deleteScene, elementText, formatDuration, markEdited, mergeWithNext,
   moveScene, rebuildScene, refreshCustomHash, resolveRef, sceneNotes, sceneStateAt, sceneStatuses, sceneTitle, splitScene,
@@ -30,6 +30,8 @@ export interface StoryboardHost {
   selectionChanged(): void;
   notify(message: string, kind?: "info" | "error"): void;
   generate(): void;
+  /** Play the presentation full screen from a scene. */
+  play(sceneId: string): void;
   /** The side panel (right pane): whether it shows, and show or hide it. */
   sidePanelVisible(): boolean;
   setSidePanelVisible(visible: boolean): void;
@@ -38,7 +40,6 @@ export interface StoryboardHost {
   setPref(key: string, value: unknown): void;
 }
 
-const STAGE_W = 1600, STAGE_H = 900;
 const CUE_LABELS: Record<CueAction, string> = { reveal: "Show", hide: "Hide", highlight: "Highlight", focus: "Frame map on", answer: "Show answer" };
 const TYPE_LABELS: Record<ElementType, string> = { heading: "Heading", text: "Paragraph", bullet: "Bullet", list: "List", callout: "Callout", challenge: "Question", map: "Map" };
 
@@ -50,7 +51,7 @@ export class StoryboardView {
   private stage: HTMLDivElement;
   private beatBar: HTMLDivElement;
   private script: HTMLDivElement;
-  private canvas = new GraphCanvas({ editable: false, autoFit: true });
+  private sceneStage = new SceneStage();
   private narrator = new Narrator();
   sceneId: string | null = null;
   beat = 0;
@@ -59,7 +60,6 @@ export class StoryboardView {
   private playing = false;
 
   constructor(private host: StoryboardHost) {
-    this.canvas.setSlideArrangement(true);
     this.el = h("div", "ks-story");
     const side = h("div", "ks-story-side");
     const bar = h("div", "ks-story-bar");
@@ -94,7 +94,7 @@ export class StoryboardView {
 
     this.main = h("div", "ks-story-main");
     this.stageWrap = h("div", "ks-stage-wrap");
-    this.stage = h("div", "ks-stage");
+    this.stage = this.sceneStage.el;
     this.stageWrap.append(this.stage);
     new ResizeObserver(() => this.scaleStage()).observe(this.stageWrap);
     this.beatBar = h("div", "ks-beat-bar");
@@ -237,121 +237,15 @@ export class StoryboardView {
   // ------------------------------------------------------------ stage
 
   private scaleStage(): void {
-    const W = this.stageWrap.clientWidth, H = this.stageWrap.clientHeight;
-    if (!W || !H) return;
-    const k = Math.min(W / STAGE_W, H / STAGE_H);
-    this.stage.style.transform = `translate(${(W - STAGE_W * k) / 2}px, ${(H - STAGE_H * k) / 2}px) scale(${k})`;
+    fitStage(this.stageWrap, this.stage);
   }
 
   /** The scene as it looks during the selected beat. */
   renderStage(): void {
     const s = this.scene();
     if (!s) return;
-    const space = this.host.space;
-    const st = sceneStateAt(s, this.beat);
-    const layout: SceneLayout = s.layout ?? "map-right";
-    this.stage.className = `ks-stage ks-stage-${layout}`;
-    this.stage.replaceChildren();
-    const text = h("div", "ks-stage-text");
-    let ul: HTMLUListElement | null = null;
-    const vis = (e: KsElement, node: HTMLElement) => {
-      if (!st.visible.has(e.id)) {
-        if (!this.showHidden) return null;
-        node.classList.add("ks-stage-ghost");
-      }
-      node.dataset.el = e.id;
-      return node;
-    };
-    if (s.kind === "concept" && s.source.items?.[0]) {
-      const it = space.items.find((i) => i.id === s.source.items![0]);
-      if (it && isDigression(it)) text.append(h("p", "ks-stage-kicker", "Optional side note"));
-    }
-    for (const e of s.elements) {
-      if (e.type !== "bullet") ul = null;
-      const t = elementText(space, e);
-      if (e.type === "map") continue;
-      if (e.type === "heading") {
-        const n = vis(e, h("h2", "ks-stage-h", t));
-        if (n) text.append(n);
-      } else if (e.type === "text") {
-        const n = vis(e, h("p", "ks-stage-p", t));
-        if (n) text.append(n);
-      } else if (e.type === "bullet") {
-        const li = vis(e, h("li", "", t));
-        if (!li) continue;
-        ul ??= text.appendChild(h("ul", "ks-stage-ul"));
-        ul.append(li);
-      } else if (e.type === "list") {
-        const box = h("ul", "ks-stage-list");
-        for (const line of t.split("\n").filter((x) => x.trim())) box.append(h("li", "", line));
-        const n = vis(e, box);
-        if (n) text.append(n);
-      } else if (e.type === "callout") {
-        const box = h("div", "ks-stage-callout");
-        if (e.label) box.append(h("span", "ks-stage-callout-label", e.label));
-        box.append(h("p", "", t));
-        const n = vis(e, box);
-        if (n) text.append(n);
-      } else if (e.type === "challenge") {
-        const n = vis(e, this.challengeBox(e, st.answered.has(e.id)));
-        if (n) text.append(n);
-      }
-    }
-    const mapEl = s.elements.find((e) => e.type === "map");
-    if (layout !== "map-full") this.stage.append(text);
-    if (mapEl && layout !== "text" && (st.visible.has(mapEl.id) || this.showHidden)) {
-      const box = h("div", "ks-stage-map" + (st.visible.has(mapEl.id) ? "" : " ks-stage-ghost"));
-      this.drawMap(st.focus, st.highlight);
-      box.append(this.canvas.el);
-      this.stage.append(box);
-      // Refit after layout: the canvas keeps its size between scenes, so it won't refit by itself.
-      requestAnimationFrame(() => this.canvas.fit(1.4));
-      if (layout === "map-full") {
-        const over = h("div", "ks-stage-overlay");
-        over.append(...text.childNodes);
-        this.stage.append(over);
-      }
-    }
+    this.sceneStage.render(this.host.space, s, sceneStateAt(s, this.beat), { showHidden: this.showHidden });
     this.scaleStage();
-  }
-
-  private challengeBox(e: KsElement, answered: boolean): HTMLElement {
-    const box = h("div", "ks-stage-challenge");
-    const key = e.ref?.replace(/^challenge:/, "") ?? "";
-    const [itemId, chId] = key.split("/");
-    const c = this.host.space.items.find((i) => i.id === itemId)?.challenges?.find((x) => x.id === chId);
-    if (!c) {
-      box.append(h("p", "", e.text ?? "(question not found)"));
-      return box;
-    }
-    if (c.scenario) box.append(h("p", "ks-stage-scenario", c.scenario));
-    box.append(h("p", "ks-stage-q", c.prompt));
-    if (c.type === "sata") box.append(h("p", "ks-stage-hint", "Select all that apply."));
-    const opts = c.options ?? [];
-    if (opts.length) {
-      const ol = h("ol", "ks-stage-opts");
-      opts.forEach((o, i) => {
-        const li = h("li", answered && o.correct ? "is-correct" : "");
-        li.append(h("span", "ks-challenge-letter", "ABCDEFGHIJ"[i] ?? String(i + 1)), h("span", "", o.text));
-        ol.append(li);
-      });
-      box.append(ol);
-    }
-    if (answered && (c.type === "case" || c.type === "recall") && c.answer) box.append(h("p", "ks-stage-answer", c.answer));
-    if (answered && c.explanation) box.append(h("p", "ks-stage-expl", c.explanation));
-    return box;
-  }
-
-  /** The map with the focused concepts' (or sections') sections open and the rest folded, as in Present. */
-  private drawMap(focus: string[], highlight: string[]): void {
-    const space = this.host.space;
-    const groupOf = (id: string) => space.items.find((i) => i.id === id)?.group ?? (space.groups?.some((g) => g.id === id) ? id : undefined);
-    const open = new Set(focus.map(groupOf).filter((g): g is string => !!g));
-    const all = orderedGroups(space).map((g) => g.id);
-    this.canvas.setFold(all.filter((g) => !open.has(g)));
-    this.canvas.setFocus(null);
-    const items = highlight.filter((id) => space.items.some((i) => i.id === id));
-    this.canvas.setData(space, { highlight: { current: items[0] ?? null, ready: new Set(items) } });
   }
 
   // ------------------------------------------------------------ beat bar and script
@@ -379,6 +273,13 @@ export class StoryboardView {
       play.addEventListener("click", () => (this.playing ? this.stopSpeaking() : this.playFrom(this.beat)));
       this.beatBar.append(play);
     }
+    const fromHere = h("button", "ks-tool", "▶ Play from here");
+    fromHere.title = "Play the presentation full screen from this scene (Shift+F5 plays from the start)";
+    fromHere.addEventListener("click", () => {
+      this.stopSpeaking();
+      this.host.play(s.id);
+    });
+    this.beatBar.append(fromHere);
     const ghost = h("label", "ks-check");
     const cb = h("input");
     cb.type = "checkbox";

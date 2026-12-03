@@ -2,6 +2,15 @@
 
 Newest first. Each entry records what we chose, the alternatives, and why.
 
+## 2026-12-03 · The scene player plays presentations on a timeline
+**Chose:** presentation phase 3. **▶ Play** (toolbar, Shift+F5, or *Play from here* in Storyboard) plays a map's scenes full screen; it's the production presentation, and Present (F5) stays the designer's slide preview. Details in `docs/presentation-plan.md` (Playing).
+- **Timeline first.** `timeline.ts` (no browser APIs) computes scene, beat and cue times from the estimated speaking rate, replaced beat by beat by measured lengths; the player draws the presentation at time *t*, so seeking, skipping and playing are all the same operation. Word cues are placed proportionally through their beat.
+- **Read aloud drives the clock** by holding at the end of each beat until the browser finishes speaking, then recording the real length. Browser speech gives no reliable per-word timing across browsers, so this is the most accurate clock available until the voiceover manifest (phase 6) supplies exact lengths through the same `measured` map.
+- **Challenges play as in a video** (question, pause, answer), the same in live playback and the future video; the interactive version remains in Present and Practice.
+- **One stage for Storyboard and the player** (`stage.ts`). It stays HTML for now: the plan's SVG painter is moved to phase 5, where video needs it, because the timeline and player don't depend on how a frame is painted. This revises the 2026-12-03 decision that phase 3 would build the SVG renderer.
+**Bug fixed:** Storyboard's stage used the class `ks-stage`, which Present already uses for its slide area, so since phase 2 Present's slides were mis-sized and its footer (read aloud, auto-play, view toggles) was pushed off screen. The scene stage is now `ks-scene-stage`, and the "text only" layout class no longer collides with the text column (`ks-scene-layout-*`). A test now checks that Present's footer is visible.
+**Alternatives:** advancing beat by beat without a timeline (simpler, but scrubbing, total length, captions files and video all need times); interactive challenges inside the player (they'd stop a video; kept to Present and Practice).
+
 ## 2026-12-03 · Storyboard mode edits the presentation
 **Chose:** a **Storyboard** mode in Knowledge Spaces (Alt+S) for presentation phase 2: a scene list, a stage preview at the selected beat, the script with cue chips, and the scene's properties and elements in the side panel. Details in `docs/presentation-plan.md`.
 - **Split and merge stay rebuildable where they can.** Splitting an unedited concept scene between notes parts, or merging two unedited concept scenes, records the parts or concepts in `source` and rebuilds from content, so the scenes keep following the notes and aren't marked edited. Everything else is split or combined as it is and marked edited. Mixed merges become `custom` scenes that remember what they cover (`source.covers`).

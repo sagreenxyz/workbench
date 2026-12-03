@@ -36,6 +36,7 @@ import { MatrixView, type MatrixLevel } from "./matrix-view";
 import { GlossaryView } from "./glossary-view";
 import { PracticeView } from "./practice";
 import { StoryboardView } from "./storyboard";
+import { ScenePlayer } from "./player";
 import { nodeSize } from "./measure";
 import { entryIssues, glossaryAIPrompt, glossaryBuildPrompt, glossaryUsage, GlossaryMatcher, mergeGlossary, parseGlossaryText, suggestTerms } from "./glossary";
 import { challengeBuildPrompt, challengeIssues, CHALLENGE_TYPES, convertChallenge, itemsWithoutChallenges, mergeChallenges, newChallenge, renderChallenge, typeLabel } from "./challenges";
@@ -73,6 +74,8 @@ export class Designer {
   private undoBtn!: HTMLButtonElement;
   private redoBtn!: HTMLButtonElement;
   private presenter: Presenter | null = null;
+  private player: ScenePlayer | null = null;
+  private playBtn: HTMLButtonElement;
   private dirBtn!: HTMLButtonElement;
   private matrix: MatrixView;
   private glossary: GlossaryView;
@@ -135,7 +138,12 @@ export class Designer {
 
     const present = this.toolButton("Present", icons.presentation, () => this.present());
     present.classList.add("primary");
-    toolbar.append(left, present);
+    present.title = "Preview the presentation design as slides (F5)";
+    this.playBtn = this.toolButton("▶ Play", null, () => this.playPresentation());
+    this.playBtn.title = "Play the presentation's scenes with narration and cues (Shift+F5)";
+    const right = h("div", "ks-toolbar-group");
+    right.append(this.playBtn, present);
+    toolbar.append(left, right);
 
     const body = h("div", "ks-body");
     this.canvas = new GraphCanvas({
@@ -209,11 +217,13 @@ export class Designer {
       beginEdit: () => this.snapshot(),
       changed: (panel) => {
         this.store.save(this.space);
+        this.updatePlayButton();
         if (panel) this.renderInspector();
       },
       selectionChanged: () => this.renderInspector(),
       notify: (m, k) => this.ctx.shell.notify(m, k),
       generate: () => this.generatePresentation(),
+      play: (id) => this.playPresentation(id),
       sidePanelVisible: () => this.inspectorShown,
       // Through the shell's command, so its layout button stays in step.
       setSidePanelVisible: (v) => {
@@ -379,6 +389,7 @@ export class Designer {
   }
 
   private refresh(inspector = true): void {
+    this.updatePlayButton();
     this.saveProgress();
     const highlight =
       this.mode === "explore" || this.mode === "practice"
@@ -991,6 +1002,25 @@ export class Designer {
     this.presenter.start();
   }
 
+  private updatePlayButton(): void {
+    this.playBtn.hidden = !this.space.presentation?.scenes.length;
+  }
+
+  /** Play the presentation's scenes full screen, from a scene or the start. */
+  playPresentation(fromSceneId?: string): void {
+    if (!this.space.presentation?.scenes.length) {
+      this.ctx.shell.notify("This map has no presentation yet. Generate a draft in Storyboard (Alt+S) first.");
+      return;
+    }
+    this.storyboard.stopSpeaking();
+    this.store.flush();
+    this.player = new ScenePlayer(this.host, this.space, () => (this.player = null), {
+      get: (key, fallback) => this.ctx.storage.get(key, fallback),
+      set: (key, value) => this.ctx.storage.set(key, value),
+    }, fromSceneId);
+    this.player.start();
+  }
+
   // ------------------------------------------------------------ inspector
 
   private renderInspector(): void {
@@ -1559,6 +1589,7 @@ export class Designer {
       : [report.added && `${report.added} added`, report.rebuilt && `${report.rebuilt} rebuilt`, report.keptEdited && `${report.keptEdited} edited by hand left as they are`, report.orphaned && `${report.orphaned} orphaned`].filter(Boolean);
     this.ctx.shell.notify(`${first ? "Presentation draft" : "Presentation updated"}: ${bits.join(", ")}.`, "info");
     if (this.mode === "storyboard") this.storyboard.render();
+    this.updatePlayButton();
     this.ctx.shell.log(`${s.title}: presentation ${first ? "generated" : "updated"} (${presentation.scenes.length} scenes; added ${report.added}, rebuilt ${report.rebuilt}, unchanged ${report.unchanged}, edited kept ${report.keptEdited}, orphaned ${report.orphaned}).`);
     this.renderInspector();
   }
@@ -1578,6 +1609,7 @@ export class Designer {
     this.snapshot();
     delete s.presentation;
     this.store.save(s, { notify: true });
+    this.updatePlayButton();
     if (this.mode === "storyboard") this.storyboard.render();
     this.renderInspector();
   }

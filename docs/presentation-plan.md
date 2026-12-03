@@ -140,6 +140,19 @@ The Knowledge Spaces mode where presentations are edited (Alt+S, or **Storyboard
 - **Side panel:** the scene's kind, what it covers, status and notes, *Rebuild from content*, layout, transition; its elements (text from the map or own wording with *Use the map's text*, callout label, starts hidden, move, delete, add); presentation settings (speaking rate, default transition, aspect).
 - Every change is undoable; a typing session in one field is one undo step.
 
+## Playing (the scene player)
+
+**▶ Play** in the Knowledge Spaces toolbar (shown once a map has a presentation), Shift+F5, or *Play from here* in Storyboard plays the scenes full screen. It's the production presentation; Present (F5) stays the designer's slide preview.
+
+- **A function of time.** `timeline.ts` works out when every scene, beat and cue happens; the player draws the presentation at time *t* (`stateAtTime`). Scrubbing, skipping and playing all just move *t*.
+- **Silent:** *t* runs in real time over the estimated timings, with captions of each beat.
+- **Read aloud:** each beat is spoken from its start with the browser's voice (the speed and voice chosen in Present). The clock holds at the end of a beat until speaking has finished, and the measured length replaces the estimate for the rest of the session, so later timings move to match. Changing the speed clears the measurements.
+- **Cues** fire at their times: at the start of a beat, at its end (when speaking ends), or at a word, placed proportionally through the beat. Newly shown elements fade in; the map recolours on a highlight and re-arranges only when its focus changes.
+- **Transitions:** the old scene stays underneath while the new one fades or slides in over the transition's length; a cut switches at once.
+- **Controls:** play/pause (Space or K), previous/next beat (← →, J L), previous/next scene (Shift+← →, Page Up/Down), Home/End, a timeline bar with a mark at every scene (bigger for section openers) that seeks on click and names the scene on hover, the time, the scene's name, read aloud (S) with speed, captions (C, remembered), exit (Esc, or leaving full screen). The controls and pointer hide after a few seconds of playing without the mouse moving.
+- **Challenges** play as in a video: the question, a pause to think, then the answer. Pause the player to think longer.
+- **Rendering:** the player and Storyboard draw scenes with the same stage (`stage.ts`, HTML at 1600×900 scaled to fit). The video export (phase 5) will add an SVG/canvas painter for the same scene states; the timeline and the player's clock don't change for that.
+
 ## Voiceover (later)
 
 Narration starts as the browser's text to speech, which can't be recorded into a file. Later a Python script will make the voiceover:
@@ -159,7 +172,7 @@ The player draws each frame as an SVG (the map is already SVG; text is wrapped w
 
 ## Phases
 
-**Status:** phase 1 shipped 2026-12-03 (`src/apps/knowledge-space/presentation.ts`; Design side panel → Presentation). Phase 2 shipped 2026-12-03 (`storyboard.ts`; Storyboard mode). The stage is an HTML preview for now; the SVG renderer that live playback and video share comes with phase 3.
+**Status:** phase 1 shipped 2026-12-03 (`src/apps/knowledge-space/presentation.ts`; Design side panel → Presentation). Phase 2 shipped 2026-12-03 (`storyboard.ts`; Storyboard mode). Phase 3 shipped 2026-12-03 (`timeline.ts`, `stage.ts`, `player.ts`; ▶ Play). Scenes are drawn as HTML for now; the SVG/canvas painter moves to phase 5, where video needs it.
 
 | Phase | Delivers |
 |---|---|
@@ -167,7 +180,7 @@ The player draws each frame as an SVG (the map is already SVG; text is wrapped w
 | 2 | Storyboard mode: scene list, stage preview, script with cue markers, element and cue editing, split and merge |
 | 3 | Time-based player in Present: browser speech, cues, transitions, auto-play from the script |
 | 4 | Narration AI round trip; script export; timeline view with estimated timestamps; captions file |
-| 5 | Video export in the browser (silent, with captions) |
+| 5 | Video export in the browser (silent, with captions), with an SVG/canvas painter for the stage |
 | 6 | Python voiceover: script export contract, manifest import, real timings, audio mixed into video |
 | Later | Stand-alone HTML export; free-form scenes without the map (open question); images (tied to the image-storage decision) |
 
