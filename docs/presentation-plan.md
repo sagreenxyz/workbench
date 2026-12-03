@@ -114,7 +114,7 @@ The narration is the notes as written, made speakable (bullets become sentences,
 - adds scenes for new concepts, sections and challenges in their place in the sequence;
 - keeps scenes whose content was deleted, flagged as orphaned, until you delete them.
 
-**AI round trip.** A "Copy prompt to write narration" command sends the scenes, elements and beats with their ids; the reply is JSON with revised beats and cues, merged by id with a report of anything skipped. This matches how challenges and the glossary work.
+**AI round trip.** An AI can rewrite the draft narration for speaking; see Narration with AI below.
 
 ## Split and merge (scene size)
 
