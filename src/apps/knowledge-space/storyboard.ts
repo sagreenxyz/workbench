@@ -7,7 +7,7 @@ import { icons, iconEl } from "../../shell/icons";
 import { orderedGroups } from "./model";
 import type { CueAction, ElementType, KsBeat, KsCue, KsElement, KsScene, KsSpace, SceneLayout, TransitionType } from "./model";
 import { fitStage, SceneStage } from "./stage";
-import { mergeNarration, narrationPrompt, scopeScenes, type NarrationLength, type NarrationScope, type NarrationTone } from "./narration-ai";
+import { mergeNarration, narrationPrompt, scopeScenes, type NarrationLength, type NarrationScope, type NarrationTarget, type NarrationTone } from "./narration-ai";
 import { captionsVtt, scriptMarkdown, voiceoverScript } from "./script-export";
 import { buildTimeline, clock } from "./timeline";
 import { deleteAudio, putAudio, RecordedVoice, usableAudio } from "./audio-store";
@@ -949,7 +949,7 @@ export class StoryboardView {
   private renderNarrationPanel(sec: HTMLElement): void {
     const space = this.host.space;
     const p = space.presentation!;
-    sec.append(h("p", "ks-help", "An AI rewrites the narration as natural speech, keeping your facts, and can tighten the on-screen wording to match. Copy the prompt into any AI chat, then paste its reply below."));
+    sec.append(h("p", "ks-help", "The draft shows the notes on screen and reads the same words aloud. An AI separates them: short key points on the slide, a fuller spoken explanation in the narration, with your facts kept. Copy the prompt into any AI chat, then paste its reply below."));
     const scope = h("select", "wb-input");
     const sec2 = scopeScenes(space, "section", this.sceneId);
     scope.append(
@@ -977,14 +977,17 @@ export class StoryboardView {
     const row = h("div", "ks-row");
     row.append(tone, length);
     sec.append(field("Tone and length", row));
-    const screenBox = h("input");
-    screenBox.type = "checkbox";
-    screenBox.checked = this.host.pref<string>("narrationScreen", "1") === "1";
-    screenBox.addEventListener("change", () => this.host.setPref("narrationScreen", screenBox.checked ? "1" : "0"));
-    const screenLabel = h("label", "ks-check");
-    screenLabel.title = "The AI may reword headings, paragraphs, bullets and callouts (not questions or the map). The map's text stays the source; Use the map's text puts it back.";
-    screenLabel.append(screenBox, document.createTextNode(" Also reword on-screen text"));
-    sec.append(screenLabel);
+    const what = h("select", "wb-input");
+    what.append(
+      new Option("Slides and narration", "both"),
+      new Option("Slide text only (keep the narration)", "screen"),
+      new Option("Narration only (keep the slides)", "narration"),
+    );
+    what.title = "Slides and narration: the AI rewrites both, slides as short key points and the voice as fuller explanation. Slide text only: cuts the slides down and leaves what's said alone. Narration only: leaves the slides alone.";
+    what.value = this.host.pref<string>("narrationTarget", this.host.pref<string>("narrationScreen", "1") === "0" ? "narration" : "both");
+    what.addEventListener("change", () => this.host.setPref("narrationTarget", what.value));
+    const target = () => what.value as NarrationTarget;
+    sec.append(field("Change", what));
     const copy = h("button", "wb-button primary", "Copy prompt…");
     copy.addEventListener("click", () => {
       const scenes = scopeScenes(space, scope.value as NarrationScope, this.sceneId);
@@ -992,7 +995,7 @@ export class StoryboardView {
       this.host.share({
         title: "Copy AI prompt to revise the narration",
         message: `${scenes.length} scene${scenes.length === 1 ? "" : "s"}. Paste it into any AI chat, then paste the JSON it returns into Add narration from AI.`,
-        text: narrationPrompt(space, scenes, { audience: audience.value, tone: tone.value as NarrationTone, length: length.value as NarrationLength, screen: screenBox.checked }),
+        text: narrationPrompt(space, scenes, { audience: audience.value, tone: tone.value as NarrationTone, length: length.value as NarrationLength, target: target() }),
         filename: `${space.title || "presentation"} - narration prompt.txt`,
       });
     });
@@ -1009,7 +1012,7 @@ export class StoryboardView {
       // Try on a copy first, so a reply that changes nothing doesn't leave an empty undo step.
       let trial;
       try {
-        trial = mergeNarration(structuredClone(space), area.value, { screen: screenBox.checked });
+        trial = mergeNarration(structuredClone(space), area.value, { target: target() });
       } catch (err) {
         this.host.notify(`Couldn't read the narration: ${(err as Error).message}`, "error");
         return;
@@ -1021,7 +1024,7 @@ export class StoryboardView {
       this.stopSpeaking();
       this.host.beginEdit();
       this.editing = false;
-      const r = mergeNarration(space, area.value, { screen: screenBox.checked });
+      const r = mergeNarration(space, area.value, { target: target() });
       for (const w of r.warnings) this.host.log(`${space.title}: ${w}`);
       this.host.log(`${space.title}: narration from AI: ${r.scenes} scene${r.scenes === 1 ? "" : "s"}, ${r.beats} beats${r.reworded ? `, ${r.reworded} on-screen element${r.reworded === 1 ? "" : "s"} reworded` : ""}${r.restored ? `, ${r.restored} cue${r.restored === 1 ? "" : "s"} restored` : ""}.`);
       this.host.changed(true);

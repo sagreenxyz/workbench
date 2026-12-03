@@ -2,6 +2,11 @@
 
 Newest first. Each entry records what we chose, the alternatives, and why.
 
+## 2026-12-03 · Slides show key points; the voice explains
+**Chose:** the narration AI's slide rules are now concrete limits (headings about 6 words, bullets about 8 as fragments, a paragraph one line of about 12, callouts about 20, a slide well under half the words of its narration), and the narration must not read the slide word for word. Narration with AI's checkbox became a **Change** choice: *Slides and narration* (default), *Slide text only* (keep the narration; the reply's script is ignored) or *Narration only*. Details in `docs/ai-prompt-narration.md` and `docs/presentation-plan.md`.
+**Why:** the designer heard the voiceover reading the slides verbatim and found the slides too wordy, while the narration's length was right. The draft deliberately starts from the notes for both; separating them is the AI round trip's job, and *Slide text only* fixes the slides without touching narration (or a voiceover) that's already right.
+**Alternatives:** having the draft generator shorten slide text by rule (first clause, word limits): without understanding the content it would cut the wrong words.
+
 ## 2026-12-03 · Kokoro as a second voiceover engine; a pronunciations file for the tool
 **Chose:** `voiceover.py` gains a **kokoro** engine (Kokoro-82M through the `kokoro` package: an open-weight neural voice that runs locally on CPU, with word timestamps; voices such as `af_heart`, chosen with `--voice`, speed with `--rate`) beside **edge**. Wrong pronunciations are fixed in a plain-text **`pronunciations.txt`** that the tool applies to each beat before speaking: `written = how it sounds`, optionally `| /phonemes/` for Kokoro, which uses them through its inline `[word](/phonemes/)` syntax.
 - **A text file, not the map.** The same nursing terms recur across every map, so one file beside the tool serves all presentations, is easy to edit and keep under version control, and needs no app change. The browser's voice doesn't use it (it only matters for the voiceover); moving it into the app is possible later if the browser voice should share it.

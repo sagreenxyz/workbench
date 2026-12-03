@@ -15,6 +15,11 @@ export const NARRATION_INSTRUCTIONS = BLOCKS[0] ?? narrationDoc;
 export const SCREEN_ALLOWED = BLOCKS[1] ?? "";
 /** Added when it may not. */
 export const SCREEN_LOCKED = BLOCKS[2] ?? "";
+/** Added (with SCREEN_ALLOWED) when only the slide text is to change. */
+export const SCREEN_ONLY = BLOCKS[3] ?? "";
+
+/** What the AI changes: the slides and the narration, the slide text only, or the narration only. */
+export type NarrationTarget = "both" | "screen" | "narration";
 
 export type NarrationScope = "scene" | "section" | "all";
 export type NarrationTone = "conversational" | "warm" | "formal";
@@ -24,9 +29,13 @@ export interface NarrationOptions {
   audience?: string;
   tone?: NarrationTone;
   length?: NarrationLength;
-  /** Let the AI reword on-screen text too (default true). */
+  /** Let the AI reword on-screen text too (default true). Ignored when `target` is given. */
   screen?: boolean;
+  /** What to change (default "both", or "narration" when `screen` is false). */
+  target?: NarrationTarget;
 }
+
+const targetOf = (o: { screen?: boolean; target?: NarrationTarget }): NarrationTarget => o.target ?? (o.screen === false ? "narration" : "both");
 
 const TONE: Record<NarrationTone, string> = {
   conversational: "conversational and clear, like a good lecturer talking to a class",
@@ -93,7 +102,9 @@ export function narrationPrompt(space: KsSpace, scenes: KsScene[], opts: Narrati
     `- Audience: ${opts.audience?.trim() || "learners new to this topic"}.`,
     `- Tone: ${TONE[opts.tone ?? "conversational"]}.`,
     `- Length: ${LENGTH[opts.length ?? "keep"]}.`,
-    `- On-screen text: ${opts.screen === false ? "leave it as it is" : "you may reword it (see below)"}.`,
+    targetOf(opts) === "screen"
+      ? `- Change the slide text only; keep the narration as it is (see below).`
+      : `- On-screen text: ${targetOf(opts) === "narration" ? "leave it as it is" : "reword it into slide text (see below)"}.`,
   ].join("\n");
   return [
     NARRATION_INSTRUCTIONS.trim(),
@@ -101,7 +112,8 @@ export function narrationPrompt(space: KsSpace, scenes: KsScene[], opts: Narrati
     `## My choices`,
     choices,
     "",
-    (opts.screen === false ? SCREEN_LOCKED : SCREEN_ALLOWED).trim(),
+    (targetOf(opts) === "narration" ? SCREEN_LOCKED : SCREEN_ALLOWED).trim(),
+    ...(targetOf(opts) === "screen" ? ["", SCREEN_ONLY.trim()] : []),
     "",
     `## The presentation: ${space.title}`,
     space.description ? space.description.trim() : "",
@@ -133,7 +145,8 @@ const str = (v: unknown) => (v == null ? "" : String(v).trim());
  * are restored on the beat with the same id (or the same position); a beat that keeps its id keeps its
  * pause unless the reply sets one. Throws if the reply has no usable scenes list.
  */
-export function mergeNarration(space: KsSpace, replyText: string, opts: { screen?: boolean } = {}): NarrationReport {
+export function mergeNarration(space: KsSpace, replyText: string, opts: { screen?: boolean; target?: NarrationTarget } = {}): NarrationReport {
+  const target = targetOf(opts);
   const p = space.presentation;
   if (!p) throw new Error("this map has no presentation");
   const raw = extractJson(replyText) as Record<string, unknown> | unknown[];
@@ -150,13 +163,17 @@ export function mergeNarration(space: KsSpace, replyText: string, opts: { screen
       continue;
     }
     const screen = Array.isArray(x.onScreen) ? (x.onScreen as unknown[]) : null;
+    if (target === "screen" && Array.isArray(x.script)) {
+      report.warnings.push(`Scene "${id}": the reply changed the narration, but only the slide text was to change; the narration was kept.`);
+      delete x.script;
+    }
     if (!Array.isArray(x.script) && !screen) {
       report.warnings.push(`Scene "${id}" has no script list; it was skipped.`);
       continue;
     }
     let changed = false;
     if (screen) {
-      if (opts.screen === false) report.warnings.push(`Scene "${id}": the reply reworded on-screen text, which wasn't allowed; that part was skipped.`);
+      if (target === "narration") report.warnings.push(`Scene "${id}": the reply reworded on-screen text, which wasn't allowed; that part was skipped.`);
       else {
         const n = rewordScreen(space, scene, screen, report);
         if (n) changed = true;
