@@ -153,11 +153,36 @@ The Knowledge Spaces mode where presentations are edited (Alt+S, or **Storyboard
 - **Challenges** play as in a video: the question, a pause to think, then the answer. Pause the player to think longer.
 - **Rendering:** the player and Storyboard draw scenes with the same stage (`stage.ts`, HTML at 1600×900 scaled to fit). The video export (phase 5) will add an SVG/canvas painter for the same scene states; the timeline and the player's clock don't change for that.
 
+## Narration with AI
+
+The draft narration is the notes as written. In Storyboard's side panel (nothing selected in the script), **Narration with AI** rewrites it for speaking:
+
+1. Choose the scope (this scene, this section, or the whole presentation), the audience, the tone (conversational, warm or formal) and the length (keep, tighten or expand), then **Copy prompt…**. The prompt (`docs/ai-prompt-narration.md`) carries each scene's on-screen text, the concept notes, any question, and the current script with its beat ids and cues.
+2. Paste it into any AI chat, then paste the reply into **Add narration from AI** and choose **Use this narration**.
+
+The AI changes **narration only**: what is said, how it's split into beats, and where cues fall within the words. It may split a beat (new ids), spell out abbreviations, move a cue to a word (`at`), and must not add facts, reveal an answer before its `answer` cue, or change what's on screen. Merging checks the reply before anything changes: unknown scenes are skipped, cues that point at nothing are dropped, word cues are clamped to the beat, a beat that keeps its id keeps its pause, and any reveal or answer cue the reply lost is put back at the end of the scene's last beat. Changed scenes are marked edited, so regeneration won't overwrite them. It's one undo step, and the notes about what was fixed go to Output.
+
+Whether the AI may also reword the on-screen text is open; for now the screen stays tied to the map.
+
+## Exports
+
+Storyboard's side panel → **Export** (all use the estimated timings, or the measured ones from the current session if the player read the presentation aloud):
+
+- **Script** (`.md`): a heading per scene with its start time, each beat with its time, cue notes and pauses. For reading, recording by hand or review.
+- **Voiceover script** (`voiceover.json`): the input contract for the Python voiceover:
+  ```json
+  { "version": 1, "space": "coagulation", "title": "…", "wpm": 150,
+    "beats": [ { "id": "sc-concept-i2/i2-n1", "scene": "sc-concept-i2", "text": "…", "pause": 1500 } ] }
+  ```
+- **Captions** (`.vtt`): WebVTT, each beat split into caption blocks of about 42 characters per line, timed proportionally within the beat.
+
+Beat start times also show in Storyboard's script.
+
 ## Voiceover (later)
 
 Narration starts as the browser's text to speech, which can't be recorded into a file. Later a Python script will make the voiceover:
 
-1. The app exports a **script file**: every beat's id (`<scene>/<beat>`) and text, plus voice settings.
+1. The app exports a **script file** (`voiceover.json`, see Exports): every beat's id (`<scene>/<beat>`) and text.
 2. The Python script writes one audio file per beat and a **manifest**:
    ```json
    { "version": 1, "beats": [ { "id": "sc-concept-i2/i2-n1", "file": "sc-concept-i2/i2-n1.wav", "ms": 3820 } ] }
@@ -172,7 +197,7 @@ The player draws each frame as an SVG (the map is already SVG; text is wrapped w
 
 ## Phases
 
-**Status:** phase 1 shipped 2026-12-03 (`src/apps/knowledge-space/presentation.ts`; Design side panel → Presentation). Phase 2 shipped 2026-12-03 (`storyboard.ts`; Storyboard mode). Phase 3 shipped 2026-12-03 (`timeline.ts`, `stage.ts`, `player.ts`; ▶ Play). Scenes are drawn as HTML for now; the SVG/canvas painter moves to phase 5, where video needs it.
+**Status:** phase 1 shipped 2026-12-03 (`src/apps/knowledge-space/presentation.ts`; Design side panel → Presentation). Phase 2 shipped 2026-12-03 (`storyboard.ts`; Storyboard mode). Phase 3 shipped 2026-12-03 (`timeline.ts`, `stage.ts`, `player.ts`; ▶ Play). Phase 4 shipped 2026-12-03 (`narration-ai.ts`, `script-export.ts`, `docs/ai-prompt-narration.md`; Storyboard side panel → Narration with AI, Export). Scenes are drawn as HTML for now; the SVG/canvas painter moves to phase 5, where video needs it.
 
 | Phase | Delivers |
 |---|---|

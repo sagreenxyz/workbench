@@ -828,3 +828,6 @@ button.ks-dsm-rowh { cursor: pointer; }
 .ks-player-time { font-variant-numeric: tabular-nums; margin: 0 8px; color: #bbb; }
 .ks-player-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #999; }
 .ks-player-select { background: #1d1d1d; color: #ddd; border: 1px solid #444; border-radius: 4px; padding: 2px 4px; font-size: 12px; }
+
+.ks-beat-at { font-variant-numeric: tabular-nums; color: var(--accent); }
+.ks-row.ks-wrap { flex-wrap: wrap; }

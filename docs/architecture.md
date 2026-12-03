@@ -66,6 +66,8 @@ src/
       timeline.ts         presentation timeline: scene, beat and cue times (estimated or measured), state at time t (no DOM)
       stage.ts            draws one scene at a state on a 1600×900 stage; shared by Storyboard and the player
       player.ts           the scene player: full-screen playback on the timeline, transitions, read aloud, captions
+      narration-ai.ts     narration AI round trip: scope, prompt, checked merge of the reply (no DOM)
+      script-export.ts    exports: script markdown, voiceover script JSON, WebVTT captions (no DOM)
       sample.ts           sample domain shown on first run
       library.ts          Library (downloads files on demand) and local folders
       library-index.ts    index entry for a map file (no browser APIs; also used by vite.config.ts)

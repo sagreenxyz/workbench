@@ -7,6 +7,9 @@ import { icons, iconEl } from "../../shell/icons";
 import { orderedGroups } from "./model";
 import type { CueAction, ElementType, KsBeat, KsCue, KsElement, KsScene, KsSpace, SceneLayout, TransitionType } from "./model";
 import { fitStage, SceneStage } from "./stage";
+import { mergeNarration, narrationPrompt, scopeScenes, type NarrationLength, type NarrationScope, type NarrationTone } from "./narration-ai";
+import { captionsVtt, scriptMarkdown, voiceoverScript } from "./script-export";
+import { buildTimeline, clock } from "./timeline";
 import {
   addCustomScene, beatMs, DEFAULT_TRANSITION, DEFAULT_WPM, deleteScene, elementText, formatDuration, markEdited, mergeWithNext,
   moveScene, rebuildScene, refreshCustomHash, resolveRef, sceneNotes, sceneStateAt, sceneStatuses, sceneTitle, splitScene,
@@ -38,6 +41,10 @@ export interface StoryboardHost {
   /** Per-browser preferences. */
   pref<T>(key: string, fallback: T): T;
   setPref(key: string, value: unknown): void;
+  /** Copy or download text (prompts and exports). */
+  share(opts: { title: string; text: string; filename: string; message?: string; mimeType?: string }): void;
+  /** A line in the Output panel. */
+  log(message: string): void;
 }
 
 const CUE_LABELS: Record<CueAction, string> = { reveal: "Show", hide: "Hide", highlight: "Highlight", focus: "Frame map on", answer: "Show answer" };
@@ -353,6 +360,8 @@ export class StoryboardView {
     const s = this.scene()!;
     const p = this.host.space.presentation!;
     const wpm = p.settings?.wpm ?? DEFAULT_WPM;
+    const tl = buildTimeline(p);
+    const ts = tl.scenes[p.scenes.indexOf(s)];
     this.script.replaceChildren();
     s.script.forEach((b, i) => {
       const row = h("div", "ks-beat" + (i === this.beat ? " current" : ""));
@@ -363,7 +372,9 @@ export class StoryboardView {
         this.goBeat(i);
       });
       const head = h("div", "ks-beat-head");
-      head.append(h("span", "ks-beat-n", String(i + 1)), h("code", "ks-beat-id", b.id), h("span", "ks-beat-ms", formatDuration(beatMs(b, wpm))));
+      const at = h("span", "ks-beat-at", ts?.beats[i] ? clock(ts.beats[i].start) : "");
+      at.title = "Starts at (estimated)";
+      head.append(h("span", "ks-beat-n", String(i + 1)), at, h("code", "ks-beat-id", b.id), h("span", "ks-beat-ms", formatDuration(beatMs(b, wpm))));
       const tools = h("span", "ks-beat-tools");
       const tool = (label: string, title: string, run: () => void, disabled = false) => {
         const x = h("button", "ks-icon-btn", label);
@@ -600,6 +611,8 @@ export class StoryboardView {
     const s = this.scene();
     if (s) this.renderScenePanel(s, section("Scene"));
     if (s) this.renderElementsPanel(s, section("Elements"));
+    this.renderNarrationPanel(section("Narration with AI"));
+    this.renderExportPanel(section("Export"));
     this.renderSettingsPanel(section("Presentation settings"));
   }
 
@@ -767,6 +780,105 @@ export class StoryboardView {
     this.editing = false;
     this.edit(s, apply, { panel: true });
     this.renderScript();
+  }
+
+  /** Copy a prompt for an AI to revise the narration of some scenes, and merge its reply. */
+  private renderNarrationPanel(sec: HTMLElement): void {
+    const space = this.host.space;
+    const p = space.presentation!;
+    sec.append(h("p", "ks-help", "An AI rewrites the narration as natural speech, keeping your facts and what's on screen. Copy the prompt into any AI chat, then paste its reply below."));
+    const scope = h("select", "wb-input");
+    const sec2 = scopeScenes(space, "section", this.sceneId);
+    scope.append(
+      new Option("This scene", "scene"),
+      new Option(`This section (${sec2.length} scene${sec2.length === 1 ? "" : "s"})`, "section"),
+      new Option(`Whole presentation (${p.scenes.length} scenes)`, "all"),
+    );
+    scope.value = this.host.pref("narrationScope", "section");
+    if (!this.sceneId && scope.value !== "all") scope.value = "all";
+    scope.addEventListener("change", () => this.host.setPref("narrationScope", scope.value));
+    sec.append(field("Scenes", scope));
+    const audience = h("input", "wb-input");
+    audience.placeholder = "e.g. second-year nursing students";
+    audience.value = this.host.pref("narrationAudience", "");
+    audience.addEventListener("change", () => this.host.setPref("narrationAudience", audience.value.trim()));
+    sec.append(field("Audience", audience));
+    const tone = h("select", "wb-input");
+    tone.append(new Option("Conversational", "conversational"), new Option("Warm, like a tutor", "warm"), new Option("Formal, like a lecture", "formal"));
+    tone.value = this.host.pref("narrationTone", "conversational");
+    tone.addEventListener("change", () => this.host.setPref("narrationTone", tone.value));
+    const length = h("select", "wb-input");
+    length.append(new Option("Keep the length", "keep"), new Option("Tighter", "tighten"), new Option("A little fuller", "expand"));
+    length.value = this.host.pref("narrationLength", "keep");
+    length.addEventListener("change", () => this.host.setPref("narrationLength", length.value));
+    const row = h("div", "ks-row");
+    row.append(tone, length);
+    sec.append(field("Tone and length", row));
+    const copy = h("button", "wb-button primary", "Copy prompt…");
+    copy.addEventListener("click", () => {
+      const scenes = scopeScenes(space, scope.value as NarrationScope, this.sceneId);
+      if (!scenes.length) return this.host.notify("Select a scene first.", "info");
+      this.host.share({
+        title: "Copy AI prompt to revise the narration",
+        message: `${scenes.length} scene${scenes.length === 1 ? "" : "s"}. Paste it into any AI chat, then paste the JSON it returns into Add narration from AI.`,
+        text: narrationPrompt(space, scenes, { audience: audience.value, tone: tone.value as NarrationTone, length: length.value as NarrationLength }),
+        filename: `${space.title || "presentation"} - narration prompt.txt`,
+      });
+    });
+    sec.append(copy);
+    const paste = h("details", "ks-details");
+    paste.append(h("summary", "", "Add narration from AI"));
+    const area = h("textarea", "wb-input");
+    area.rows = 5;
+    area.placeholder = '{ "scenes": [ { "id": "…", "script": [ { "id": "…", "text": "…" } ] } ] }';
+    area.setAttribute("aria-label", "Narration JSON from AI");
+    const apply = h("button", "wb-button", "Use this narration");
+    apply.addEventListener("click", () => {
+      if (!area.value.trim()) return;
+      // Try on a copy first, so a reply that changes nothing doesn't leave an empty undo step.
+      let trial;
+      try {
+        trial = mergeNarration(structuredClone(space), area.value);
+      } catch (err) {
+        this.host.notify(`Couldn't read the narration: ${(err as Error).message}`, "error");
+        return;
+      }
+      if (!trial.scenes) {
+        this.host.notify("No scenes were changed." + (trial.warnings[0] ? ` ${trial.warnings[0]}` : ""), "info");
+        return;
+      }
+      this.stopSpeaking();
+      this.host.beginEdit();
+      this.editing = false;
+      const r = mergeNarration(space, area.value);
+      for (const w of r.warnings) this.host.log(`${space.title}: ${w}`);
+      this.host.log(`${space.title}: narration from AI: ${r.scenes} scene${r.scenes === 1 ? "" : "s"}, ${r.beats} beats${r.restored ? `, ${r.restored} cue${r.restored === 1 ? "" : "s"} restored` : ""}.`);
+      this.host.changed(true);
+      this.render();
+      this.host.notify(`New narration for ${r.scenes} scene${r.scenes === 1 ? "" : "s"}.${r.warnings.length ? ` ${r.warnings.length} note${r.warnings.length === 1 ? "" : "s"} in Output.` : ""} Undo to go back.`, "info");
+    });
+    paste.append(area, apply);
+    sec.append(paste);
+  }
+
+  private renderExportPanel(sec: HTMLElement): void {
+    const space = this.host.space;
+    const name = space.title || "presentation";
+    sec.append(h("p", "ks-help", "Timings are estimates from the speaking rate."));
+    const row = h("div", "ks-row ks-wrap");
+    const btn = (label: string, title: string, run: () => void) => {
+      const b = h("button", "wb-button", label);
+      b.title = title;
+      b.addEventListener("click", run);
+      row.append(b);
+    };
+    btn("Script", "The narration, scene by scene, with start times and cues (Markdown)", () =>
+      this.host.share({ title: "Narration script", text: scriptMarkdown(space), filename: `${name} - script.md`, mimeType: "text/markdown" }));
+    btn("Voiceover script", "Every beat with its id, for a voiceover tool that writes one audio file per beat (JSON)", () =>
+      this.host.share({ title: "Voiceover script", text: JSON.stringify(voiceoverScript(space), null, 2), filename: `${name} - voiceover.json`, mimeType: "application/json" }));
+    btn("Captions", "Subtitles timed to the presentation (WebVTT)", () =>
+      this.host.share({ title: "Captions", text: captionsVtt(space), filename: `${name}.vtt`, mimeType: "text/vtt" }));
+    sec.append(row);
   }
 
   private renderSettingsPanel(sec: HTMLElement): void {

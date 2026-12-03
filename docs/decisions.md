@@ -2,6 +2,14 @@
 
 Newest first. Each entry records what we chose, the alternatives, and why.
 
+## 2026-12-03 · Narration with AI changes narration only; exports use the timeline
+**Chose:** presentation phase 4. Storyboard's side panel copies a narration prompt (`docs/ai-prompt-narration.md`) for a scene, a section or the whole presentation, and merges the AI's reply back. It also exports the script (`.md`), the voiceover script (`voiceover.json`) and captions (`.vtt`). Details in `docs/presentation-plan.md`.
+- **Narration only.** The AI rewrites what is said, how it's split into beats and where cues fall, but not the on-screen elements, which stay tied to the map. Letting it reword the screen is an open question; keeping it out means the map stays the single source of what's shown.
+- **The merge is defensive.** It's tried on a copy first; bad cue targets are dropped, word cues clamped, pauses kept by beat id, and lost reveal and answer cues restored, so a sloppy reply can't hide content or leak an answer. Merged scenes are marked edited so regeneration keeps them, and the whole merge is one undo step.
+- **One timeline for everything.** Exports use `timeline.ts`, the same times as the player and Storyboard; with measured lengths from read aloud they match what was heard. Captions are timed proportionally within each beat, since browser speech gives no word timings.
+- **`voiceover.json` is the phase 6 contract:** beat ids `<scene>/<beat>` and text; the Python script's manifest will map the same ids to audio files and lengths.
+**Alternatives:** letting the AI rewrite whole scenes, elements included (more freedom, but the screen could drift from the map and regeneration couldn't follow it); a timeline view of its own (beat times in the script and the exports covered the need for now).
+
 ## 2026-12-03 · The scene player plays presentations on a timeline
 **Chose:** presentation phase 3. **▶ Play** (toolbar, Shift+F5, or *Play from here* in Storyboard) plays a map's scenes full screen; it's the production presentation, and Present (F5) stays the designer's slide preview. Details in `docs/presentation-plan.md` (Playing).
 - **Timeline first.** `timeline.ts` (no browser APIs) computes scene, beat and cue times from the estimated speaking rate, replaced beat by beat by measured lengths; the player draws the presentation at time *t*, so seeking, skipping and playing are all the same operation. Word cues are placed proportionally through their beat.

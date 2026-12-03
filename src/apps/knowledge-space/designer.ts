@@ -231,6 +231,8 @@ export class Designer {
       },
       pref: (k, f) => this.ctx.storage.get(k, f),
       setPref: (k, v) => this.ctx.storage.set(k, v),
+      share: (o) => void this.ctx.shell.shareText(o),
+      log: (m) => this.ctx.shell.log(m),
     });
     this.loadProgress();
     body.append(this.practice.el, this.canvas.el, this.matrix.el, this.glossary.el, this.storyboard.el, sash, this.inspector);
