@@ -77,7 +77,7 @@ export class Designer {
   private matrix: MatrixView;
   private glossary: GlossaryView;
   private practice: PracticeView;
-  private storyboard: StoryboardView;
+  private storyboard!: StoryboardView;
   /** Challenges answered correctly (Practice mode); saved per browser with the knowledge state. */
   private correct = new Set<string>();
   private savedProgress = "";
@@ -214,6 +214,13 @@ export class Designer {
       selectionChanged: () => this.renderInspector(),
       notify: (m, k) => this.ctx.shell.notify(m, k),
       generate: () => this.generatePresentation(),
+      sidePanelVisible: () => this.inspectorShown,
+      // Through the shell's command, so its layout button stays in step.
+      setSidePanelVisible: (v) => {
+        if (v !== this.inspectorShown) this.ctx.shell.executeCommand("shell.toggleSidePanel");
+      },
+      pref: (k, f) => this.ctx.storage.get(k, f),
+      setPref: (k, v) => this.ctx.storage.set(k, v),
     });
     this.loadProgress();
     body.append(this.practice.el, this.canvas.el, this.matrix.el, this.glossary.el, this.storyboard.el, sash, this.inspector);
@@ -233,6 +240,7 @@ export class Designer {
   /** Show or hide the side panel. The map keeps its view; the choice is remembered on wide screens. */
   setInspectorVisible(visible: boolean, save = true): void {
     this.inspectorShown = visible;
+    this.storyboard?.renderPaneToggles();
     this.body.classList.toggle("ks-no-inspector", !visible);
     if (save && !window.matchMedia("(max-width: 760px)").matches) this.ctx.storage.set("inspectorVisible", visible);
     if (visible && save) this.renderInspector();
@@ -1526,6 +1534,11 @@ export class Designer {
     }
     det.append(ol);
     sec.append(det);
+  }
+
+  toggleSceneList(): void {
+    if (this.mode !== "storyboard") this.setMode("storyboard");
+    this.storyboard.toggleSceneList();
   }
 
   /** Generate the presentation draft, or bring it up to date (one undo step). */

@@ -30,6 +30,12 @@ export interface StoryboardHost {
   selectionChanged(): void;
   notify(message: string, kind?: "info" | "error"): void;
   generate(): void;
+  /** The side panel (right pane): whether it shows, and show or hide it. */
+  sidePanelVisible(): boolean;
+  setSidePanelVisible(visible: boolean): void;
+  /** Per-browser preferences. */
+  pref<T>(key: string, fallback: T): T;
+  setPref(key: string, value: unknown): void;
 }
 
 const STAGE_W = 1600, STAGE_H = 900;
@@ -95,6 +101,43 @@ export class StoryboardView {
     this.script = h("div", "ks-script");
     this.main.append(this.stageWrap, this.beatBar, this.script);
     this.el.append(side, this.main);
+    this.setSceneListVisible(this.host.pref("storyboardList", true), false);
+  }
+
+  /** Show or hide the scene list (left pane); remembered per browser. */
+  setSceneListVisible(visible: boolean, save = true): void {
+    this.el.classList.toggle("ks-story-nolist", !visible);
+    if (save) this.host.setPref("storyboardList", visible);
+    this.renderPaneToggles();
+  }
+
+  private paneToggles = h("span", "ks-pane-toggles");
+
+  /** Toggles for the scene list and the side panel, at the right of the beat bar (or the empty state). */
+  renderPaneToggles(): void {
+    const listOn = !this.el.classList.contains("ks-story-nolist");
+    const panelOn = this.host.sidePanelVisible();
+    const mk = (icon: string, on: boolean, name: string, keys: string, run: () => void) => {
+      const b = h("button", "ks-tool ks-pane-toggle" + (on ? " on" : ""));
+      b.append(iconEl(icon));
+      const t = `${on ? "Hide" : "Show"} ${name} (${keys})`;
+      b.title = t;
+      b.setAttribute("aria-label", t);
+      b.setAttribute("aria-pressed", String(on));
+      b.addEventListener("click", run);
+      return b;
+    };
+    this.paneToggles.replaceChildren(
+      mk(icons.layoutLeft, listOn, "scene list", "Alt+B", () => this.setSceneListVisible(!listOn)),
+      mk(icons.layoutRight, panelOn, "side panel", "Ctrl+Alt+B", () => {
+        this.host.setSidePanelVisible(!panelOn);
+        this.renderPaneToggles();
+      }),
+    );
+  }
+
+  toggleSceneList(): void {
+    this.setSceneListVisible(this.el.classList.contains("ks-story-nolist"));
   }
 
   private scenes(): KsScene[] {
@@ -132,7 +175,12 @@ export class StoryboardView {
     const gen = h("button", "wb-button primary", "Generate draft presentation");
     gen.addEventListener("click", () => this.host.generate());
     box.append(gen);
-    return box;
+    this.renderPaneToggles();
+    const wrap = h("div", "ks-story-emptywrap");
+    const bar = h("div", "ks-beat-bar");
+    bar.append(h("span", "ks-beat-dur"), this.paneToggles);
+    wrap.append(bar, box);
+    return wrap;
   }
 
   private renderList(): void {
@@ -340,7 +388,8 @@ export class StoryboardView {
       this.renderStage();
     });
     ghost.append(cb, h("span", "", "Show hidden elements"));
-    this.beatBar.append(ghost);
+    this.renderPaneToggles();
+    this.beatBar.append(ghost, this.paneToggles);
   }
 
   private goBeat(i: number): void {

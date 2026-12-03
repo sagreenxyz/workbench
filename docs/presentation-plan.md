@@ -135,7 +135,7 @@ The Knowledge Spaces mode where presentations are edited (Alt+S, or **Storyboard
 
 - **Scene list** (left): number, kind, title, start time and flags (edited, changed, orphaned). Buttons: add a scene of your own, split before the selected beat, merge with the next scene, move up or down, delete. Arrow keys move through the list.
 - **Stage** (centre): the scene as it looks during the selected beat, at 1600×900 scaled to fit, with the map arranged as in Present (the focused concepts' sections open, the rest folded) and the highlighted concept marked. *Show hidden elements* draws elements that aren't shown yet as dashed ghosts.
-- **Beat bar:** previous and next beat, scene length, *Play scene* (reads the beats aloud with the browser's speech, moving the stage along), show hidden.
+- **Beat bar:** previous and next beat, scene length, *Play scene* (reads the beats aloud with the browser's speech, moving the stage along), show hidden, and toggles that show or hide the scene list (Alt+B, remembered per browser) and the side panel (Ctrl+Alt+B, the same as the shell's right-hand layout button).
 - **Script:** each beat's narration (editable), estimated length, cues as chips (add: Show, Hide, Highlight, Frame map on, Show answer; at the start or end of the beat), pause after it; speak, move, add, split here, delete.
 - **Side panel:** the scene's kind, what it covers, status and notes, *Rebuild from content*, layout, transition; its elements (text from the map or own wording with *Use the map's text*, callout label, starts hidden, move, delete, add); presentation settings (speaking rate, default transition, aspect).
 - Every change is undoable; a typing session in one field is one undo step.

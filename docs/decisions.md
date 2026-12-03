@@ -10,6 +10,7 @@ Newest first. Each entry records what we chose, the alternatives, and why.
 - **Custom scenes** detect changed content by fingerprinting what their refs and source point to.
 - **The stage is an HTML preview** at 1600×900 scaled to fit, reusing Present's map arrangement. The plan's single SVG renderer (shared by live playback and video) is phase 3's job; building it now would have meant rendering the map twice while its look is still settling.
 **Why:** the designer wanted control of scene size (decompose or combine) without losing the link to content; keeping the common cases rebuildable means most scenes keep updating when the notes change.
+**Pane toggles:** the beat bar has show/hide toggles for the scene list (Alt+B, remembered per browser) and the side panel. The side-panel toggle goes through the shell's `shell.toggleSidePanel` command, so the shell's layout button and Storyboard's toggle always agree; with the shell's sidebar hidden too, the stage and script get the full width.
 **Alternatives:** drag-and-drop reordering (buttons and arrow keys first; drag later if wanted); editing elements on the stage itself (later, once the SVG renderer exists).
 
 ## 2026-12-03 · Presentations live in the map file as scenes with a script

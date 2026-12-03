@@ -694,6 +694,7 @@ class KnowledgeSpaceApp {
     shell.registerCommand({ id: `${APP_ID}.glossary`, title: "Open Glossary", category: cat, keybinding: "Alt+G", whenAppActive: true, run: withActive((d) => d.openGlossary()) });
     shell.registerCommand({ id: `${APP_ID}.defineSelection`, title: "Define Selected Text (Glossary)…", category: cat, run: withActive((d) => void d.defineSelection()) });
     shell.registerCommand({ id: `${APP_ID}.storyboard`, title: "Open Storyboard (Presentation Scenes)", category: cat, keybinding: "Alt+S", whenAppActive: true, run: withActive((d) => d.setMode("storyboard")) });
+    shell.registerCommand({ id: `${APP_ID}.toggleSceneList`, title: "Storyboard: Show or Hide the Scene List", category: cat, keybinding: "Alt+B", whenAppActive: true, run: withActive((d) => d.toggleSceneList()) });
     shell.registerCommand({ id: `${APP_ID}.generatePresentation`, title: "Generate or Update Presentation Draft", category: cat, run: withActive((d) => d.generatePresentation()) });
     shell.registerCommand({ id: `${APP_ID}.present`, title: "Present", category: cat, keybinding: "F5", whenAppActive: true, run: withActive((d) => d.present()) });
     shell.registerCommand({ id: `${APP_ID}.rename`, title: "Rename Knowledge Space…", category: cat, run: withActive((d) => void this.renameSpace(d.space.id)) });

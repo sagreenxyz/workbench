@@ -786,3 +786,12 @@ button.ks-dsm-rowh { cursor: pointer; }
 @media (max-width: 900px) {
   .ks-story-side { flex-basis: 200px; }
 }
+
+.ks-story.ks-story-nolist .ks-story-side { display: none; }
+.ks-pane-toggles { display: inline-flex; gap: 2px; margin-left: 6px; padding-left: 8px; border-left: 1px solid var(--border); }
+.ks-pane-toggle { padding: 3px 5px; color: var(--fg-muted); }
+.ks-pane-toggle .pane { fill: none; }
+.ks-pane-toggle.on { color: var(--fg); }
+.ks-pane-toggle.on .pane { fill: currentColor; opacity: 0.55; }
+.ks-story-emptywrap { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+.ks-story-emptywrap .ks-beat-bar { justify-content: flex-end; }
