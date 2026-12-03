@@ -2,6 +2,15 @@
 
 Newest first. Each entry records what we chose, the alternatives, and why.
 
+## 2026-12-03 · The Knowledge Spaces side panel has tabs
+**Chose:** the side panel's sections are grouped into tabs, with a tab strip that stays at the top as the panel scrolls; only the chosen tab's sections show. Each section names its tab (`section(title, tab)` in `designer.ts`), tabs follow one fixed order, and a panel with only one group (Explore, Practice, a link) shows no strip. The chosen tab is remembered per kind of panel (each mode, and in Design whether nothing, a concept or a section is selected) for the session, so moving between scenes or concepts keeps you on the same tab. Arrow keys move between tabs.
+- **Storyboard:** Scene (the scene and its elements) · Narration · Voiceover · Video · Export (script, captions) · Settings. Voiceover and Video were parts of Export before and are now tabs of their own.
+- **Design:** nothing selected: Map · Sections · Sequence · Challenges · Presentation; a concept: Concept · Links · Challenges; a section: Group · Concepts.
+- **Glossary:** Terms · AI · Suggested · Add · Export. **Matrix:** Matrix · Optimize · Sessions.
+- Activating a concept (double-click, or adding one) switches to its Concept tab so the name field can take focus.
+**Why:** the designer found the panel crammed; Storyboard alone had six long sections in one scrolling column. Tabs keep each task on one screen without changing what the sections do.
+**Alternatives:** collapsible sections (still one long column, and the open/closed state is fiddlier to keep); a wider panel (costs the map and stage their space).
+
 ## 2026-12-03 · The voiceover is made by a Python tool; the file keeps timings, the browser keeps audio
 **Chose:** presentation phase 6. `tools/voiceover/voiceover.py` reads the exported voiceover script and writes one audio file per beat plus `manifest.json`; Storyboard imports that folder. Details in `docs/presentation-plan.md` (Voiceover).
 - **Default engine: Microsoft Edge's neural voices via `edge-tts`** (free, no key, natural, and it reports word boundaries, so cues on a word land exactly). Its cost is that the narration goes to Microsoft's service, so offline engines are built in too: macOS `say`, eSpeak NG and pyttsx3. A `test` engine makes tones for trying the round trip.

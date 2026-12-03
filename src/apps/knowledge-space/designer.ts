@@ -46,6 +46,9 @@ import { GOALS, optimizeSequence, planSessions, sectionMatrix, sequenceMetrics, 
 /** Real box sizes (wrapped labels) for layout. */
 const boxSize = (it: { label: string }) => nodeSize(it.label);
 
+/** Side-panel tabs, in the order they appear. */
+const TAB_ORDER = ["Map", "Sections", "Sequence", "Concept", "Links", "Challenges", "Presentation", "Group", "Concepts", "Matrix", "Optimize", "Sessions", "Terms", "AI", "Suggested", "Add", "Scene", "Narration", "Voiceover", "Video", "Export", "Settings"];
+
 export type Mode = "design" | "explore" | "practice" | "matrix" | "glossary" | "storyboard";
 
 const h = <K extends keyof HTMLElementTagNameMap>(tag: K, className = "", text?: string): HTMLElementTagNameMap[K] => {
@@ -161,6 +164,7 @@ export class Designer {
         },
         onNodeActivate: (id) => {
           if (this.mode !== "design") return;
+          this.inspectorTabs.set("design:item", "Concept");
           this.select({ kind: "item", id });
           requestAnimationFrame(() => this.inspector.querySelector<HTMLInputElement>(".ks-label-input")?.select());
         },
@@ -557,7 +561,7 @@ export class Designer {
 
   private renderMatrixPanel(): void {
     const s = this.space;
-    const intro = this.section("Dependency structure matrix");
+    const intro = this.section("Dependency structure matrix", "Matrix");
     intro.append(h("p", "ks-help", "Rows and columns are concepts in teaching order. A mark means the row requires the column. Every mark sits below the diagonal because each concept comes after its prerequisites; marks far from the diagonal are prerequisites taught long before they're used. Shaded blocks are sections."));
     const seg = h("div", "ks-segmented ks-kind");
     for (const [lvl, text] of [["concepts", "Concepts"], ["sections", "Sections"]] as const) {
@@ -579,7 +583,7 @@ export class Designer {
     const prop = this.proposal ? sequenceMetrics(s, this.proposal.order) : null;
     const secCur = sectionMatrix(s, s.sequence).feedback;
     const secProp = this.proposal ? sectionMatrix(s, this.proposal.order).feedback : null;
-    const q = this.section("Sequence quality");
+    const q = this.section("Sequence quality", "Matrix");
     const table = h("table", "ks-metrics");
     const head = h("tr");
     head.append(h("th", "", ""), h("th", "", "Current"));
@@ -613,7 +617,7 @@ export class Designer {
     }
 
     // Optimizer.
-    const opt = this.section("Optimize the sequence");
+    const opt = this.section("Optimize the sequence", "Optimize");
     opt.append(h("p", "ks-help", "Finds a teaching order that respects every prerequisite and scores better for the goal you choose. Nothing changes until you apply it."));
     const list = h("div", "ks-goal-list");
     for (const g of Object.keys(GOALS) as Goal[]) {
@@ -649,7 +653,7 @@ export class Designer {
     const order = this.proposal?.order ?? s.sequence;
     const size = this.ctx.storage.get<number>("sessionSize", 6);
     const breakAt = this.ctx.storage.get<boolean>("sessionBreakAtSections", true);
-    const sess = this.section(`Session roadmap${this.proposal ? " (proposed order)" : ""}`);
+    const sess = this.section(`Session roadmap${this.proposal ? " (proposed order)" : ""}`, "Sessions");
     const controls = h("div", "ks-session-controls");
     const sizeLabel = h("label", "ks-inline");
     const sizeInput = h("input", "wb-input");
@@ -741,7 +745,7 @@ export class Designer {
     const issues = list.map((e) => entryIssues(s, e, usage));
     const count = (label: string) => issues.filter((i) => i.includes(label)).length;
 
-    const sum = this.section("Glossary");
+    const sum = this.section("Glossary", "Terms");
     sum.append(h("p", "ks-help", "Terms defined here are underlined in Present mode wherever they appear in concept notes; hovering, tapping or tabbing to one shows its definition. Only the first mention on each slide is marked."));
     const dl = h("dl", "ks-stats");
     const add = (k: string, v: number) => dl.append(h("dt", "", k), h("dd", "", String(v)));
@@ -761,7 +765,7 @@ export class Designer {
     sum.append(rules);
 
     // Build the whole glossary with AI.
-    const gen = this.section(list.length ? "Find more terms with AI" : "Generate the glossary with AI");
+    const gen = this.section(list.length ? "Find more terms with AI" : "Generate the glossary with AI", "AI");
     gen.append(h("p", "ks-help", list.length
       ? "Copies a prompt with all of this map's concept names and notes. Any AI model finds the technical terms and abbreviations not yet defined and returns them as JSON. Paste the reply into Bulk add below."
       : "Copies a prompt with all of this map's concept names and notes. Any AI model finds the technical terms and abbreviations and defines them. Paste the reply into Bulk add below."));
@@ -776,7 +780,7 @@ export class Designer {
 
     // Suggestions.
     const suggestions = suggestTerms(s);
-    const sug = this.section(`Suggested terms (${suggestions.length})`);
+    const sug = this.section(`Suggested terms (${suggestions.length})`, "Suggested");
     sug.append(h("p", "ks-help", "Abbreviations and technical-looking words used in your notes that aren't in the glossary yet."));
     if (suggestions.length) {
       const chips = h("div", "ks-chips");
@@ -797,7 +801,7 @@ export class Designer {
       return { term: e.term, example: (it?.notes.split("\n").find((l) => l.toLowerCase().includes(e.term.toLowerCase())) ?? it?.label ?? "").slice(0, 120) };
     });
     const toDefine = [...undefinedTerms, ...suggestions.map((t) => ({ term: t.term, example: t.example }))];
-    const ai = this.section("Define terms with AI");
+    const ai = this.section("Define terms with AI", "AI");
     ai.append(h("p", "ks-help", `Copies a prompt asking any AI model to define ${toDefine.length ? `${toDefine.length} term${toDefine.length === 1 ? "" : "s"} (undefined entries and suggestions)` : "terms"}. Paste its reply into Bulk add below.`));
     const aiBtn = h("button", "wb-button", "Copy AI prompt…");
     aiBtn.disabled = !toDefine.length;
@@ -810,7 +814,7 @@ export class Designer {
     ai.append(aiBtn);
 
     // Bulk add.
-    const bulk = this.section("Bulk add");
+    const bulk = this.section("Bulk add", "Add");
     bulk.append(h("p", "ks-help", "Paste one term per line (\"Term: definition\", \"Term - definition\" or tab-separated), or a JSON list of { term, definition, aliases }. Existing terms are updated."));
     const ta = h("textarea", "wb-input ks-bulk");
     ta.rows = 6;
@@ -836,7 +840,7 @@ export class Designer {
     bulk.append(ta, bulkBtn);
 
     // Export.
-    const ex = this.section("Export");
+    const ex = this.section("Export", "Export");
     const exBtn = h("button", "wb-button", "Copy glossary…");
     exBtn.disabled = !list.length;
     exBtn.addEventListener("click", () => {
@@ -886,6 +890,7 @@ export class Designer {
     this.space.items.push(item);
     if (anchor) this.space.edges.push({ from: anchor.id, to: item.id });
     this.selection = { kind: "item", id: item.id };
+    this.inspectorTabs.set("design:item", "Concept");
     this.commit();
     requestAnimationFrame(() => {
       const input = this.inspector.querySelector<HTMLInputElement>(".ks-label-input");
@@ -1043,20 +1048,84 @@ export class Designer {
     else if (this.mode === "practice") this.renderPracticePanel();
     else if (this.mode === "matrix") this.renderMatrixPanel();
     else if (this.mode === "glossary") this.renderGlossaryPanel();
-    else if (this.mode === "storyboard") this.storyboard.renderPanel((t) => this.section(t));
+    else if (this.mode === "storyboard") this.storyboard.renderPanel((t, tab) => this.section(t, tab));
     else if (this.selection.kind === "item") this.renderItem(this.selection.id);
     else if (this.selection.kind === "items") this.renderMulti(this.selection.ids);
     else if (this.selection.kind === "group") this.renderGroup(this.selection.id);
     else if (this.selection.kind === "edge") this.renderEdge(this.selection.from, this.selection.to);
     else this.renderOverview();
+    this.tabify();
     this.inspector.scrollTop = scroll;
   }
 
-  private section(title: string): HTMLElement {
+  /** A side-panel section. Sections are grouped into tabs by `tab` (see tabify). */
+  private section(title: string, tab = title): HTMLElement {
     const s = h("section", "ks-section");
-    s.append(h("h3", "", title));
+    s.dataset.tab = tab;
+    if (title) s.append(h("h3", "", title));
     this.inspector.append(s);
     return s;
+  }
+
+  /** The tab chosen in each kind of side panel (mode, and in Design what's selected), for this session. */
+  private inspectorTabs = new Map<string, string>();
+
+  /**
+   * Turn the side panel's sections into tabs when they fall into two or more groups: a tab strip at
+   * the top, and only the chosen tab's sections shown. The choice is kept per kind of panel.
+   */
+  private tabify(): void {
+    const key = this.mode === "design" ? `design:${this.selection.kind}` : this.mode;
+    const secs = [...this.inspector.querySelectorAll<HTMLElement>(":scope > .ks-section")];
+    const seen = [...new Set(secs.map((s) => s.dataset.tab ?? ""))];
+    if (seen.length < 2) return;
+    // A steady order (the panels build some sections out of order); unknown tabs keep theirs, after.
+    const rank = (t: string) => (TAB_ORDER.includes(t) ? TAB_ORDER.indexOf(t) : TAB_ORDER.length + seen.indexOf(t));
+    const tabs = [...seen].sort((a, b) => rank(a) - rank(b));
+    let active = this.inspectorTabs.get(key);
+    if (!active || !tabs.includes(active)) active = tabs[0];
+    const strip = h("div", "ks-insp-tabs");
+    strip.setAttribute("role", "tablist");
+    strip.setAttribute("aria-label", "Side panel sections");
+    const buttons: HTMLButtonElement[] = [];
+    const show = (t: string, focus = false) => {
+      this.inspectorTabs.set(key, t);
+      for (const s of secs) s.hidden = s.dataset.tab !== t;
+      for (const b of buttons) {
+        const on = b.dataset.tab === t;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-selected", String(on));
+        b.tabIndex = on ? 0 : -1;
+        if (on && focus) b.focus();
+      }
+    };
+    tabs.forEach((t, i) => {
+      const b = h("button", "ks-insp-tab", t);
+      b.type = "button";
+      b.dataset.tab = t;
+      b.setAttribute("role", "tab");
+      b.addEventListener("click", () => {
+        show(t);
+        this.inspector.scrollTop = 0;
+      });
+      b.addEventListener("keydown", (e) => {
+        const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+        if (!d) return;
+        e.preventDefault();
+        show(tabs[(i + d + tabs.length) % tabs.length], true);
+      });
+      buttons.push(b);
+      strip.append(b);
+    });
+    this.inspector.prepend(strip);
+    show(active);
+  }
+
+  /** Show the side-panel tab holding a section (when a command needs it on screen). */
+  showInspectorTab(tab: string): void {
+    const key = this.mode === "design" ? `design:${this.selection.kind}` : this.mode;
+    this.inspectorTabs.set(key, tab);
+    this.renderInspector();
   }
 
   private label(id: string): string {
@@ -1116,7 +1185,7 @@ export class Designer {
 
   private renderOverview(): void {
     const s = this.space;
-    const about = this.section("Knowledge space");
+    const about = this.section("Knowledge space", "Map");
     about.append(
       this.field("Title", s.title, (v) => {
         s.title = v;
@@ -1135,7 +1204,7 @@ export class Designer {
     );
 
     const stats = this.stats();
-    const sum = this.section("Structure");
+    const sum = this.section("Structure", "Map");
     const dl = h("dl", "ks-stats");
     const add = (k: string, v: string, tip: string) => {
       const dt = h("dt", "", k);
@@ -1161,7 +1230,7 @@ export class Designer {
       sum.append(warn);
     }
 
-    const grpSec = this.section("Groups");
+    const grpSec = this.section("Groups", "Sections");
     const groups = orderedGroups(s);
     if (groups.length) {
       const list = h("ul", "ks-group-list");
@@ -1209,7 +1278,7 @@ export class Designer {
     this.renderChallengeOverview();
     this.renderPresentationOverview();
 
-    const seqSec = this.section("Instruction sequence");
+    const seqSec = this.section("Instruction sequence", "Sequence");
     seqSec.append(h("p", "ks-help", "The order Present mode teaches in. Every step comes after its prerequisites. Digressions (italic) are optional."));
     const ol = h("ol", "ks-seq-list");
     s.sequence.forEach((id, i) => {
@@ -1232,7 +1301,7 @@ export class Designer {
     if (s.sequence.length === 0) ol.append(h("li", "ks-help", "No concepts yet."));
     seqSec.append(ol);
 
-    const tips = this.section("How to edit");
+    const tips = this.section("How to edit", "Map");
     tips.append(h("ul", "ks-tips"));
     tips.lastElementChild!.innerHTML = `
       <li>Double-click the canvas to add a concept.</li>
@@ -1247,7 +1316,7 @@ export class Designer {
     const item = this.space.items.find((i) => i.id === id);
     if (!item) return this.renderOverview();
     const rel = new Relations(this.space);
-    const sec = this.section("Concept");
+    const sec = this.section("Concept", "Concept");
     sec.append(
       this.field("Name", item.label, (v) => {
         item.label = v;
@@ -1311,7 +1380,7 @@ export class Designer {
     const step = coreSeq.indexOf(id);
     if (step >= 0) sec.append(h("p", "ks-help", `Step ${step + 1} of ${coreSeq.length} in the instruction sequence.`));
 
-    const whySec = this.section("Why it comes here");
+    const whySec = this.section("Why it comes here", "Concept");
     const seqPos = this.space.sequence.indexOf(id);
     const prevId = this.space.sequence[seqPos - 1], nextId = this.space.sequence[seqPos + 1];
     whySec.append(
@@ -1325,7 +1394,7 @@ export class Designer {
 
     this.renderChallenges(item);
 
-    const req = this.section("Requires (prerequisites)");
+    const req = this.section("Requires (prerequisites)", "Links");
     const prereqs = rel.prereqs.get(id) ?? [];
     const chips = h("div", "ks-chips");
     for (const p of prereqs) chips.append(this.chip(p, () => this.deleteEdge(p, id)));
@@ -1342,7 +1411,7 @@ export class Designer {
       req.append(select);
     }
 
-    const by = this.section("Required by");
+    const by = this.section("Required by", "Links");
     const deps = rel.dependents.get(id) ?? [];
     const depChips = h("div", "ks-chips");
     for (const d of deps) depChips.append(this.chip(d, () => this.deleteEdge(id, d)));
@@ -1353,7 +1422,7 @@ export class Designer {
       by.append(h("p", "ks-help", `Counting indirect prerequisites, this concept builds on ${allPrereqs} others.`));
     }
 
-    const danger = this.section("");
+    const danger = this.section("", "Concept");
     if (!isDigression(item)) {
       const addDig = h("button", "wb-button", "Add a digression from this concept");
       addDig.addEventListener("click", () => this.addItem(undefined, undefined, "digression"));
@@ -1379,7 +1448,7 @@ export class Designer {
 
   private renderChallenges(item: KsItem): void {
     const list = item.challenges ?? [];
-    const sec = this.section(`Challenges (${list.length})`);
+    const sec = this.section(`Challenges (${list.length})`, "Challenges");
     sec.classList.add("ks-challenges-section");
     sec.append(h("p", "ks-help", list.length
       ? "Questions that check a learner has mastered this concept. They follow its slide in Present mode and drive Practice mode."
@@ -1537,7 +1606,7 @@ export class Designer {
   /** Presentation (scenes) summary, with Generate / Update draft. The Storyboard editor comes later. */
   private renderPresentationOverview(): void {
     const s = this.space;
-    const sec = this.section("Presentation");
+    const sec = this.section("Presentation", "Presentation");
     const stats = presentationStats(s);
     if (!stats) {
       sec.append(h("p", "ks-help", "Turn this map into scenes with a narration script: one scene per step, the notes as narration, bullets revealed as they're spoken, challenges where Present shows them. It's saved in this map's file."));
@@ -1629,7 +1698,7 @@ export class Designer {
 
   private renderChallengeOverview(): void {
     const s = this.space;
-    const sec = this.section("Challenges");
+    const sec = this.section("Challenges", "Challenges");
     const total = s.items.reduce((n, i) => n + (i.challenges?.length ?? 0), 0);
     const missing = itemsWithoutChallenges(s.items);
     const core = s.items.filter((i) => !isDigression(i)).length;
@@ -1743,7 +1812,7 @@ export class Designer {
   }
 
   private renderMulti(ids: string[]): void {
-    const sec = this.section(`${ids.length} concepts selected`);
+    const sec = this.section(`${ids.length} concepts selected`, "Selection");
     const chips = h("div", "ks-chips");
     for (const id of ids) chips.append(this.chip(id));
     sec.append(chips, h("p", "ks-help", "Shift+click concepts to add or remove them from the selection."));
@@ -1762,7 +1831,7 @@ export class Designer {
     const g = this.space.groups?.find((x) => x.id === id);
     if (!g) return this.renderOverview();
     const members = this.space.sequence.filter((sid) => this.space.items.find((i) => i.id === sid)?.group === id);
-    const sec = this.section("Group");
+    const sec = this.section("Group", "Group");
     sec.append(this.field("Name", g.label, (v) => {
       g.label = v;
       this.store.save(this.space);
@@ -1777,7 +1846,7 @@ export class Designer {
     row.append(fold, ungroup);
     sec.append(row);
 
-    const why = this.section("Pedagogical rationale");
+    const why = this.section("Pedagogical rationale", "Group");
     const all = orderedGroups(this.space);
     const pos = all.findIndex((x) => x.id === id);
     const links = sectionLinks(this.space, id);
@@ -1799,7 +1868,7 @@ export class Designer {
         this.store.save(this.space);
       }, { multiline: true, rows: 4, placeholder: "What earlier sections make it possible, and what it prepares learners for next. Shown on the section slide." }),
     );
-    const mem = this.section(`Concepts (${members.length})`);
+    const mem = this.section(`Concepts (${members.length})`, "Concepts");
     const ol = h("ol", "ks-seq-list");
     for (const mid of members) {
       const li = h("li", isDigression(this.space.items.find((i) => i.id === mid)) ? "digression" : "");
@@ -1812,7 +1881,7 @@ export class Designer {
   }
 
   private renderEdge(from: string, to: string): void {
-    const sec = this.section("Prerequisite link");
+    const sec = this.section("Prerequisite link", "Link");
     const p = h("p", "ks-edge-desc");
     p.append(h("strong", "", this.label(from)), document.createTextNode(" must be learned before "), h("strong", "", this.label(to)), document.createTextNode("."));
     sec.append(p);
@@ -1832,7 +1901,7 @@ export class Designer {
 
   private renderPracticePanel(): void {
     const s = this.space;
-    const sec = this.section("Practice");
+    const sec = this.section("Practice", "Practice");
     sec.append(h("p", "ks-help", "Answer challenges for the concepts you're ready to learn. A concept is mastered when all its challenges are answered correctly, which unlocks what builds on it. Progress is saved in this browser and shared with Explore."));
     const core = s.items.filter((i) => !isDigression(i));
     const done = core.filter((i) => this.mastered.has(i.id)).length;
@@ -1864,7 +1933,7 @@ export class Designer {
       sec.append(h("p", "ks-note", `${missing.length} core concept${missing.length === 1 ? " has" : "s have"} no challenges; Practice lets you mark ${missing.length === 1 ? "it" : "them"} mastered yourself. Add challenges in Design mode.`));
     }
     const ready = outerFringe(s, this.mastered);
-    const sub = this.section("Ready to learn");
+    const sub = this.section("Ready to learn", "Practice");
     const chips = h("div", "ks-chips");
     for (const id of ready) {
       const it = s.items.find((i) => i.id === id);
@@ -1872,7 +1941,7 @@ export class Designer {
     }
     if (!ready.length) chips.append(h("span", "ks-help", "None."));
     sub.append(chips);
-    const legend = this.section("Legend");
+    const legend = this.section("Legend", "Practice");
     legend.innerHTML += `<ul class="ks-legend">
       <li><span class="sw mastered"></span>Mastered</li>
       <li><span class="sw ready"></span>Ready to learn</li>
@@ -1882,7 +1951,7 @@ export class Designer {
 
   private renderExplore(): void {
     const s = this.space;
-    const sec = this.section("Explore knowledge states");
+    const sec = this.section("Explore knowledge states", "Explore");
     sec.append(h("p", "ks-help", "Click concepts on the map to mark them mastered. Prerequisites are added automatically, and removing a concept removes everything built on it, so the selection is always a valid knowledge state."));
 
     const core = s.items.filter((i) => !isDigression(i));
@@ -1915,7 +1984,7 @@ export class Designer {
     sec.append(row);
 
     const list = (title: string, help: string, ids: string[], cls: string) => {
-      const sub = this.section(title);
+      const sub = this.section(title, "Explore");
       sub.append(h("p", "ks-help", help));
       const chips = h("div", "ks-chips");
       for (const id of ids) {
@@ -1930,7 +1999,7 @@ export class Designer {
     list("Ready to learn (outer fringe)", "Not mastered yet, but every prerequisite is. These are the sensible next lessons.", outerFringe(s, this.mastered), "ready");
     list("Most recently learned (inner fringe)", "Mastered concepts nothing else mastered depends on. Removing one still leaves a valid state.", innerFringe(s, this.mastered), "recent");
 
-    const legend = this.section("Legend");
+    const legend = this.section("Legend", "Explore");
     legend.innerHTML += `<ul class="ks-legend">
       <li><span class="sw mastered"></span>Mastered</li>
       <li><span class="sw ready"></span>Ready to learn</li>

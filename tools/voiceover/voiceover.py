@@ -2,11 +2,11 @@
 """
 Workbench voiceover: turn a presentation's voiceover script into audio.
 
-Reads the voiceover script that Workbench exports (Storyboard -> Export -> Voiceover script,
-"<title> - voiceover.json"), writes one audio file per beat into an output folder, and writes
-manifest.json beside them. Import that folder back in Workbench (Storyboard -> Export ->
-Voiceover -> Import voiceover...), and the player, the exports and the video use the real
-lengths and the recorded voice.
+Reads the voiceover script that Workbench exports (Storyboard -> side panel -> Voiceover tab ->
+Voiceover script, "<title> - voiceover.json"), writes one audio file per beat into an output
+folder, and writes manifest.json beside them. Import that folder back in Workbench (Voiceover
+tab -> Import voiceover...), and the player, the exports and the video use the real lengths and
+the recorded voice.
 
     python voiceover.py "Coagulation - voiceover.json" voiceover/
     python voiceover.py script.json out/ --voice en-US-GuyNeural --rate +5%

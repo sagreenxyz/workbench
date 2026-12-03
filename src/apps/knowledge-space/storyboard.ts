@@ -759,7 +759,7 @@ export class StoryboardView {
   // ------------------------------------------------------------ side panel (scene properties)
 
   /** The selected scene's properties and elements, for the Design side panel. */
-  renderPanel(section: (title: string) => HTMLElement): void {
+  renderPanel(section: (title: string, tab?: string) => HTMLElement): void {
     const space = this.host.space;
     const p = space.presentation;
     if (!p) {
@@ -768,11 +768,15 @@ export class StoryboardView {
       return;
     }
     const s = this.scene();
-    if (s) this.renderScenePanel(s, section("Scene"));
-    if (s) this.renderElementsPanel(s, section("Elements"));
-    this.renderNarrationPanel(section("Narration with AI"));
-    this.renderExportPanel(section("Export"));
-    this.renderSettingsPanel(section("Presentation settings"));
+    // Grouped into tabs by the side panel: Scene, Narration, Voiceover, Video, Export, Settings.
+    if (s) this.renderScenePanel(s, section("Scene", "Scene"));
+    if (s) this.renderElementsPanel(s, section("Elements", "Scene"));
+    this.renderNarrationPanel(section("Narration with AI", "Narration"));
+    const vst = voiceoverStatus(p);
+    this.renderVoiceoverPanel(section("Voiceover", "Voiceover"), vst);
+    this.renderVideoPanel(section("Video (MP4)", "Video"), vst);
+    this.renderExportPanel(section("Export", "Export"), vst);
+    this.renderSettingsPanel(section("Presentation settings", "Settings"));
   }
 
   private renderScenePanel(s: KsScene, sec: HTMLElement): void {
@@ -1028,10 +1032,9 @@ export class StoryboardView {
     sec.append(paste);
   }
 
-  private renderExportPanel(sec: HTMLElement): void {
+  private renderExportPanel(sec: HTMLElement, vst: VoiceoverStatus): void {
     const space = this.host.space;
     const name = space.title || "presentation";
-    const vst = voiceoverStatus(space.presentation!);
     sec.append(h("p", "ks-help", vst.recorded ? `Timings use the recorded voiceover (${vst.recorded} of ${vst.total} beats) and estimates for the rest.` : "Timings are estimates from the speaking rate."));
     const row = h("div", "ks-row ks-wrap");
     const btn = (label: string, title: string, run: () => void) => {
@@ -1046,11 +1049,13 @@ export class StoryboardView {
     btn("Captions", "Subtitles timed to the presentation (WebVTT)", () =>
       this.host.share({ title: "Captions", text: captionsVtt(space), filename: `${name}.vtt`, mimeType: "text/vtt" }));
     sec.append(row);
-    this.renderVoiceoverPanel(sec, vst);
-    // Video
+  }
+
+  /** Video (MP4): scenes, size, captions, voice, Make video. */
+  private renderVideoPanel(sec: HTMLElement, vst: VoiceoverStatus): void {
+    const space = this.host.space;
     const p = space.presentation!;
-    const vid = h("div", "ks-video-opts");
-    vid.append(h("h4", "ks-subhead", "Video (MP4)"));
+    const vid = h("div", "ks-panel-stack");
     if (!videoSupported()) {
       vid.append(h("p", "ks-help", "This browser can't make videos. Try Chrome, Edge or Firefox."));
       sec.append(vid);
@@ -1102,8 +1107,7 @@ export class StoryboardView {
     const space = this.host.space;
     const p = space.presentation!;
     const name = space.title || "presentation";
-    const box = h("div", "ks-video-opts");
-    box.append(h("h4", "", "Voiceover"));
+    const box = h("div", "ks-panel-stack");
     const line = !p.voiceover
       ? "No voiceover yet. The browser's voice reads the narration."
       : `Recorded: ${st.recorded} of ${st.total} beats` + (st.stale ? `, ${st.stale} out of date (text changed since)` : "") + (st.missing ? `, ${st.missing} not recorded` : "") + `.${p.voiceover.voice ? ` Voice: ${p.voiceover.voice}.` : ""}`;

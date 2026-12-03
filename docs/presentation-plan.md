@@ -141,7 +141,7 @@ The Knowledge Spaces mode where presentations are edited (Alt+S, or **Storyboard
 - **Stage** (centre): the scene as it looks during the selected beat, at 1600×900 scaled to fit, with the map arranged as in Present (the focused concepts' sections open, the rest folded) and the highlighted concept marked. *Show hidden elements* draws elements that aren't shown yet as dashed ghosts.
 - **Beat bar:** previous and next beat, scene length, *Play scene* (reads the beats aloud with the browser's speech, moving the stage along), show hidden, and toggles that show or hide the scene list (Alt+B, remembered per browser) and the side panel (Ctrl+Alt+B, the same as the shell's right-hand layout button).
 - **Script:** each beat's narration (editable), estimated length, cues as chips (add: Show, Hide, Highlight, Frame map on, Show answer; at the start or end of the beat), pause after it; speak, move, add, split here, delete.
-- **Side panel:** the scene's kind, what it covers, status and notes, *Rebuild from content*, layout, transition; its elements (text from the map or own wording with *Use the map's text*, callout label, starts hidden, move, delete, add); presentation settings (speaking rate, default transition, aspect).
+- **Side panel** (tabs: Scene, Narration, Voiceover, Video, Export, Settings): the scene's kind, what it covers, status and notes, *Rebuild from content*, layout, transition; its elements (text from the map or own wording with *Use the map's text*, callout label, starts hidden, move, delete, add); presentation settings (speaking rate, default transition, aspect).
 - Every change is undoable; a typing session in one field is one undo step.
 
 ## Playing (the scene player)
@@ -173,16 +173,16 @@ Reworded text is stored as the element's own `text`, with its `ref` kept, so the
 Storyboard's side panel → **Export** (all use the timeline: recorded lengths where there's a voiceover, otherwise estimates):
 
 - **Script** (`.md`): a heading per scene with its start time, each beat with its time, cue notes and pauses. For reading, recording by hand or review.
-- **Voiceover script** (`voiceover.json`): now under Export → Voiceover (see Voiceover).
+- **Voiceover script** (`voiceover.json`): in the Voiceover tab (see Voiceover).
 - **Captions** (`.vtt`): WebVTT, each beat split into caption blocks of about 42 characters per line, timed proportionally within the beat.
 
 Beat start times also show in Storyboard's script.
 
 ## Voiceover
 
-The browser's voice can't be recorded into a file, so a Python tool makes the voiceover (`tools/voiceover/voiceover.py`; Storyboard's side panel → Export → Voiceover → **Python tool** downloads it):
+The browser's voice can't be recorded into a file, so a Python tool makes the voiceover (`tools/voiceover/voiceover.py`; Storyboard's side panel → **Voiceover** tab → **Python tool** downloads it):
 
-1. **Voiceover script** (Export → Voiceover) downloads `voiceover.json`: every beat's id (`<scene>/<beat>`), its text, what to read (`say`, the text made speakable as the browser voice reads it) and a fingerprint of that (`hash`).
+1. **Voiceover script** (Voiceover tab) downloads `voiceover.json`: every beat's id (`<scene>/<beat>`), its text, what to read (`say`, the text made speakable as the browser voice reads it) and a fingerprint of that (`hash`).
 2. Run the tool: `python voiceover.py "<title> - voiceover.json" voiceover/`. It writes one audio file per beat and `manifest.json`:
    ```json
    { "version": 1, "space": "…", "engine": "edge", "voice": "en-US-AvaNeural", "rate": "",
@@ -201,7 +201,7 @@ Then:
 
 ## Video (in the browser)
 
-Storyboard's side panel → Export → **Video (MP4)**, or *Export Presentation Video (MP4)…* in the command palette: choose the scenes (whole presentation, this section or this scene), the size (1080p or 720p) and whether to burn in captions, then **Make video…**. It's made in the browser, much faster than real time (an 8½-minute section took about 9 seconds in testing), with a progress bar and Cancel.
+Storyboard's side panel → **Video** tab, or *Export Presentation Video (MP4)…* in the command palette: choose the scenes (whole presentation, this section or this scene), the size (1080p or 720p) and whether to burn in captions, then **Make video…**. It's made in the browser, much faster than real time (an 8½-minute section took about 9 seconds in testing), with a progress bar and Cancel.
 
 - **Same look as the player.** For each distinct scene state (a scene after each cue), `video.ts` renders the player's stage (`stage.ts`) off screen, copies every element's computed style inline, and draws it as an image (the stage inside an SVG `foreignObject`) at the output size. So the video uses the same layout, fonts and theme as Storyboard and the player, and no second renderer has to be kept in step.
 - **Frames are composited on a canvas:** a reveal, hide or highlight fades in over 350 ms (a cross-fade from the state before), scene transitions fade or slide as in the player, and burned-in captions are drawn at the bottom.
@@ -213,7 +213,7 @@ Storyboard's side panel → Export → **Video (MP4)**, or *Export Presentation 
 
 ## Phases
 
-**Status:** phase 1 shipped 2026-12-03 (`src/apps/knowledge-space/presentation.ts`; Design side panel → Presentation). Phase 2 shipped 2026-12-03 (`storyboard.ts`; Storyboard mode). Phase 3 shipped 2026-12-03 (`timeline.ts`, `stage.ts`, `player.ts`; ▶ Play). Phase 4 shipped 2026-12-03 (`narration-ai.ts`, `script-export.ts`, `docs/ai-prompt-narration.md`; Storyboard side panel → Narration with AI, Export); the AI may reword on-screen text too since the same day. Phase 5 shipped 2026-12-03 (`video.ts`; Storyboard side panel → Export → Video). Phase 6 shipped 2026-12-03 (`tools/voiceover/voiceover.py`, `voiceover.ts`, `audio-store.ts`; Storyboard side panel → Export → Voiceover).
+**Status:** phase 1 shipped 2026-12-03 (`src/apps/knowledge-space/presentation.ts`; Design side panel → Presentation). Phase 2 shipped 2026-12-03 (`storyboard.ts`; Storyboard mode). Phase 3 shipped 2026-12-03 (`timeline.ts`, `stage.ts`, `player.ts`; ▶ Play). Phase 4 shipped 2026-12-03 (`narration-ai.ts`, `script-export.ts`, `docs/ai-prompt-narration.md`; Storyboard side panel → Narration with AI, Export); the AI may reword on-screen text too since the same day. Phase 5 shipped 2026-12-03 (`video.ts`; Storyboard side panel → Export → Video). Phase 6 shipped 2026-12-03 (`tools/voiceover/voiceover.py`, `voiceover.ts`, `audio-store.ts`; Storyboard side panel → Voiceover tab).
 
 | Phase | Delivers |
 |---|---|

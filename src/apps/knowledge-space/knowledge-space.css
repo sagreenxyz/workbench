@@ -849,3 +849,14 @@ button.ks-dsm-rowh { cursor: pointer; }
 .ks-scene-flag.ks-scene-voice { color: var(--warning); }
 .ks-beat-rec { font-size: 10px; padding: 0 5px; border-radius: 8px; border: 1px solid var(--success); color: var(--success); text-transform: uppercase; letter-spacing: 0.04em; }
 .ks-beat-rec.stale { border-color: var(--warning); color: var(--warning); }
+
+/* ---------- side panel tabs ---------- */
+.ks-section[hidden] { display: none; }
+.ks-insp-tabs { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; gap: 2px; padding: 6px 10px 0; background: var(--bg-elevated); border-bottom: 1px solid var(--border); }
+.ks-insp-tab { padding: 5px 9px; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--fg-muted); font: inherit; font-size: 12px; cursor: pointer; border-radius: 4px 4px 0 0; }
+.ks-insp-tab:hover { color: var(--fg); background: var(--hover, rgba(127, 127, 127, 0.12)); }
+.ks-insp-tab.active { color: var(--fg); border-bottom-color: var(--accent); }
+.ks-insp-tab:focus-visible { outline: 1px solid var(--accent); outline-offset: -1px; }
+.ks-insp-tabs ~ .ks-section { border-top: 0; }
+.ks-insp-tabs ~ .ks-section:not([hidden]) ~ .ks-section:not([hidden]) { border-top: 1px solid var(--border); }
+.ks-panel-stack { display: flex; flex-direction: column; gap: 8px; }
