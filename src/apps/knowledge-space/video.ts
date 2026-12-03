@@ -8,7 +8,9 @@
  * See docs/presentation-plan.md (Video).
  */
 import {
+  AudioBufferSource,
   BufferTarget,
+  getFirstEncodableAudioCodec,
   CanvasSource,
   getFirstEncodableVideoCodec,
   Mp4OutputFormat,
@@ -16,6 +18,7 @@ import {
   QUALITY_HIGH,
   StreamTarget,
   TextSubtitleSource,
+  type AudioCodec,
   type Target,
   type VideoCodec,
 } from "mediabunny";
@@ -40,6 +43,8 @@ export interface VideoOptions {
   measured?: ReadonlyMap<string, number>;
   /** Write to a file the user picked (Chrome, Edge) instead of building the video in memory. */
   writable?: WritableStream;
+  /** Recorded voiceover audio by beat key; beats without one are silent. */
+  audio?: ReadonlyMap<string, Blob>;
 }
 
 export interface VideoProgress {
@@ -57,6 +62,10 @@ export interface VideoResult {
   blob?: Blob;
   bytes: number;
   codec: VideoCodec;
+  /** The audio codec, when the video has the recorded voice. */
+  audioCodec?: AudioCodec;
+  /** Recordings that couldn't be decoded (left silent). */
+  audioErrors?: number;
   ms: number;
   frames: number;
   width: number;
@@ -257,6 +266,15 @@ export async function exportVideo(
     output.addSubtitleTrack(subs, { languageCode: (document.documentElement.lang || "en").startsWith("en") ? "eng" : "und", name: "Captions" });
   }
   output.setMetadataTags({ title: space.title });
+  const voice = opts.audio?.size ? new VoiceTrack(tl, opts.audio) : null;
+  let audioCodec: AudioCodec | null = null;
+  if (voice) {
+    audioCodec = await getFirstEncodableAudioCodec(["aac", "opus"], { numberOfChannels: 1, sampleRate: VoiceTrack.RATE, quality: QUALITY_HIGH });
+    if (audioCodec) {
+      voice.source = new AudioBufferSource({ codec: audioCodec, quality: QUALITY_HIGH });
+      output.addAudioTrack(voice.source, { languageCode: "und", name: "Voiceover" });
+    }
+  }
 
   const snap = new Snapshotter(parent, width, height);
   const cache = new Map<string, HTMLCanvasElement>();
@@ -348,12 +366,14 @@ export async function exportVideo(
         const until = Math.min(ci < changes.length ? changes[ci] : tl.total, t + MAX_STILL, tl.total);
         next = Math.max(f + 1, Math.min(lastFrame, Math.ceil(until / frameMs - 1e-6)));
       }
+      if (voice?.source) await voice.feed(next * frameMs);
       await source.add(t / 1000, ((next - f) * frameMs) / 1000);
       frames++;
       f = next;
       onProgress?.({ done: Math.min(1, (f * frameMs) / tl.total), t: f * frameMs, total: tl.total, scene, scenes: p.scenes.length });
     }
     abortIf();
+    if (voice?.source) await voice.feed(tl.total, true);
     await output.finalize();
   } catch (err) {
     if (output.state !== "finalized" && output.state !== "canceled") await output.cancel().catch(() => {});
@@ -366,6 +386,7 @@ export async function exportVideo(
     blob: buf ? new Blob([buf], { type: "video/mp4" }) : undefined,
     bytes: buf?.byteLength ?? 0,
     codec,
+    ...(voice?.source && audioCodec ? { audioCodec, audioErrors: voice.errors } : {}),
     ms: tl.total,
     frames,
     width,
@@ -376,4 +397,86 @@ export async function exportVideo(
 /** Human-readable codec name. */
 export function codecName(c: VideoCodec): string {
   return ({ avc: "H.264", hevc: "H.265", vp9: "VP9", av1: "AV1", vp8: "VP8" } as Record<string, string>)[c] ?? c;
+}
+
+/**
+ * The voiceover as one audio track: silence, then each recorded beat at its start on the timeline,
+ * trimmed so it never runs into the next beat. Fed in step with the video frames, so the muxer can
+ * interleave them, and decoded one beat at a time, so a long video doesn't hold all its audio.
+ */
+class VoiceTrack {
+  static readonly RATE = 48000;
+  source: AudioBufferSource | null = null;
+  errors = 0;
+  private items: { key: string; start: number; limit: number }[] = [];
+  private next = 0;
+  /** Samples written so far. */
+  private cursor = 0;
+
+  constructor(tl: Timeline, private audio: ReadonlyMap<string, Blob>) {
+    const starts = tl.scenes.flatMap((s) => s.beats.map((b) => b.start)).concat(tl.total);
+    starts.sort((a, b) => a - b);
+    for (const s of tl.scenes) {
+      for (const b of s.beats) {
+        if (!audio.has(b.key)) continue;
+        const limit = starts.find((x) => x > b.start) ?? tl.total;
+        this.items.push({ key: b.key, start: b.start, limit });
+      }
+    }
+  }
+
+  private samples = (ms: number) => Math.round((ms / 1000) * VoiceTrack.RATE);
+
+  private async silence(toSample: number): Promise<void> {
+    while (this.cursor < toSample) {
+      const n = Math.min(VoiceTrack.RATE, toSample - this.cursor);
+      await this.source!.add(new AudioBuffer({ length: n, numberOfChannels: 1, sampleRate: VoiceTrack.RATE }));
+      this.cursor += n;
+    }
+  }
+
+  private async decode(blob: Blob): Promise<AudioBuffer | null> {
+    try {
+      const ctx = new OfflineAudioContext(1, 1, VoiceTrack.RATE);
+      const buf = await ctx.decodeAudioData(await blob.arrayBuffer());
+      if (buf.numberOfChannels === 1) return buf;
+      // Mix down to mono.
+      const out = new AudioBuffer({ length: buf.length, numberOfChannels: 1, sampleRate: VoiceTrack.RATE });
+      const o = out.getChannelData(0);
+      for (let c = 0; c < buf.numberOfChannels; c++) {
+        const d = buf.getChannelData(c);
+        for (let i = 0; i < d.length; i++) o[i] += d[i] / buf.numberOfChannels;
+      }
+      return out;
+    } catch {
+      this.errors++;
+      return null;
+    }
+  }
+
+  /** Write audio up to `ms` (a little ahead for beats starting soon); `end` pads to exactly `ms`. */
+  async feed(ms: number, end = false): Promise<void> {
+    while (this.next < this.items.length && this.items[this.next].start <= ms) {
+      const it = this.items[this.next++];
+      const at = this.samples(it.start);
+      if (at < this.cursor) continue; // overlapping (shouldn't happen): skip
+      await this.silence(at);
+      const buf = await this.decode(this.audio.get(it.key)!);
+      if (!buf) continue;
+      const room = Math.max(0, this.samples(it.limit) - this.cursor);
+      const len = Math.min(buf.length, room);
+      if (!len) continue;
+      if (len === buf.length) await this.source!.add(buf);
+      else {
+        const cut = new AudioBuffer({ length: len, numberOfChannels: 1, sampleRate: VoiceTrack.RATE });
+        cut.copyToChannel(buf.getChannelData(0).subarray(0, len), 0);
+        await this.source!.add(cut);
+      }
+      this.cursor += len;
+    }
+    // Keep the audio level with the video between beats.
+    const target = this.samples(ms);
+    const nextStart = this.next < this.items.length ? this.samples(this.items[this.next].start) : Infinity;
+    await this.silence(end ? target : Math.min(target, nextStart));
+  }
 }

@@ -205,6 +205,26 @@ export interface KsPresentation {
     transition?: KsTransition;
   };
   scenes: KsScene[];
+  /** Recorded voiceover: real lengths per beat (the audio itself is kept in the browser, not in the file). */
+  voiceover?: KsVoiceover;
+}
+
+/** One recorded beat: its length, the fingerprint of the text it was made from, and word start times. */
+export interface KsVoiceoverBeat {
+  ms: number;
+  hash: string;
+  /** When each word of the beat's text starts, in ms (for cues placed on a word). */
+  words?: number[];
+}
+
+export interface KsVoiceover {
+  version: 1;
+  engine?: string;
+  voice?: string;
+  /** ISO date of the import. */
+  imported?: string;
+  /** Keyed "<scene id>/<beat id>". */
+  beats: Record<string, KsVoiceoverBeat>;
 }
 
 export type ChallengePlacement = "concept" | "section" | "end";

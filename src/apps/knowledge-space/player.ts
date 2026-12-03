@@ -2,11 +2,14 @@
  * The scene player: plays a space's presentation full screen, as a function of time on its timeline
  * (timeline.ts). Silent playback runs on a real-time clock over the estimated timings. With read aloud,
  * the clock holds at the end of each beat until the browser has finished speaking it, and the measured
- * length replaces the estimate. Scenes enter with their transitions; cues fire at their times.
+ * length replaces the estimate. Beats with a recorded voiceover play their recording instead, and the
+ * audio drives the clock (their lengths are already exact). Scenes enter with their transitions; cues
+ * fire at their times.
  * This is the production presentation; Present mode stays the designer's preview.
  */
 import type { KsScene, KsSpace } from "./model";
 import { Narrator, speechAvailable } from "./narration";
+import { RecordedVoice } from "./audio-store";
 import { sceneTitle } from "./presentation";
 import { fitStage, SceneStage } from "./stage";
 import { buildTimeline, clock, locate, stateAtTime, type Position, type Timeline } from "./timeline";
@@ -42,6 +45,11 @@ export class ScenePlayer {
   private ccBtn: HTMLButtonElement;
   private stage = new SceneStage();
   private narrator = new Narrator();
+  /** The recorded voiceover, where this browser has it; the browser voice reads the other beats. */
+  private voice = new RecordedVoice();
+  private hasVoiceover: boolean;
+  /** Playing a recording for the beat in progress. */
+  private recording = false;
   private tl: Timeline;
   private measured = new Map<string, number>();
   /** Current time on the timeline, ms. */
@@ -68,7 +76,8 @@ export class ScenePlayer {
     private prefs: PlayerPrefs,
     startSceneId?: string,
   ) {
-    this.readAloud = speechAvailable && prefs.get("presentReadAloud", false);
+    this.hasVoiceover = !!space.presentation!.voiceover;
+    this.readAloud = this.hasVoiceover ? prefs.get("playerVoiceover", true) : speechAvailable && prefs.get("presentReadAloud", false);
     this.captions = prefs.get("playerCaptions", true);
     this.narrator.rate = prefs.get("presentRate", 1);
     this.narrator.voiceURI = prefs.get("presentVoice", "");
@@ -135,8 +144,8 @@ export class ScenePlayer {
       this.timeEl,
       this.titleEl,
     );
-    if (speechAvailable) {
-      this.readBtn = btn("", "Read aloud (S)", () => this.setReadAloud(!this.readAloud));
+    if (speechAvailable || this.hasVoiceover) {
+      this.readBtn = btn("", this.hasVoiceover ? "Voiceover (S)" : "Read aloud (S)", () => this.setReadAloud(!this.readAloud));
       this.rateSel = h("select", "ks-player-select");
       this.rateSel.setAttribute("aria-label", "Speaking speed");
       for (const r of RATES) this.rateSel.append(new Option(`${r}×`, String(r)));
@@ -164,6 +173,13 @@ export class ScenePlayer {
     });
     this.render(true);
     this.overlay.focus();
+    if (this.hasVoiceover) {
+      void this.voice.load(this.space.id, this.space.presentation!).then(() => {
+        // Restart the beat in progress with its recording.
+        this.beatInProgress = null;
+        this.render(true);
+      }).catch(() => {});
+    }
     this.lastFrame = performance.now();
     this.raf = requestAnimationFrame(this.frame);
     this.play();
@@ -173,6 +189,7 @@ export class ScenePlayer {
     cancelAnimationFrame(this.raf);
     clearTimeout(this.idleTimer);
     this.narrator.stop();
+    this.voice.dispose();
     document.removeEventListener("fullscreenchange", this.onFsChange);
     if (document.fullscreenElement === this.overlay) void document.exitFullscreen().catch(() => {});
     this.overlay.remove();
@@ -198,11 +215,30 @@ export class ScenePlayer {
     const pos = locate(this.tl, this.t);
     const b = pos.beat >= 0 ? this.tl.scenes[pos.scene].beats[pos.beat] : null;
     if (this.readAloud && b && b.key !== this.beatInProgress) {
-      // Entering a beat: speak it from its start.
       this.beatInProgress = b.key;
-      this.t = b.start;
-      this.speakBeat(pos);
-      return;
+      if (this.voice.has(b.key)) {
+        // A recording: play it from where we are in the beat; it drives the clock.
+        this.voice.stop();
+        this.narrator.stop();
+        this.recording = this.voice.play(b.key, Math.max(0, this.t - b.start));
+        return;
+      }
+      if (speechAvailable) {
+        // Entering a beat: speak it from its start.
+        this.t = b.start;
+        this.speakBeat(pos);
+        return;
+      }
+    }
+    if (this.readAloud && b && this.recording && b.key === this.beatInProgress) {
+      const c = this.voice.current();
+      if (c && c.key === b.key && !c.ended) {
+        // Follow the audio; hold while it's still loading (behind the clock).
+        const at = b.start + c.ms;
+        if (at >= this.t - 60) this.t = Math.min(Math.max(this.t, at), b.speechEnd - 1);
+        return;
+      }
+      this.recording = false;
     }
     if (this.readAloud && b && this.speaking) {
       // Hold just before the end of the beat's speech until the browser has finished it.
@@ -262,6 +298,8 @@ export class ScenePlayer {
   pause(): void {
     this.playing = false;
     this.narrator.stop();
+    this.voice.stop();
+    this.recording = false;
     this.speaking = false;
     this.beatInProgress = null;
     this.playBtn.textContent = "▶";
@@ -277,6 +315,8 @@ export class ScenePlayer {
   /** Jump to time t. With read aloud the beat there restarts from its start. */
   seek(t: number): void {
     this.narrator.stop();
+    this.voice.stop();
+    this.recording = false;
     this.speaking = false;
     this.beatInProgress = null;
     this.t = Math.max(0, Math.min(this.tl.total, t));
@@ -320,9 +360,11 @@ export class ScenePlayer {
   }
 
   private setReadAloud(on: boolean): void {
-    this.readAloud = on && speechAvailable;
-    this.prefs.set("presentReadAloud", this.readAloud);
+    this.readAloud = on && (speechAvailable || this.hasVoiceover);
+    this.prefs.set(this.hasVoiceover ? "playerVoiceover" : "presentReadAloud", this.readAloud);
     this.narrator.stop();
+    this.voice.stop();
+    this.recording = false;
     this.speaking = false;
     this.beatInProgress = null;
     this.render(true);
@@ -357,7 +399,7 @@ export class ScenePlayer {
     else if (k === "ArrowLeft" || k === "j" || k === "J") { handled(); this.prevBeat(); }
     else if (k === "Home") { handled(); this.seek(0); }
     else if (k === "End") { handled(); this.seek(this.tl.total); }
-    else if (k === "s" || k === "S") { handled(); if (speechAvailable) this.setReadAloud(!this.readAloud); }
+    else if (k === "s" || k === "S") { handled(); if (speechAvailable || this.hasVoiceover) this.setReadAloud(!this.readAloud); }
     else if (k === "c" || k === "C") { handled(); this.setCaptions(!this.captions); }
     else if (k === "Escape") { handled(); this.stop(); }
   }
@@ -443,11 +485,12 @@ export class ScenePlayer {
     if (this.titleEl.textContent !== name) this.titleEl.textContent = name;
     if (force) {
       if (this.readBtn) {
-        this.readBtn.textContent = this.readAloud ? "Read aloud: on" : "Read aloud: off";
+        const what = this.hasVoiceover ? "Voiceover" : "Read aloud";
+        this.readBtn.textContent = `${what}: ${this.readAloud ? "on" : "off"}`;
         this.readBtn.setAttribute("aria-pressed", String(this.readAloud));
         this.readBtn.classList.toggle("on", this.readAloud);
       }
-      if (this.rateSel) this.rateSel.hidden = !this.readAloud;
+      if (this.rateSel) this.rateSel.hidden = !this.readAloud || this.hasVoiceover || !speechAvailable;
       this.ccBtn.classList.toggle("on", this.captions);
       this.ccBtn.setAttribute("aria-pressed", String(this.captions));
     }

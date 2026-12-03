@@ -10,6 +10,16 @@ import { fitStage, SceneStage } from "./stage";
 import { mergeNarration, narrationPrompt, scopeScenes, type NarrationLength, type NarrationScope, type NarrationTone } from "./narration-ai";
 import { captionsVtt, scriptMarkdown, voiceoverScript } from "./script-export";
 import { buildTimeline, clock } from "./timeline";
+import { deleteAudio, putAudio, RecordedVoice, usableAudio } from "./audio-store";
+import { applyManifest, beatHash, parseManifest, voiceoverStatus, voiceoverTiming, type Manifest, type ManifestBeat, type VoiceoverStatus } from "./voiceover";
+import voiceoverPy from "../../../tools/voiceover/voiceover.py?raw";
+
+/** The current fingerprint of a beat's text, by key. */
+function voiceoverHashFor(p: { scenes: KsScene[] }, key: string): string {
+  const i = key.lastIndexOf("/");
+  const b = p.scenes.find((s) => s.id === key.slice(0, i))?.script.find((x) => x.id === key.slice(i + 1));
+  return b ? beatHash(b.text) : "";
+}
 import { codecName, exportVideo, subPresentation, videoSupported, type VideoSize } from "./video";
 import {
   addCustomScene, beatMs, DEFAULT_TRANSITION, DEFAULT_WPM, deleteScene, elementText, formatDuration, markEdited, mergeWithNext,
@@ -61,6 +71,9 @@ export class StoryboardView {
   private script: HTMLDivElement;
   private sceneStage = new SceneStage();
   private narrator = new Narrator();
+  /** Recorded voiceover for Play scene, loaded when the scene list renders. */
+  private voice = new RecordedVoice();
+  private voiceFor = "";
   sceneId: string | null = null;
   beat = 0;
   private showHidden = false;
@@ -172,6 +185,12 @@ export class StoryboardView {
     }
     this.renderList();
     this.renderScene();
+    void this.loadVoice().then((changed) => {
+      if (!changed) return;
+      this.renderScript();
+      this.renderBeatBar();
+      this.host.selectionChanged();
+    });
   }
 
   private emptyState(): HTMLElement {
@@ -196,8 +215,12 @@ export class StoryboardView {
     const p = this.host.space.presentation!;
     const wpm = p.settings?.wpm ?? DEFAULT_WPM;
     this.list.replaceChildren();
+    const tl = buildTimeline(p);
+    const vo = voiceoverStatus(p);
+    const staleScenes = new Set(vo.staleKeys.map((k) => k.slice(0, k.lastIndexOf("/"))));
     let t = 0;
-    for (const s of p.scenes) {
+    for (const [si, s] of p.scenes.entries()) {
+      t = tl.scenes[si]?.start ?? t;
       const li = h("li", "ks-story-row" + (s.id === this.sceneId ? " selected" : ""));
       li.dataset.id = s.id;
       const st = statuses.get(s.id) ?? "ok";
@@ -208,6 +231,11 @@ export class StoryboardView {
         h("span", "ks-story-time", formatClock(t)),
       );
       if (s.edited) li.append(h("span", "ks-scene-flag ks-scene-edited", "edited"));
+      if (staleScenes.has(s.id)) {
+        const f = h("span", "ks-scene-flag ks-scene-voice", "voice");
+        f.title = "The narration changed since the voiceover was recorded; make the voiceover again for this scene";
+        li.append(f);
+      }
       if (st !== "ok") li.append(h("span", `ks-scene-flag ks-scene-${st}`, st));
       li.title = `${s.script.length} beat${s.script.length === 1 ? "" : "s"} · ${formatDuration(ms)}` + (st === "changed" ? " · content changed since built" : st === "orphaned" ? " · its content is gone" : "");
       li.addEventListener("click", () => this.selectScene(s.id));
@@ -272,7 +300,8 @@ export class StoryboardView {
     next.disabled = this.beat >= s.script.length - 1;
     next.addEventListener("click", () => this.goBeat(this.beat + 1));
     const pos = h("span", "ks-beat-pos", s.script.length ? `Beat ${this.beat + 1} of ${s.script.length}` : "No beats");
-    const total = s.script.reduce((n, b) => n + beatMs(b, wpm), 0);
+    const tsc = buildTimeline(this.host.space.presentation!).scenes.find((x) => x.id === s.id);
+    const total = tsc ? tsc.end - tsc.contentStart : s.script.reduce((n, b) => n + beatMs(b, wpm), 0);
     const dur = h("span", "ks-beat-dur", `Scene ${formatDuration(total)}`);
     this.beatBar.append(prev, pos, next, dur);
     if (speechAvailable) {
@@ -313,7 +342,7 @@ export class StoryboardView {
 
   private playFrom(i: number): void {
     const s = this.scene();
-    if (!s || !speechAvailable) return;
+    if (!s || !(speechAvailable || this.voice.size)) return;
     if (i >= s.script.length) {
       this.stopSpeaking();
       return;
@@ -325,7 +354,26 @@ export class StoryboardView {
       if (!this.playing || this.scene() !== s) return;
       window.setTimeout(() => this.playing && this.playFrom(i + 1), beat.pause ?? 250);
     };
-    this.narrator.speak([beat.text], after);
+    if (!this.voice.play(`${s.id}/${beat.id}`, 0, after)) {
+      if (speechAvailable) this.narrator.speak([beat.text], after);
+      else after();
+    }
+  }
+
+  /** Load the recordings this browser has for the presentation (after an import or text change). */
+  async loadVoice(): Promise<boolean> {
+    const space = this.host.space;
+    const p = space.presentation;
+    const sig = p?.voiceover ? `${space.id}|${p.voiceover.imported}|${[...voiceoverTiming(p).ms.keys()].join()}` : "";
+    if (sig === this.voiceFor) return false;
+    this.voiceFor = sig;
+    this.voice.stop();
+    if (!p?.voiceover) {
+      this.voice = new RecordedVoice();
+      return true;
+    }
+    await this.voice.load(space.id, p).catch(() => 0);
+    return true;
   }
 
   /** The video being made, if any. */
@@ -377,7 +425,12 @@ export class StoryboardView {
         space,
         subPresentation(space.presentation!, scenes),
         this.el.closest(".wb") as HTMLElement ?? document.body,
-        { size: Number(this.host.pref("videoSize", "1080")) as VideoSize, burnCaptions: this.host.pref<string>("videoBurn", "0") === "1", writable },
+        {
+          size: Number(this.host.pref("videoSize", "1080")) as VideoSize,
+          burnCaptions: this.host.pref<string>("videoBurn", "0") === "1",
+          writable,
+          audio: this.host.pref<string>("videoVoice", "1") === "1" ? await usableAudio(live.id, space.presentation!).catch(() => undefined) : undefined,
+        },
         (pr) => {
           fill.style.width = `${(pr.done * 100).toFixed(1)}%`;
           label.textContent = `Scene ${pr.scene + 1} of ${pr.scenes} · ${clock(pr.t)} of ${clock(pr.total)}`;
@@ -396,8 +449,8 @@ export class StoryboardView {
       }
       const secs = ((performance.now() - startedAt) / 1000).toFixed(0);
       const size = r.bytes ? `${(r.bytes / 1048576).toFixed(1)} MB, ` : "";
-      this.host.log(`${space.title}: video ${filename}: ${clock(r.ms)}, ${r.width}×${r.height}, ${codecName(r.codec)}, ${size}${r.frames} frames, made in ${secs} s.`);
-      this.host.notify(`Video saved: ${filename} (${clock(r.ms)}, ${size}${codecName(r.codec)}).`, "info");
+      this.host.log(`${space.title}: video ${filename}: ${clock(r.ms)}, ${r.width}×${r.height}, ${codecName(r.codec)}${r.audioCodec ? ` with the recorded voice (${r.audioCodec.toUpperCase()})` : ""}, ${size}${r.frames} frames, made in ${secs} s.${r.audioErrors ? ` ${r.audioErrors} recording(s) couldn't be read and were left silent.` : ""}`);
+      this.host.notify(`Video saved: ${filename} (${clock(r.ms)}, ${size}${codecName(r.codec)}${r.audioCodec ? ", with voice" : ", silent"}).`, "info");
     } catch (err) {
       if ((err as Error).name === "AbortError") this.host.notify("Video cancelled.", "info");
       else {
@@ -413,6 +466,7 @@ export class StoryboardView {
   stopSpeaking(): void {
     this.playing = false;
     this.narrator.stop();
+    this.voice.stop();
     if (this.scene()) this.renderBeatBar();
   }
 
@@ -456,8 +510,19 @@ export class StoryboardView {
       });
       const head = h("div", "ks-beat-head");
       const at = h("span", "ks-beat-at", ts?.beats[i] ? clock(ts.beats[i].start) : "");
-      at.title = "Starts at (estimated)";
-      head.append(h("span", "ks-beat-n", String(i + 1)), at, h("code", "ks-beat-id", b.id), h("span", "ks-beat-ms", formatDuration(beatMs(b, wpm))));
+      const tb = ts?.beats[i];
+      at.title = tb?.recorded ? "Starts at" : "Starts at (estimated)";
+      head.append(h("span", "ks-beat-n", String(i + 1)), at, h("code", "ks-beat-id", b.id), h("span", "ks-beat-ms", formatDuration(tb ? tb.end - tb.start : beatMs(b, wpm))));
+      const rec = p.voiceover?.beats[`${s.id}/${b.id}`];
+      if (tb?.recorded) {
+        const m = h("span", "ks-beat-rec", "voice");
+        m.title = this.voice.has(`${s.id}/${b.id}`) ? "Recorded voiceover" : "Recorded voiceover (its audio isn't in this browser; import the voiceover folder here to hear it)";
+        head.append(m);
+      } else if (rec) {
+        const m = h("span", "ks-beat-rec stale", "voice out of date");
+        m.title = "This beat's text changed after it was recorded, so its recording isn't used. Export the voiceover script and run the voiceover again.";
+        head.append(m);
+      }
       const tools = h("span", "ks-beat-tools");
       const tool = (label: string, title: string, run: () => void, disabled = false) => {
         const x = h("button", "ks-icon-btn", label);
@@ -467,7 +532,11 @@ export class StoryboardView {
         x.addEventListener("click", run);
         tools.append(x);
       };
-      if (speechAvailable) tool("▶", "Speak this beat", () => this.narrator.speak([b.text]));
+      if (speechAvailable || this.voice.has(`${s.id}/${b.id}`))
+        tool("▶", "Speak this beat", () => {
+          this.stopSpeaking();
+          if (!this.voice.play(`${s.id}/${b.id}`) && speechAvailable) this.narrator.speak([b.text]);
+        });
       tool("↑", "Move beat up", () => this.moveBeat(i, -1), i === 0);
       tool("↓", "Move beat down", () => this.moveBeat(i, 1), i === s.script.length - 1);
       tool("+", "Add a beat after this one", () => this.addBeat(i));
@@ -484,7 +553,14 @@ export class StoryboardView {
       ta.addEventListener("focus", () => (this.editing = false));
       ta.addEventListener("input", () => {
         this.edit(s, () => (b.text = ta.value), { stage: false });
-        (head.querySelector(".ks-beat-ms") as HTMLElement).textContent = formatDuration(beatMs(b, wpm));
+        const rec = this.host.space.presentation?.voiceover?.beats[`${s.id}/${b.id}`];
+        const chip = head.querySelector<HTMLElement>(".ks-beat-rec");
+        const fresh = !!rec && rec.hash === beatHash(b.text);
+        (head.querySelector(".ks-beat-ms") as HTMLElement).textContent = formatDuration(fresh ? rec!.ms + (b.pause ?? 0) : beatMs(b, wpm));
+        if (chip) {
+          chip.classList.toggle("stale", !fresh);
+          chip.textContent = fresh ? "voice" : "voice out of date";
+        }
       });
       ta.addEventListener("change", () => this.renderList());
       const cues = h("div", "ks-cues");
@@ -955,7 +1031,8 @@ export class StoryboardView {
   private renderExportPanel(sec: HTMLElement): void {
     const space = this.host.space;
     const name = space.title || "presentation";
-    sec.append(h("p", "ks-help", "Timings are estimates from the speaking rate."));
+    const vst = voiceoverStatus(space.presentation!);
+    sec.append(h("p", "ks-help", vst.recorded ? `Timings use the recorded voiceover (${vst.recorded} of ${vst.total} beats) and estimates for the rest.` : "Timings are estimates from the speaking rate."));
     const row = h("div", "ks-row ks-wrap");
     const btn = (label: string, title: string, run: () => void) => {
       const b = h("button", "wb-button", label);
@@ -965,11 +1042,11 @@ export class StoryboardView {
     };
     btn("Script", "The narration, scene by scene, with start times and cues (Markdown)", () =>
       this.host.share({ title: "Narration script", text: scriptMarkdown(space), filename: `${name} - script.md`, mimeType: "text/markdown" }));
-    btn("Voiceover script", "Every beat with its id, for a voiceover tool that writes one audio file per beat (JSON)", () =>
-      this.host.share({ title: "Voiceover script", text: JSON.stringify(voiceoverScript(space), null, 2), filename: `${name} - voiceover.json`, mimeType: "application/json" }));
+
     btn("Captions", "Subtitles timed to the presentation (WebVTT)", () =>
       this.host.share({ title: "Captions", text: captionsVtt(space), filename: `${name}.vtt`, mimeType: "text/vtt" }));
     sec.append(row);
+    this.renderVoiceoverPanel(sec, vst);
     // Video
     const p = space.presentation!;
     const vid = h("div", "ks-video-opts");
@@ -1003,11 +1080,141 @@ export class StoryboardView {
     burnLabel.title = "Draw the captions into the picture. Either way the video has a captions track that players can switch on.";
     burnLabel.append(burn, document.createTextNode(" Burn in captions"));
     vid.append(burnLabel);
+    if (vst.recorded) {
+      const au = h("input");
+      au.type = "checkbox";
+      au.checked = this.host.pref<string>("videoVoice", "1") === "1";
+      au.addEventListener("change", () => this.host.setPref("videoVoice", au.checked ? "1" : "0"));
+      const auLabel = h("label", "ks-check");
+      auLabel.title = "Mix the recorded voiceover into the video. Beats without a recording (or recorded before their text changed) are silent.";
+      auLabel.append(au, document.createTextNode(" Include the recorded voice"));
+      vid.append(auLabel);
+    }
     const make = h("button", "wb-button primary", "Make video…");
     make.title = "Silent for now (the voiceover comes later), with captions; made in this browser, faster than real time";
     make.addEventListener("click", () => void this.makeVideo(scope.value as NarrationScope));
-    vid.append(make, h("p", "ks-help", "Silent, with a captions track. Uses this theme. Keep this tab open while it's made."));
+    vid.append(make, h("p", "ks-help", `${vst.recorded ? "With the recorded voice where there is one" : "Silent until a voiceover is imported"}, and a captions track. Uses this theme. Keep this tab open while it's made.`));
     sec.append(vid);
+  }
+
+  /** Voiceover: the script for the Python tool, the tool itself, import of its folder, status. */
+  private renderVoiceoverPanel(sec: HTMLElement, st: VoiceoverStatus): void {
+    const space = this.host.space;
+    const p = space.presentation!;
+    const name = space.title || "presentation";
+    const box = h("div", "ks-video-opts");
+    box.append(h("h4", "", "Voiceover"));
+    const line = !p.voiceover
+      ? "No voiceover yet. The browser's voice reads the narration."
+      : `Recorded: ${st.recorded} of ${st.total} beats` + (st.stale ? `, ${st.stale} out of date (text changed since)` : "") + (st.missing ? `, ${st.missing} not recorded` : "") + `.${p.voiceover.voice ? ` Voice: ${p.voiceover.voice}.` : ""}`;
+    const status = h("p", "ks-help ks-vo-status", line);
+    box.append(status);
+    if (p.voiceover && this.voice.size < st.recorded) {
+      const miss = st.recorded - this.voice.size;
+      box.append(h("p", "ks-help", `${miss} recorded beat${miss === 1 ? "'s" : "s'"} audio isn't in this browser; the timings still apply. Import the voiceover folder here to hear ${miss === 1 ? "it" : "them"}.`));
+    }
+    box.append(
+      h("p", "ks-help", "1. Download the voiceover script and the Python tool. 2. Run: python voiceover.py \"" + name + " - voiceover.json\" voiceover/  (needs pip install edge-tts, or --engine say / espeak / pyttsx3 offline). 3. Import the voiceover folder. Run it again after changing the narration: only changed beats are remade."),
+    );
+    const row = h("div", "ks-row ks-wrap");
+    const b1 = h("button", "wb-button", "Voiceover script");
+    b1.title = "Every beat with its id and the text to read, for the voiceover tool (JSON)";
+    b1.addEventListener("click", () =>
+      this.host.share({ title: "Voiceover script", text: JSON.stringify(voiceoverScript(space), null, 2), filename: `${name} - voiceover.json`, mimeType: "application/json" }));
+    const b2 = h("button", "wb-button", "Python tool");
+    b2.title = "voiceover.py: makes one audio file per beat and manifest.json from the voiceover script";
+    b2.addEventListener("click", () =>
+      this.host.share({ title: "Voiceover tool (Python)", text: voiceoverPy, filename: "voiceover.py", mimeType: "text/x-python", message: "Run it with Python 3.9 or later. See the top of the file for engines and options." }));
+    const pick = h("input");
+    pick.type = "file";
+    pick.multiple = true;
+    pick.setAttribute("webkitdirectory", "");
+    pick.hidden = true;
+    pick.addEventListener("change", () => {
+      const files = [...(pick.files ?? [])];
+      pick.value = "";
+      if (files.length) void this.importVoiceover(files);
+    });
+    const b3 = h("button", "wb-button primary", "Import voiceover…");
+    b3.title = "Choose the folder the voiceover tool wrote (with manifest.json and the audio files)";
+    b3.addEventListener("click", () => pick.click());
+    row.append(b1, b2, b3, pick);
+    if (p.voiceover) {
+      const b4 = h("button", "wb-button", "Remove");
+      b4.title = "Remove the voiceover: timings go back to estimates, and this browser's copy of the audio is deleted";
+      b4.addEventListener("click", () => void this.removeVoiceover());
+      row.append(b4);
+    }
+    box.append(row);
+    sec.append(box);
+  }
+
+  /** Import the folder the voiceover tool wrote: manifest.json and one audio file per beat. */
+  async importVoiceover(files: File[]): Promise<void> {
+    const space = this.host.space;
+    const p = space.presentation;
+    if (!p) return;
+    const rel = (f: File) => (f.webkitRelativePath || f.name).replace(/\\/g, "/");
+    const manifests = files.filter((f) => /(^|\/)manifest\.json$/i.test(rel(f))).sort((a, b) => rel(a).split("/").length - rel(b).split("/").length);
+    if (!manifests.length) return this.host.notify("That folder has no manifest.json. Choose the folder the voiceover tool wrote.", "error");
+    let m: Manifest;
+    try {
+      m = parseManifest(await manifests[0].text());
+    } catch (err) {
+      return this.host.notify(`Couldn't read the voiceover: ${(err as Error).message}`, "error");
+    }
+    const base = rel(manifests[0]).replace(/manifest\.json$/i, "");
+    const byPath = new Map(files.map((f) => [rel(f), f]));
+    const fileFor = (b: ManifestBeat) => byPath.get(base + b.file.replace(/^\.\//, "")) ?? (files.length === 1 ? undefined : byPath.get(b.file));
+    const trial = applyManifest(structuredClone(p), m, (b) => !!fileFor(b));
+    const keep = [...trial.matched, ...trial.stale];
+    if (!keep.length) {
+      const why = trial.unknown.length === m.beats.length ? "none of its beats are in this presentation" : trial.missingFiles.length ? "its audio files weren't found next to manifest.json" : "it lists no beats";
+      return this.host.notify(`Nothing imported: ${why}.`, "error");
+    }
+    const byId = new Map(m.beats.map((b) => [b.id, b]));
+    try {
+      await putAudio(space.id, keep.map((id) => {
+        const b = byId.get(id)!;
+        return { beat: id, hash: b.hash || voiceoverHashFor(p, id), blob: fileFor(b)! };
+      }));
+    } catch (err) {
+      return this.host.notify(`Couldn't store the audio in this browser: ${(err as Error).message}`, "error");
+    }
+    this.stopSpeaking();
+    this.host.beginEdit();
+    this.editing = false;
+    const r = applyManifest(p, m, (b) => !!fileFor(b));
+    this.host.changed(true);
+    this.voiceFor = "";
+    await this.loadVoice();
+    this.render();
+    this.host.selectionChanged();
+    if (m.space && m.space !== space.id) this.host.log(`${space.title}: the voiceover was made for another map ("${m.space}"); beats were matched by id.`);
+    if (r.stale.length) this.host.log(`${space.title}: ${r.stale.length} recorded beat(s) were made from older text and aren't used: ${r.stale.slice(0, 12).join(", ")}${r.stale.length > 12 ? "…" : ""}`);
+    if (r.unknown.length) this.host.log(`${space.title}: ${r.unknown.length} beat(s) in the manifest aren't in this presentation: ${r.unknown.slice(0, 12).join(", ")}${r.unknown.length > 12 ? "…" : ""}`);
+    if (r.missingFiles.length) this.host.log(`${space.title}: ${r.missingFiles.length} audio file(s) listed in the manifest weren't found: ${r.missingFiles.slice(0, 12).join(", ")}${r.missingFiles.length > 12 ? "…" : ""}`);
+    const st = voiceoverStatus(p);
+    this.host.log(`${space.title}: voiceover imported (${m.engine ?? "?"}${m.voice ? `, ${m.voice}` : ""}): ${r.matched.length} beats; recorded ${st.recorded} of ${st.total}.`);
+    const extra = r.stale.length + r.unknown.length + r.missingFiles.length;
+    this.host.notify(`Voiceover imported: ${r.matched.length} beat${r.matched.length === 1 ? "" : "s"}. ${st.recorded} of ${st.total} beats now use the recorded voice${extra ? `; ${extra} note${extra === 1 ? "" : "s"} in Output` : ""}.`, "info");
+  }
+
+  private async removeVoiceover(): Promise<void> {
+    const space = this.host.space;
+    const p = space.presentation;
+    if (!p?.voiceover) return;
+    this.stopSpeaking();
+    this.host.beginEdit();
+    this.editing = false;
+    delete p.voiceover;
+    this.host.changed(true);
+    const n = await deleteAudio(space.id).catch(() => 0);
+    this.voiceFor = "";
+    await this.loadVoice();
+    this.render();
+    this.host.selectionChanged();
+    this.host.notify(`Voiceover removed${n ? ` (${n} recordings deleted from this browser)` : ""}. Undo restores the timings; import the folder again for the audio.`, "info");
   }
 
   private renderSettingsPanel(sec: HTMLElement): void {

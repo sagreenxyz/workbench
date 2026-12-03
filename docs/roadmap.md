@@ -21,7 +21,8 @@
   - **Storyboard mode** (Alt+S, phase 2 of presentations): scene list with start times and flags; stage preview at any beat (with hidden elements as ghosts); the narration script with cues (show, hide, highlight, frame the map, show answer), pauses and *Play scene*; split and merge scenes, add your own, reorder, delete; scene layout, transition and elements in the side panel; *Rebuild from content*; presentation settings; toggles to show or hide the scene list (Alt+B) and the side panel (Ctrl+Alt+B). All undoable.
   - **Scene player** (▶ Play, Shift+F5, or *Play from here* in Storyboard; phase 3 of presentations): plays the scenes full screen on a timeline, with transitions, cues at their times, fading reveals, captions, read aloud that sets the pace and measures real lengths, a scrubbable timeline with scene marks, and keyboard controls. Present (F5) stays the designer's slide preview.
   - **Narration with AI and exports** (phase 4 of presentations): in Storyboard's side panel, copy a prompt for a scene, a section or the whole presentation (audience, tone, length), paste the AI's reply back to rewrite the narration and, optionally, tighten the on-screen wording (checked and merged, one undo step; the map's text stays the source); export the script (`.md`), the voiceover script (`voiceover.json`) and captions (`.vtt`) with timestamps; beat start times in the script.
-  - **Video export** (phase 5 of presentations): Storyboard's side panel → Export → Video, or the command palette. Makes an MP4 (1080p or 720p) of the whole presentation, a section or a scene in the browser, much faster than real time, looking exactly like the player: fading reveals, transitions, a captions track, optional burned-in captions, progress and Cancel. Silent until the voiceover.
+  - **Video export** (phase 5 of presentations): Storyboard's side panel → Export → Video, or the command palette. Makes an MP4 (1080p or 720p) of the whole presentation, a section or a scene in the browser, much faster than real time, looking exactly like the player: fading reveals, transitions, a captions track, optional burned-in captions, progress and Cancel. With the recorded voice once there's a voiceover.
+  - **Voiceover** (phase 6 of presentations): a Python tool (`tools/voiceover/voiceover.py`, also downloadable from Storyboard) turns the exported voiceover script into one audio file per beat with Edge's neural voices or an offline engine. Importing its folder gives real timings and word timings everywhere, plays the recorded voice in the player and Storyboard, mixes it into videos, and flags beats whose text changed since recording. Audio is kept in the browser; the map file keeps the timings.
   - **Import and export:** JSON files, plus a sample domain.
   - **Library:** the maps kept in the Project (mirrored in the repo) are listed by body system in the sidebar (Open from Library…, Alt+O). A map is downloaded from the site only when you open it. Badges show whether a map is already added or differs from your copy. It includes 51 D446 Adult Health II chapter maps (one per assigned Lewis and Lilley chapter, built from the course's knowledge units), in a course folder that starts collapsed.
   - **Local folder:** open a folder of map files from your computer (remembered in Chrome and Edge).
@@ -42,9 +43,9 @@
   3. ~~Time-based scene player (browser speech, cues, transitions, auto-play). This is the production presentation; the current Present mode stays as the designer's preview.~~ Shipped 2026-12-03.
   4. ~~Narration AI round trip, script export, timeline with timestamps, captions.~~ Shipped 2026-12-03.
   5. ~~Video export in the browser (silent, with captions).~~ Shipped 2026-12-03.
-  6. Python voiceover: script export, audio manifest import, real timings, audio in the video.
+  6. ~~Python voiceover: script export, audio manifest import, real timings, audio in the video.~~ Shipped 2026-12-03.
   - Later: stand-alone HTML export (the Compile tool), free-form scenes without the map, images.
-- Decide on storage for images (probably IndexedDB). See `decisions.md`.
+- Decide on storage for images (probably IndexedDB, as voiceover audio now uses). See `decisions.md`.
 - Markdown preview in the text editor (side-by-side or as its own tab).
 
 ## Later

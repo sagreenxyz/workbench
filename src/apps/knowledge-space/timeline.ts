@@ -6,6 +6,9 @@
  */
 import type { KsCue, KsPresentation, KsScene } from "./model";
 import { DEFAULT_TRANSITION, DEFAULT_WPM, type SceneState } from "./presentation";
+import { beatKey, voiceoverTiming } from "./voiceover";
+
+export { beatKey };
 
 export interface TimedBeat {
   /** Index of the beat in its scene. */
@@ -17,6 +20,10 @@ export interface TimedBeat {
   speechEnd: number;
   /** speechEnd + pause. */
   end: number;
+  /** Word start times from the recorded voiceover, ms from `start` (when the beat's length is the recorded one). */
+  words?: number[];
+  /** The beat's length is its recording's. */
+  recorded?: boolean;
 }
 
 export interface TimedScene {
@@ -39,7 +46,6 @@ export interface Timeline {
 /** Shortest time a beat with no words gets, so an empty beat is still visible. */
 const MIN_BEAT = 600;
 
-export const beatKey = (sceneId: string, beatId: string) => `${sceneId}/${beatId}`;
 
 /** Estimated speaking time of a beat's text, in ms. */
 export function estimateSpeech(text: string, wpm = DEFAULT_WPM): number {
@@ -47,8 +53,14 @@ export function estimateSpeech(text: string, wpm = DEFAULT_WPM): number {
   return Math.max(MIN_BEAT, Math.round((words / wpm) * 60000));
 }
 
-/** Build the timeline. `measured` maps beat keys to speaking times (without the pause). */
-export function buildTimeline(p: KsPresentation, measured?: ReadonlyMap<string, number>): Timeline {
+/**
+ * Build the timeline. A beat's speaking time is, in order of preference: `measured` (beat keys to
+ * speaking times without the pause, e.g. timed browser speech), the recorded voiceover's length (if
+ * its text hasn't changed), or the estimate from the speaking rate. `useVoiceover: false` ignores
+ * the recordings (when the browser voice reads instead).
+ */
+export function buildTimeline(p: KsPresentation, measured?: ReadonlyMap<string, number>, useVoiceover = true): Timeline {
+  const vo = useVoiceover ? voiceoverTiming(p) : null;
   const wpm = p.settings?.wpm ?? DEFAULT_WPM;
   const def = p.settings?.transition ?? DEFAULT_TRANSITION;
   const scenes: TimedScene[] = [];
@@ -61,12 +73,15 @@ export function buildTimeline(p: KsPresentation, measured?: ReadonlyMap<string, 
     const contentStart = t;
     const beats: TimedBeat[] = s.script.map((b, j) => {
       const key = beatKey(s.id, b.id);
-      const speech = measured?.get(key) ?? estimateSpeech(b.text, wpm);
+      const m = measured?.get(key);
+      const rec = m === undefined ? vo?.ms.get(key) : undefined;
+      const speech = m ?? rec ?? estimateSpeech(b.text, wpm);
       const bs = t;
       t += speech;
       const speechEnd = t;
       t += b.pause ?? 0;
-      return { index: j, key, start: bs, speechEnd, end: t };
+      const words = rec !== undefined ? vo?.words.get(key) : undefined;
+      return { index: j, key, start: bs, speechEnd, end: t, ...(rec !== undefined ? { recorded: true } : {}), ...(words ? { words } : {}) };
     });
     if (!beats.length) t += MIN_BEAT;
     scenes.push({ index: i, id: s.id, start, transitionMs, contentStart, end: t, beats });
@@ -103,6 +118,7 @@ export function locate(tl: Timeline, t: number): Position {
 export function cueTime(b: TimedBeat, text: string, c: KsCue): number {
   if (c.at === "end") return b.speechEnd;
   if (typeof c.at === "number" && c.at > 0) {
+    if (b.words?.length) return Math.min(b.speechEnd, b.start + b.words[Math.min(c.at, b.words.length - 1)]);
     const words = text.trim() ? text.trim().split(/\s+/).length : 0;
     return words ? b.start + Math.round(((b.speechEnd - b.start) * Math.min(c.at, words)) / words) : b.start;
   }

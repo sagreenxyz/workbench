@@ -6,7 +6,7 @@ Decisions behind it are in `decisions.md` (2026-12-03). This document holds the 
 
 ## Principles
 
-1. **One file.** The presentation is an optional `presentation` section inside the same map file as the content. Recorded audio is the only thing kept beside it (see Voiceover).
+1. **One file.** The presentation is an optional `presentation` section inside the same map file as the content. Recorded audio is the only thing kept outside it: in the voiceover folder, and in the browser once imported (see Voiceover).
 2. **Scenes point to content; they don't copy it.** A scene element says "concept i2's notes, part 3", not the text. Editing a concept updates its scenes. A scene can override text for itself only; the original stays the source.
 3. **Changes are flagged, never silently overwritten.** Each scene stores a fingerprint of the content it was built from. If that content changes, the scene shows as *changed*; scenes pointing to deleted content show as *orphaned*. Regenerating updates scenes you haven't edited by hand and leaves edited ones alone (still flagged).
 4. **Cues are attached to the script, not to clock times.** Timestamps are worked out: from an estimated speaking rate while drafting, from the browser's speech when read aloud, and from real audio lengths once a voiceover exists. Changing voice or speed keeps everything in sync.
@@ -45,7 +45,11 @@ Decisions behind it are in `decisions.md` (2026-12-03). This document holds the 
       ],
       "transition": { "type": "fade", "ms": 400 }
     }
-  ]
+  ],
+  "voiceover": {                // optional: added by importing a voiceover (see Voiceover)
+    "version": 1, "engine": "edge", "voice": "en-US-AriaNeural", "imported": "2026-12-03T19:40:00Z",
+    "beats": { "sc-concept-i2/i2-n1": { "ms": 3820, "hash": "9c1e…", "words": [0, 410, 880] } }
+  }
 }
 ```
 
@@ -92,7 +96,7 @@ An element either has a `ref` (live content) or its own `text` (written for the 
 
 ### Timing
 
-Duration of a beat = speaking time + its `pause`. Speaking time is estimated from the word count and `settings.wpm` until something better is known: measured browser speech, or a voiceover manifest (below). A scene lasts as long as its beats plus its transition. Timestamps for every cue follow from that, so they are never stored by hand.
+Duration of a beat = speaking time + its `pause`. Speaking time is the recorded voiceover's length where there is one (and the beat's text hasn't changed since), otherwise the estimate from the word count and `settings.wpm`; while the player reads aloud with the browser's voice, measured lengths replace both for the session. A scene lasts as long as its beats plus its transition. Timestamps for every cue follow from that, so they are never stored by hand.
 
 ## Generating the draft
 
@@ -178,18 +182,26 @@ Storyboard's side panel → **Export** (all use the estimated timings, or the me
 
 Beat start times also show in Storyboard's script.
 
-## Voiceover (later)
+## Voiceover
 
-Narration starts as the browser's text to speech, which can't be recorded into a file. Later a Python script will make the voiceover:
+The browser's voice can't be recorded into a file, so a Python tool makes the voiceover (`tools/voiceover/voiceover.py`; Storyboard's side panel → Export → Voiceover → **Python tool** downloads it):
 
-1. The app exports a **script file** (`voiceover.json`, see Exports): every beat's id (`<scene>/<beat>`) and text.
-2. The Python script writes one audio file per beat and a **manifest**:
+1. **Voiceover script** (Export → Voiceover) downloads `voiceover.json`: every beat's id (`<scene>/<beat>`), its text, what to read (`say`, the text made speakable as the browser voice reads it) and a fingerprint of that (`hash`).
+2. Run the tool: `python voiceover.py "<title> - voiceover.json" voiceover/`. It writes one audio file per beat and `manifest.json`:
    ```json
-   { "version": 1, "beats": [ { "id": "sc-concept-i2/i2-n1", "file": "sc-concept-i2/i2-n1.wav", "ms": 3820 } ] }
+   { "version": 1, "space": "…", "engine": "edge", "voice": "en-US-AriaNeural", "rate": "",
+     "beats": [ { "id": "sc-concept-i2/i2-n1", "file": "sc-concept-i2/i2-n1.mp3", "ms": 3820, "hash": "9c1e…", "words": [0, 410, 880] } ] }
    ```
-3. The app imports the manifest and uses the real lengths for all timings. Video export mixes the audio files in at their beat times.
+   `ms` is the file's real length; `words` (when the engine reports word timings) is when each word starts. Engines: **edge** (default; Microsoft Edge's online neural voices through the `edge-tts` package, with word timings; the narration is sent to Microsoft's speech service), **say** (macOS, offline), **espeak** (eSpeak NG, offline), **pyttsx3** (the operating system's voices, offline) and **test** (a tone of the estimated length). `--voice`, `--rate`, `--list-voices en-US`. Running it again remakes only beats whose text changed.
+3. **Import voiceover…** and choose that folder. The lengths, word timings and fingerprints go into the map file (`presentation.voiceover`); the audio is stored in this browser (IndexedDB), never in the file. A partial run adds to what's there.
 
-Audio files stay beside the map file rather than inside it, so the JSON stays small.
+Then:
+
+- **Timings are real.** Storyboard, the player, the exports and the video use the recorded lengths; cues placed on a word land on that word.
+- **Out of date is flagged, not used.** Changing a beat's text makes its recording out of date: the beat shows *voice out of date*, its scene shows *voice*, the beat goes back to the estimate and the browser voice, and the Export section counts them. Make the voiceover again (only changed beats are remade) and import it.
+- **Hearing it.** The player's **Voiceover** button (S) plays the recordings (the browser voice reads any beat without one); the audio drives the clock, and seeking starts a recording mid-beat. Storyboard's *Play scene* and the beat ▶ play them too.
+- **On another computer** the map file has the timings but not the audio: import the folder there too to hear it (the Export section says how many recordings this browser lacks).
+- **Remove** clears the voiceover (undo restores the timings) and deletes this browser's audio.
 
 ## Video (in the browser)
 
@@ -200,12 +212,12 @@ Storyboard's side panel → Export → **Video (MP4)**, or *Export Presentation 
 - **Encoding:** WebCodecs through Mediabunny, into an MP4. H.264 where the browser has it, else VP9, AV1 or VP8. Frames are only as frequent as needed: one per frame during motion, otherwise a still lasts until the next change (at most a second, so seeking stays accurate), which keeps files small (about 10 MB for 8½ minutes at 720p).
 - **Captions:** always included as a WebVTT subtitle track players can switch on; optionally burned in too.
 - **Saving:** where the browser allows it (Chrome, Edge) you pick the file first and the video is written straight to it, so long videos don't have to fit in memory; elsewhere it's built in memory and downloaded.
-- **Silent** until the voiceover (phase 6) supplies audio; timings are the estimates (or the measured ones once a voiceover exists).
+- **Voice:** with *Include the recorded voice* (shown once there's a voiceover), the recordings are mixed into an audio track at their beat times, each trimmed so it never runs into the next beat; beats without a recording are silent. AAC where the browser can encode it, else Opus (Chrome on Linux). Without a voiceover the video is silent.
 - **Limits:** the browser must support WebCodecs (Chrome, Edge, Firefox; Safari blocks reading back the stage image). The stage is 16:9 for now, so `settings.aspect` doesn't affect videos yet. Keep the tab open while it's being made.
 
 ## Phases
 
-**Status:** phase 1 shipped 2026-12-03 (`src/apps/knowledge-space/presentation.ts`; Design side panel → Presentation). Phase 2 shipped 2026-12-03 (`storyboard.ts`; Storyboard mode). Phase 3 shipped 2026-12-03 (`timeline.ts`, `stage.ts`, `player.ts`; ▶ Play). Phase 4 shipped 2026-12-03 (`narration-ai.ts`, `script-export.ts`, `docs/ai-prompt-narration.md`; Storyboard side panel → Narration with AI, Export); the AI may reword on-screen text too since the same day. Phase 5 shipped 2026-12-03 (`video.ts`; Storyboard side panel → Export → Video).
+**Status:** phase 1 shipped 2026-12-03 (`src/apps/knowledge-space/presentation.ts`; Design side panel → Presentation). Phase 2 shipped 2026-12-03 (`storyboard.ts`; Storyboard mode). Phase 3 shipped 2026-12-03 (`timeline.ts`, `stage.ts`, `player.ts`; ▶ Play). Phase 4 shipped 2026-12-03 (`narration-ai.ts`, `script-export.ts`, `docs/ai-prompt-narration.md`; Storyboard side panel → Narration with AI, Export); the AI may reword on-screen text too since the same day. Phase 5 shipped 2026-12-03 (`video.ts`; Storyboard side panel → Export → Video). Phase 6 shipped 2026-12-03 (`tools/voiceover/voiceover.py`, `voiceover.ts`, `audio-store.ts`; Storyboard side panel → Export → Voiceover).
 
 | Phase | Delivers |
 |---|---|
@@ -214,7 +226,7 @@ Storyboard's side panel → Export → **Video (MP4)**, or *Export Presentation 
 | 3 | Time-based player in Present: browser speech, cues, transitions, auto-play from the script |
 | 4 | Narration AI round trip; script export; timeline view with estimated timestamps; captions file |
 | 5 | Video export in the browser (silent, with captions), snapshotting the player's stage |
-| 6 | Python voiceover: script export contract, manifest import, real timings, audio mixed into video |
+| 6 | Python voiceover: script export contract, manifest import, real timings and word timings, recorded voice in the player and audio mixed into video |
 | Later | Stand-alone HTML export; free-form scenes without the map (open question); images (tied to the image-storage decision) |
 
 ## Open questions

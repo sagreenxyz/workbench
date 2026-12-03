@@ -6,6 +6,7 @@
 import type { KsPresentation, KsSpace } from "./model";
 import { DEFAULT_WPM, elementText, sceneTitle } from "./presentation";
 import { buildTimeline, clock, type Timeline } from "./timeline";
+import { beatHash, beatKey, beatSay } from "./voiceover";
 
 const CUE_WORDS: Record<string, string> = { reveal: "show", hide: "hide", highlight: "highlight", focus: "frame map on", answer: "show answer" };
 
@@ -17,7 +18,7 @@ export function scriptMarkdown(space: KsSpace, measured?: ReadonlyMap<string, nu
   const lines = [
     `# ${space.title}: narration script`,
     "",
-    `${p.scenes.length} scenes · about ${clock(tl.total)} at ${p.settings?.wpm ?? DEFAULT_WPM} words a minute (estimated; read-aloud and voiceover timings will differ).`,
+    `${p.scenes.length} scenes · about ${clock(tl.total)} at ${p.settings?.wpm ?? DEFAULT_WPM} words a minute (estimated unless recorded; read-aloud timings will differ).`,
     "",
   ];
   p.scenes.forEach((s, i) => {
@@ -44,12 +45,14 @@ export interface VoiceoverScript {
   space: string;
   title: string;
   wpm: number;
-  beats: { id: string; scene: string; text: string; pause?: number }[];
+  /** `say` is what the voice reads (the text made speakable); `hash` identifies that text in the manifest. */
+  beats: { id: string; scene: string; text: string; say: string; hash: string; pause?: number }[];
 }
 
 /**
  * The voiceover script: every beat with its id ("<scene id>/<beat id>"), in order. A voiceover tool
- * writes one audio file per beat and returns a manifest of { id, file, ms } (docs/presentation-plan.md).
+ * (tools/voiceover/voiceover.py) writes one audio file per beat and a manifest of { id, file, ms, hash,
+ * words } that Workbench imports (docs/presentation-plan.md).
  */
 export function voiceoverScript(space: KsSpace): VoiceoverScript {
   const p = space.presentation!;
@@ -58,7 +61,9 @@ export function voiceoverScript(space: KsSpace): VoiceoverScript {
     space: space.id,
     title: space.title,
     wpm: p.settings?.wpm ?? DEFAULT_WPM,
-    beats: p.scenes.flatMap((s) => s.script.map((b) => ({ id: `${s.id}/${b.id}`, scene: s.id, text: b.text, ...(b.pause ? { pause: b.pause } : {}) }))),
+    beats: p.scenes.flatMap((s) =>
+      s.script.map((b) => ({ id: beatKey(s.id, b.id), scene: s.id, text: b.text, say: beatSay(b.text), hash: beatHash(b.text), ...(b.pause ? { pause: b.pause } : {}) })),
+    ),
   };
 }
 

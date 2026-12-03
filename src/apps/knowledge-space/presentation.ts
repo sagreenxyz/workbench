@@ -9,6 +9,8 @@
 import { hash } from "./fingerprint";
 import { isDigression, orderedGroups } from "./model";
 import type {
+  KsVoiceover,
+  KsVoiceoverBeat,
   CueAction, ElementType, KsBeat, KsChallenge, KsCue, KsElement, KsItem, KsPresentation, KsScene,
   KsSceneSource, KsSpace, KsTransition, SceneKind, SceneLayout, TransitionType,
 } from "./model";
@@ -476,6 +478,7 @@ export function generatePresentation(space: KsSpace): { presentation: KsPresenta
     presentation: {
       version: 1,
       ...(old?.settings ? { settings: structuredClone(old.settings) } : {}),
+      ...(old?.voiceover ? { voiceover: structuredClone(old.voiceover) } : {}),
       scenes: placed.map((p) => p.scene),
     },
     report,
@@ -606,7 +609,33 @@ export function parsePresentation(raw: unknown, warnings: string[]): KsPresentat
     ...(wpm && wpm >= 60 && wpm <= 400 ? { wpm } : {}),
     ...(transition ? { transition } : {}),
   };
-  return { version: 1, ...(Object.keys(settings).length ? { settings } : {}), scenes };
+  const voiceover = parseVoiceover(data.voiceover, warnings);
+  return { version: 1, ...(Object.keys(settings).length ? { settings } : {}), scenes, ...(voiceover ? { voiceover } : {}) };
+}
+
+function parseVoiceover(raw: unknown, warnings: string[]): KsVoiceover | undefined {
+  if (raw == null) return undefined;
+  const x = raw as Record<string, unknown>;
+  if (typeof x !== "object" || typeof x.beats !== "object" || !x.beats) {
+    warnings.push('The presentation\'s "voiceover" section has no beats and was skipped.');
+    return undefined;
+  }
+  const beats: Record<string, KsVoiceoverBeat> = {};
+  for (const [k, v] of Object.entries(x.beats as Record<string, unknown>)) {
+    const b = (v ?? {}) as Record<string, unknown>;
+    const ms = num(b.ms);
+    if (!ms || ms <= 0 || !str(b.hash)) continue;
+    const words = Array.isArray(b.words) && b.words.every((w) => typeof w === "number" && Number.isFinite(w)) ? (b.words as number[]).map((w) => Math.max(0, Math.round(w))) : undefined;
+    beats[k] = { ms: Math.round(ms), hash: str(b.hash), ...(words?.length ? { words } : {}) };
+  }
+  if (!Object.keys(beats).length) return undefined;
+  return {
+    version: 1,
+    ...(str(x.engine) ? { engine: str(x.engine) } : {}),
+    ...(str(x.voice) ? { voice: str(x.voice) } : {}),
+    ...(str(x.imported) ? { imported: str(x.imported) } : {}),
+    beats,
+  };
 }
 
 /** A scene's name for lists: its first heading's text, or its kind. */

@@ -68,7 +68,9 @@ src/
       player.ts           the scene player: full-screen playback on the timeline, transitions, read aloud, captions
       narration-ai.ts     narration AI round trip: scope, prompt, checked merge of the reply (no DOM)
       script-export.ts    exports: script markdown, voiceover script JSON, WebVTT captions (no DOM)
-      video.ts            video export: snapshots the stage per scene state, composites frames, encodes MP4 (WebCodecs via Mediabunny)
+      video.ts            video export: snapshots the stage per scene state, composites frames, mixes the voiceover, encodes MP4 (WebCodecs via Mediabunny)
+      voiceover.ts        voiceover manifest, what the map file keeps (lengths, word timings, fingerprints), status (no DOM)
+      audio-store.ts      voiceover audio in IndexedDB; RecordedVoice plays it for the player and Storyboard
       sample.ts           sample domain shown on first run
       library.ts          Library (downloads files on demand) and local folders
       library-index.ts    index entry for a map file (no browser APIs; also used by vite.config.ts)
@@ -76,7 +78,7 @@ src/
       knowledge-space.css
 ```
 
-Outside `src/`, `library/knowledge-spaces/` holds the Knowledge Spaces Library maps. It mirrors the `knowledge-spaces/` folder of the claude.ai Project; add or update maps in both. The build copies these files to `dist/library/knowledge-spaces/` and gives the app only an index (`virtual:ks-library`, declared in `src/virtual-modules.d.ts`); the app downloads a map when it's opened. `tools/d446/` holds the source and converter for the D446 course maps under `library/knowledge-spaces/courses/`.
+Outside `src/`, `library/knowledge-spaces/` holds the Knowledge Spaces Library maps. It mirrors the `knowledge-spaces/` folder of the claude.ai Project; add or update maps in both. The build copies these files to `dist/library/knowledge-spaces/` and gives the app only an index (`virtual:ks-library`, declared in `src/virtual-modules.d.ts`); the app downloads a map when it's opened. `tools/d446/` holds the source and converter for the D446 course maps under `library/knowledge-spaces/courses/`. `tools/voiceover/voiceover.py` makes a presentation's voiceover (also bundled into the app for download).
 
 **Rule:** files in `src/apps/<app>/` may import types from `src/shell/types.ts` and helpers from `src/shell/icons.ts`, and nothing else from the shell. Apps never import from each other.
 
