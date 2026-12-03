@@ -11,7 +11,7 @@ Decisions behind it are in `decisions.md` (2026-12-03). This document holds the 
 3. **Changes are flagged, never silently overwritten.** Each scene stores a fingerprint of the content it was built from. If that content changes, the scene shows as *changed*; scenes pointing to deleted content show as *orphaned*. Regenerating updates scenes you haven't edited by hand and leaves edited ones alone (still flagged).
 4. **Cues are attached to the script, not to clock times.** Timestamps are worked out: from an estimated speaking rate while drafting, from the browser's speech when read aloud, and from real audio lengths once a voiceover exists. Changing voice or speed keeps everything in sync.
 5. **The player is a function of time.** It draws "the presentation at time t". Live playback advances t in real time; video export steps t frame by frame. The player and the video draw scenes with the same stage, so they look the same and cues land on exact frames.
-6. **Beat ids are a contract.** Every beat has a stable id (`<scene id>/<beat id>`). The script export and the future Python voiceover script use these ids.
+6. **Beat ids are a contract.** Every beat has a stable id (`<scene id>/<beat id>`). The voiceover script, the voiceover tool's manifest and the recordings use these ids.
 
 ## Data format
 
@@ -170,14 +170,10 @@ Reworded text is stored as the element's own `text`, with its `ref` kept, so the
 
 ## Exports
 
-Storyboard's side panel → **Export** (all use the estimated timings, or the measured ones from the current session if the player read the presentation aloud):
+Storyboard's side panel → **Export** (all use the timeline: recorded lengths where there's a voiceover, otherwise estimates):
 
 - **Script** (`.md`): a heading per scene with its start time, each beat with its time, cue notes and pauses. For reading, recording by hand or review.
-- **Voiceover script** (`voiceover.json`): the input contract for the Python voiceover:
-  ```json
-  { "version": 1, "space": "coagulation", "title": "…", "wpm": 150,
-    "beats": [ { "id": "sc-concept-i2/i2-n1", "scene": "sc-concept-i2", "text": "…", "pause": 1500 } ] }
-  ```
+- **Voiceover script** (`voiceover.json`): now under Export → Voiceover (see Voiceover).
 - **Captions** (`.vtt`): WebVTT, each beat split into caption blocks of about 42 characters per line, timed proportionally within the beat.
 
 Beat start times also show in Storyboard's script.
