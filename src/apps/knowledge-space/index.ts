@@ -491,7 +491,7 @@ class KnowledgeSpaceApp {
     this.status.size.text = sizeText(s);
     const st = d.stats();
     this.status.states.text = `${st.capped ? st.states.toLocaleString() + "+" : st.states.toLocaleString()} states`;
-    this.status.mode.text = { design: "Design", explore: "Explore", practice: "Practice", matrix: "Matrix", glossary: "Glossary" }[d.mode];
+    this.status.mode.text = { design: "Design", explore: "Explore", practice: "Practice", matrix: "Matrix", glossary: "Glossary", storyboard: "Storyboard" }[d.mode];
   }
 
   // ------------------------------------------------------------ space operations
@@ -693,6 +693,7 @@ class KnowledgeSpaceApp {
     shell.registerCommand({ id: `${APP_ID}.practice`, title: "Practice (Answer Challenges)", category: cat, keybinding: "Alt+P", whenAppActive: true, run: withActive((d) => d.setMode("practice")) });
     shell.registerCommand({ id: `${APP_ID}.glossary`, title: "Open Glossary", category: cat, keybinding: "Alt+G", whenAppActive: true, run: withActive((d) => d.openGlossary()) });
     shell.registerCommand({ id: `${APP_ID}.defineSelection`, title: "Define Selected Text (Glossary)…", category: cat, run: withActive((d) => void d.defineSelection()) });
+    shell.registerCommand({ id: `${APP_ID}.storyboard`, title: "Open Storyboard (Presentation Scenes)", category: cat, keybinding: "Alt+S", whenAppActive: true, run: withActive((d) => d.setMode("storyboard")) });
     shell.registerCommand({ id: `${APP_ID}.generatePresentation`, title: "Generate or Update Presentation Draft", category: cat, run: withActive((d) => d.generatePresentation()) });
     shell.registerCommand({ id: `${APP_ID}.present`, title: "Present", category: cat, keybinding: "F5", whenAppActive: true, run: withActive((d) => d.present()) });
     shell.registerCommand({ id: `${APP_ID}.rename`, title: "Rename Knowledge Space…", category: cat, run: withActive((d) => void this.renameSpace(d.space.id)) });

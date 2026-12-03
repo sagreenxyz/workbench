@@ -35,6 +35,7 @@ import { Presenter } from "./presenter";
 import { MatrixView, type MatrixLevel } from "./matrix-view";
 import { GlossaryView } from "./glossary-view";
 import { PracticeView } from "./practice";
+import { StoryboardView } from "./storyboard";
 import { nodeSize } from "./measure";
 import { entryIssues, glossaryAIPrompt, glossaryBuildPrompt, glossaryUsage, GlossaryMatcher, mergeGlossary, parseGlossaryText, suggestTerms } from "./glossary";
 import { challengeBuildPrompt, challengeIssues, CHALLENGE_TYPES, convertChallenge, itemsWithoutChallenges, mergeChallenges, newChallenge, renderChallenge, typeLabel } from "./challenges";
@@ -44,7 +45,7 @@ import { GOALS, optimizeSequence, planSessions, sectionMatrix, sequenceMetrics, 
 /** Real box sizes (wrapped labels) for layout. */
 const boxSize = (it: { label: string }) => nodeSize(it.label);
 
-export type Mode = "design" | "explore" | "practice" | "matrix" | "glossary";
+export type Mode = "design" | "explore" | "practice" | "matrix" | "glossary" | "storyboard";
 
 const h = <K extends keyof HTMLElementTagNameMap>(tag: K, className = "", text?: string): HTMLElementTagNameMap[K] => {
   const e = document.createElement(tag);
@@ -76,6 +77,7 @@ export class Designer {
   private matrix: MatrixView;
   private glossary: GlossaryView;
   private practice: PracticeView;
+  private storyboard: StoryboardView;
   /** Challenges answered correctly (Practice mode); saved per browser with the knowledge state. */
   private correct = new Set<string>();
   private savedProgress = "";
@@ -109,8 +111,10 @@ export class Designer {
       practice: this.toolButton("Practice", null, () => this.setMode("practice")),
       matrix: this.toolButton("Matrix (DSM)", null, () => this.setMode("matrix")),
       glossary: this.toolButton("Glossary", null, () => this.setMode("glossary")),
+      storyboard: this.toolButton("Storyboard", null, () => this.setMode("storyboard")),
     };
-    seg.append(this.modeButtons.design, this.modeButtons.explore, this.modeButtons.practice, this.modeButtons.matrix, this.modeButtons.glossary);
+    seg.append(this.modeButtons.design, this.modeButtons.explore, this.modeButtons.practice, this.modeButtons.matrix, this.modeButtons.glossary, this.modeButtons.storyboard);
+    this.modeButtons.storyboard.title = "Scenes, narration script and cues for the presentation (Alt+S)";
     this.modeButtons.practice.title = "Answer challenges for the concepts you're ready to learn (Alt+P)";
 
     const left = h("div", "ks-toolbar-group");
@@ -198,8 +202,21 @@ export class Designer {
       },
       changed: () => this.renderInspector(),
     });
+    this.storyboard = new StoryboardView({
+      get space() {
+        return designer.space;
+      },
+      beginEdit: () => this.snapshot(),
+      changed: (panel) => {
+        this.store.save(this.space);
+        if (panel) this.renderInspector();
+      },
+      selectionChanged: () => this.renderInspector(),
+      notify: (m, k) => this.ctx.shell.notify(m, k),
+      generate: () => this.generatePresentation(),
+    });
     this.loadProgress();
-    body.append(this.practice.el, this.canvas.el, this.matrix.el, this.glossary.el, sash, this.inspector);
+    body.append(this.practice.el, this.canvas.el, this.matrix.el, this.glossary.el, this.storyboard.el, sash, this.inspector);
     this.body = body;
     // On narrow screens the panel floats over the map, so it starts hidden there (not remembered).
     const narrow = window.matchMedia("(max-width: 760px)").matches;
@@ -369,6 +386,7 @@ export class Designer {
       selection: this.mode === "design" ? this.selection : { kind: "none" },
     });
     if (this.mode === "glossary") this.glossary.render();
+    if (this.mode === "storyboard") this.storyboard.render();
     if (this.mode === "practice" && inspector) this.practice.render();
     if (this.mode === "matrix") this.matrix.render(this.space, this.proposal?.order ?? this.space.sequence, this.matrixLevel, !!this.proposal);
     if (inspector) this.renderInspector();
@@ -809,6 +827,7 @@ export class Designer {
 
   setMode(mode: Mode): void {
     if (mode !== "matrix") this.proposal = null;
+    if (this.mode === "storyboard" && mode !== "storyboard") this.storyboard.stopSpeaking();
     this.mode = mode;
     this.host.dataset.mode = mode;
     for (const [m, b] of Object.entries(this.modeButtons)) {
@@ -973,6 +992,7 @@ export class Designer {
     else if (this.mode === "practice") this.renderPracticePanel();
     else if (this.mode === "matrix") this.renderMatrixPanel();
     else if (this.mode === "glossary") this.renderGlossaryPanel();
+    else if (this.mode === "storyboard") this.storyboard.renderPanel((t) => this.section(t));
     else if (this.selection.kind === "item") this.renderItem(this.selection.id);
     else if (this.selection.kind === "items") this.renderMulti(this.selection.ids);
     else if (this.selection.kind === "group") this.renderGroup(this.selection.id);
@@ -1525,6 +1545,7 @@ export class Designer {
       ? [`${presentation.scenes.length} scenes`]
       : [report.added && `${report.added} added`, report.rebuilt && `${report.rebuilt} rebuilt`, report.keptEdited && `${report.keptEdited} edited by hand left as they are`, report.orphaned && `${report.orphaned} orphaned`].filter(Boolean);
     this.ctx.shell.notify(`${first ? "Presentation draft" : "Presentation updated"}: ${bits.join(", ")}.`, "info");
+    if (this.mode === "storyboard") this.storyboard.render();
     this.ctx.shell.log(`${s.title}: presentation ${first ? "generated" : "updated"} (${presentation.scenes.length} scenes; added ${report.added}, rebuilt ${report.rebuilt}, unchanged ${report.unchanged}, edited kept ${report.keptEdited}, orphaned ${report.orphaned}).`);
     this.renderInspector();
   }
@@ -1544,6 +1565,7 @@ export class Designer {
     this.snapshot();
     delete s.presentation;
     this.store.save(s, { notify: true });
+    if (this.mode === "storyboard") this.storyboard.render();
     this.renderInspector();
   }
 

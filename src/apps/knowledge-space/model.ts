@@ -142,6 +142,8 @@ export interface KsSceneSource {
   challenge?: string;
   /** For generated scenes: the plan key they came from (e.g. "concept:i2"). */
   key?: string;
+  /** Other plan keys this scene covers (after a merge), so regeneration doesn't add them again. */
+  covers?: string[];
 }
 
 export interface KsElement {

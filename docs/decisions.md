@@ -2,6 +2,16 @@
 
 Newest first. Each entry records what we chose, the alternatives, and why.
 
+## 2026-12-03 · Storyboard mode edits the presentation
+**Chose:** a **Storyboard** mode in Knowledge Spaces (Alt+S) for presentation phase 2: a scene list, a stage preview at the selected beat, the script with cue chips, and the scene's properties and elements in the side panel. Details in `docs/presentation-plan.md`.
+- **Split and merge stay rebuildable where they can.** Splitting an unedited concept scene between notes parts, or merging two unedited concept scenes, records the parts or concepts in `source` and rebuilds from content, so the scenes keep following the notes and aren't marked edited. Everything else is split or combined as it is and marked edited. Mixed merges become `custom` scenes that remember what they cover (`source.covers`).
+- **A concept's name is spoken with its first point**, so a continuation scene doesn't repeat it (it keeps the heading on screen and highlights the concept instead). This changed the generator's output slightly for split scenes only.
+- **Layout and transition aren't edits:** regeneration never touches them, so changing them doesn't stop a scene from being rebuilt.
+- **Custom scenes** detect changed content by fingerprinting what their refs and source point to.
+- **The stage is an HTML preview** at 1600×900 scaled to fit, reusing Present's map arrangement. The plan's single SVG renderer (shared by live playback and video) is phase 3's job; building it now would have meant rendering the map twice while its look is still settling.
+**Why:** the designer wanted control of scene size (decompose or combine) without losing the link to content; keeping the common cases rebuildable means most scenes keep updating when the notes change.
+**Alternatives:** drag-and-drop reordering (buttons and arrow keys first; drag later if wanted); editing elements on the stage itself (later, once the SVG renderer exists).
+
 ## 2026-12-03 · Presentations live in the map file as scenes with a script
 **Chose:** the next phase after developing and sequencing content is a presentation of **scenes**, each with a narration script split into beats and cues (reveal, highlight, map focus, answer, transitions) that can be played live and later rendered to video in the browser. Format and phases: `docs/presentation-plan.md`.
 - **One file:** the presentation is an optional `presentation` section of the same JSON as the content. Only recorded audio is kept beside it.

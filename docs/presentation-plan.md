@@ -60,6 +60,7 @@ Decisions behind it are in `decisions.md` (2026-12-03). This document holds the 
 | `group` | A section id (section opener and section review scenes). |
 | `challenge` | `"<item id>/<challenge id>"` for a challenge scene. |
 | `key` | Generated scenes only: the plan key the scene came from (`title`, `overview`, `section:<group>:<n>`, `concept:<item>`, `challenge:<item>/<challenge>`, `review:<group or end>`, `summary`). Regeneration matches on it. |
+| `covers` | After a merge: the other plan keys the scene now covers, so regeneration doesn't add them back. |
 
 ### Elements
 
@@ -117,10 +118,27 @@ The narration is the notes as written, made speakable (bullets become sentences,
 
 ## Split and merge (scene size)
 
-- **Split:** cut a scene at a beat. Beats and elements from that point move into a new scene; `source.parts` records which notes parts each half covers.
-- **Merge:** join neighbouring scenes. Scripts are joined in order, elements combined (ids stay unique because concept element ids are prefixed with the concept id), and the map focuses on all merged concepts.
-- A merged scene whose concepts aren't next to each other in the sequence, or that crosses a section boundary, is flagged, not blocked.
-- Both are single undo steps, and regeneration keeps them.
+- **Split:** cut a scene before a beat; beats from that point move into a new scene after it.
+  - An unedited concept scene is split between notes parts, `source.parts` records which parts each half covers, and both halves are rebuilt from content, so they stay in step with the notes and aren't marked edited. A concept's name is spoken with its first point, so the split can't fall between them; the second half keeps the heading on screen and highlights the concept on its first beat.
+  - Any other scene (edited, or a challenge, section and so on) is split as it is: elements that only appear later leave the first half, elements already shown stay shown in the second, and both halves count as edited. Splitting a challenge scene between question and answer is the typical use.
+- **Merge:** join a scene with the next one.
+  - Two unedited concept scenes become one concept scene rebuilt from both concepts (and their parts), not marked edited.
+  - Anything else is combined as it is: elements and beats are appended with ids kept unique (cues follow renamed elements), the maps merge into one map focused on both, and the result counts as edited. Scenes of different kinds become a `custom` scene; `source.covers` keeps what both covered.
+- A merged scene whose concepts aren't next to each other in the teaching order, or that spans sections, gets a note in the side panel, not an error.
+- Each is one undo step, and regeneration keeps them.
+
+**Edited.** Changing a scene's elements or script marks it edited (regeneration then leaves it alone). Its layout and transition are presentation choices that regeneration never touches, so changing them doesn't. *Rebuild from content* discards a scene's edits. A `custom` scene's change detection uses a fingerprint of what its refs and source point to, since there's no builder to compare with.
+
+## Storyboard mode
+
+The Knowledge Spaces mode where presentations are edited (Alt+S, or **Storyboard** in the mode switch):
+
+- **Scene list** (left): number, kind, title, start time and flags (edited, changed, orphaned). Buttons: add a scene of your own, split before the selected beat, merge with the next scene, move up or down, delete. Arrow keys move through the list.
+- **Stage** (centre): the scene as it looks during the selected beat, at 1600×900 scaled to fit, with the map arranged as in Present (the focused concepts' sections open, the rest folded) and the highlighted concept marked. *Show hidden elements* draws elements that aren't shown yet as dashed ghosts.
+- **Beat bar:** previous and next beat, scene length, *Play scene* (reads the beats aloud with the browser's speech, moving the stage along), show hidden.
+- **Script:** each beat's narration (editable), estimated length, cues as chips (add: Show, Hide, Highlight, Frame map on, Show answer; at the start or end of the beat), pause after it; speak, move, add, split here, delete.
+- **Side panel:** the scene's kind, what it covers, status and notes, *Rebuild from content*, layout, transition; its elements (text from the map or own wording with *Use the map's text*, callout label, starts hidden, move, delete, add); presentation settings (speaking rate, default transition, aspect).
+- Every change is undoable; a typing session in one field is one undo step.
 
 ## Voiceover (later)
 
@@ -141,7 +159,7 @@ The player draws each frame as an SVG (the map is already SVG; text is wrapped w
 
 ## Phases
 
-**Status:** phase 1 shipped 2026-12-03 (`src/apps/knowledge-space/presentation.ts`; Design side panel → Presentation).
+**Status:** phase 1 shipped 2026-12-03 (`src/apps/knowledge-space/presentation.ts`; Design side panel → Presentation). Phase 2 shipped 2026-12-03 (`storyboard.ts`; Storyboard mode). The stage is an HTML preview for now; the SVG renderer that live playback and video share comes with phase 3.
 
 | Phase | Delivers |
 |---|---|

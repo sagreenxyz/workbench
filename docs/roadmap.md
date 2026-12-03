@@ -18,6 +18,7 @@
   - **Resizable side panel:** drag its left edge; double-click to reset. Hide or show it with the layout button beside the tabs (Ctrl+Alt+B); on narrow screens it floats over the map.
   - **Digressions:** optional enrichment items that core concepts never depend on. They're drawn dashed and left out of goal statistics, and their slides can be shown or skipped while presenting (D). See `decisions.md`.
   - **Presentation draft (phase 1 of presentations):** *Generate draft presentation* (Design side panel with nothing selected, or the command palette) turns the map into scenes saved in the same file: title, overview, section openers, one scene per concept with its notes as narration and bullets revealed as they're spoken, challenge scenes (question, pause, answer) where Present shows them, and a summary. *Update draft* rebuilds scenes whose content changed (unless edited by hand), adds scenes for new content and flags orphans; the side panel lists scenes with their status. Scenes travel with export, import, the Library and the AI export. Plan: `docs/presentation-plan.md`.
+  - **Storyboard mode** (Alt+S, phase 2 of presentations): scene list with start times and flags; stage preview at any beat (with hidden elements as ghosts); the narration script with cues (show, hide, highlight, frame the map, show answer), pauses and *Play scene*; split and merge scenes, add your own, reorder, delete; scene layout, transition and elements in the side panel; *Rebuild from content*; presentation settings. All undoable.
   - **Import and export:** JSON files, plus a sample domain.
   - **Library:** the maps kept in the Project (mirrored in the repo) are listed by body system in the sidebar (Open from Library…, Alt+O). A map is downloaded from the site only when you open it. Badges show whether a map is already added or differs from your copy. It includes 51 D446 Adult Health II chapter maps (one per assigned Lewis and Lilley chapter, built from the course's knowledge units), in a course folder that starts collapsed.
   - **Local folder:** open a folder of map files from your computer (remembered in Chrome and Edge).
@@ -34,7 +35,7 @@
   - D446 maps: add pedagogical rationale, glossaries and challenges, and links between related chapters (e.g. Lewis disease chapters and Lilley drug chapters).
 - **Presentations (scenes):** turn a knowledge space into scenes with a narration script and timed cues, in the same file. Plan and format: `docs/presentation-plan.md`.
   1. ~~Data format, persistence and the draft generator (with changed and orphaned flags).~~ Shipped 2026-12-03.
-  2. Storyboard mode: scenes, elements, script and cues; split and merge.
+  2. ~~Storyboard mode: scenes, elements, script and cues; split and merge.~~ Shipped 2026-12-03.
   3. Time-based scene player in Present (browser speech, cues, transitions, auto-play). This is the production presentation; the current Present mode stays as the designer's preview.
   4. Narration AI round trip, script export, timeline with timestamps, captions.
   5. Video export in the browser (silent, with captions).

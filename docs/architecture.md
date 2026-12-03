@@ -49,7 +49,7 @@ src/
       index.ts            SubApp: sidebar list of spaces, commands, import/export
       model.ts            KST model: prerequisites, states, fringes, learning paths, layout
       store.ts            persistence of all spaces
-      designer.ts         one open space: toolbar, canvas, inspector, explore mode, undo
+      designer.ts         one open space: toolbar, modes, canvas, inspector, explore mode, undo
       measure.ts          label measuring and wrapping; box sizes for the canvas and auto layout
       canvas.ts           SVG map (pan, zoom, drag, connect); also used read-only in slides
       presenter.ts        Present mode (full-screen slides), read aloud and auto-play
@@ -61,7 +61,8 @@ src/
       glossary-view.ts    Glossary mode table editor
       challenges.ts       challenges: parsing, checks, the interactive card, AI prompt and merge
       practice.ts         Practice mode: fringe-based practice and the placement check
-      presentation.ts     presentations: scenes, script beats and cues from content; generate, regenerate, status, parse (no DOM)
+      presentation.ts     presentations: scenes, script beats and cues from content; generate, regenerate, status, split/merge, scene state at a beat, parse (no DOM)
+      storyboard.ts       Storyboard mode: scene list, stage preview, script and cue editor, scene side panel
       sample.ts           sample domain shown on first run
       library.ts          Library (downloads files on demand) and local folders
       library-index.ts    index entry for a map file (no browser APIs; also used by vite.config.ts)

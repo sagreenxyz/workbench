@@ -163,18 +163,28 @@ function buildConcept(space: KsSpace, source: KsSceneSource): Built {
   ids.forEach((id, n) => {
     const item = space.items.find((i) => i.id === id);
     if (!item) return;
-    const hid = n === 0 ? "h" : `${id}-h`;
-    elements.push({ id: hid, type: "heading", ref: `item:${id}.label` });
-    const head: KsBeat = { id: `${id}-h`, text: sentence(item.label), cues: [{ do: "highlight", targets: [id] }] };
-    if (isDigression(item)) head.text = `An optional side note: ${head.text}`;
-    script.push(head);
-    notesParts(item.notes).forEach((part, i) => {
+    const all = notesParts(item.notes);
+    // The concept's name is spoken with its first point; a scene continuing a split concept doesn't repeat it.
+    const withHead = !only || all.length === 0 || only.has(`${id}#1`);
+    if (n === 0) elements.push({ id: "h", type: "heading", ref: `item:${id}.label` });
+    else if (withHead) elements.push({ id: `${id}-h`, type: "heading", ref: `item:${id}.label` });
+    if (withHead) {
+      const head: KsBeat = { id: `${id}-h`, text: sentence(item.label), cues: [{ do: "highlight", targets: [id] }] };
+      if (isDigression(item)) head.text = `An optional side note: ${head.text}`;
+      script.push(head);
+    }
+    let first = !withHead;
+    all.forEach((part, i) => {
       const k = i + 1;
       if (only && !only.has(`${id}#${k}`)) return;
       const eid = `${id}-n${k}`;
       const bullet = part.kind === "bullet";
       elements.push({ id: eid, type: part.kind, ref: `item:${id}.notes#${k}`, ...(bullet ? { hidden: true } : {}) });
-      script.push({ id: eid, text: say(part.text), ...(bullet ? { cues: [{ do: "reveal", target: eid }] } : {}) });
+      const cues: KsCue[] = [];
+      if (first) cues.push({ do: "highlight", targets: [id] });
+      if (bullet) cues.push({ do: "reveal", target: eid });
+      first = false;
+      script.push({ id: eid, text: say(part.text), ...(cues.length ? { cues } : {}) });
     });
   });
   elements.push({ id: "map", type: "map", focus: [...ids] });
@@ -292,6 +302,28 @@ function buildScene(space: KsSpace, kind: SceneKind, source: KsSceneSource, entr
 
 const builtHash = (b: Built) => hash(JSON.stringify(b));
 
+/**
+ * Fingerprint of a custom (hand-made or mixed-merge) scene's content: what its refs and source point to.
+ * Generated kinds use the builder's output instead (builtHash), which also catches changes that refs miss
+ * (a section's member list, the overview's counts).
+ */
+function refsHash(space: KsSpace, s: KsScene): string {
+  return hash(JSON.stringify([
+    s.elements.map((e) => (e.ref ? [e.ref, resolveRef(space, e.ref) ?? null] : null)),
+    (s.source.items ?? []).map((id) => {
+      const it = space.items.find((i) => i.id === id);
+      return it ? [it.label, it.notes, it.kind ?? ""] : null;
+    }),
+    s.source.challenge ? findChallenge(space, s.source.challenge)?.challenge ?? null : null,
+    s.source.group ? space.groups?.find((g) => g.id === s.source.group) ?? null : null,
+  ]));
+}
+
+/** The fingerprint a scene would have if built now from its source. */
+function currentHash(space: KsSpace, s: KsScene, plan: Map<string, PlanEntry>): string {
+  return s.kind === "custom" ? refsHash(space, s) : builtHash(buildScene(space, s.kind, s.source, s.source.key ? plan.get(s.source.key) : undefined));
+}
+
 // ------------------------------------------------------------ status
 
 export type SceneStatus = "ok" | "changed" | "orphaned";
@@ -318,8 +350,8 @@ export function sceneStatuses(space: KsSpace): Map<string, SceneStatus> {
   const keys = new Set(plan.keys());
   for (const s of p.scenes) {
     if (isOrphaned(space, s, keys)) out.set(s.id, "orphaned");
-    else if (s.kind === "custom" || !s.hash) out.set(s.id, "ok");
-    else out.set(s.id, builtHash(buildScene(space, s.kind, s.source, s.source.key ? plan.get(s.source.key) : undefined)) === s.hash ? "ok" : "changed");
+    else if (!s.hash) out.set(s.id, "ok");
+    else out.set(s.id, currentHash(space, s, plan) === s.hash ? "ok" : "changed");
   }
   return out;
 }
@@ -377,6 +409,7 @@ function coveredKeys(s: KsScene): string[] {
   const keys = s.source.key ? [s.source.key] : [];
   if (s.kind === "concept") for (const id of s.source.items ?? []) keys.push(`concept:${id}`);
   if (s.source.challenge) keys.push(`challenge:${s.source.challenge}`);
+  keys.push(...(s.source.covers ?? []));
   return keys;
 }
 
@@ -502,6 +535,7 @@ export function parsePresentation(raw: unknown, warnings: string[]): KsPresentat
       ...(str(s.group) ? { group: str(s.group) } : {}),
       ...(str(s.challenge) ? { challenge: str(s.challenge) } : {}),
       ...(str(s.key) ? { key: str(s.key) } : {}),
+      ...(strList(s.covers).length ? { covers: strList(s.covers) } : {}),
     };
     const elIds = new Set<string>();
     const elements: KsElement[] = [];
@@ -592,4 +626,303 @@ export function formatDuration(ms: number): string {
   if (s < 60) return `${s} s`;
   const m = Math.round(s / 60);
   return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${m % 60} min`;
+}
+
+// ------------------------------------------------------------ scene state at a point in the script
+
+export interface SceneState {
+  /** Elements currently visible. */
+  visible: Set<string>;
+  /** Concepts or sections highlighted on the map (the latest highlight cue). */
+  highlight: string[];
+  /** What the map frames (the latest focus cue, else the map element's focus). */
+  focus: string[];
+  /** Challenge elements whose answer is showing. */
+  answered: Set<string>;
+}
+
+/**
+ * The scene as it looks during beat `beat` (cues at the beat's start applied) or, with `atEnd`,
+ * after it (all its cues applied). beat = -1 is the scene before anything is spoken.
+ */
+export function sceneStateAt(scene: KsScene, beat: number, atEnd = false): SceneState {
+  const st: SceneState = {
+    visible: new Set(scene.elements.filter((e) => !e.hidden).map((e) => e.id)),
+    highlight: [],
+    focus: [...(scene.elements.find((e) => e.type === "map")?.focus ?? [])],
+    answered: new Set(),
+  };
+  for (let i = 0; i <= beat && i < scene.script.length; i++) {
+    for (const c of scene.script[i].cues ?? []) {
+      const fires = i < beat || atEnd || c.at === undefined || c.at === "start" || c.at === 0;
+      if (!fires) continue;
+      if (c.do === "reveal" && c.target) st.visible.add(c.target);
+      else if (c.do === "hide" && c.target) st.visible.delete(c.target);
+      else if (c.do === "answer" && c.target) st.answered.add(c.target);
+      else if (c.do === "highlight") st.highlight = [...(c.targets ?? [])];
+      else if (c.do === "focus") st.focus = [...(c.targets ?? [])];
+    }
+  }
+  return st;
+}
+
+// ------------------------------------------------------------ editing operations (mutate space.presentation)
+
+export interface OpResult {
+  ok: boolean;
+  message?: string;
+}
+
+const planMap = (space: KsSpace) => new Map(buildPlan(space).map((e) => [e.key, e]));
+const freshId = (p: KsPresentation, base: string) => {
+  const taken = new Set(p.scenes.map((s) => s.id));
+  for (let n = 2; ; n++) if (!taken.has(`${base}-${n}`)) return `${base}-${n}`;
+};
+
+/** Rebuild one scene from its source (discarding hand edits); custom scenes can't be rebuilt. */
+export function rebuildScene(space: KsSpace, sceneId: string): OpResult {
+  const p = space.presentation;
+  const s = p?.scenes.find((x) => x.id === sceneId);
+  if (!p || !s) return { ok: false, message: "Scene not found." };
+  if (s.kind === "custom") return { ok: false, message: "This scene was made or combined by hand, so there's nothing to rebuild it from." };
+  if (isOrphaned(space, s, new Set(planMap(space).keys()))) return { ok: false, message: "This scene's content is gone, so it can't be rebuilt." };
+  const plan = planMap(space);
+  const built = buildScene(space, s.kind, s.source, s.source.key ? plan.get(s.source.key) : undefined);
+  s.elements = built.elements;
+  s.script = built.script;
+  s.hash = builtHash(built);
+  delete s.edited;
+  return { ok: true };
+}
+
+/** Call after any hand edit to a scene's elements or script. */
+export function markEdited(s: KsScene): void {
+  s.edited = true;
+}
+
+/** A beat's notes part, for unedited concept scenes: "<item>#<n>", or "<item>#0" for a concept without notes. */
+function beatPart(space: KsSpace, b: KsBeat): string | null {
+  const m = /^(.+)-n(\d+)$/.exec(b.id);
+  if (m) return `${m[1]}#${m[2]}`;
+  const h = /^(.+)-h$/.exec(b.id);
+  if (h) {
+    const item = space.items.find((i) => i.id === h[1]);
+    return item ? (notesParts(item.notes).length ? `${h[1]}#1` : `${h[1]}#0`) : null;
+  }
+  return null;
+}
+
+/** Source for a set of notes parts: items in order, parts only when not all of them are included. */
+function sourceForParts(space: KsSpace, parts: string[]): KsSceneSource {
+  const items: string[] = [];
+  for (const k of parts) {
+    const id = k.slice(0, k.lastIndexOf("#"));
+    if (!items.includes(id)) items.push(id);
+  }
+  const complete = items.every((id) => {
+    const n = notesParts(space.items.find((i) => i.id === id)?.notes ?? "").length;
+    return n === 0 || Array.from({ length: n }, (_, i) => `${id}#${i + 1}`).every((k) => parts.includes(k));
+  });
+  const real = parts.filter((k) => !k.endsWith("#0"));
+  return { items, ...(complete ? {} : { parts: real }) };
+}
+
+/**
+ * Split a scene so that beats from `at` on move to a new scene right after it.
+ * An unedited concept scene is split between notes parts and both halves are rebuilt from content
+ * (they stay in step with the notes). Other scenes are split as they are, and both halves count as edited.
+ */
+export function splitScene(space: KsSpace, sceneId: string, at: number): OpResult {
+  const p = space.presentation;
+  const idx = p?.scenes.findIndex((x) => x.id === sceneId) ?? -1;
+  if (!p || idx < 0) return { ok: false, message: "Scene not found." };
+  const s = p.scenes[idx];
+  if (at <= 0 || at >= s.script.length) return { ok: false, message: "Choose a beat after the first one: the split goes before it." };
+  const plan = planMap(space);
+  const statuses = sceneStatuses(space);
+  if (s.kind === "concept" && !s.edited && statuses.get(s.id) === "ok") {
+    const partsA = s.script.slice(0, at).map((b) => beatPart(space, b));
+    const partsB = s.script.slice(at).map((b) => beatPart(space, b));
+    if ([...partsA, ...partsB].some((k) => k === null)) return splitLiteral(space, idx, at);
+    if (/-h$/.test(s.script[at - 1].id) && partsA.at(-1) === partsB[0]) {
+      return { ok: false, message: "A concept's name stays with its first point. Split after that point instead." };
+    }
+    const second: KsScene = { id: freshId(p, s.id), kind: "concept", source: sourceForParts(space, [...new Set(partsB as string[])]), elements: [], script: [] };
+    const covers = s.source.covers;
+    s.source = { ...sourceForParts(space, [...new Set(partsA as string[])]), ...(s.source.key ? { key: s.source.key } : {}), ...(covers ? { covers } : {}) };
+    for (const sc of [s, second]) {
+      const built = buildScene(space, "concept", sc.source);
+      sc.elements = built.elements;
+      sc.script = built.script;
+      sc.hash = builtHash(built);
+    }
+    if (s.transition) second.transition = { ...s.transition };
+    p.scenes.splice(idx + 1, 0, second);
+    void plan;
+    return { ok: true };
+  }
+  return splitLiteral(space, idx, at);
+}
+
+function splitLiteral(space: KsSpace, idx: number, at: number): OpResult {
+  const p = space.presentation!;
+  const s = p.scenes[idx];
+  const beatsA = s.script.slice(0, at), beatsB = s.script.slice(at);
+  const idsA = new Set(beatsA.map((b) => b.id));
+  const shownByA = new Set(beatsA.flatMap((b) => (b.cues ?? []).filter((c) => c.do === "reveal" && c.target).map((c) => c.target!)));
+  const shownByB = new Set(beatsB.flatMap((b) => (b.cues ?? []).filter((c) => c.do === "reveal" && c.target).map((c) => c.target!)));
+  // First half: drop elements that only appear later. Second half: what was shown already stays shown;
+  // paragraphs spoken in the first half aren't repeated.
+  const elsA = s.elements.filter((e) => !(e.hidden && !shownByA.has(e.id) && shownByB.has(e.id)));
+  const elsB = s.elements
+    .filter((e) => !(idsA.has(e.id) && !e.hidden && e.type !== "heading" && e.type !== "map"))
+    .map((e) => (e.hidden && shownByA.has(e.id) ? (({ hidden, ...rest }) => (void hidden, rest))(e) : { ...e }));
+  const { key, ...restSource } = s.source;
+  const second: KsScene = {
+    id: freshId(p, s.id),
+    kind: s.kind,
+    source: structuredClone(restSource),
+    ...(s.hash ? { hash: s.hash } : {}),
+    edited: true,
+    ...(s.layout ? { layout: s.layout } : {}),
+    elements: structuredClone(elsB),
+    script: structuredClone(beatsB),
+    ...(s.transition ? { transition: { ...s.transition } } : {}),
+  };
+  void key;
+  s.elements = elsA;
+  s.script = beatsA;
+  s.edited = true;
+  p.scenes.splice(idx + 1, 0, second);
+  return { ok: true };
+}
+
+/**
+ * Merge a scene with the one after it. Two unedited concept scenes become one concept scene rebuilt
+ * from both concepts. Anything else is combined as it is (ids kept unique) and counts as edited;
+ * scenes of different kinds become a custom scene.
+ */
+export function mergeWithNext(space: KsSpace, sceneId: string): OpResult {
+  const p = space.presentation;
+  const idx = p?.scenes.findIndex((x) => x.id === sceneId) ?? -1;
+  if (!p || idx < 0) return { ok: false, message: "Scene not found." };
+  const a = p.scenes[idx], b = p.scenes[idx + 1];
+  if (!b) return { ok: false, message: "This is the last scene; there's nothing after it to merge with." };
+  const statuses = sceneStatuses(space);
+  const covers = [...new Set([...(a.source.covers ?? []), ...coveredKeys(b)])];
+  if (a.kind === "concept" && b.kind === "concept" && !a.edited && !b.edited && statuses.get(a.id) === "ok" && statuses.get(b.id) === "ok") {
+    const partsOf = (s: KsScene) => s.script.map((x) => beatPart(space, x)).filter((k): k is string => !!k);
+    const all = [...partsOf(a), ...partsOf(b)];
+    const order = new Map(space.sequence.map((id, i) => [id, i]));
+    const parts = [...new Set(all)].sort((x, y) => {
+      const ix = x.slice(0, x.lastIndexOf("#")), iy = y.slice(0, y.lastIndexOf("#"));
+      return (order.get(ix) ?? 0) - (order.get(iy) ?? 0) || Number(x.split("#").pop()) - Number(y.split("#").pop());
+    });
+    a.source = { ...sourceForParts(space, parts), ...(a.source.key ? { key: a.source.key } : {}), covers };
+    const built = buildScene(space, "concept", a.source);
+    a.elements = built.elements;
+    a.script = built.script;
+    a.hash = builtHash(built);
+    p.scenes.splice(idx + 1, 1);
+    return { ok: true };
+  }
+  // Combine as they are.
+  const elIds = new Set(a.elements.map((e) => e.id));
+  const beatIds = new Set(a.script.map((x) => x.id));
+  const rename = new Map<string, string>();
+  const uniq = (id: string, taken: Set<string>) => {
+    let n = id;
+    for (let k = 2; taken.has(n); k++) n = `${id}~${k}`;
+    taken.add(n);
+    return n;
+  };
+  const mapA = a.elements.find((e) => e.type === "map");
+  for (const e of b.elements) {
+    if (e.type === "map" && mapA) {
+      mapA.focus = [...new Set([...(mapA.focus ?? []), ...(e.focus ?? [])])];
+      continue;
+    }
+    const ne = { ...e, id: uniq(e.id, elIds) };
+    if (ne.id !== e.id) rename.set(e.id, ne.id);
+    a.elements.push(ne);
+  }
+  if (mapA) {
+    // Keep the map last, as generated scenes have it.
+    a.elements = [...a.elements.filter((e) => e !== mapA), mapA];
+  }
+  for (const x of b.script) {
+    a.script.push({
+      ...structuredClone(x),
+      id: uniq(x.id, beatIds),
+      ...(x.cues ? { cues: x.cues.map((c) => (c.target && rename.has(c.target) ? { ...c, target: rename.get(c.target)! } : { ...c })) } : {}),
+    });
+  }
+  const items = [...new Set([...(a.source.items ?? []), ...(b.source.items ?? [])])];
+  const parts = a.source.parts || b.source.parts ? [...new Set([...(a.source.parts ?? []), ...(b.source.parts ?? [])])] : undefined;
+  a.kind = a.kind === b.kind ? a.kind : "custom";
+  a.source = {
+    ...(items.length ? { items } : {}),
+    ...(parts?.length ? { parts } : {}),
+    ...(a.source.group ? { group: a.source.group } : {}),
+    ...(a.source.challenge ? { challenge: a.source.challenge } : {}),
+    ...(a.source.key ? { key: a.source.key } : {}),
+    covers,
+  };
+  a.edited = true;
+  a.hash = currentHash(space, a, planMap(space));
+  p.scenes.splice(idx + 1, 1);
+  return { ok: true };
+}
+
+/** Notes about a scene's structure for the designer (not errors). */
+export function sceneNotes(space: KsSpace, s: KsScene): string[] {
+  const notes: string[] = [];
+  const items = s.source.items ?? [];
+  if (items.length > 1) {
+    const pos = items.map((id) => space.sequence.indexOf(id)).filter((i) => i >= 0).sort((x, y) => x - y);
+    if (pos.length > 1 && pos.at(-1)! - pos[0] !== pos.length - 1) notes.push("Its concepts aren't next to each other in the teaching order.");
+    const groups = new Set(items.map((id) => space.items.find((i) => i.id === id)?.group ?? ""));
+    if (groups.size > 1) notes.push("It spans more than one section.");
+  }
+  return notes;
+}
+
+export function moveScene(space: KsSpace, sceneId: string, delta: number): OpResult {
+  const p = space.presentation;
+  const i = p?.scenes.findIndex((x) => x.id === sceneId) ?? -1;
+  const j = i + delta;
+  if (!p || i < 0 || j < 0 || j >= p.scenes.length) return { ok: false };
+  const [s] = p.scenes.splice(i, 1);
+  p.scenes.splice(j, 0, s);
+  return { ok: true };
+}
+
+export function deleteScene(space: KsSpace, sceneId: string): OpResult {
+  const p = space.presentation;
+  const i = p?.scenes.findIndex((x) => x.id === sceneId) ?? -1;
+  if (!p || i < 0) return { ok: false };
+  p.scenes.splice(i, 1);
+  return { ok: true };
+}
+
+/** A blank scene of your own after `afterId` (or at the end). Returns its id. */
+export function addCustomScene(space: KsSpace, afterId?: string): string {
+  const p = space.presentation!;
+  const id = freshId(p, "sc-custom");
+  const scene: KsScene = {
+    id,
+    kind: "custom",
+    source: {},
+    elements: [{ id: "h", type: "heading", text: "New scene" }, { id: "map", type: "map", focus: [] }],
+    script: [{ id: "b1", text: "" }],
+  };
+  scene.hash = refsHash(space, scene);
+  const i = afterId ? p.scenes.findIndex((x) => x.id === afterId) : -1;
+  p.scenes.splice(i >= 0 ? i + 1 : p.scenes.length, 0, scene);
+  return id;
+}
+
+/** Refresh a custom scene's fingerprint after its refs change (so it doesn't flag its own edit). */
+export function refreshCustomHash(space: KsSpace, s: KsScene): void {
+  if (s.kind === "custom") s.hash = refsHash(space, s);
 }
