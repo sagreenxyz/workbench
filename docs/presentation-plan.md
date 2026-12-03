@@ -47,7 +47,7 @@ Decisions behind it are in `decisions.md` (2026-12-03). This document holds the 
     }
   ],
   "voiceover": {                // optional: added by importing a voiceover (see Voiceover)
-    "version": 1, "engine": "edge", "voice": "en-US-AriaNeural", "imported": "2026-12-03T19:40:00Z",
+    "version": 1, "engine": "edge", "voice": "en-US-AvaNeural", "imported": "2026-12-03T19:40:00Z",
     "beats": { "sc-concept-i2/i2-n1": { "ms": 3820, "hash": "9c1e…", "words": [0, 410, 880] } }
   }
 }
@@ -185,7 +185,7 @@ The browser's voice can't be recorded into a file, so a Python tool makes the vo
 1. **Voiceover script** (Export → Voiceover) downloads `voiceover.json`: every beat's id (`<scene>/<beat>`), its text, what to read (`say`, the text made speakable as the browser voice reads it) and a fingerprint of that (`hash`).
 2. Run the tool: `python voiceover.py "<title> - voiceover.json" voiceover/`. It writes one audio file per beat and `manifest.json`:
    ```json
-   { "version": 1, "space": "…", "engine": "edge", "voice": "en-US-AriaNeural", "rate": "",
+   { "version": 1, "space": "…", "engine": "edge", "voice": "en-US-AvaNeural", "rate": "",
      "beats": [ { "id": "sc-concept-i2/i2-n1", "file": "sc-concept-i2/i2-n1.mp3", "ms": 3820, "hash": "9c1e…", "words": [0, 410, 880] } ] }
    ```
    `ms` is the file's real length; `words` (when the engine reports word timings) is when each word starts. Engines: **edge** (default; Microsoft Edge's online neural voices through the `edge-tts` package, with word timings; the narration is sent to Microsoft's speech service), **say** (macOS, offline), **espeak** (eSpeak NG, offline), **pyttsx3** (the operating system's voices, offline) and **test** (a tone of the estimated length). `--voice`, `--rate`, `--list-voices en-US`. Running it again remakes only beats whose text changed.

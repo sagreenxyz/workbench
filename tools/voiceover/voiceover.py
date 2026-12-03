@@ -51,7 +51,7 @@ import tempfile
 import wave
 from pathlib import Path
 
-DEFAULT_VOICE = {"edge": "en-US-AriaNeural", "espeak": "en-us", "say": "", "pyttsx3": "", "test": ""}
+DEFAULT_VOICE = {"edge": "en-US-AvaNeural", "espeak": "en-us", "say": "", "pyttsx3": "", "test": ""}
 
 
 # ---------------------------------------------------------------------------------------- helpers
@@ -272,7 +272,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("script", nargs="?", help="the voiceover script exported from Workbench (… - voiceover.json)")
     ap.add_argument("out", nargs="?", help="output folder (created if needed); import this folder in Workbench")
     ap.add_argument("--engine", choices=sorted(ENGINES), default="edge", help="text-to-speech engine (default: edge)")
-    ap.add_argument("--voice", help="voice name (edge default: en-US-AriaNeural)")
+    ap.add_argument("--voice", help="voice name (edge default: en-US-AvaNeural)")
     ap.add_argument("--rate", default="", help='speaking rate: edge "+10%%" or "-5%%"; say/espeak/pyttsx3 words per minute')
     ap.add_argument("--force", action="store_true", help="remake every beat, even unchanged ones")
     ap.add_argument("--list-voices", metavar="LANG", nargs="?", const="", help="list Edge voices (optionally for a language like en-US) and exit")
