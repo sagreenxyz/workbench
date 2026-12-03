@@ -1118,7 +1118,8 @@ export class StoryboardView {
       box.append(h("p", "ks-help", `${miss} recorded beat${miss === 1 ? "'s" : "s'"} audio isn't in this browser; the timings still apply. Import the voiceover folder here to hear ${miss === 1 ? "it" : "them"}.`));
     }
     box.append(
-      h("p", "ks-help", "1. Download the voiceover script and the Python tool. 2. Run: python voiceover.py \"" + name + " - voiceover.json\" voiceover/  (needs pip install edge-tts, or --engine say / espeak / pyttsx3 offline). 3. Import the voiceover folder. Run it again after changing the narration: only changed beats are remade."),
+      h("p", "ks-help", "1. Download the voiceover script and the Python tool. 2. Run: python voiceover.py \"" + name + " - voiceover.json\" voiceover/  (Edge's online voices with pip install edge-tts; or --engine kokoro for Kokoro on your computer; say, espeak and pyttsx3 also work offline). 3. Import the voiceover folder. Run it again after changing the narration: only changed beats are remade."),
+      h("p", "ks-help", "Words said wrong? Keep a pronunciations.txt beside the tool, one line each, such as \"hemostasis = hee-moh-stay-sis\" (python voiceover.py --init-lexicon starts one; --try \"a sentence\" lets you hear it). The next run remakes only the beats it changes. The browser's own voice doesn't use it."),
     );
     const row = h("div", "ks-row ks-wrap");
     const b1 = h("button", "wb-button", "Voiceover script");

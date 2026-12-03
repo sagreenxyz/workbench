@@ -2,6 +2,13 @@
 
 Newest first. Each entry records what we chose, the alternatives, and why.
 
+## 2026-12-03 · Kokoro as a second voiceover engine; a pronunciations file for the tool
+**Chose:** `voiceover.py` gains a **kokoro** engine (Kokoro-82M through the `kokoro` package: an open-weight neural voice that runs locally on CPU, with word timestamps; voices such as `af_heart`, chosen with `--voice`, speed with `--rate`) beside **edge**. Wrong pronunciations are fixed in a plain-text **`pronunciations.txt`** that the tool applies to each beat before speaking: `written = how it sounds`, optionally `| /phonemes/` for Kokoro, which uses them through its inline `[word](/phonemes/)` syntax.
+- **A text file, not the map.** The same nursing terms recur across every map, so one file beside the tool serves all presentations, is easy to edit and keep under version control, and needs no app change. The browser's voice doesn't use it (it only matters for the voiceover); moving it into the app is possible later if the browser voice should share it.
+- **Only affected beats are remade.** The manifest records what was actually said (`said`) when the file changed it; a beat is reused only if its text and its said text both match. Word timings from the voice are mapped back onto the narration's own words, so word cues still land.
+- **Respelling first, phonemes optional.** Respellings work with every engine (Edge's service takes no SSML through `edge-tts`, so it can't take phonemes); Kokoro can use exact phonemes when given. `--try` lets the designer hear a fix before remaking anything.
+**Alternatives:** SSML `<phoneme>` tags (not available through edge-tts); a pronunciation list stored in each map (repeated across maps, and the tool would need the map file); replacing words in the narration itself (would change what's on screen and in captions).
+
 ## 2026-12-03 · The Knowledge Spaces side panel has tabs
 **Chose:** the side panel's sections are grouped into tabs, with a tab strip that stays at the top as the panel scrolls; only the chosen tab's sections show. Each section names its tab (`section(title, tab)` in `designer.ts`), tabs follow one fixed order, and a panel with only one group (Explore, Practice, a link) shows no strip. The chosen tab is remembered per kind of panel (each mode, and in Design whether nothing, a concept or a section is selected) for the session, so moving between scenes or concepts keeps you on the same tab. Arrow keys move between tabs.
 - **Storyboard:** Scene (the scene and its elements) · Narration · Voiceover · Video · Export (script, captions) · Settings. Voiceover and Video were parts of Export before and are now tabs of their own.
